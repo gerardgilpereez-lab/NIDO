@@ -1,4 +1,5 @@
 Set-Location $PSScriptRoot
+function vercel { npx --yes vercel @args }
 Write-Host "== Nido: publicando en Vercel ==" -ForegroundColor Green
 
 Write-Host "1/3 Creando/enlazando el proyecto..."
