@@ -3,7 +3,7 @@ function vercel { npx --yes vercel @args }
 Write-Host "== Nido: publicando en Vercel ==" -ForegroundColor Green
 
 Write-Host "1/3 Creando/enlazando el proyecto..."
-vercel link --yes --project nido --scope nido-6dbf
+vercel link --scope nido-6dbf
 if ($LASTEXITCODE -ne 0) { Write-Host "Fallo al enlazar el proyecto." -ForegroundColor Red; Read-Host "Enter para cerrar"; exit 1 }
 
 Write-Host "2/3 Subiendo las variables de entorno desde .env.local..."
