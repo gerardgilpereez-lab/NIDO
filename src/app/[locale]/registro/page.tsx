@@ -1,0 +1,35 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { ERROR_CODES, pick } from '@/lib/messages';
+import { signUp } from '../actions';
+
+export default async function RegisterPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ error?: string; codigo?: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { error, codigo } = await searchParams;
+  const t = await getTranslations();
+  const err = pick(ERROR_CODES, error);
+
+  return (
+    <section className="card">
+      <h1>{t('auth.registerTitle')}</h1>
+      {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+      <form action={signUp}>
+        {codigo && <input type="hidden" name="codigo" value={codigo} />}
+        <label>{t('auth.name')}<input name="name" autoComplete="name" required maxLength={80} /></label>
+        <label>{t('auth.email')}<input name="email" type="email" autoComplete="email" required /></label>
+        <label>{t('auth.password')}<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
+        <label>{t('auth.confirmPassword')}<input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
+        <small>{t('auth.passwordHint')}</small>
+        <button type="submit" className="button">{t('auth.submitRegister')}</button>
+      </form>
+      <p>{t('auth.haveAccount')} <Link href={codigo ? { pathname: '/login', query: { codigo } } : '/login'}>{t('nav.login')}</Link></p>
+    </section>
+  );
+}

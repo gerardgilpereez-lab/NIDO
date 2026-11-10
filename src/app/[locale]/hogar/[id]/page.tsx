@@ -1,0 +1,186 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HouseholdTabs from '@/components/HouseholdTabs';
+import { Link } from '@/i18n/navigation';
+import { loadHouseholdContext } from '@/lib/context';
+import { addDays, dayKeyOf, nowMs, startOfDayInTimezone } from '@/lib/dates';
+import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { loadOccurrences } from '@/lib/planner-data';
+import { can } from '@/lib/permissions';
+import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
+
+type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
+type Notif = { id: string; type: string; ref_id: string | null; created_at: string };
+
+export const dynamic = 'force-dynamic';
+
+export default async function TodayPage({
+  params, searchParams,
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const { error, info } = await searchParams;
+  const t = await getTranslations();
+  const ctx = await loadHouseholdContext(locale, id);
+  const { supabase, me, household, myRole, overrides, tz, members } = ctx;
+  const name = (uid: string | null) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
+  const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
+  const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
+
+  const today = dayKeyOf(new Date(), tz);
+  const from = new Date(startOfDayInTimezone(today, tz));
+  const to = new Date(startOfDayInTimezone(addDays(today, 1), tz));
+  const canCal = can(myRole, 'calendar', 'view', overrides);
+  const canTasks = can(myRole, 'tasks', 'view', overrides);
+
+  const occs = canCal ? await loadOccurrences(supabase, id, from, to, tz) : [];
+  const { data: myTasksRaw } = canTasks
+    ? await supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
+        .eq('household_id', id).eq('assignee_id', me).in('status', ['pending', 'accepted', 'in_progress']).order('due_at', { nullsFirst: false })
+    : { data: [] };
+  const myTasks = (myTasksRaw ?? []) as Task[];
+  const { data: attentionRaw } = canTasks && can(myRole, 'tasks', 'edit', overrides)
+    ? await supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
+        .eq('household_id', id).or('status.eq.rejected,and(assignee_id.is.null,status.eq.pending)')
+    : { data: [] };
+  const attention = (attentionRaw ?? []) as Task[];
+  const { data: respRaw } = canTasks
+    ? await supabase.from('responsibilities').select('id, title, owner_id, backup_id, frequency')
+        .eq('household_id', id).eq('status', 'active').or(`owner_id.eq.${me},backup_id.eq.${me}`)
+    : { data: [] };
+  const resp = (respRaw ?? []) as Array<{ id: string; title: string; owner_id: string; backup_id: string | null }>;
+
+  const { data: notifRaw } = await supabase.from('notifications').select('id, type, ref_id, created_at')
+    .eq('household_id', id).is('read_at', null).order('created_at', { ascending: false }).limit(20);
+  const notifs = (notifRaw ?? []) as Notif[];
+  const refs = notifs.map((n) => n.ref_id).filter(Boolean) as string[];
+  const titles = new Map<string, string>();
+  if (refs.length) {
+    const [e, tk, r] = await Promise.all([
+      supabase.from('events').select('id, title').in('id', refs),
+      supabase.from('tasks').select('id, title').in('id', refs),
+      supabase.from('responsibilities').select('id, title').in('id', refs),
+    ]);
+    for (const row of [...(e.data ?? []), ...(tk.data ?? []), ...(r.data ?? [])] as Array<{ id: string; title: string }>) titles.set(row.id, row.title);
+  }
+
+  const { data: expRaw } = can(myRole, 'documents', 'view', overrides)
+    ? await supabase.from('documents').select('id, title, expires_on').eq('household_id', id).eq('status', 'active')
+        .not('expires_on', 'is', null).lte('expires_on', addDays(today, 30)).order('expires_on')
+    : { data: [] };
+  const expiring = (expRaw ?? []) as Array<{ id: string; title: string; expires_on: string }>;
+  const err = pick(ERROR_CODES, error);
+  const inf = pick(INFO_CODES, info);
+  const now = nowMs();
+
+  return (
+    <>
+      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
+      <section className="card">
+        <h1>{t('today.title')} · {household.name}</h1>
+        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+      </section>
+
+      <section className="card">
+        <h2>{t('today.notices')}</h2>
+        {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
+          <>
+            <ul className="list">
+              {notifs.map((n) => (
+                <li key={n.id}>
+                  {t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}
+                  <small> · {dateTime.format(new Date(n.created_at))}</small>
+                </li>
+              ))}
+            </ul>
+            <form action={markNotificationsRead}>
+              <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="hoy" />
+              <button className="link" type="submit">{t('today.markRead')}</button>
+            </form>
+          </>
+        )}
+      </section>
+
+      {canCal && (
+        <section className="card">
+          <h2>{t('today.events')}</h2>
+          {occs.length === 0 ? <p>{t('today.noEvents')}</p> : (
+            <ul className="list">
+              {occs.map((o) => (
+                <li key={o.key}>
+                  <strong>{o.ev.title}</strong>{' '}
+                  <small>{o.ev.all_day ? t('cal.allDay') : `${time.format(o.start)}–${time.format(o.end)}`}{o.ev.location ? ` · ${o.ev.location}` : ''}</small>
+                  {o.conflicts.length > 0 && <span className="warn">⚠ {t('cal.conflict')}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p><Link href={`/hogar/${id}/calendario`}>{t('today.openCalendar')}</Link></p>
+        </section>
+      )}
+
+      {canTasks && (
+        <section className="card">
+          <h2>{t('today.myTasks')}</h2>
+          {myTasks.length === 0 ? <p>{t('today.noTasks')}</p> : (
+            <ul className="list">
+              {myTasks.map((k) => (
+                <li key={k.id}>
+                  <div>
+                    <strong>{k.title}</strong> <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>{' '}
+                    {k.due_at && <small>{dateTime.format(new Date(k.due_at))}</small>}
+                    {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn"> ⚠ {t('tasks.overdue')}</span>}
+                  </div>
+                  {k.status === 'pending' ? (
+                    <div className="inline">
+                      <form action={respondTask} className="inline">
+                        <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
+                        <button className="button small" name="accept" value="yes" type="submit">{t('tasks.accept')}</button>
+                        <button className="button small danger" name="accept" value="no" type="submit">{t('tasks.reject')}</button>
+                      </form>
+                    </div>
+                  ) : can(myRole, 'tasks', 'confirm', overrides) && (
+                    <form action={setTaskStatus} className="inline">
+                      <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
+                      {k.status === 'accepted' && <button className="button small" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
+                      <button className="button small" name="status" value="done" type="submit">{t('tasks.complete')}</button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {attention.length > 0 && (
+            <p className="warn">⚠ {t('today.attention', { n: attention.length })} <Link href={`/hogar/${id}/tareas`}>{t('today.review')}</Link></p>
+          )}
+          <p><Link href={`/hogar/${id}/tareas`}>{t('today.openTasks')}</Link></p>
+        </section>
+      )}
+
+      {expiring.length > 0 && (
+        <section className="card">
+          <h2>{t('today.docsExpiring')}</h2>
+          <ul className="list">
+            {expiring.map((d) => <li key={d.id}><strong>{d.title}</strong> <span className="warn">⚠ {d.expires_on < today ? t('docs.expired') : t('docs.expires', { date: d.expires_on })}</span></li>)}
+          </ul>
+          <p><Link href={`/hogar/${id}/documentos`}>{t('docs.title')}</Link></p>
+        </section>
+      )}
+
+      {canTasks && resp.length > 0 && (
+        <section className="card">
+          <h2>{t('today.myResponsibilities')}</h2>
+          <ul className="list">
+            {resp.map((r) => (
+              <li key={r.id}>
+                <strong>{r.title}</strong>{' '}
+                <small>{r.owner_id === me ? t('resp.youOwn') : t('resp.youBackup', { name: name(r.owner_id) })}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}

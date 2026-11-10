@@ -1,0 +1,72 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link, redirect } from '@/i18n/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { HOUSEHOLD_ROLES, type HouseholdRole } from '@/lib/validation';
+import { createHousehold } from '../actions';
+import { joinHousehold } from '../hogar/actions';
+
+type Row = { role: HouseholdRole; households: { id: string; name: string } | null };
+
+export default async function PanelPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ error?: string; info?: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { error, info } = await searchParams;
+  const t = await getTranslations();
+
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return redirect({ href: '/login', locale });
+
+  const { data: profile } = await supabase
+    .from('profiles').select('display_name').eq('id', auth.user.id).single();
+  const { data: rows } = await supabase
+    .from('household_members').select('role, households(id, name)').eq('status', 'active');
+  const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
+
+  const err = pick(ERROR_CODES, error);
+  const inf = pick(INFO_CODES, info);
+
+  return (
+    <section className="card">
+      <h1>{t('panel.title')}</h1>
+      <p>{t('panel.hello', { name: profile?.display_name ?? '' })}</p>
+      {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+      {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+
+      <h2>{t('panel.households')}</h2>
+      {memberships.length === 0 ? (
+        <p>{t('panel.empty')}</p>
+      ) : (
+        <ul className="households">
+          {memberships.map((m) => (
+            <li key={m.households!.id}>
+              <Link href={`/hogar/${m.households!.id}`}><strong>{m.households!.name}</strong></Link>{' '}
+              <span className="badge">
+                {HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h2>{t('panel.newHousehold')}</h2>
+      <form action={createHousehold}>
+        <label>{t('panel.householdName')}<input name="name" required maxLength={80} /></label>
+        <button type="submit" className="button">{t('panel.create')}</button>
+      </form>
+
+      <h2>{t('join.title')}</h2>
+      <form action={joinHousehold}>
+        <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
+        <button type="submit" className="button">{t('join.submit')}</button>
+      </form>
+    </section>
+  );
+}

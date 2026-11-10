@@ -1,0 +1,158 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HouseholdTabs from '@/components/HouseholdTabs';
+import { Link } from '@/i18n/navigation';
+import { netBalances, suggestTransfers } from '@/lib/balances';
+import { loadHouseholdContext } from '@/lib/context';
+import { dayKeyOf } from '@/lib/dates';
+import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { can } from '@/lib/permissions';
+import { EXPENSE_CATEGORIES } from '@/lib/validation';
+import { createExpense, createSettlement, deleteExpense, updateExpense } from '../../planner-actions';
+
+export const dynamic = 'force-dynamic';
+type Exp = { id: string; description: string; amount_cents: number; category: string; spent_on: string; paid_by: string; created_by: string | null };
+type Share = { expense_id: string; user_id: string; share_cents: number };
+type Set = { from_user: string; to_user: string; amount_cents: number };
+
+export default async function ExpensesPage({
+  params, searchParams,
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const sp = await searchParams;
+  const t = await getTranslations();
+  const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
+  const canView = can(myRole, 'expenses', 'view', overrides);
+  const canCreate = can(myRole, 'expenses', 'create', overrides);
+  const canEdit = can(myRole, 'expenses', 'edit', overrides);
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+  const eur = (c: number) => money.format(c / 100);
+  const adults = members.filter((m) => ['owner', 'administrator', 'adult'].includes(m.role));
+  const name = (u: string) => members.find((m) => m.user_id === u)?.display_name ?? '—';
+
+  const { data: er } = canView ? await supabase.from('expenses').select('id, description, amount_cents, category, spent_on, paid_by, created_by')
+    .eq('household_id', id).eq('status', 'active').order('spent_on', { ascending: false }).order('created_at', { ascending: false }).limit(500) : { data: [] };
+  const expenses = ((er ?? []) as Exp[]).map((e) => ({ ...e, amount_cents: Number(e.amount_cents) }));
+  const ids = expenses.map((e) => e.id);
+  const { data: sr } = ids.length ? await supabase.from('expense_shares').select('expense_id, user_id, share_cents').in('expense_id', ids) : { data: [] };
+  const shares = ((sr ?? []) as Share[]).map((s) => ({ ...s, share_cents: Number(s.share_cents) }));
+  const { data: setr } = canView ? await supabase.from('settlements').select('from_user, to_user, amount_cents').eq('household_id', id) : { data: [] };
+  const settlements = ((setr ?? []) as Set[]).map((s) => ({ ...s, amount_cents: Number(s.amount_cents) }));
+
+  const bal = netBalances(expenses.map((e) => ({ paid_by: e.paid_by, amount_cents: e.amount_cents, shares: shares.filter((s) => s.expense_id === e.id) })), settlements);
+  const transfers = suggestTransfers(bal);
+  const today = dayKeyOf(new Date(), tz);
+  const monthTotal = expenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7)).reduce((a, e) => a + e.amount_cents, 0);
+  const err = pick(ERROR_CODES, sp.error);
+  const inf = pick(INFO_CODES, sp.info);
+  const h = (rid?: string) => (
+    <>
+      <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="gastos" />
+      {rid && <input type="hidden" name="id" value={rid} />}
+    </>
+  );
+  const dfmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+
+  return (
+    <>
+      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
+      <section className="card">
+        <h1>{t('exp.title')} · {household.name}</h1>
+        <p><small>{t('exp.intro')}</small></p>
+        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        <p>{t('exp.month', { amount: eur(monthTotal) })}</p>
+      </section>
+
+      <section className="card">
+        <h2>{t('exp.balances')}</h2>
+        <ul className="list">
+          {adults.map((m) => {
+            const b = bal.get(m.user_id) ?? 0;
+            return <li key={m.user_id}><strong>{m.display_name}</strong> <span className={b < 0 ? 'warn' : 'badge'}>{b > 0 ? t('exp.owed', { amount: eur(b) }) : b < 0 ? t('exp.owe', { amount: eur(-b) }) : t('exp.even')}</span></li>;
+          })}
+        </ul>
+        {transfers.length === 0 ? <p>{t('exp.settled')}</p> : (
+          <ul className="list">
+            {transfers.map((x) => (
+              <li key={`${x.from}-${x.to}`}>
+                <div>{t('exp.owes', { from: name(x.from), to: name(x.to), amount: eur(x.cents) })}</div>
+                {canCreate && (x.from === me || x.to === me) && (
+                  <form action={createSettlement} className="inline">{h()}
+                    <input type="hidden" name="from" value={x.from} /><input type="hidden" name="to" value={x.to} />
+                    <input type="hidden" name="amount" value={(x.cents / 100).toFixed(2).replace('.', ',')} />
+                    <button className="button small" type="submit">{t('exp.markPaid')}</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="card">
+        <h2>{t('exp.recent')}</h2>
+        {expenses.length === 0 ? <p>{t('exp.none')}</p> : (
+          <ul className="list">
+            {expenses.slice(0, 50).map((e) => (
+              <li key={e.id}>
+                <div><strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span> · {eur(e.amount_cents)}</div>
+                <small>{dfmt.format(new Date(`${e.spent_on}T12:00:00Z`))} · {t('exp.paidBy', { name: name(e.paid_by) })} · {t('exp.splitIn', { n: shares.filter((s) => s.expense_id === e.id).length })}</small>
+                {(e.created_by === me || canEdit) && (
+                  <>
+                    <details>
+                      <summary>{t('exp.edit')}</summary>
+                      <form action={updateExpense}>{h(e.id)}
+                        <label>{t('exp.fDesc')}<input name="description" defaultValue={e.description} required maxLength={120} /></label>
+                        <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" defaultValue={(e.amount_cents / 100).toFixed(2).replace('.', ',')} required maxLength={20} /></label>
+                        <label>{t('exp.fCategory')}
+                          <select name="category" defaultValue={e.category}>{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
+                        </label>
+                        <label>{t('exp.fDate')}<input type="date" name="date" defaultValue={e.spent_on} max={today} required /></label>
+                        <label>{t('exp.fPaidBy')}
+                          <select name="paidBy" defaultValue={e.paid_by}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+                        </label>
+                        <fieldset><legend>{t('exp.fSplit')}</legend>
+                          {adults.map((m) => (
+                            <label key={m.user_id} className="check">
+                              <input type="checkbox" name="participants" value={m.user_id}
+                                defaultChecked={shares.some((s) => s.expense_id === e.id && s.user_id === m.user_id)} />{m.display_name}
+                            </label>
+                          ))}
+                        </fieldset>
+                        <button className="button small" type="submit">{t('exp.save')}</button>
+                      </form>
+                    </details>
+                    <form action={deleteExpense} className="inline">{h(e.id)}<button className="link" type="submit">{t('exp.delete')}</button></form>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {canCreate && (
+        <section className="card">
+          <h2>{t('exp.new')}</h2>
+          <form action={createExpense}>{h()}
+            <label>{t('exp.fDesc')}<input name="description" required maxLength={120} /></label>
+            <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="12,50" /></label>
+            <label>{t('exp.fCategory')}
+              <select name="category" defaultValue="food">{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
+            </label>
+            <label>{t('exp.fDate')}<input type="date" name="date" defaultValue={today} max={today} required /></label>
+            <label>{t('exp.fPaidBy')}
+              <select name="paidBy" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+            </label>
+            <fieldset><legend>{t('exp.fSplit')}</legend>
+              {adults.map((m) => <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} defaultChecked />{m.display_name}</label>)}
+            </fieldset>
+            <button className="button" type="submit">{t('exp.create')}</button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}

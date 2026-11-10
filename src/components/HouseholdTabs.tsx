@@ -1,0 +1,51 @@
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { can, type Override, type Role } from '@/lib/permissions';
+
+type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'chat' | 'miembros';
+
+const ICONS: Record<Tab, string> = {
+  hoy: 'M4 11l8-7 8 7M6 10v9h12v-9',
+  calendario: 'M5 6h14v13H5zM5 10h14M9 4v4M15 4v4',
+  tareas: 'M5 12l4 4 10-10',
+  responsabilidades: 'M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z',
+  compra: 'M4 5h2l2 10h9l2-7H7M10 19v.01M16 19v.01',
+  gastos: 'M4 8h16v10H4zM4 12h16M15 15h2',
+  salud: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  documentos: 'M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5',
+  chat: 'M4 5h16v11H9l-5 4z',
+  miembros: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5',
+};
+
+export default async function HouseholdTabs({
+  id, current, role, overrides = [],
+}: { id: string; current: Tab; role: Role | null; overrides?: Override[] }) {
+  const t = await getTranslations('tabs');
+  let unread = 0;
+  if (can(role, 'chat', 'view', overrides) && current !== 'chat') {
+    const supabase = await createClient();
+    const { data } = await supabase.rpc('unread_chat_count', { p_household: id });
+    unread = typeof data === 'number' ? data : 0;
+  }
+  const tabs: Array<[Tab, string, boolean]> = [
+    ['hoy', `/hogar/${id}`, true],
+    ['calendario', `/hogar/${id}/calendario`, can(role, 'calendar', 'view', overrides)],
+    ['tareas', `/hogar/${id}/tareas`, can(role, 'tasks', 'view', overrides)],
+    ['responsabilidades', `/hogar/${id}/responsabilidades`, can(role, 'tasks', 'view', overrides)],
+    ['compra', `/hogar/${id}/compra`, can(role, 'shopping', 'view', overrides)],
+    ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
+    ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
+    ['documentos', `/hogar/${id}/documentos`, can(role, 'documents', 'view', overrides)],
+    ['chat', `/hogar/${id}/chat`, can(role, 'chat', 'view', overrides)],
+    ['miembros', `/hogar/${id}/miembros`, true],
+  ];
+  return (
+    <nav className="tabs" aria-label={t('label')}>
+      {tabs.filter(([, , show]) => show).map(([key, href]) => (
+        <Link key={key} href={href} aria-current={key === current ? 'page' : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[key]} /></svg>{t(key)}{key === 'chat' && unread > 0 ? <span className="badge" aria-label={`${unread}`}> {unread > 99 ? '99+' : unread}</span> : null}</Link>
+      ))}
+    </nav>
+  );
+}

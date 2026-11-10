@@ -1,0 +1,18 @@
+export const ERROR_CODES = [
+  'invalid', 'login_failed', 'signup_failed', 'password_mismatch', 'household_failed',
+  'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'generic',
+] as const;
+export const INFO_CODES = [
+  'check_email', 'created', 'invitation_created', 'invitation_revoked', 'role_changed', 'expiry_changed',
+  'member_revoked', 'ownership_transferred', 'expense_updated', 'occurrence_cancelled', 'occurrence_restored', 'left', 'permission_saved', 'profile_added', 'profile_archived', 'joined',
+  'event_created', 'event_updated', 'event_cancelled', 'event_responded', 'task_created', 'task_updated',
+  'task_cancelled', 'responsibility_saved',
+  'list_created', 'list_updated', 'item_added', 'item_updated',
+  'expense_created', 'expense_deleted', 'settlement_created',
+  'health_saved', 'dose_logged',
+  'document_saved', 'document_deleted', 'sent',
+] as const;
+
+export function pick<T extends readonly string[]>(codes: T, value?: string): T[number] | null {
+  return value && (codes as readonly string[]).includes(value) ? (value as T[number]) : null;
+}

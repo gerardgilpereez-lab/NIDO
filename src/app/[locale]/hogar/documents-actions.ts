@@ -1,0 +1,53 @@
+'use server';
+
+import { getLocale } from 'next-intl/server';
+import { redirect } from '@/i18n/navigation';
+import { errorCode } from '@/lib/errors';
+import { checkUpload } from '@/lib/files';
+import { createClient } from '@/lib/supabase/server';
+import { documentSchema, idSchema } from '@/lib/validation';
+
+async function back(household: string, query: Record<string, string>): Promise<never> {
+  const locale = await getLocale();
+  return redirect({ href: { pathname: `/hogar/${household}/documentos`, query }, locale });
+}
+
+export async function uploadDocument(fd: FormData) {
+  const household = String(fd.get('household') ?? '');
+  const parsed = documentSchema.safeParse(Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === 'string')));
+  const file = fd.get('file');
+  if (!parsed.success || !(file instanceof File)) return back(household, { error: 'invalid' });
+  const v = parsed.data;
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mime = checkUpload(bytes, file.type, file.size);
+  if (!mime) return back(v.household, { error: 'invalid_file' });
+
+  const supabase = await createClient();
+  const id = crypto.randomUUID();
+  const path = `${v.household}/${id}`;
+  const up = await supabase.storage.from('documents').upload(path, bytes, { contentType: mime, upsert: false });
+  if (up.error) return back(v.household, { error: 'forbidden' });
+
+  const { error } = await supabase.rpc('create_document', {
+    p_household: v.household, p_id: id, p_title: v.title, p_category: v.category, p_mime: mime,
+    p_size: bytes.length, p_visibility: v.visibility, p_expires_on: v.expires ?? null,
+  });
+  if (error) {
+    await supabase.storage.from('documents').remove([path]); // limpia la subida huérfana
+    return back(v.household, { error: errorCode(error.message) });
+  }
+  return back(v.household, { info: 'document_saved' });
+}
+
+export async function deleteDocument(fd: FormData) {
+  const household = String(fd.get('household') ?? '');
+  const parsed = idSchema.safeParse(Object.fromEntries(fd.entries()));
+  if (!parsed.success) return back(household, { error: 'invalid' });
+  const supabase = await createClient();
+  const { data: doc } = await supabase.from('documents').select('storage_path').eq('id', parsed.data.id).maybeSingle();
+  const { error } = await supabase.rpc('delete_document', { p_doc: parsed.data.id });
+  if (error) return back(parsed.data.household, { error: errorCode(error.message) });
+  if (doc?.storage_path) await supabase.storage.from('documents').remove([doc.storage_path as string]);
+  return back(parsed.data.household, { info: 'document_deleted' });
+}

@@ -1,0 +1,103 @@
+# Decisiones de Nido (10-11-2026)
+
+## Confirmadas
+- Nombre provisional: **Nido** (sustituye a GERYMED, que sonaba médico).
+- Se empieza de cero (la app "medicina mayor" anterior no está disponible ni acabada).
+- Stack: **Next.js (PWA) + Supabase (PostgreSQL, Auth, RLS) en región UE**, TypeScript. Cambio respecto a la especificación (Expo + NestJS) para reducir coste y complejidad; apps nativas más adelante si hacen falta.
+- Idiomas: español e inglés desde el inicio (claves de traducción).
+- Acceso: email y contraseña; Google después; **sin teléfono/SMS** (evitar costes).
+- Roles: owner, administrator, adult, **teen (cuenta propia)**, viewer, caregiver_guest; además menores gestionados por los padres (perfiles sin cuenta, Fase 1).
+- Gastos: visibles para todos los adultos, **no** para cuidadores invitados.
+- Familias separadas (hogares enlazados): después del núcleo (fase 3-4); el modelo se preparará para ello.
+- Orden de fases: 0 base, 1 hogares y permisos, 2 panel/calendario/tareas, 3 compras y notificaciones, 4 gastos, 5 salud y cuidadores, 6 documentos, 7 chat, 8 IA.
+
+## Fase 1 (hecha): hogares y permisos
+- Matriz de permisos por rol en `permissions.ts` y en la tabla `role_permissions` (con prueba de paridad). Overrides por persona.
+- Escrituras sensibles solo mediante funciones SQL que comprueban permisos y auditan; el cliente no puede escribir en miembros, invitaciones, perfiles gestionados ni auditoría.
+- Salud: por defecto solo propietario/administrador; un adulto la recibe con permiso explícito (**a confirmar**: ¿los adultos deberían verla por defecto?).
+- Cambiar el rol de alguien borra sus permisos extra.
+- Pendiente de la Fase 1: transferir la propiedad del hogar, enlace directo que pase por login y vuelva (hoy: iniciar sesión y usar «Unirme con un código»), limitación de intentos de códigos (Supabase limita peticiones, pero no hay contador propio), vista de auditoría completa (hoy: últimos 10 eventos).
+- Pruebas: 31 de seguridad contra PostgreSQL real (aislamiento entre hogares, cuidador sin gastos/permisos/miembros, caducidad y revocación inmediatas, invitaciones, auditoría) + pruebas de mutación manuales sobre las reglas clave.
+- Los menores gestionados son perfiles sin cuenta (`managed_profiles`); el acceso de adolescentes con cuenta propia usa el rol `teen`.
+
+## Fase 0: qué incluye
+Registro/login por email, perfil automático, hogares con propietario, miembros, auditoría de creación, RLS, i18n, PWA (manifest e icono), validación, pruebas.
+
+## Limitaciones conocidas de la Fase 0
+- Migraciones 0001 y 0002 aplicadas en el Supabase del proyecto (Frankfurt). Las pantallas de la Fase 1 aún no se han probado a mano con varios usuarios reales.
+- Sin verificación en dos pasos, sin Google/Apple, sin limitación de intentos propia (Supabase aplica la suya).
+- Sin tipos generados de la base de datos (`supabase gen types`), pendiente.
+- PWA con icono SVG y sin modo offline todavía (offline llega con compras, fase 3).
+- Datos de salud: no se tocan hasta tener permisos y auditoría probados.
+
+## Pendiente de decidir
+- Presupuesto y plan de Supabase para producción (el gratuito tiene límites y pausa proyectos inactivos).
+- Revisión legal (RGPD, datos de salud, menores) antes de abrir al público.
+
+## Fase 2 — Hoy, calendario, tareas y responsabilidades
+- Migración `0003_planner.sql` (aplicada): eventos (con recurrencia y visibilidad hogar/privado), tareas (aceptar/rechazar/iniciar/completar, recurrentes), responsabilidades (responsable + suplente) y avisos internos.
+- Mismo modelo de seguridad: el cliente solo lee (RLS); toda escritura pasa por funciones SQL que comprueban permisos y avisan a los afectados.
+- Calendario con vistas día/semana/mes y aviso de solapamientos entre las mismas personas.
+- Limitaciones conocidas: editar un evento recurrente modifica toda la serie (cancelar una sola repetición sí se puede, ver abajo); los avisos son solo dentro de la app (sin notificaciones push).
+
+## Fase 3 — Compra
+Listas y artículos con la misma arquitectura (lectura por RLS, escritura por funciones). Marcar requiere `confirm`; borrar un artículo, su autor o quien tenga `edit`. Pendiente para más adelante: modo sin conexión y avisos push.
+
+## Fase 4 — Gastos
+Importes en céntimos enteros; el resto del reparto va a los primeros participantes (por id) para que la suma sea exacta. Visible solo para owner/administrator/adult; cuidadores, lectores y adolescentes nunca. Los gastos se borran de forma lógica y quedan auditados. Limitación: no se editan (se borra y se recrea).
+
+## Fase 5 — Salud y cuidadores
+- (Sustituida por la decisión de la migración 0012, abajo.) Antes: los adultos NO veían la salud de otros. Cada adulto/adolescente veía y gestionaba solo lo suyo; owner/administrador ven y gestionan todo; cualquier otra persona (otro adulto, cuidador invitado) solo ve lo que un administrador le conceda, persona a persona.
+- Tres niveles de concesión: ver, ver y registrar tomas, gestionar. Se pierden al revocar, al expirar el cuidador o al ser expulsado.
+- El acceso es por persona, no por módulo; por eso no depende de la matriz de permisos general. Los datos de quien deja el hogar dejan de ser visibles.
+- Todo cambio (conceder, revocar, añadir, retirar, registrar toma) queda en el registro de actividad. La lectura no se registra.
+- Las tomas solo se pueden registrar de hoy a 7 días atrás, una vez por franja horaria.
+- Limitación: los datos no se editan (se retira y se vuelve a crear). Sin avisos de toma olvidada todavía.
+
+## Fase 6 — Documentos
+- Archivos en el bucket privado `documents` de Supabase Storage, ruta `<hogar>/<id>`. La base de datos guarda los metadatos; solo se escribe por funciones.
+- El tipo de archivo se comprueba por sus primeros bytes (no por lo que diga el navegador): PDF, JPG, PNG, WebP y Word. Máx. 10 MB. El nombre de descarga se limpia.
+- Visibilidad: «todos los que tengan acceso a Documentos» o «solo yo». Un documento privado no lo ve ni lo borra nadie más, tampoco el administrador.
+- Ver (listado) y descargar son permisos distintos. Por defecto solo adultos; un cuidador solo con permiso explícito.
+- Borrar: el registro se marca como retirado y el archivo se elimina del almacenamiento; las subidas fallidas se limpian solas.
+- Hallazgo de las pruebas: para borrar un archivo hay que poder verlo, así que las políticas de limpieza usan una función interna que no depende de lo que el usuario ve.
+- Limitaciones: sin versiones, sin carpetas, sin vista previa ni escaneo antivirus. Caducidad: aviso en Hoy 30 días antes.
+
+## Fase 7 — Chat
+- Un canal por hogar. Escriben quienes tengan permiso de chat (adultos y adolescentes por defecto); lectores y cuidadores no, salvo permiso explícito.
+- Sin websockets: la página se refresca sola cada 8 s mientras está visible (coste cero, suficiente para un chat familiar). Se puede pasar a tiempo real más adelante.
+- Límite de 30 mensajes por minuto y persona. Borrar vacía el texto (no queda copia) y deja constancia en el registro de actividad; borra el autor o quien tenga permiso de edición.
+- Contador de no leídos en la pestaña. Limitaciones: sin hilos, sin adjuntos, sin notificaciones push, sin mensajes directos.
+
+## Revisión general (cabeceras y enlace de invitación)
+- Cabeceras de seguridad (nosniff, DENY frames, Referrer-Policy, Permissions-Policy) siempre; HSTS y CSP solo en producción.
+- Enlace de invitación: `unirse?codigo=…` conserva el código por login/registro y vuelve a `unirse`. El código se valida con una lista estricta de caracteres (sin redirecciones abiertas).
+
+## Fase 8 (IA)
+Preparada y desactivada: `src/lib/ai.ts` solo se activa con `ANTHROPIC_API_KEY` en el servidor. Sin clave no hay coste ni funciones visibles. Las funciones concretas se construirán cuando haya clave.
+
+## Transferencia de propiedad (migración 0009)
+Solo el propietario, a un adulto o administrador activo. El anterior pasa a administrador, así nunca queda un hogar sin propietario. Queda en el registro de actividad. Tests en `tests/db/ownership.test.ts`.
+
+## Recordatorio antes de abrir la app a gente real
+"Confirm email" está desactivado en Supabase solo para desarrollo: hay que reactivarlo.
+
+## Editar gastos y cancelar una repetición (migraciones 0010 y 0011)
+- Editar un gasto (migración 0010): mismo permiso que borrarlo (quien lo creó o quien tenga "editar gastos"). El reparto se recalcula con la misma regla exacta en céntimos y queda en la actividad.
+- Cancelar una sola repetición (migración 0011): tabla de excepciones por número de repetición. Si se cambia la fecha o la repetición del evento, las excepciones se borran (los números ya no significarían lo mismo); cambiar solo el título no las toca.
+- Pendiente: editar datos de salud sin recrearlos; deshacer una repetición cancelada.
+
+## Salud: los adultos se ven entre sí (migración 0012)
+Decisión del usuario: un adulto ve en solo lectura la salud de los demás adultos, administradores y propietario. Gestionar o registrar tomas sigue siendo solo lo propio o lo que un administrador conceda (una concesión mayor prevalece). No cambia: adolescentes (solo los ven propietario/administradores), menores y personas dependientes (solo con concesión), cuidadores y lectores (nada salvo concesión).
+
+## Salud ampliada y restaurar repeticiones (migración 0013)
+- Los adultos también ven (solo lectura) la salud de menores y personas dependientes, por decisión del usuario.
+- Editar datos de salud activos (título, detalle, dosis, horas) con el mismo nivel que crearlos; el tipo no cambia. Queda auditado.
+- Restaurar una repetición cancelada: en las vistas de día y semana las canceladas aparecen tachadas con un botón "Restaurar" para quien puede editar el calendario.
+
+## Diseño visual
+- Identidad: verde abeto (cabecera, botones) con acento amarillo yema (pestaña activa) sobre fondo gris verdoso claro; tarjetas blancas redondeadas.
+- Tipografías locales (sin red): Bricolage para títulos y Atkinson Hyperlegible para texto (legibilidad). Ficheros en `public/fonts`, compatibles con la CSP `default-src 'self'`.
+- Móvil: pestañas con iconos en tira desplazable; formularios con campos de 48 px. Escritorio (≥960px): menú lateral fijo.
+- Iconos PWA (192, 512, maskable, apple-touch) y colores del manifest actualizados.
+- Respeta `prefers-reduced-motion`. Revisado visualmente: Hoy, Calendario (semana/mes), Chat, Gastos.

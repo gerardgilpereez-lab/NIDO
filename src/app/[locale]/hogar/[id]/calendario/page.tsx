@@ -1,0 +1,218 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HouseholdTabs from '@/components/HouseholdTabs';
+import { Link } from '@/i18n/navigation';
+import { loadHouseholdContext } from '@/lib/context';
+import { addDays, dayKeyOf, isDateKey, startOfDayInTimezone, utcToLocalInput } from '@/lib/dates';
+import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { can } from '@/lib/permissions';
+import { loadOccurrences, type Occ } from '@/lib/planner-data';
+import { cancelEvent, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent } from '../../planner-actions';
+
+export const dynamic = 'force-dynamic';
+const VIEWS = ['dia', 'semana', 'mes'] as const;
+type View = (typeof VIEWS)[number];
+
+function range(view: View, date: string): { first: string; days: number; start: string } {
+  if (view === 'dia') return { first: date, days: 1, start: date };
+  const [y, m, d] = date.split('-').map(Number);
+  if (view === 'semana') {
+    const dow = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; // lunes = 0
+    const first = addDays(date, -dow);
+    return { first, days: 7, start: first };
+  }
+  const first = `${y}-${String(m).padStart(2, '0')}-01`;
+  const dow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const total = Math.ceil((dow + dim) / 7) * 7;
+  return { first, days: total, start: addDays(first, -dow) };
+}
+
+export default async function CalendarPage({
+  params, searchParams,
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; vista?: string; fecha?: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const sp = await searchParams;
+  const t = await getTranslations();
+  const ctx = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz, household } = ctx;
+  const view: View = (VIEWS as readonly string[]).includes(sp.vista ?? '') ? (sp.vista as View) : 'semana';
+  const date = isDateKey(sp.fecha) ? sp.fecha : dayKeyOf(new Date(), tz);
+  const r = range(view, date);
+  const from = new Date(startOfDayInTimezone(r.start, tz));
+  const to = new Date(startOfDayInTimezone(addDays(r.start, r.days), tz));
+  const canView = can(myRole, 'calendar', 'view', overrides);
+  const canCreate = can(myRole, 'calendar', 'create', overrides);
+  const canEdit = can(myRole, 'calendar', 'edit', overrides);
+  const allOccs = canView ? await loadOccurrences(supabase, id, from, to, tz, { includeCancelled: canEdit }) : [];
+  const occs = allOccs.filter((o) => !o.cancelled);
+  const { data: managedRaw } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
+  const managed = (managedRaw ?? []) as Array<{ id: string; name: string }>;
+  const mName = (mid: string) => managed.find((m) => m.id === mid)?.name ?? '—';
+  const uName = (uid: string) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
+
+  const byDay = new Map<string, Occ[]>();
+  for (const o of view === 'mes' ? occs : allOccs) {
+    const k = dayKeyOf(o.start, tz);
+    byDay.set(k, [...(byDay.get(k) ?? []), o]);
+  }
+  const fmtTime = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
+  const fmtDay = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
+  const fmtShort = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+  const fmtMonth = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const utcNoon = (k: string) => new Date(`${k}T12:00:00Z`);
+  const step = view === 'dia' ? 1 : view === 'semana' ? 7 : 0;
+  const prev = view === 'mes' ? addDays(r.start.slice(0, 8) + '01', -1) : addDays(date, -step);
+  const next = view === 'mes' ? addDays(addDays(r.first, 31).slice(0, 8) + '01', 0) : addDays(date, step);
+  const nav = (f: string, v: View = view) => `/hogar/${id}/calendario?vista=${v}&fecha=${f}`;
+  const title = view === 'mes' ? fmtMonth.format(utcNoon(date)) : view === 'dia' ? fmtDay.format(utcNoon(date)) : `${fmtShort.format(utcNoon(r.first))} – ${fmtShort.format(utcNoon(addDays(r.first, 6)))}`;
+  const err = pick(ERROR_CODES, sp.error);
+  const inf = pick(INFO_CODES, sp.info);
+  const keep = `vista=${view}&fecha=${date}`;
+  const today = dayKeyOf(new Date(), tz);
+
+  const hidden = (extra?: string) => (
+    <>
+      <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="calendario" />
+      <input type="hidden" name="keep" value={keep} />{extra && <input type="hidden" name="id" value={extra} />}
+    </>
+  );
+
+  const eventItem = (o: Occ) => {
+    if (o.cancelled) {
+      return (
+        <li key={o.key} className="cancelled">
+          <div>
+            <s>{o.ev.title}</s>{' '}
+            <small>{o.ev.all_day ? t('cal.allDay') : fmtTime.format(o.start)} · {t('cal.cancelledOne')}</small>
+          </div>
+          <form action={restoreOccurrence} className="inline">
+            {hidden(o.ev.id)}<input type="hidden" name="index" value={o.key.split(':')[1]} />
+            <button className="button small" type="submit">{t('cal.restore')}</button>
+          </form>
+        </li>
+      );
+    }
+    const mine = o.participants.find((p) => p.user_id === me);
+    const e = o.ev;
+    return (
+      <li key={o.key} className={o.conflicts.length ? 'conflict' : undefined}>
+        <div>
+          <strong>{e.title}</strong>{' '}
+          <small>{e.all_day ? t('cal.allDay') : `${fmtTime.format(o.start)}–${fmtTime.format(o.end)}`}{e.location ? ` · ${e.location}` : ''}</small>
+          {e.visibility === 'private' && <span className="badge">{t('cal.private')}</span>}
+          {e.recurrence && <span className="badge">{t('cal.repeats')}</span>}
+        </div>
+        {(o.participants.length > 0 || o.managed.length > 0) && (
+          <small>{[...o.participants.map((p) => `${uName(p.user_id)}${p.response === 'declined' ? ' ✗' : p.response === 'accepted' ? ' ✓' : ' ?'}`), ...o.managed.map(mName)].join(', ')}</small>
+        )}
+        {o.conflicts.length > 0 && <span className="warn">⚠ {t('cal.conflict')}</span>}
+        {mine && (
+          <form action={respondEvent} className="inline">
+            {hidden(e.id)}
+            <button className="button small" name="response" value="accepted" type="submit">{t('cal.accept')}</button>
+            <button className="button small danger" name="response" value="declined" type="submit">{t('cal.decline')}</button>
+          </form>
+        )}
+        {canEdit && (
+          <details>
+            <summary>{t('cal.edit')}</summary>
+            <form action={updateEvent}>
+              {hidden(e.id)}
+              <label>{t('cal.fTitle')}<input name="title" defaultValue={e.title} required maxLength={120} /></label>
+              <label>{t('cal.fStart')}<input type={e.all_day ? 'date' : 'datetime-local'} name="start" defaultValue={utcToLocalInput(e.start_at, tz).slice(0, e.all_day ? 10 : 16)} required /></label>
+              <label>{t('cal.fEnd')}<input type={e.all_day ? 'date' : 'datetime-local'} name="end" defaultValue={utcToLocalInput(e.end_at, tz).slice(0, e.all_day ? 10 : 16)} /></label>
+              <label>{t('cal.fLocation')}<input name="location" defaultValue={e.location ?? ''} maxLength={200} /></label>
+              {e.all_day && <input type="hidden" name="allDay" value="on" />}
+              {e.recurrence && <small>{t('cal.editSeries')}</small>}
+              <button className="button small" type="submit">{t('cal.save')}</button>
+            </form>
+            {e.recurrence && (
+              <form action={cancelOccurrence} className="inline">
+                {hidden(e.id)}<input type="hidden" name="index" value={o.key.split(':')[1]} />
+                <button className="button small danger" type="submit">{t('cal.cancelOne')}</button>
+              </form>
+            )}
+            <form action={cancelEvent} className="inline">
+              {hidden(e.id)}
+              <button className="button small danger" type="submit">{e.recurrence ? t('cal.cancelAll') : t('cal.cancel')}</button>
+            </form>
+          </details>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <>
+      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <HouseholdTabs id={id} current="calendario" role={myRole} overrides={overrides} />
+      <section className="card">
+        <h1>{t('cal.title')} · {household.name}</h1>
+        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        <p className="inline">
+          {VIEWS.map((v) => <Link key={v} href={nav(date, v)} aria-current={v === view ? 'page' : undefined} className="pill">{t(`cal.view.${v}`)}</Link>)}
+        </p>
+        <p className="inline"><Link href={nav(prev)}>← {t('cal.prev')}</Link><strong>{title}</strong><Link href={nav(next)}>{t('cal.next')} →</Link><Link href={nav(today)}>{t('cal.today')}</Link></p>
+      </section>
+
+      {!canView ? null : view === 'mes' ? (
+        <section className="card">
+          <div className="month">
+            {Array.from({ length: r.days }, (_, i) => addDays(r.start, i)).map((k) => {
+              const list = byDay.get(k) ?? [];
+              return (
+                <Link key={k} href={nav(k, 'dia')} className={`cell${k === today ? ' today' : ''}${k.slice(0, 7) === date.slice(0, 7) ? '' : ' out'}`}>
+                  <b>{Number(k.slice(8))}</b>
+                  {list.slice(0, 2).map((o) => <span key={o.key} className="mini">{o.ev.title}</span>)}
+                  {list.length > 2 && <span className="mini">+{list.length - 2}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        Array.from({ length: r.days }, (_, i) => addDays(r.start, i)).map((k) => (
+          <section className="card" key={k}>
+            <h2>{fmtDay.format(utcNoon(k))}</h2>
+            {(byDay.get(k) ?? []).length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{(byDay.get(k) ?? []).map(eventItem)}</ul>}
+          </section>
+        ))
+      )}
+      {view === 'mes' && occs.length > 0 && <p><small>{t('cal.monthHint')}</small></p>}
+
+      {canCreate && (
+        <section className="card">
+          <h2>{t('cal.new')}</h2>
+          <form action={createEvent}>
+            {hidden()}
+            <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
+            <label>{t('cal.fStart')}<input type="datetime-local" name="start" required defaultValue={`${date}T09:00`} /></label>
+            <label>{t('cal.fEnd')}<input type="datetime-local" name="end" /></label>
+            <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
+            <small>{t('cal.allDayHint')}</small>
+            <label>{t('cal.fLocation')}<input name="location" maxLength={200} /></label>
+            <label>{t('cal.fVisibility')}
+              <select name="visibility" defaultValue="household"><option value="household">{t('cal.household')}</option><option value="private">{t('cal.private')}</option></select>
+            </label>
+            <fieldset><legend>{t('cal.participants')}</legend>
+              {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
+                <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
+              ))}
+              {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
+            </fieldset>
+            <label>{t('cal.fRepeat')}
+              <select name="freq" defaultValue="none">
+                {(['none', 'daily', 'weekly', 'monthly', 'yearly'] as const).map((f) => <option key={f} value={f}>{t(`cal.freq.${f}`)}</option>)}
+              </select>
+            </label>
+            <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
+            <label>{t('cal.fUntil')}<input type="date" name="until" /></label>
+            <button className="button" type="submit">{t('cal.create')}</button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}

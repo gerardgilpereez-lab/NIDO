@@ -1,0 +1,154 @@
+import { z } from 'zod';
+
+export const signUpSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  email: z.string().trim().toLowerCase().email().max(254),
+  password: z.string().min(10).max(72),
+});
+
+export const passwordsMatch = (a: unknown, b: unknown): boolean =>
+  typeof a === 'string' && typeof b === 'string' && a === b;
+
+export const loginSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(254),
+  password: z.string().min(1).max(72),
+});
+
+export const householdSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+});
+
+export const HOUSEHOLD_ROLES = [
+  'owner',
+  'administrator',
+  'adult',
+  'teen',
+  'viewer',
+  'caregiver_guest',
+] as const;
+export type HouseholdRole = (typeof HOUSEHOLD_ROLES)[number];
+
+const uuid = z.string().uuid();
+const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const optionalDate = z.preprocess((v) => (v === '' || v == null ? undefined : v), dateOnly.optional());
+
+export const MODULE_VALUES = [
+  'calendar', 'tasks', 'shopping', 'expenses', 'health', 'documents', 'chat', 'members', 'settings',
+] as const;
+export const ACTION_VALUES = ['view', 'create', 'edit', 'confirm', 'share', 'download', 'admin'] as const;
+
+export const invitationSchema = z.object({
+  household: uuid,
+  role: z.enum(['administrator', 'adult', 'teen', 'viewer', 'caregiver_guest']),
+  hours: z.coerce.number().int().min(1).max(720).default(72),
+  expiresOn: optionalDate,
+});
+export const joinSchema = z.object({ code: z.string().trim().min(4).max(30) });
+export const memberRefSchema = z.object({ household: uuid, user: uuid });
+export const roleChangeSchema = memberRefSchema.extend({
+  role: z.enum(['administrator', 'adult', 'teen', 'viewer', 'caregiver_guest']),
+});
+export const expirySchema = memberRefSchema.extend({ expiresOn: optionalDate });
+export const overrideSchema = memberRefSchema.extend({
+  module: z.enum(MODULE_VALUES),
+  action: z.enum(ACTION_VALUES),
+  mode: z.enum(['grant', 'deny', 'clear']),
+});
+export const managedProfileSchema = z.object({
+  household: uuid,
+  name: z.string().trim().min(1).max(80),
+  kind: z.enum(['child', 'dependent']),
+  birthDate: optionalDate,
+});
+export const idSchema = z.object({ household: uuid, id: uuid });
+export const occurrenceSchema = idSchema.extend({ index: z.coerce.number().int().min(0).max(19999) });
+export const householdIdSchema = uuid;
+
+// ---- Fase 2: calendario, tareas y responsabilidades ----
+const optText = (max: number) =>
+  z.preprocess((v) => (v == null || v === '' ? undefined : v), z.string().trim().max(max).optional());
+const optUuid = z.preprocess((v) => (v == null || v === '' ? undefined : v), uuid.optional());
+const dtLocal = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+const optDt = z.preprocess((v) => (v == null || v === '' ? undefined : v), dtLocal.optional());
+const checkbox = z.preprocess((v) => v === 'on' || v === 'true', z.boolean());
+const freq = z.enum(['none', 'daily', 'weekly', 'monthly', 'yearly']).default('none');
+const interval = z.coerce.number().int().min(1).max(52).default(1);
+
+export const SECTIONS = ['hoy', 'calendario', 'tareas', 'responsabilidades', 'compra', 'gastos', 'salud', 'documentos', 'chat'] as const;
+export const eventSchema = z.object({
+  household: uuid, title: z.string().trim().min(1).max(120), description: optText(2000), location: optText(200),
+  start: dtLocal, end: optDt, allDay: checkbox, visibility: z.enum(['household', 'private']).default('household'),
+  freq, interval, until: optionalDate,
+});
+export const eventUpdateSchema = eventSchema.pick({
+  household: true, title: true, description: true, location: true, start: true, end: true, allDay: true,
+}).extend({ id: uuid });
+export const eventRespondSchema = z.object({ household: uuid, id: uuid, response: z.enum(['accepted', 'declined']) });
+
+export const taskSchema = z.object({
+  household: uuid, title: z.string().trim().min(1).max(120), notes: optText(2000),
+  priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
+  due: optDt, assignee: optUuid, freq, interval, until: optionalDate,
+});
+export const taskUpdateSchema = taskSchema.pick({
+  household: true, title: true, notes: true, priority: true, due: true,
+}).extend({ id: uuid });
+export const taskRespondSchema = z.object({ household: uuid, id: uuid, accept: z.enum(['yes', 'no']) });
+export const taskStatusSchema = z.object({ household: uuid, id: uuid, status: z.enum(['in_progress', 'done']) });
+export const taskReassignSchema = z.object({ household: uuid, id: uuid, assignee: optUuid });
+
+export const responsibilitySchema = z.object({
+  household: uuid, title: z.string().trim().min(1).max(120), notes: optText(2000),
+  owner: uuid, backup: optUuid,
+  frequency: z.enum(['daily', 'weekly', 'monthly', 'yearly', 'ongoing']).default('ongoing'),
+  nextReview: optionalDate,
+});
+export const responsibilityUpdateSchema = z.object({
+  household: uuid, id: uuid, owner: uuid, backup: optUuid, nextReview: optionalDate, archived: checkbox,
+});
+
+export const shoppingListSchema = z.object({ household: uuid, name: z.string().trim().min(1).max(80) });
+export const shoppingItemSchema = z.object({
+  household: uuid, list: uuid, name: z.string().trim().min(1).max(120), quantity: optText(40),
+});
+export const shoppingCheckSchema = z.object({ household: uuid, id: uuid, checked: z.enum(['yes', 'no']) });
+export const shoppingListArchiveSchema = z.object({ household: uuid, id: uuid, archived: z.enum(['yes', 'no']) });
+export const shoppingListRefSchema = z.object({ household: uuid, id: uuid });
+
+export const EXPENSE_CATEGORIES = ['food', 'home', 'bills', 'health', 'leisure', 'transport', 'kids', 'other'] as const;
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const expenseSchema = z.object({
+  household: uuid, description: z.string().trim().min(1).max(120), amount: z.string().max(20),
+  category: z.enum(EXPENSE_CATEGORIES), date: isoDate, paidBy: uuid,
+});
+export const expenseUpdateSchema = expenseSchema.extend({ id: uuid });
+export const settlementSchema = z.object({ household: uuid, from: uuid, to: uuid, amount: z.string().max(20) });
+
+const subject = z.string().regex(/^[um]:[0-9a-f-]{36}$/i);
+const hhmm = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const HEALTH_KINDS = ['medication', 'allergy', 'condition', 'note'] as const;
+export const healthItemSchema = z.object({
+  household: uuid, subject, kind: z.enum(HEALTH_KINDS), title: z.string().trim().min(1).max(120),
+  detail: optText(1000), dose: optText(80), times: z.string().max(80).default(''),
+  start: optionalDate, end: optionalDate,
+}).transform((v) => ({ ...v, timesList: v.times.split(/[\s,;]+/).filter(Boolean) }))
+  .refine((v) => v.timesList.every((t) => hhmm.test(t)) && v.timesList.length <= 8);
+export const healthGrantSchema = z.object({ household: uuid, grantee: uuid, subject, level: z.enum(['view', 'log', 'manage']) });
+export const healthItemUpdateSchema = z.object({
+  household: uuid, id: uuid, title: z.string().trim().min(1).max(120),
+  detail: optText(1000), dose: optText(80), times: z.string().max(80).default(''),
+  start: optionalDate, end: optionalDate,
+}).transform((v) => ({ ...v, timesList: v.times.split(/[\s,;]+/).filter(Boolean) }))
+  .refine((v) => v.timesList.every((t) => hhmm.test(t)) && v.timesList.length <= 8);
+
+export const healthDoseSchema = z.object({
+  household: uuid, id: uuid, slot: z.string().regex(/^(([01]\d|2[0-3]):[0-5]\d|prn)$/), status: z.enum(['given', 'skipped']), date: isoDate,
+});
+
+export const DOC_CATEGORIES = ['identity', 'medical', 'school', 'insurance', 'home', 'finance', 'other'] as const;
+export const documentSchema = z.object({
+  household: uuid, title: z.string().trim().min(1).max(120), category: z.enum(DOC_CATEGORIES),
+  visibility: z.enum(['household', 'private']).default('household'), expires: optionalDate,
+});
+
+export const chatSchema = z.object({ household: uuid, body: z.string().trim().min(1).max(2000) });

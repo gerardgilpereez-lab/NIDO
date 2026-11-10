@@ -1,0 +1,111 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HouseholdTabs from '@/components/HouseholdTabs';
+import { Link } from '@/i18n/navigation';
+import { loadHouseholdContext } from '@/lib/context';
+import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { can } from '@/lib/permissions';
+import {
+  addShoppingItem, archiveShoppingList, checkShoppingItem, clearCheckedItems, createShoppingList, deleteShoppingItem,
+} from '../../planner-actions';
+
+export const dynamic = 'force-dynamic';
+type List = { id: string; name: string; status: string };
+type Item = { id: string; list_id: string; name: string; quantity: string | null; checked: boolean; checked_by: string | null };
+
+export default async function ShoppingPage({
+  params, searchParams,
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string }> }) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const sp = await searchParams;
+  const t = await getTranslations();
+  const { supabase, members, myRole, overrides, household } = await loadHouseholdContext(locale, id);
+  const canCreate = can(myRole, 'shopping', 'create', overrides);
+  const canEdit = can(myRole, 'shopping', 'edit', overrides);
+  const canCheck = can(myRole, 'shopping', 'confirm', overrides);
+  const { data: lr } = await supabase.from('shopping_lists').select('id, name, status').eq('household_id', id).order('created_at');
+  const lists = (lr ?? []) as List[];
+  const { data: ir } = await supabase.from('shopping_items').select('id, list_id, name, quantity, checked, checked_by')
+    .eq('household_id', id).order('created_at');
+  const items = (ir ?? []) as Item[];
+  const who = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
+  const err = pick(ERROR_CODES, sp.error);
+  const inf = pick(INFO_CODES, sp.info);
+  const h = (rid?: string) => (
+    <>
+      <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="compra" />
+      {rid && <input type="hidden" name="id" value={rid} />}
+    </>
+  );
+  const renderList = (l: List) => {
+    const its = items.filter((i) => i.list_id === l.id);
+    const open = its.filter((i) => !i.checked);
+    const done = its.filter((i) => i.checked);
+    return (
+      <section className="card" key={l.id}>
+        <h2>{l.name} <small>· {t('shop.pending', { n: open.length })}</small></h2>
+        {its.length === 0 ? <p><small>{t('shop.empty')}</small></p> : (
+          <ul className="list">
+            {[...open, ...done].map((i) => (
+              <li key={i.id} className={i.checked ? 'done' : undefined}>
+                <div className="inline">
+                  {canCheck ? (
+                    <form action={checkShoppingItem} className="inline">
+                      {h(i.id)}<input type="hidden" name="checked" value={i.checked ? 'no' : 'yes'} />
+                      <button className="button small" type="submit" aria-label={i.name}>{i.checked ? '☑' : '☐'}</button>
+                    </form>
+                  ) : <span>{i.checked ? '☑' : '☐'}</span>}
+                  <span className={i.checked ? 'struck' : undefined}>{i.name}{i.quantity ? ` · ${i.quantity}` : ''}</span>
+                  {i.checked && i.checked_by && <small>{t('shop.boughtBy', { name: who(i.checked_by) })}</small>}
+                  {canEdit && (
+                    <form action={deleteShoppingItem} className="inline">{h(i.id)}
+                      <button className="link" type="submit">{t('shop.delete')}</button>
+                    </form>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {l.status === 'active' && canCreate && (
+          <form action={addShoppingItem} className="inline">
+            {h()}<input type="hidden" name="list" value={l.id} />
+            <input name="name" placeholder={t('shop.item')} aria-label={t('shop.item')} required maxLength={120} />
+            <input name="quantity" placeholder={t('shop.qty')} aria-label={t('shop.qty')} maxLength={40} size={8} />
+            <button className="button small" type="submit">{t('shop.add')}</button>
+          </form>
+        )}
+        {canEdit && (
+          <div className="inline">
+            {done.length > 0 && <form action={clearCheckedItems}>{h(l.id)}<button className="link" type="submit">{t('shop.clear')}</button></form>}
+            <form action={archiveShoppingList}>{h(l.id)}<input type="hidden" name="archived" value={l.status === 'active' ? 'yes' : 'no'} />
+              <button className="link" type="submit">{l.status === 'active' ? t('shop.archive') : t('shop.restore')}</button></form>
+          </div>
+        )}
+      </section>
+    );
+  };
+  const active = lists.filter((l) => l.status === 'active');
+  const archived = lists.filter((l) => l.status === 'archived');
+
+  return (
+    <>
+      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <HouseholdTabs id={id} current="compra" role={myRole} overrides={overrides} />
+      <section className="card">
+        <h1>{t('shop.title')} · {household.name}</h1>
+        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {lists.length === 0 && <p>{t('shop.none')}</p>}
+        {canCreate && (
+          <form action={createShoppingList} className="inline">{h()}
+            <input name="name" placeholder={t('shop.listName')} aria-label={t('shop.listName')} required maxLength={80} />
+            <button className="button" type="submit">{t('shop.createList')}</button>
+          </form>
+        )}
+      </section>
+      {active.map(renderList)}
+      {archived.length > 0 && <details><summary>{t('shop.archived')}</summary>{archived.map(renderList)}</details>}
+    </>
+  );
+}
