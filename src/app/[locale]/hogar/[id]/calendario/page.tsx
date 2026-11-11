@@ -36,7 +36,7 @@ export default async function CalendarPage({
   const t = await getTranslations();
   const ctx = await loadHouseholdContext(locale, id);
   const { supabase, me, members, myRole, overrides, tz, household } = ctx;
-  const view: View = (VIEWS as readonly string[]).includes(sp.vista ?? '') ? (sp.vista as View) : 'semana';
+  const view: View = (VIEWS as readonly string[]).includes(sp.vista ?? '') ? (sp.vista as View) : 'mes';
   const date = isDateKey(sp.fecha) ? sp.fecha : dayKeyOf(new Date(), tz);
   const r = range(view, date);
   const from = new Date(startOfDayInTimezone(r.start, tz));
@@ -52,7 +52,7 @@ export default async function CalendarPage({
   const uName = (uid: string) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
 
   const byDay = new Map<string, Occ[]>();
-  for (const o of view === 'mes' ? occs : allOccs) {
+  for (const o of allOccs) {
     const k = dayKeyOf(o.start, tz);
     byDay.set(k, [...(byDay.get(k) ?? []), o]);
   }
@@ -62,8 +62,14 @@ export default async function CalendarPage({
   const fmtMonth = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const utcNoon = (k: string) => new Date(`${k}T12:00:00Z`);
   const step = view === 'dia' ? 1 : view === 'semana' ? 7 : 0;
-  const prev = view === 'mes' ? addDays(r.start.slice(0, 8) + '01', -1) : addDays(date, -step);
-  const next = view === 'mes' ? addDays(addDays(r.first, 31).slice(0, 8) + '01', 0) : addDays(date, step);
+  const monthShift = (d: string, n: number) => {
+    const [yy, mm] = d.split('-').map(Number);
+    return new Date(Date.UTC(yy, mm - 1 + n, 1)).toISOString().slice(0, 10);
+  };
+  const prev = view === 'mes' ? monthShift(date, -1) : addDays(date, -step);
+  const next = view === 'mes' ? monthShift(date, 1) : addDays(date, step);
+  const fmtWd = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+  const dayList = byDay.get(date) ?? [];
   const nav = (f: string, v: View = view) => `/hogar/${id}/calendario?vista=${v}&fecha=${f}`;
   const title = view === 'mes' ? fmtMonth.format(utcNoon(date)) : view === 'dia' ? fmtDay.format(utcNoon(date)) : `${fmtShort.format(utcNoon(r.first))} – ${fmtShort.format(utcNoon(addDays(r.first, 6)))}`;
   const err = pick(ERROR_CODES, sp.error);
@@ -143,6 +149,38 @@ export default async function CalendarPage({
     );
   };
 
+  const createForm = () => (
+    <form action={createEvent}>
+      {hidden()}
+      <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
+      <label>{t('cal.fStart')}<input type="datetime-local" name="start" required defaultValue={`${date}T09:00`} /></label>
+      <label>{t('cal.fEnd')}<input type="datetime-local" name="end" /></label>
+      <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
+      <small>{t('cal.allDayHint')}</small>
+      <fieldset><legend>{t('cal.participants')}</legend>
+        {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
+          <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
+        ))}
+        {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
+      </fieldset>
+      <details>
+        <summary>{t('cal.moreOptions')}</summary>
+        <label>{t('cal.fLocation')}<input name="location" maxLength={200} /></label>
+        <label>{t('cal.fVisibility')}
+          <select name="visibility" defaultValue="household"><option value="household">{t('cal.household')}</option><option value="private">{t('cal.private')}</option></select>
+        </label>
+        <label>{t('cal.fRepeat')}
+          <select name="freq" defaultValue="none">
+            {(['none', 'daily', 'weekly', 'monthly', 'yearly'] as const).map((f) => <option key={f} value={f}>{t(`cal.freq.${f}`)}</option>)}
+          </select>
+        </label>
+        <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
+        <label>{t('cal.fUntil')}<input type="date" name="until" /></label>
+      </details>
+      <button className="button" type="submit">{t('cal.create')}</button>
+    </form>
+  );
+
   return (
     <>
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
@@ -158,20 +196,41 @@ export default async function CalendarPage({
       </section>
 
       {!canView ? null : view === 'mes' ? (
-        <section className="card">
-          <div className="month">
-            {Array.from({ length: r.days }, (_, i) => addDays(r.start, i)).map((k) => {
-              const list = byDay.get(k) ?? [];
-              return (
-                <Link key={k} href={nav(k, 'dia')} className={`cell${k === today ? ' today' : ''}${k.slice(0, 7) === date.slice(0, 7) ? '' : ' out'}`}>
-                  <b>{Number(k.slice(8))}</b>
-                  {list.slice(0, 2).map((o) => <span key={o.key} className="mini">{o.ev.title}</span>)}
-                  {list.length > 2 && <span className="mini">+{list.length - 2}</span>}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+        <>
+          <section className="card">
+            <div className="month">
+              {Array.from({ length: 7 }, (_, i) => (
+                <span key={`wd${i}`} className="wdh">{fmtWd.format(utcNoon(addDays(r.start, i)))}</span>
+              ))}
+              {Array.from({ length: r.days }, (_, i) => addDays(r.start, i)).map((k) => {
+                const list = (byDay.get(k) ?? []).filter((o) => !o.cancelled);
+                return (
+                  <Link key={k} href={`${nav(k, 'mes')}#dia`} aria-label={fmtDay.format(utcNoon(k))} className={`cell${k === today ? ' today' : ''}${k === date ? ' sel' : ''}${k.slice(0, 7) === date.slice(0, 7) ? '' : ' out'}`}>
+                    <b>{Number(k.slice(8))}</b>
+                    <span className="chips">
+                      {list.slice(0, 3).map((o) => (
+                        <span key={o.key} className={`mini${o.ev.visibility === 'private' ? ' priv' : ''}${o.conflicts.length ? ' warnchip' : ''}`}>
+                          {!o.ev.all_day && <i>{fmtTime.format(o.start)}</i>} {o.ev.title}
+                        </span>
+                      ))}
+                      {list.length > 3 && <span className="more">+{list.length - 3}</span>}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+          <section className="card" id="dia">
+            <h2>{fmtDay.format(utcNoon(date))}</h2>
+            {dayList.length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{dayList.map(eventItem)}</ul>}
+            {canCreate && (
+              <details className="addday" open={dayList.length === 0}>
+                <summary className="button">+ {t('cal.addOn')}</summary>
+                {createForm()}
+              </details>
+            )}
+          </section>
+        </>
       ) : (
         Array.from({ length: r.days }, (_, i) => addDays(r.start, i)).map((k) => (
           <section className="card" key={k}>
@@ -180,37 +239,11 @@ export default async function CalendarPage({
           </section>
         ))
       )}
-      {view === 'mes' && occs.length > 0 && <p><small>{t('cal.monthHint')}</small></p>}
-
-      {canCreate && (
+      
+      {canCreate && view !== 'mes' && (
         <section className="card">
           <h2>{t('cal.new')}</h2>
-          <form action={createEvent}>
-            {hidden()}
-            <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
-            <label>{t('cal.fStart')}<input type="datetime-local" name="start" required defaultValue={`${date}T09:00`} /></label>
-            <label>{t('cal.fEnd')}<input type="datetime-local" name="end" /></label>
-            <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
-            <small>{t('cal.allDayHint')}</small>
-            <label>{t('cal.fLocation')}<input name="location" maxLength={200} /></label>
-            <label>{t('cal.fVisibility')}
-              <select name="visibility" defaultValue="household"><option value="household">{t('cal.household')}</option><option value="private">{t('cal.private')}</option></select>
-            </label>
-            <fieldset><legend>{t('cal.participants')}</legend>
-              {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
-                <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
-              ))}
-              {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
-            </fieldset>
-            <label>{t('cal.fRepeat')}
-              <select name="freq" defaultValue="none">
-                {(['none', 'daily', 'weekly', 'monthly', 'yearly'] as const).map((f) => <option key={f} value={f}>{t(`cal.freq.${f}`)}</option>)}
-              </select>
-            </label>
-            <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
-            <label>{t('cal.fUntil')}<input type="date" name="until" /></label>
-            <button className="button" type="submit">{t('cal.create')}</button>
-          </form>
+          {createForm()}
         </section>
       )}
     </>

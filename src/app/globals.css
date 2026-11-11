@@ -126,11 +126,30 @@ details[open] > summary { margin-bottom: 4px; }
 
 /* Calendario */
 .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.cell { min-height: 76px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 5px; display: grid; align-content: start; gap: 2px; text-decoration: none; color: var(--ink); font-size: .82rem; overflow: hidden; background: var(--raised); }
+.wdh { text-align: center; font-weight: 700; font-size: .8rem; text-transform: capitalize; color: var(--ink-soft); padding-bottom: 2px; }
+.cell { min-height: 104px; border: 1px solid var(--line); border-radius: 10px; padding: 5px 6px; display: grid; align-content: start; gap: 3px; text-decoration: none; color: var(--ink); font-size: .82rem; overflow: hidden; background: var(--raised); }
 .cell:hover { border-color: var(--spruce); }
 .cell.today { border: 2px solid var(--spruce); background: var(--yolk-wash); }
+.cell.sel { outline: 3px solid var(--yolk); outline-offset: 1px; }
 .cell.out { opacity: .5; }
-.mini { background: var(--spruce-wash); border-radius: 4px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips { display: grid; gap: 2px; min-width: 0; }
+.mini { background: var(--spruce-wash); border-radius: 5px; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini i { font-style: normal; font-weight: 700; }
+.mini.priv { background: transparent; border: 1px dashed var(--line); }
+.mini.warnchip { background: var(--yolk-wash); border: 1px solid var(--yolk); }
+.more { font-weight: 700; font-size: .78rem; color: var(--spruce-deep); }
+.addday { margin-top: 12px; }
+.addday > summary { display: inline-block; cursor: pointer; list-style: none; }
+.addday[open] > summary { margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .cell { min-height: 58px; padding: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .mini { font-size: 0; width: 9px; height: 9px; padding: 0; border-radius: 50%; background: var(--spruce); border: 0; }
+  .mini.priv { background: var(--line); }
+  .mini.warnchip { background: var(--yolk); }
+  .mini i { display: none; }
+  .more { font-size: .7rem; }
+}
 
 /* Chat */
 .chat { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 10px; max-height: 60vh; overflow-y: auto; }

@@ -274,7 +274,7 @@
     "fRepeat": "Repeat",
     "fInterval": "Every (n)",
     "fUntil": "Until (optional)",
-    "monthHint": "Tap a day to see details.",
+    "monthHint": "Tap a day to see its details and add events.",
     "freq": {
       "none": "Does not repeat",
       "daily": "Daily",
@@ -285,7 +285,9 @@
     "cancelOne": "Cancel only this one",
     "cancelAll": "Cancel the whole series",
     "cancelledOne": "Cancelled",
-    "restore": "Restore"
+    "restore": "Restore",
+    "addOn": "Add an event on this day",
+    "moreOptions": "More options"
   },
   "tasks": {
     "title": "Tasks",
