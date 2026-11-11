@@ -101,3 +101,14 @@ Decisión del usuario: un adulto ve en solo lectura la salud de los demás adult
 - Móvil: pestañas con iconos en tira desplazable; formularios con campos de 48 px. Escritorio (≥960px): menú lateral fijo.
 - Iconos PWA (192, 512, maskable, apple-touch) y colores del manifest actualizados.
 - Respeta `prefers-reduced-motion`. Revisado visualmente: Hoy, Calendario (semana/mes), Chat, Gastos.
+
+## Diseño: hogares enlazados (propuesto, 11-11-2026; sin construir)
+Objetivo: que familia que vive en otra casa comparta solo lo que decidáis, sin darle acceso a todo el hogar.
+- Punto de partida ya existente: una persona puede ser miembro de varios hogares. Eso sigue sirviendo para quien debe verlo todo (p. ej. un abuelo con cuidador). El enlace es para compartir solo una parte.
+- Enlace entre dos hogares (`household_links`): lo propone un propietario/administrador de un hogar y lo acepta un propietario/administrador del otro. Se puede pausar o romper en cualquier momento por cualquiera de los dos lados; romperlo corta el acceso al instante.
+- Nada se comparte por defecto. Se comparte elemento a elemento: un evento o una lista de la compra se marca "compartido con <hogar enlazado>". Lo no marcado no existe para el otro hogar.
+- Módulos compartibles: calendario (eventos), compra (listas), tareas (solo las que se asignen a alguien del otro hogar). Chat: canal común opcional, fase posterior.
+- **Nunca se comparten entre hogares**: salud, gastos, documentos, auditoría, lista de miembros completa ni datos de menores gestionados. Es una exclusión fija en la base de datos, no un ajuste.
+- Quien ve lo compartido: miembros del otro hogar con permiso de ver ese módulo; solo lectura por defecto, y editar solo si el hogar propietario del elemento lo concede.
+- Seguridad: igual que el resto (lectura por RLS, escritura por funciones SQL que comprueban permisos y auditan en ambos hogares). Pruebas de aislamiento: un tercer hogar no ve nada; un hogar enlazado ve solo lo marcado; romper el enlace corta el acceso.
+- Orden de construcción: 1) tabla de enlaces + invitar/aceptar/romper; 2) eventos compartidos; 3) listas de la compra compartidas; 4) tareas entre hogares; 5) chat común.
