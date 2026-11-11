@@ -164,3 +164,5 @@ export const chatSchema = z.object({ household: uuid, body: z.string().trim().mi
 export const linkCodeSchema = z.object({ household: uuid, code: z.string().trim().min(8).max(20) });
 export const linkStatusSchema = z.object({ household: uuid, id: uuid, status: z.enum(['active', 'paused', 'ended']) });
 export const eventShareSchema = z.object({ household: uuid, id: uuid, shared: z.enum(['true', 'false']) });
+
+export const listShareSchema = z.object({ household: uuid, id: uuid, shared: z.enum(['true', 'false']) });

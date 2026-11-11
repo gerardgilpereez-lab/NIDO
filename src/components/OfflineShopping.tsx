@@ -1,0 +1,72 @@
+'use client';
+
+import { useEffect, useState, useSyncExternalStore } from 'react';
+
+type Labels = { offline: string; pending: string; syncing: string };
+type Queued = { id: string; checked: boolean };
+const KEY = 'nido-shop-queue';
+
+function read(): Queued[] {
+  try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Queued[]; } catch { return []; }
+}
+function write(q: Queued[]) {
+  try { localStorage.setItem(KEY, JSON.stringify(q)); } catch { /* sin almacenamiento */ }
+}
+
+/** Sin conexión permite marcar artículos en el móvil y los sincroniza al volver. */
+export default function OfflineShopping({ labels }: { labels: Labels }) {
+  const online = useSyncExternalStore(
+    (cb) => { window.addEventListener('online', cb); window.addEventListener('offline', cb); return () => { window.removeEventListener('online', cb); window.removeEventListener('offline', cb); }; },
+    () => navigator.onLine,
+    () => true,
+  );
+  const [pending, setPending] = useState(0);
+  const [syncing, setSyncing] = useState(false);
+
+  useEffect(() => {
+    const sync = async () => {
+      const q = read();
+      if (q.length === 0) return;
+      setSyncing(true);
+      const left: Queued[] = [];
+      for (const item of q) {
+        try {
+          const r = await fetch('/api/shopping/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(item) });
+          if (!r.ok && r.status !== 403 && r.status !== 400) left.push(item);
+        } catch { left.push(item); }
+      }
+      write(left); setPending(left.length); setSyncing(false);
+      if (left.length === 0) location.reload();
+    };
+    const goOnline = () => { void sync(); };
+    const start = setTimeout(() => { setPending(read().length); if (navigator.onLine) void sync(); }, 0);
+    window.addEventListener('online', goOnline);
+
+    const onSubmit = (e: Event) => {
+      const form = e.target as HTMLFormElement;
+      if (navigator.onLine || !form.matches?.('form[data-shop-check]')) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const fd = new FormData(form);
+      const id = String(fd.get('id') ?? ''); const checked = fd.get('checked') === 'yes';
+      const q = read().filter((x) => x.id !== id); q.push({ id, checked }); write(q); setPending(q.length);
+      const li = form.closest('li'); const btn = form.querySelector('button');
+      li?.classList.toggle('done', checked); li?.querySelector('.struck, span:last-of-type')?.classList.toggle('struck', checked);
+      if (btn) btn.textContent = checked ? '☑' : '☐';
+      const hidden = form.querySelector('input[name="checked"]') as HTMLInputElement | null;
+      if (hidden) hidden.value = checked ? 'no' : 'yes';
+    };
+    document.addEventListener('submit', onSubmit, true);
+    return () => {
+      clearTimeout(start); window.removeEventListener('online', goOnline);
+      document.removeEventListener('submit', onSubmit, true);
+    };
+  }, []);
+
+  if (online && pending === 0 && !syncing) return null;
+  return (
+    <p role="status" className="info">
+      {!online ? labels.offline : syncing ? labels.syncing : ''}
+      {pending > 0 ? ` ${labels.pending.replace('{n}', String(pending))}` : ''}
+    </p>
+  );
+}

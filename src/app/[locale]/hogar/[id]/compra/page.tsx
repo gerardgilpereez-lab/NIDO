@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import OfflineShopping from '@/components/OfflineShopping';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import {
-  addShoppingItem, archiveShoppingList, checkShoppingItem, clearCheckedItems, createShoppingList, deleteShoppingItem,
+  addShoppingItem, archiveShoppingList, checkShoppingItem, setListShared, clearCheckedItems, createShoppingList, deleteShoppingItem,
 } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +29,14 @@ export default async function ShoppingPage({
   const { data: ir } = await supabase.from('shopping_items').select('id, list_id, name, quantity, checked, checked_by')
     .eq('household_id', id).order('created_at');
   const items = (ir ?? []) as Item[];
+  const { data: shr } = canEdit ? await supabase.from('shopping_lists').select('id').eq('household_id', id).eq('shared', true) : { data: [] };
+  const sharedIds = new Set(((shr ?? []) as Array<{ id: string }>).map((x) => x.id));
+  const { data: llr } = await supabase.from('shopping_lists').select('id, name, household_id').neq('household_id', id).eq('shared', true).eq('status', 'active');
+  const linkedLists = (llr ?? []) as Array<{ id: string; name: string; household_id: string }>;
+  const { data: lir } = linkedLists.length
+    ? await supabase.from('shopping_items').select('id, list_id, name, quantity, checked').in('list_id', linkedLists.map((x) => x.id)).order('created_at')
+    : { data: [] };
+  const linkedItems = (lir ?? []) as Array<{ id: string; list_id: string; name: string; quantity: string | null; checked: boolean }>;
   const who = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
   const err = pick(ERROR_CODES, sp.error);
   const inf = pick(INFO_CODES, sp.info);
@@ -50,7 +59,7 @@ export default async function ShoppingPage({
               <li key={i.id} className={i.checked ? 'done' : undefined}>
                 <div className="inline">
                   {canCheck ? (
-                    <form action={checkShoppingItem} className="inline">
+                    <form action={checkShoppingItem} className="inline" data-shop-check="">
                       {h(i.id)}<input type="hidden" name="checked" value={i.checked ? 'no' : 'yes'} />
                       <button className="button small" type="submit" aria-label={i.name}>{i.checked ? '☑' : '☐'}</button>
                     </form>
@@ -78,6 +87,11 @@ export default async function ShoppingPage({
         {canEdit && (
           <div className="inline">
             {done.length > 0 && <form action={clearCheckedItems}>{h(l.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('shop.clear')}</button></form>}
+            {l.status === 'active' && (
+              <form action={setListShared}>{h(l.id)}
+                <button className="link" name="shared" value={sharedIds.has(l.id) ? 'false' : 'true'} type="submit">{sharedIds.has(l.id) ? t('links.unshareList') : t('links.shareList')}</button>
+              </form>
+            )}
             <form action={archiveShoppingList}>{h(l.id)}<input type="hidden" name="archived" value={l.status === 'active' ? 'yes' : 'no'} />
               <button className="link" type="submit">{l.status === 'active' ? t('shop.archive') : t('shop.restore')}</button></form>
           </div>
@@ -92,6 +106,7 @@ export default async function ShoppingPage({
     <>
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="compra" role={myRole} overrides={overrides} />
+      <OfflineShopping labels={{ offline: t.raw('shop.offlineBanner.offline') as string, pending: t.raw('shop.offlineBanner.pending') as string, syncing: t.raw('shop.offlineBanner.syncing') as string }} />
       <section className="card">
         <h1>{t('shop.title')}</h1>
         <p className="sub">{household.name}</p>
@@ -106,6 +121,18 @@ export default async function ShoppingPage({
         )}
       </section>
       {active.map(renderList)}
+      {linkedLists.map((ll) => (
+        <section className="card" key={ll.id}>
+          <h2>{ll.name} <small>· {t('links.sharedWithYou')}</small></h2>
+          <ul className="list">
+            {linkedItems.filter((i) => i.list_id === ll.id).map((i) => (
+              <li key={i.id} className={i.checked ? 'done' : undefined}>
+                <span>{i.checked ? '☑' : '☐'}</span> <span className={i.checked ? 'struck' : undefined}>{i.name}{i.quantity ? ` · ${i.quantity}` : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       {archived.length > 0 && <details><summary>{t('shop.archived')}</summary>{archived.map(renderList)}</details>}
     </>
   );

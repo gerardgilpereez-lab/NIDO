@@ -1,0 +1,56 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { startDb, type Db } from './harness';
+
+let db: Db;
+let owner: string, adult: string, hid: string;
+const count = (type: string, u?: string) =>
+  db.admin.query('select count(*)::int n from public.notifications where type=$1' + (u ? ' and user_id=$2' : ''), u ? [type, u] : [type]).then((r) => r.rows[0].n);
+const run = () => db.admin.query('select public.send_reminders() as n').then((r) => r.rows[0].n);
+
+beforeAll(async () => {
+  db = await startDb();
+  [owner, adult] = await Promise.all(['o', 'a'].map((n) => db.newUser(`${n}@x.es`, n)));
+  hid = await db.asCommit(owner, async (q) => (await q("select public.create_household('Casa') as id")).rows[0].id);
+  const code = await db.asCommit(owner, async (q) => (await q("select public.create_invitation($1,'adult'::public.household_role,72,null) as c", [hid])).rows[0].c);
+  await db.asCommit(adult, (q) => q('select public.accept_invitation($1)', [code]));
+  // evento en 30 min con el adulto invitado
+  await db.asCommit(owner, (q) => q(
+    "select public.create_event($1,'Dentista',null,null,now()+interval '30 minutes',now()+interval '90 minutes',false,'household',null,$2::uuid[],'{}'::uuid[])", [hid, [adult]]));
+  // evento lejano: no debe avisar
+  await db.asCommit(owner, (q) => q(
+    "select public.create_event($1,'Lejano',null,null,now()+interval '3 days',now()+interval '3 days 1 hour',false,'household',null,$2::uuid[],'{}'::uuid[])", [hid, [adult]]));
+  // tareas
+  await db.admin.query("insert into public.tasks (household_id,title,assignee_id,due_at,created_by) values ($1,'Pronto',$2,now()+interval '1 hour',$3),($1,'Vencida',$2,now()-interval '1 hour',$3),($1,'Lejana',$2,now()+interval '5 days',$3)", [hid, adult, owner]);
+  // documento que caduca mañana
+  const id = (await db.admin.query('select gen_random_uuid() id')).rows[0].id;
+  await db.admin.query("insert into public.documents (id,household_id,title,storage_path,mime,size_bytes,expires_on,uploaded_by) values ($1,$2,'DNI',$3,'application/pdf',100,current_date+1,$4)", [id, hid, `${hid}/${id}`, owner]);
+  // medicación de la propia persona, a la hora actual de Madrid
+  const t = (await db.admin.query("select to_char(now() at time zone 'Europe/Madrid','HH24:MI') t")).rows[0].t;
+  await db.admin.query("insert into public.health_items (household_id,subject_user_id,kind,title,dose,times,created_by) values ($1,$2,'medication','Pastilla','1',$3::text[],$2)", [hid, adult, [t]]);
+}, 120_000);
+afterAll(async () => { await db?.stop(); });
+
+describe('recordatorios automáticos', () => {
+  it('avisa de lo que toca y de nada más', async () => {
+    await run();
+    expect(await count('event.soon', adult)).toBe(1);
+    expect(await count('task.due_soon', adult)).toBe(1);
+    expect(await count('task.overdue', adult)).toBe(1);
+    expect(await count('document.expiring', owner)).toBe(1);
+    expect(await count('health.dose_due', adult)).toBe(1);
+    const all = await db.admin.query("select count(*)::int n from public.notifications where type in ('event.soon','task.due_soon','task.overdue','document.expiring','health.dose_due')");
+    expect(all.rows[0].n).toBe(5);
+  });
+  it('no repite recordatorios al volver a ejecutarse', async () => {
+    await run(); await run();
+    const all = await db.admin.query("select count(*)::int n from public.notifications where type in ('event.soon','task.due_soon','task.overdue','document.expiring','health.dose_due')");
+    expect(all.rows[0].n).toBe(5);
+  });
+  it('el aviso de medicación no revela el medicamento', async () => {
+    const r = await db.admin.query("select payload from public.notifications where type='health.dose_due'");
+    expect(JSON.stringify(r.rows[0].payload)).not.toMatch(/Pastilla/);
+  });
+  it('no se puede llamar desde un cliente', async () => {
+    await expect(db.asCommit(owner, (q) => q('select public.send_reminders()'))).rejects.toThrow();
+  });
+});

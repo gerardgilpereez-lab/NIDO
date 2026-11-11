@@ -9,7 +9,7 @@ import { parseSubject } from '@/lib/health';
 import { errorCode } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
 import {
-  eventRespondSchema, eventShareSchema, eventSchema, eventUpdateSchema, idSchema, responsibilitySchema,
+  eventRespondSchema, eventShareSchema, listShareSchema, eventSchema, eventUpdateSchema, idSchema, responsibilitySchema,
   responsibilityUpdateSchema, SECTIONS, taskReassignSchema, taskRespondSchema, taskSchema,
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
@@ -231,3 +231,6 @@ export const deleteMessage = async (fd: FormData) =>
 
 export const setEventShared = async (fd: FormData) =>
   run(fd, eventShareSchema, 'event_shared', (s, v) => s.rpc('set_event_shared', { p_event: v.id, p_shared: v.shared === 'true' }));
+
+export const setListShared = async (fd: FormData) =>
+  run(fd, listShareSchema, 'list_updated', (s, v) => s.rpc('set_list_shared', { p_list: v.id, p_shared: v.shared === 'true' }));

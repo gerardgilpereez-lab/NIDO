@@ -229,7 +229,12 @@
     "gastos": "Expenses",
     "salud": "Health",
     "documentos": "Documents",
-    "chat": "Chat"
+    "chat": "Chat",
+    "fabLabel": "Add",
+    "fabEvent": "Event",
+    "fabTask": "Task",
+    "fabShop": "Shopping item",
+    "fabExpense": "Expense"
   },
   "today": {
     "title": "Today",
@@ -261,7 +266,12 @@
     "responsibility_assigned": "You are responsible for \"{title}\"",
     "responsibility_backup": "You are the backup for \"{title}\"",
     "settlement_created": "A payment between you was recorded",
-    "event_created": "New event \"{title}\""
+    "event_created": "New event \"{title}\"",
+    "event_soon": "Starting soon: \"{title}\"",
+    "task_due_soon": "Task due soon: \"{title}\"",
+    "task_overdue": "Overdue task: \"{title}\"",
+    "document_expiring": "Document expiring soon: \"{title}\"",
+    "health_dose_due": "Time to take your medication"
   },
   "cal": {
     "title": "Calendar",
@@ -392,7 +402,12 @@
     "restore": "Restore",
     "archived": "Archived",
     "pending": "{n} to buy",
-    "boughtBy": "Checked by {name}"
+    "boughtBy": "Checked by {name}",
+    "offlineBanner": {
+      "offline": "Offline: showing the last saved list. Items you tick will sync when you are back online.",
+      "pending": "Waiting to sync: {n}.",
+      "syncing": "Syncing…"
+    }
   },
   "exp": {
     "title": "Expenses",
@@ -416,7 +431,7 @@
     "fSplit": "Split between",
     "create": "Save expense",
     "delete": "Delete",
-    "paidBy": "Paid by {name}",
+    "paidBy": "Paid this month by",
     "splitIn": "between {n}",
     "month": "This month: {amount}",
     "cat": {
@@ -430,7 +445,9 @@
       "other": "Other"
     },
     "edit": "Edit",
-    "save": "Save changes"
+    "save": "Save changes",
+    "summary": "This month",
+    "prevMonth": "Previous month: {amount}"
   },
   "health": {
     "title": "Health",
@@ -559,7 +576,9 @@
       "active": "Active",
       "paused": "Paused",
       "ended": "Ended"
-    }
+    },
+    "shareList": "Share with linked households",
+    "unshareList": "Stop sharing"
   },
   "push": {
     "title": "Phone notifications",

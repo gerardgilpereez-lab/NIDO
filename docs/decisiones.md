@@ -118,3 +118,11 @@ Escrita y probada en `0014_linked_households.sql` (8 tests), pendiente de aplica
 
 ## Hogares enlazados: aplicado y con interfaz (11-11-2026)
 Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlazados" en Miembros (crear/introducir código, pausar, reanudar, romper), botón compartir/dejar de compartir en eventos no repetidos de visibilidad hogar, y lista "Compartido por hogares enlazados" en el calendario. Pendiente: publicar con publicar.bat y probarlo con un segundo hogar real.
+
+## Recordatorios, compra sin conexión, resumen de gastos, botón + y compra compartida (11-11-2026)
+- Migración 0018: `send_reminders()` cada 15 min con pg_cron. Avisa de eventos (no repetidos) que empiezan en 1 h a quien participa, tareas que vencen en 2 h o vencidas (una vez), documentos que caducan en 7 días (a quien los subió) y tomas de medicación de la propia persona. El aviso de medicación no incluye el nombre del fármaco. Cada recordatorio se envía una sola vez.
+- Compra sin conexión: el service worker guarda la última lista vista; sin conexión se pueden marcar artículos y se sincronizan al volver. No se pueden añadir ni borrar artículos sin conexión.
+- Gastos: resumen del mes por categoría y por pagador, y comparación con el mes anterior.
+- Botón flotante «+» (evento, tarea, compra, gasto) y pestañas reordenadas (compra y chat antes).
+- Migración 0019: listas de la compra compartibles con hogares enlazados (solo lectura para el otro hogar).
+- Pendiente: adjuntos y mensajes directos en el chat; compartir tareas con hogares enlazados.

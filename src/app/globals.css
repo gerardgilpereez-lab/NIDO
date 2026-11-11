@@ -201,3 +201,14 @@ form:has(select[name='kind'] option[value='medication']:checked) .med-only { dis
 form.inline input:not([type='hidden']):not([type='checkbox']) { width: auto; flex: 1 1 110px; }
 form.inline input[name='name'] { flex: 2 1 170px; }
 :focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }
+
+.meter { height: 8px; border-radius: 99px; background: var(--line, #dfe6e2); overflow: hidden; margin-top: 4px; }
+.meter > span { display: block; height: 100%; background: var(--spruce, #144238); border-radius: 99px; }
+
+.fab { position: fixed; right: 18px; bottom: 22px; z-index: 20; }
+.fab summary { list-style: none; width: 56px; height: 56px; border-radius: 50%; background: var(--spruce-deep, #144238); color: #fff; font-size: 32px; line-height: 54px; text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }
+.fab summary::-webkit-details-marker { display: none; }
+.fab[open] summary { background: var(--yolk, #f2c230); color: var(--ink, #111); }
+.fab ul { list-style: none; margin: 0 0 12px; padding: 8px; position: absolute; right: 0; bottom: 60px; min-width: 170px; background: var(--surface, #fff); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.fab li a { display: block; padding: 12px 14px; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.fab li a:hover { background: var(--spruce-wash, #e8f1ed); }

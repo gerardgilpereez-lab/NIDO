@@ -46,6 +46,13 @@ export default async function ExpensesPage({
   const transfers = suggestTransfers(bal);
   const today = dayKeyOf(new Date(), tz);
   const monthTotal = expenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7)).reduce((a, e) => a + e.amount_cents, 0);
+  const prevMonth = (() => { const [y, m] = today.slice(0, 7).split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; })();
+  const prevTotal = expenses.filter((e) => e.spent_on.slice(0, 7) === prevMonth).reduce((a, e) => a + e.amount_cents, 0);
+  const monthExpenses = expenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7));
+  const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, total: monthExpenses.filter((e) => e.category === c).reduce((a, e) => a + e.amount_cents, 0) }))
+    .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
+  const byPayer = adults.map((m) => ({ id: m.user_id, total: monthExpenses.filter((e) => e.paid_by === m.user_id).reduce((a, e) => a + e.amount_cents, 0) }))
+    .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
   const err = pick(ERROR_CODES, sp.error);
   const inf = pick(INFO_CODES, sp.info);
   const h = (rid?: string) => (
@@ -67,7 +74,26 @@ export default async function ExpensesPage({
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         <p>{t('exp.month', { amount: eur(monthTotal) })}</p>
+        {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
       </section>
+
+      {monthTotal > 0 && (
+        <section className="card">
+          <h2>{t('exp.summary')}</h2>
+          <ul className="list">
+            {byCat.map((x) => (
+              <li key={x.c}>
+                <div><strong>{t(`exp.cat.${x.c}`)}</strong> · {eur(x.total)} <small>({Math.round((x.total / monthTotal) * 100)} %)</small></div>
+                <div className="meter" role="img" aria-label={`${Math.round((x.total / monthTotal) * 100)} %`}><span style={{ width: `${Math.max(3, Math.round((x.total / monthTotal) * 100))}%` }} /></div>
+              </li>
+            ))}
+          </ul>
+          <h3>{t('exp.paidBy')}</h3>
+          <ul className="list">
+            {byPayer.map((x) => <li key={x.id}><strong>{name(x.id)}</strong> · {eur(x.total)}</li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="card">
         <h2>{t('exp.balances')}</h2>
@@ -139,7 +165,7 @@ export default async function ExpensesPage({
 
       {canCreate && (
         <section className="card">
-          <h2>{t('exp.new')}</h2>
+          <h2 id="nuevo">{t('exp.new')}</h2>
           <form action={createExpense}>{h()}
             <label>{t('exp.fDesc')}<input name="description" required maxLength={120} /></label>
             <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="12,50" /></label>

@@ -32,8 +32,12 @@ export async function POST(req: Request) {
   setVapidDetails('mailto:nido@example.com', pub, priv);
   const type = String(body.type ?? '');
   const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
-  const text = type === 'event.created' && title
-    ? `Nuevo evento: ${title}`
+  const PREFIX: Record<string, string> = {
+    'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
+    'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto',
+  };
+  const text = type === 'health.dose_due' ? 'Toca una toma de medicación'
+    : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`
     : TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
   const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: type });

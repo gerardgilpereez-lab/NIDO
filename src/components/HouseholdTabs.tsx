@@ -32,20 +32,37 @@ export default async function HouseholdTabs({
     ['hoy', `/hogar/${id}`, true],
     ['calendario', `/hogar/${id}/calendario`, can(role, 'calendar', 'view', overrides)],
     ['tareas', `/hogar/${id}/tareas`, can(role, 'tasks', 'view', overrides)],
-    ['responsabilidades', `/hogar/${id}/responsabilidades`, can(role, 'tasks', 'view', overrides)],
     ['compra', `/hogar/${id}/compra`, can(role, 'shopping', 'view', overrides)],
+    ['chat', `/hogar/${id}/chat`, can(role, 'chat', 'view', overrides)],
     ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
+    ['responsabilidades', `/hogar/${id}/responsabilidades`, can(role, 'tasks', 'view', overrides)],
     ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
     ['documentos', `/hogar/${id}/documentos`, can(role, 'documents', 'view', overrides)],
-    ['chat', `/hogar/${id}/chat`, can(role, 'chat', 'view', overrides)],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
+  const quick: Array<[string, string, boolean]> = [
+    [t('fabEvent'), `/hogar/${id}/calendario?vista=mes#dia`, can(role, 'calendar', 'create', overrides)],
+    [t('fabTask'), `/hogar/${id}/tareas#nueva`, can(role, 'tasks', 'create', overrides)],
+    [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides)],
+    [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides)],
+  ];
+  const showFab = !['chat', 'miembros', 'salud', 'documentos'].includes(current) && quick.some(([, , ok]) => ok);
   return (
+    <>
     <nav className="tabs" aria-label={t('label')}>
       {tabs.filter(([, , show]) => show).map(([key, href]) => (
         <Link key={key} href={href} aria-current={key === current ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[key]} /></svg>{t(key)}{key === 'chat' && unread > 0 ? <span className="badge" aria-label={`${unread}`}> {unread > 99 ? '99+' : unread}</span> : null}</Link>
       ))}
     </nav>
+    {showFab && (
+      <details className="fab">
+        <summary aria-label={t('fabLabel')}>+</summary>
+        <ul>
+          {quick.filter(([, , ok]) => ok).map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+        </ul>
+      </details>
+    )}
+    </>
   );
 }

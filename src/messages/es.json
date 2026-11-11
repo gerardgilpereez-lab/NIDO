@@ -229,7 +229,12 @@
     "gastos": "Gastos",
     "salud": "Salud",
     "documentos": "Documentos",
-    "chat": "Chat"
+    "chat": "Chat",
+    "fabLabel": "Añadir",
+    "fabEvent": "Evento",
+    "fabTask": "Tarea",
+    "fabShop": "Artículo de la compra",
+    "fabExpense": "Gasto"
   },
   "today": {
     "title": "Hoy",
@@ -261,7 +266,12 @@
     "responsibility_assigned": "Eres responsable de «{title}»",
     "responsibility_backup": "Eres suplente de «{title}»",
     "settlement_created": "Se ha registrado un pago entre vosotros",
-    "event_created": "Nuevo evento «{title}»"
+    "event_created": "Nuevo evento «{title}»",
+    "event_soon": "Empieza pronto «{title}»",
+    "task_due_soon": "Vence pronto la tarea «{title}»",
+    "task_overdue": "Tarea vencida: «{title}»",
+    "document_expiring": "Caduca pronto el documento «{title}»",
+    "health_dose_due": "Toca una toma de medicación"
   },
   "cal": {
     "title": "Calendario",
@@ -392,7 +402,12 @@
     "restore": "Restaurar",
     "archived": "Archivadas",
     "pending": "{n} por comprar",
-    "boughtBy": "Marcado por {name}"
+    "boughtBy": "Marcado por {name}",
+    "offlineBanner": {
+      "offline": "Sin conexión: mostrando la última lista guardada. Lo que marques se sincronizará al volver.",
+      "pending": "Pendientes de sincronizar: {n}.",
+      "syncing": "Sincronizando…"
+    }
   },
   "exp": {
     "title": "Gastos",
@@ -416,7 +431,7 @@
     "fSplit": "Se reparte entre",
     "create": "Guardar gasto",
     "delete": "Borrar",
-    "paidBy": "Pagó {name}",
+    "paidBy": "Pagado este mes por",
     "splitIn": "entre {n}",
     "month": "Este mes: {amount}",
     "cat": {
@@ -430,7 +445,9 @@
       "other": "Otros"
     },
     "edit": "Editar",
-    "save": "Guardar cambios"
+    "save": "Guardar cambios",
+    "summary": "Este mes",
+    "prevMonth": "Mes anterior: {amount}"
   },
   "health": {
     "title": "Salud",
@@ -559,7 +576,9 @@
       "active": "Activo",
       "paused": "En pausa",
       "ended": "Terminado"
-    }
+    },
+    "shareList": "Compartir con hogares enlazados",
+    "unshareList": "Dejar de compartir"
   },
   "push": {
     "title": "Avisos en el móvil",
