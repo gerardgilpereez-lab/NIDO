@@ -12,7 +12,7 @@ import Logo from '@/components/Logo';
 import { signOut } from './actions';
 import '../globals.css';
 
-export const viewport: Viewport = { themeColor: '#144238' };
+export const viewport: Viewport = { themeColor: '#2c5282' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
