@@ -112,3 +112,6 @@ Objetivo: que familia que vive en otra casa comparta solo lo que decidáis, sin 
 - Quien ve lo compartido: miembros del otro hogar con permiso de ver ese módulo; solo lectura por defecto, y editar solo si el hogar propietario del elemento lo concede.
 - Seguridad: igual que el resto (lectura por RLS, escritura por funciones SQL que comprueban permisos y auditan en ambos hogares). Pruebas de aislamiento: un tercer hogar no ve nada; un hogar enlazado ve solo lo marcado; romper el enlace corta el acceso.
 - Orden de construcción: 1) tabla de enlaces + invitar/aceptar/romper; 2) eventos compartidos; 3) listas de la compra compartidas; 4) tareas entre hogares; 5) chat común.
+
+## Hogares enlazados: capa de base de datos (11-11-2026)
+Escrita y probada en `0014_linked_households.sql` (8 tests), pendiente de aplicar. Compartir = evento con `shared=true` y visibilidad de hogar; romper el enlace corta el acceso al instante.
