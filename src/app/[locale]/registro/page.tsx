@@ -1,4 +1,6 @@
+import { cookies } from 'next/headers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import SubmitButton from '@/components/SubmitButton';
 import { Link } from '@/i18n/navigation';
 import { ERROR_CODES, pick } from '@/lib/messages';
 import { signUp } from '../actions';
@@ -15,6 +17,8 @@ export default async function RegisterPage({
   const { error, codigo } = await searchParams;
   const t = await getTranslations();
   const err = pick(ERROR_CODES, error);
+  let kept: { name?: string; email?: string } = {};
+  try { if (err) kept = JSON.parse((await cookies()).get('nido_form')?.value ?? '{}'); } catch { /* sin datos guardados */ }
 
   return (
     <section className="card">
@@ -22,12 +26,12 @@ export default async function RegisterPage({
       {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
       <form action={signUp}>
         {codigo && <input type="hidden" name="codigo" value={codigo} />}
-        <label>{t('auth.name')}<input name="name" autoComplete="name" required maxLength={80} /></label>
-        <label>{t('auth.email')}<input name="email" type="email" autoComplete="email" required /></label>
+        <label>{t('auth.name')}<input name="name" defaultValue={kept.name ?? ''} autoComplete="name" required maxLength={80} /></label>
+        <label>{t('auth.email')}<input name="email" type="email" defaultValue={kept.email ?? ''} autoComplete="email" required /></label>
         <label>{t('auth.password')}<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
         <label>{t('auth.confirmPassword')}<input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
         <small>{t('auth.passwordHint')}</small>
-        <button type="submit" className="button">{t('auth.submitRegister')}</button>
+        <SubmitButton>{t('auth.submitRegister')}</SubmitButton>
       </form>
       <p>{t('auth.haveAccount')} <Link href={codigo ? { pathname: '/login', query: { codigo } } : '/login'}>{t('nav.login')}</Link></p>
     </section>

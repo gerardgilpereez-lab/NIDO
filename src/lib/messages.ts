@@ -1,5 +1,5 @@
 export const ERROR_CODES = [
-  'invalid', 'login_failed', 'signup_failed', 'password_mismatch', 'household_failed',
+  'invalid', 'login_failed', 'signup_failed', 'weak_password', 'email_taken', 'email_rate_limit', 'password_mismatch', 'household_failed',
   'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'reset_link_invalid', 'already_linked', 'generic',
 ] as const;
 export const INFO_CODES = [

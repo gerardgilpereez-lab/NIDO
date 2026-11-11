@@ -1,4 +1,6 @@
+import { cookies } from 'next/headers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import SubmitButton from '@/components/SubmitButton';
 import { Link } from '@/i18n/navigation';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { signIn } from '../actions';
@@ -16,6 +18,8 @@ export default async function LoginPage({
   const t = await getTranslations();
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
+  let kept: { email?: string } = {};
+  try { if (err) kept = JSON.parse((await cookies()).get('nido_form')?.value ?? '{}'); } catch { /* sin datos guardados */ }
 
   return (
     <section className="card">
@@ -24,9 +28,9 @@ export default async function LoginPage({
       {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
       <form action={signIn}>
         {codigo && <input type="hidden" name="codigo" value={codigo} />}
-        <label>{t('auth.email')}<input name="email" type="email" autoComplete="email" required /></label>
+        <label>{t('auth.email')}<input name="email" type="email" defaultValue={kept.email ?? ''} autoComplete="email" required /></label>
         <label>{t('auth.password')}<input name="password" type="password" autoComplete="current-password" required /></label>
-        <button type="submit" className="button">{t('auth.submitLogin')}</button>
+        <SubmitButton>{t('auth.submitLogin')}</SubmitButton>
       </form>
       <p><Link href="/olvide">{t('auth.forgot')}</Link></p>
       <p>{t('auth.noAccount')} <Link href={codigo ? { pathname: '/registro', query: { codigo } } : '/registro'}>{t('nav.register')}</Link></p>

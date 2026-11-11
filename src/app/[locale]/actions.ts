@@ -1,6 +1,6 @@
 'use server';
 
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
@@ -16,6 +16,21 @@ function codeOf(formData: FormData): string | undefined {
   return typeof raw === 'string' && /^[A-Za-z0-9-]{1,30}$/.test(raw) ? raw : undefined;
 }
 
+// Conserva nombre y correo (nunca la contraseña) un minuto para no vaciar el formulario si algo falla.
+async function keepForm(formData: FormData, fields: string[]) {
+  const data: Record<string, string> = {};
+  for (const f of fields) { const v = formData.get(f); if (typeof v === 'string') data[f] = v.slice(0, 254); }
+  (await cookies()).set('nido_form', JSON.stringify(data), { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 });
+}
+
+function signUpError(code?: string): string {
+  if (code === 'weak_password') return 'weak_password';
+  if (code === 'user_already_exists' || code === 'email_exists') return 'email_taken';
+  if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') return 'email_rate_limit';
+  if (code === 'email_address_invalid' || code === 'validation_failed') return 'invalid';
+  return 'signup_failed';
+}
+
 async function go(pathname: string, query?: Query): Promise<never> {
   const locale = await getLocale();
   return redirect({ href: { pathname, query }, locale });
@@ -25,6 +40,7 @@ export async function signUp(formData: FormData) {
   const codigo = codeOf(formData);
   const withCode = (q: Query): Query => (codigo ? { ...q, codigo } : q);
   const locale = await getLocale();
+  await keepForm(formData, ['name', 'email']);
   if (!passwordsMatch(formData.get('password'), formData.get('password2'))) {
     return go('/registro', withCode({ error: 'password_mismatch' }));
   }
@@ -41,7 +57,7 @@ export async function signUp(formData: FormData) {
     password: parsed.data.password,
     options: { data: { display_name: parsed.data.name, locale } },
   });
-  if (error) return go('/registro', withCode({ error: 'signup_failed' }));
+  if (error) return go('/registro', withCode({ error: signUpError(error.code) }));
   if (!data.session) return go('/login', withCode({ info: 'check_email' }));
   return codigo ? go('/unirse', { codigo }) : go('/panel');
 }
@@ -49,6 +65,7 @@ export async function signUp(formData: FormData) {
 export async function signIn(formData: FormData) {
   const codigo = codeOf(formData);
   const withCode = (q: Query): Query => (codigo ? { ...q, codigo } : q);
+  await keepForm(formData, ['email']);
   const parsed = loginSchema.safeParse({
     email: formData.get('email'),
     password: formData.get('password'),
