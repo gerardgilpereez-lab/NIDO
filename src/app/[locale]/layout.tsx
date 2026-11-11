@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ConfirmGuard from '@/components/ConfirmGuard';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ThemeToggle from '@/components/ThemeToggle';
 import Logo from '@/components/Logo';
 import { signOut } from './actions';
 import '../globals.css';
@@ -41,13 +42,17 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
+      </head>
       <body>
         <NextIntlClientProvider>
           <ConfirmGuard />
           <header className="bar">
             <Link href="/" className="brand"><Logo />Nido</Link>
             <nav>
+              <ThemeToggle night={t('night')} day={t('day')} />
               <LanguageSwitcher />
               {signedIn ? (
                 <form action={signOut}><button type="submit" className="link">{t('logout')}</button></form>

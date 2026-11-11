@@ -7,7 +7,9 @@
     "login": "Entrar",
     "register": "Crear cuenta",
     "logout": "Salir",
-    "language": "English"
+    "language": "English",
+    "night": "Modo noche",
+    "day": "Modo día"
   },
   "auth": {
     "loginTitle": "Entrar en Nido",

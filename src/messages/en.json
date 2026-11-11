@@ -7,7 +7,9 @@
     "login": "Sign in",
     "register": "Create account",
     "logout": "Sign out",
-    "language": "Español"
+    "language": "Español",
+    "night": "Night mode",
+    "day": "Day mode"
   },
   "auth": {
     "loginTitle": "Sign in to Nido",

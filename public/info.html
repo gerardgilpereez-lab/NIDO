@@ -9,10 +9,10 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url('/fonts/atkinson-400.woff2') format('woff2'); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url('/fonts/atkinson-700.woff2') format('woff2'); }
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage.woff2') format('woff2'); }
-/* Plan: verde agua suave y bruma, calma sobre gris verdoso, como la app. Maquetas de pantalla dibujadas en HTML, iconos SVG propios. */
+/* Plan: azul sereno y bruma, calma sobre gris verdoso, como la app. Maquetas de pantalla dibujadas en HTML, iconos SVG propios. */
 :root {
-  --bg: #f3f6f5; --card: #ffffff; --ink: #26312f; --muted: #5b6b68; --wash: #e5eeec;
-  --fir: #4a7773; --fir-ink: #ffffff; --yolk: #cfe2de; --line: #d8e3e0; --ok: #2c7a4b;
+  --bg: #f2f6fb; --card: #ffffff; --ink: #1f2a37; --muted: #566880; --wash: #e4edf7;
+  --fir: #3f6fa6; --fir-ink: #ffffff; --yolk: #cfe0f3; --line: #d6e1ee; --ok: #2c7a4b;
   --c-family: #2e8b57; --c-medical: #2f6fd6; --c-school: #e08a1e; --c-party: #d6459b; --c-sport: #12a1a1; --c-work: #7a4fd1; --c-other: #7b8a83;
   --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
@@ -20,13 +20,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121a19; --card: #1a2524; --ink: #e9efed; --muted: #a5b5b1; --wash: #202e2c;
-    --fir: #7fb3ab; --fir-ink: #0d1716; --line: #2d3f3c; --ok: #6cc690; color-scheme: dark;
+    --bg: #0f1722; --card: #172232; --ink: #e6edf5; --muted: #a3b3c6; --wash: #1c2b3f;
+    --fir: #7fb0e6; --fir-ink: #0b1420; --line: #2a3b52; --ok: #6cc690; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121a19; --card: #1a2524; --ink: #e9efed; --muted: #a5b5b1; --wash: #202e2c;
-  --fir: #7fb3ab; --fir-ink: #0d1716; --line: #2d3f3c; --ok: #6cc690; color-scheme: dark;
+  --bg: #0f1722; --card: #172232; --ink: #e6edf5; --muted: #a3b3c6; --wash: #1c2b3f;
+  --fir: #7fb0e6; --fir-ink: #0b1420; --line: #2a3b52; --ok: #6cc690; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -55,7 +55,7 @@ section { padding: 48px 0 8px; display: grid; gap: 22px; scroll-margin-top: 56px
 .btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--fir); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
-.chip.y { background: var(--yolk); color: #1f3532; border-color: var(--yolk); font-weight: 700; }
+.chip.y { background: var(--yolk); color: #1b2d45; border-color: var(--yolk); font-weight: 700; }
 
 /* Hero */
 .hero { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 32px; padding-top: 48px; }
@@ -133,7 +133,7 @@ tbody tr:last-child td { border-bottom: 0; }
 /* Pasos */
 ol.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
 ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; color: var(--muted); }
-ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--yolk); color: #1f3532; font: 800 1rem var(--display); display: grid; place-items: center; }
+ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--yolk); color: #1b2d45; font: 800 1rem var(--display); display: grid; place-items: center; }
 ol.steps strong { color: var(--ink); }
 
 /* Devlog */
@@ -143,14 +143,15 @@ ol.steps strong { color: var(--ink); }
 .log time { font-size: .85rem; font-weight: 700; color: var(--muted); }
 .log p { color: var(--muted); }
 .mig { font-size: .78rem; background: var(--wash); border-radius: 6px; padding: 1px 7px; margin-left: 6px; font-family: ui-monospace, Consolas, monospace; color: var(--ink); }
-.new { background: var(--yolk); color: #1f3532; font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
+.new { background: var(--yolk); color: #1b2d45; font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
 
 footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 560px) { .phone.tilt { transform: none; } }
-.bar nav a.open{background:var(--yolk);color:#1f3532;border-radius:10px;padding:4px 12px;font-weight:700;border-bottom:0}
+.bar nav a.open{background:var(--yolk);color:#1b2d45;border-radius:10px;padding:4px 12px;font-weight:700;border-bottom:0}
 .qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr{width:140px;height:140px;border-radius:12px;background:#fff;padding:6px}
 .instalar{background:var(--wash);border:2px solid var(--yolk);border-radius:24px;padding:28px 22px;margin-top:40px}
+.tbtn{background:transparent;border:2px solid currentColor;color:inherit;border-radius:10px;padding:2px 10px;font:inherit;cursor:pointer;line-height:1.4}
 </style>
 </head>
 <body>
@@ -175,10 +176,10 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(
 <header class="top">
   <div class="bar">
     <a class="brand" href="#inicio">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#cfe2de"/><path d="M5 15.500 14 8l9 7.500V22a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="#4a7773"/><rect x="11.500" y="15" width="5" height="8" rx="1" fill="#cfe2de"/></svg>
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#cfe0f3"/><path d="M5 15.500 14 8l9 7.500V22a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="#3f6fa6"/><rect x="11.500" y="15" width="5" height="8" rx="1" fill="#cfe0f3"/></svg>
       Nido
     </a>
-    <nav aria-label="Secciones"><a class="open" href="/">Abrir Nido</a><a href="#instalar">Instalar</a><a href="#novedades">Novedades</a></nav>
+    <nav aria-label="Secciones"><button class="tbtn" id="tema" type="button" aria-label="Cambiar entre modo claro y modo noche">Modo noche</button><a class="open" href="/">Abrir Nido</a><a href="#instalar">Instalar</a><a href="#novedades">Novedades</a></nav>
   </div>
 </header>
 
@@ -232,7 +233,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(
       <li><span>Compartir y <strong>Añadir a pantalla de inicio</strong>, o menú y <strong>Instalar aplicación</strong>.</span></li>
       <li><span>Crea tu cuenta, confirma el correo y activa los avisos en tu panel.</span></li>
     </ol></div>
-    <div class="card qrbox"><svg class="qr" role="img" aria-label="Código QR de Nido" xmlns="http://www.w3.org/2000/svg" width="124" height="124" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#4a7773" d="M1 1.5h7m3 0h2m2 0h2m1 0h2m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m2 0h1m4 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h6m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m3 0h1m1 0h3m-20 1h1m1 0h4m1 0h6m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m-27 1h1m2 0h1m2 0h1m5 0h7m3 0h5m-27 1h1m4 0h1m3 0h1m3 0h2m5 0h3m2 0h1m-26 1h3m4 0h5m3 0h2m2 0h1m3 0h2m2 0h1m-23 1h2m1 0h1m2 0h1m2 0h2m1 0h5m4 0h1m-26 1h2m1 0h1m1 0h1m1 0h3m6 0h1m3 0h1m1 0h1m1 0h3m-27 1h1m1 0h3m6 0h3m2 0h2m2 0h2m1 0h1m2 0h1m-28 1h2m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h5m-29 1h1m2 0h1m2 0h2m2 0h1m3 0h1m4 0h2m4 0h1m2 0h1m-29 1h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m-26 1h2m1 0h1m1 0h3m1 0h2m1 0h2m1 0h3m1 0h1m3 0h1m4 0h1m-29 1h2m1 0h2m3 0h1m1 0h1m1 0h3m5 0h4m2 0h3m-29 1h2m4 0h3m4 0h5m1 0h8m-19 1h5m1 0h2m4 0h1m3 0h3m-27 1h7m4 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m1 0h2m2 0h3m1 0h5m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h6m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m9 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m5 0h1m1 0h5m1 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h7m6 0h1m1 0h1m3 0h6"/></g></svg><p>Desde el ordenador: escanea el código con la cámara del móvil y se abre Nido.</p></div>
+    <div class="card qrbox"><svg class="qr" role="img" aria-label="Código QR de Nido" xmlns="http://www.w3.org/2000/svg" width="124" height="124" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#3f6fa6" d="M1 1.5h7m3 0h2m2 0h2m1 0h2m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m2 0h1m4 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h6m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m3 0h1m1 0h3m-20 1h1m1 0h4m1 0h6m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m-27 1h1m2 0h1m2 0h1m5 0h7m3 0h5m-27 1h1m4 0h1m3 0h1m3 0h2m5 0h3m2 0h1m-26 1h3m4 0h5m3 0h2m2 0h1m3 0h2m2 0h1m-23 1h2m1 0h1m2 0h1m2 0h2m1 0h5m4 0h1m-26 1h2m1 0h1m1 0h1m1 0h3m6 0h1m3 0h1m1 0h1m1 0h3m-27 1h1m1 0h3m6 0h3m2 0h2m2 0h2m1 0h1m2 0h1m-28 1h2m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h5m-29 1h1m2 0h1m2 0h2m2 0h1m3 0h1m4 0h2m4 0h1m2 0h1m-29 1h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m-26 1h2m1 0h1m1 0h3m1 0h2m1 0h2m1 0h3m1 0h1m3 0h1m4 0h1m-29 1h2m1 0h2m3 0h1m1 0h1m1 0h3m5 0h4m2 0h3m-29 1h2m4 0h3m4 0h5m1 0h8m-19 1h5m1 0h2m4 0h1m3 0h3m-27 1h7m4 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m1 0h2m2 0h3m1 0h5m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h6m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m9 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m5 0h1m1 0h5m1 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h7m6 0h1m1 0h1m3 0h6"/></g></svg><p>Desde el ordenador: escanea el código con la cámara del móvil y se abre Nido.</p></div>
   </section>
 
   <section id="funciones">
@@ -291,5 +292,12 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(
   </section>
 </main>
 <footer>Nido es un proyecto personal en fase de pruebas. Pila técnica: Next.js, Supabase (UE), Vercel y notificaciones Web Push. <a href="/privacidad.html">Privacidad</a></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('tema');
+function dark(){var t=r.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function paint(){b.textContent=dark()?'Modo día':'Modo noche'}
+try{var v=localStorage.getItem('nido-theme');if(v)r.setAttribute('data-theme',v)}catch(e){}
+b.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('nido-theme',n)}catch(e){}paint()});paint()})();
+</script>
 </body>
 </html>
