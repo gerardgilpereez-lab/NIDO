@@ -5,7 +5,7 @@ import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import {
-  householdSchema, loginSchema, newPasswordSchema, passwordsMatch, resetRequestSchema, signUpSchema,
+  householdSchema, loginSchema, PUSH_GROUPS, newPasswordSchema, passwordsMatch, resetRequestSchema, signUpSchema,
 } from '@/lib/validation';
 
 type Query = Record<string, string>;
@@ -124,4 +124,11 @@ export async function createHousehold(formData: FormData) {
   const { error } = await supabase.rpc('create_household', { p_name: parsed.data.name });
   if (error) return go('/panel', { error: 'household_failed' });
   return go('/panel', { info: 'created' });
+}
+
+export async function savePushPrefs(formData: FormData) {
+  const supabase = await createClient();
+  const on = new Set(formData.getAll('groups').map(String));
+  for (const g of PUSH_GROUPS) await supabase.rpc('set_push_pref', { p_group: g, p_enabled: on.has(g) });
+  return go('/panel', { info: 'push_prefs_saved' });
 }

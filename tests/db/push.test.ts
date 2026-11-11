@@ -34,3 +34,22 @@ describe('suscripciones push', () => {
     expect((await db.admin.query('select count(*)::int n from public.notifications')).rows[0].n).toBe(1);
   });
 });
+
+describe('qué avisos llegan al móvil', () => {
+  const wanted = (u: string, t: string) => db.admin.query('select public.push_wanted($1,$2) w', [u, t]).then((r) => r.rows[0].w);
+  it('por defecto solo lo importante', async () => {
+    for (const t of ['health.dose_due', 'event.soon', 'task.assigned', 'task.due_soon', 'responsibility.today', 'event.invited', 'event.cancelled']) expect(await wanted(a, t), t).toBe(true);
+    for (const t of ['event.updated', 'event.rsvp', 'settlement.created', 'document.expiring', 'task.rejected', 'cosa.rara']) expect(await wanted(a, t), t).toBe(false);
+  });
+  it('cada persona elige sus grupos y nadie toca los de otra', async () => {
+    await db.asCommit(a, (q) => q("select public.set_push_pref('other', true)"));
+    await db.asCommit(a, (q) => q("select public.set_push_pref('health', false)"));
+    expect(await wanted(a, 'event.rsvp')).toBe(true);
+    expect(await wanted(a, 'health.dose_due')).toBe(false);
+    expect(await wanted(b, 'event.rsvp')).toBe(false);
+    expect(await wanted(b, 'health.dose_due')).toBe(true);
+    const mine = await db.as(a, async (q) => (await q('select * from public.my_push_prefs()')).rows);
+    expect(mine.find((r: any) => r.grp === 'other').enabled).toBe(true);
+    await expect(db.asCommit(a, (q) => q("select public.set_push_pref('nada', true)"))).rejects.toThrow(/invalid/);
+  });
+});

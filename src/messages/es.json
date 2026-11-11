@@ -91,7 +91,8 @@
     "link_updated": "Enlace actualizado.",
     "event_shared": "Evento actualizado.",
     "event_invited": "Invitación enviada a los hogares enlazados.",
-    "rsvp_saved": "Respuesta guardada."
+    "rsvp_saved": "Respuesta guardada.",
+    "push_prefs_saved": "Preferencias de avisos guardadas."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -624,6 +625,15 @@
     "on": "Activados",
     "unsupported": "Este navegador no admite avisos.",
     "denied": "Has bloqueado los avisos en el navegador; actívalos en los ajustes del sitio.",
-    "iosHint": "En iPhone, primero añade Nido a la pantalla de inicio."
+    "iosHint": "En iPhone, primero añade Nido a la pantalla de inicio.",
+    "prefsTitle": "Qué avisos quieres en el móvil",
+    "prefsHelp": "Todos los avisos aparecen siempre dentro de la app. Aquí eliges cuáles además suenan en el teléfono.",
+    "group": {
+      "health": "Tomas de medicación",
+      "reminders": "Recordatorios de eventos que tú elegiste",
+      "tasks": "Tareas que te asignan o vencen, y responsabilidades del día",
+      "invites": "Invitaciones, eventos avisados al hogar y cancelaciones",
+      "other": "Todo lo demás (cambios en eventos, respuestas, saldos, documentos que caducan)"
+    }
   }
 }

@@ -2,9 +2,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
-import { HOUSEHOLD_ROLES, type HouseholdRole } from '@/lib/validation';
+import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
-import { createHousehold } from '../actions';
+import { createHousehold, savePushPrefs } from '../actions';
 import { joinHousehold } from '../hogar/actions';
 
 type Row = { role: HouseholdRole; households: { id: string; name: string } | null };
@@ -25,6 +25,8 @@ export default async function PanelPage({
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return redirect({ href: '/login', locale });
 
+  const { data: prefRows } = await supabase.rpc('my_push_prefs');
+  const prefs = new Map(((prefRows ?? []) as Array<{ grp: string; enabled: boolean }>).map((r) => [r.grp, r.enabled]));
   const { data: profile } = await supabase
     .from('profiles').select('display_name').eq('id', auth.user.id).single();
   const { data: rows } = await supabase
@@ -61,6 +63,17 @@ export default async function PanelPage({
         publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
         labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint') }}
       />
+
+      <form action={savePushPrefs}>
+        <fieldset>
+          <legend>{t('push.prefsTitle')}</legend>
+          <small>{t('push.prefsHelp')}</small>
+          {PUSH_GROUPS.map((g) => (
+            <label key={g} className="check"><input type="checkbox" name="groups" value={g} defaultChecked={prefs.get(g) ?? g !== 'other'} />{t(`push.group.${g}`)}</label>
+          ))}
+        </fieldset>
+        <button type="submit" className="button small">{t('cal.save')}</button>
+      </form>
 
       <h2>{t('panel.newHousehold')}</h2>
       <form action={createHousehold}>

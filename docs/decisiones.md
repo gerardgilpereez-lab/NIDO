@@ -137,3 +137,9 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Tipos: familia, médico, colegio, fiesta o cumpleaños, deporte, trabajo, otro. Color en el calendario (borde y punto) y guía de colores bajo el título; el nombre del tipo siempre se muestra junto al color.
 - Invitar a otra familia: el evento debe estar compartido con un hogar enlazado; «Avisar a los hogares enlazados» manda un aviso a sus adultos (una vez por persona). El otro hogar responde «Vamos» (con número de personas) o «No vamos»; el anfitrión ve las respuestas por hogar y recibe un aviso. Responden quienes pueden crear eventos en su hogar. Romper el enlace corta todo.
 - Pendiente: invitar a familias que no usan Nido (enlace público con respuesta sin cuenta).
+
+## Avisos en el móvil: solo lo importante (11-11-2026, migración 0023)
+- Todo aviso sigue apareciendo dentro de la app. El push al teléfono se filtra por grupos que cada persona elige en su panel.
+- Activados por defecto: tomas de medicación, recordatorios de eventos que la persona eligió, tareas asignadas o que vencen y responsabilidades del día, invitaciones/eventos avisados al hogar/cancelaciones.
+- Desactivados por defecto: cambios en eventos, respuestas a invitaciones, saldos, documentos que caducan, rechazos de tareas y cualquier tipo nuevo. El chat no genera push.
+- Pendiente de valorar: horas de silencio por persona (p. ej. 23:00 a 07:00, salvo medicación).

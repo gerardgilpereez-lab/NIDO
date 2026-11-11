@@ -91,7 +91,8 @@
     "link_updated": "Link updated.",
     "event_shared": "Event updated.",
     "event_invited": "Invitation sent to the linked households.",
-    "rsvp_saved": "Reply saved."
+    "rsvp_saved": "Reply saved.",
+    "push_prefs_saved": "Alert preferences saved."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -624,6 +625,15 @@
     "on": "Enabled",
     "unsupported": "This browser does not support notifications.",
     "denied": "You blocked notifications in the browser; enable them in the site settings.",
-    "iosHint": "On iPhone, first add Nido to the Home Screen."
+    "iosHint": "On iPhone, first add Nido to the Home Screen.",
+    "prefsTitle": "Which alerts you want on your phone",
+    "prefsHelp": "Every alert always shows inside the app. Here you choose which ones also ring on your phone.",
+    "group": {
+      "health": "Medication doses",
+      "reminders": "Reminders for events you chose",
+      "tasks": "Tasks assigned to you or due, and today's responsibilities",
+      "invites": "Invitations, household event notices and cancellations",
+      "other": "Everything else (event changes, replies, balances, expiring documents)"
+    }
   }
 }
