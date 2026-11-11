@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { ASSIGNABLE_ROLES, loadHouseholdContext } from '@/lib/context';
 import { nowMs, utcToLocalInput } from '@/lib/dates';
@@ -17,6 +19,7 @@ export default async function TasksPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const { supabase, me, members, myRole, overrides, tz, household } = await loadHouseholdContext(locale, id);
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
@@ -114,22 +117,25 @@ export default async function TasksPage({
           <h2>{t('tasks.new')}</h2>
           <form action={createTask}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
-            <label>{t('tasks.fNotes')}<input name="notes" maxLength={2000} /></label>
-            <label>{t('tasks.fPriority')}
-              <select name="priority" defaultValue="normal">{(['low', 'normal', 'high', 'urgent'] as const).map((p) => <option key={p} value={p}>{t(`tasks.priority.${p}`)}</option>)}</select>
-            </label>
-            <label>{t('tasks.fDue')}<input type="datetime-local" name="due" /></label>
+            <QuickDate name="due" mode="datetime" label={t('tasks.fDue')} labels={ql} defaultTime="20:00" />
             <label>{t('tasks.fAssignee')}
               <select name="assignee" defaultValue="">
                 <option value="">{t('tasks.unassigned')}</option>
                 {assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}
               </select>
             </label>
-            <label>{t('cal.fRepeat')}
-              <select name="freq" defaultValue="none">{(['none', 'daily', 'weekly', 'monthly', 'yearly'] as const).map((f) => <option key={f} value={f}>{t(`cal.freq.${f}`)}</option>)}</select>
-            </label>
-            <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
-            <label>{t('cal.fUntil')}<input type="date" name="until" /></label>
+            <details>
+              <summary>{t('tasks.moreOptions')}</summary>
+              <label>{t('tasks.fNotes')}<input name="notes" maxLength={2000} /></label>
+              <label>{t('tasks.fPriority')}
+                <select name="priority" defaultValue="normal">{(['low', 'normal', 'high', 'urgent'] as const).map((p) => <option key={p} value={p}>{t(`tasks.priority.${p}`)}</option>)}</select>
+              </label>
+              <label>{t('cal.fRepeat')}
+                <select name="freq" defaultValue="none">{(['none', 'daily', 'weekly', 'monthly', 'yearly'] as const).map((f) => <option key={f} value={f}>{t(`cal.freq.${f}`)}</option>)}</select>
+              </label>
+              <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
+              <QuickDate name="until" label={t('cal.fUntil')} labels={ql} />
+            </details>
             <button className="button" type="submit">{t('tasks.create')}</button>
           </form>
         </section>

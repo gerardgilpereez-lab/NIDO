@@ -151,6 +151,16 @@ details[open] > summary { margin-bottom: 4px; }
   .more { font-size: .7rem; }
 }
 
+/* Selector rápido de fecha */
+.quickdate { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
+.quickdate legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.chip:hover { border-color: var(--spruce); }
+.chip[aria-pressed='true'] { background: var(--yolk); border-color: var(--yolk); }
+.chip.clear { background: transparent; color: var(--ink-soft); }
+.dt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }
+
 /* Chat */
 .chat { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 10px; max-height: 60vh; overflow-y: auto; }
 .chat li { background: var(--raised); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 14px; max-width: 88%; justify-self: start; }

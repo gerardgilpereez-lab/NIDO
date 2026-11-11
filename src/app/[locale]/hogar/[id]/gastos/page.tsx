@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { netBalances, suggestTransfers } from '@/lib/balances';
 import { loadHouseholdContext } from '@/lib/context';
@@ -21,6 +23,7 @@ export default async function ExpensesPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
   const canView = can(myRole, 'expenses', 'view', overrides);
   const canCreate = can(myRole, 'expenses', 'create', overrides);
@@ -142,7 +145,7 @@ export default async function ExpensesPage({
             <label>{t('exp.fCategory')}
               <select name="category" defaultValue="food">{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
             </label>
-            <label>{t('exp.fDate')}<input type="date" name="date" defaultValue={today} max={today} required /></label>
+            <QuickDate name="date" direction="past" label={t('exp.fDate')} labels={ql} defaultValue={today} max={today} required />
             <label>{t('exp.fPaidBy')}
               <select name="paidBy" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
             </label>

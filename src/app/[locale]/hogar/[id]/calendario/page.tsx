@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf, isDateKey, startOfDayInTimezone, utcToLocalInput } from '@/lib/dates';
@@ -34,6 +36,7 @@ export default async function CalendarPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const ctx = await loadHouseholdContext(locale, id);
   const { supabase, me, members, myRole, overrides, tz, household } = ctx;
   const view: View = (VIEWS as readonly string[]).includes(sp.vista ?? '') ? (sp.vista as View) : 'mes';
@@ -153,8 +156,7 @@ export default async function CalendarPage({
     <form action={createEvent}>
       {hidden()}
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
-      <label>{t('cal.fStart')}<input type="datetime-local" name="start" required defaultValue={`${date}T09:00`} /></label>
-      <label>{t('cal.fEnd')}<input type="datetime-local" name="end" /></label>
+      <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
       <small>{t('cal.allDayHint')}</small>
       <fieldset><legend>{t('cal.participants')}</legend>
@@ -165,6 +167,7 @@ export default async function CalendarPage({
       </fieldset>
       <details>
         <summary>{t('cal.moreOptions')}</summary>
+        <QuickDate name="end" mode="datetime" label={t('cal.fEnd')} labels={ql} defaultValue="" />
         <label>{t('cal.fLocation')}<input name="location" maxLength={200} /></label>
         <label>{t('cal.fVisibility')}
           <select name="visibility" defaultValue="household"><option value="household">{t('cal.household')}</option><option value="private">{t('cal.private')}</option></select>
@@ -175,7 +178,7 @@ export default async function CalendarPage({
           </select>
         </label>
         <label>{t('cal.fInterval')}<input type="number" name="interval" min={1} max={52} defaultValue={1} /></label>
-        <label>{t('cal.fUntil')}<input type="date" name="until" /></label>
+        <QuickDate name="until" label={t('cal.fUntil')} labels={ql} />
       </details>
       <button className="button" type="submit">{t('cal.create')}</button>
     </form>

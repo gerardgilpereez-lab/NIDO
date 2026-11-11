@@ -334,7 +334,8 @@
       "done": "Hecha",
       "rejected": "Rechazada",
       "cancelled": "Cancelada"
-    }
+    },
+    "moreOptions": "Más opciones"
   },
   "resp": {
     "title": "Responsabilidades",
@@ -497,5 +498,14 @@
     "deleted": "Mensaje borrado",
     "you": "Tú",
     "readOnly": "Solo puedes leer este chat."
+  },
+  "quick": {
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "yesterday": "Ayer",
+    "weekend": "Fin de semana",
+    "nextWeek": "En una semana",
+    "clear": "Quitar",
+    "time": "Hora"
   }
 }
