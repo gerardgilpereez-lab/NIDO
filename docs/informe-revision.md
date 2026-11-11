@@ -29,4 +29,4 @@
 - ¿Empezamos por notificaciones push o por modo offline?
 
 ## Para publicar
-Doble clic en `publicar3.bat` para subir el último lote de mejoras.
+Doble clic en `publicar.bat` para subir el último lote de mejoras.

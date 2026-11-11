@@ -71,3 +71,6 @@ Pestaña Documentos: subida de PDF/imágenes/Word (máx. 10 MB) a un bucket priv
 
 ## Fase 7
 Pestaña Chat: un canal por hogar, con no leídos en la pestaña y recarga automática cada 8 s. Migración `0008_chat.sql` (aplicada en Nido).
+
+## Publicar en producción
+Doble clic en `publicar.bat` (usa Vercel CLI; el proyecto es `nido-6dbf/nido`). Las claves de push están en `push-secrets.txt` (no se sube a git).
