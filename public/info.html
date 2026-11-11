@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nido, la app familiar</title>
+<meta name="description" content="Qué es Nido, cómo funciona, sus posibilidades y el diario de desarrollo.">
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url('/fonts/atkinson-400.woff2') format('woff2'); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url('/fonts/atkinson-700.woff2') format('woff2'); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage.woff2') format('woff2'); }
+/* Plan: verde abeto + amarillo yema sobre gris verdoso, como la app. Página larga con índice fijo y secciones en cuadrícula. */
+:root {
+  --bg: #eef2ee; --card: #ffffff; --ink: #17261f; --muted: #53655b;
+  --fir: #1f4d3a; --fir-ink: #ffffff; --yolk: #f2c230; --line: #d3ddd5; --ok: #2c7a4b;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a15; --card: #17261f; --ink: #e8f0ea; --muted: #a2b5a9;
+    --fir: #3f8f69; --fir-ink: #0b1510; --yolk: #f2c230; --line: #2b3f34; --ok: #6cc690; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a15; --card: #17261f; --ink: #e8f0ea; --muted: #a2b5a9;
+  --fir: #3f8f69; --fir-ink: #0b1510; --yolk: #f2c230; --line: #2b3f34; --ok: #6cc690; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+:focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }
+
+header.top { position: sticky; top: 0; z-index: 5; background: var(--fir); color: var(--fir-ink); }
+:root[data-theme="dark"] header.top, :root:not([data-theme="light"]) header.top { }
+.bar { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 8px 18px; align-items: center; flex-wrap: wrap; }
+.brand { font: 800 1.35rem var(--display); text-decoration: none; margin-right: auto; }
+.bar nav { display: flex; gap: 4px 14px; flex-wrap: wrap; }
+.bar nav a { text-decoration: none; font-size: .95rem; padding: 4px 2px; border-bottom: 3px solid transparent; }
+.bar nav a:hover { border-bottom-color: var(--yolk); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+section { padding: 56px 0 8px; display: grid; gap: 20px; scroll-margin-top: 56px; }
+.hero { padding-top: 48px; }
+.hero p.lead { font-size: 1.25rem; color: var(--muted); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; background: var(--fir); color: var(--fir-ink); }
+.btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--fir); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
+.chip.y { background: var(--yolk); color: #2a2200; border-color: var(--yolk); font-weight: 700; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.card p, .card li { color: var(--muted); font-size: 1rem; }
+.card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.tag { font-size: .8rem; font-weight: 700; color: var(--fir); letter-spacing: .02em; }
+:root[data-theme="dark"] .tag, :root:not([data-theme="light"]) .tag { color: var(--ok); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .95rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+td.y { color: var(--ok); font-weight: 700; }
+td.n { color: var(--muted); }
+
+ol.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--yolk); color: #2a2200; font: 800 1rem var(--display); display: grid; place-items: center; }
+
+.log { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--line); display: grid; gap: 18px; }
+.log li { position: relative; display: grid; gap: 4px; }
+.log li::before { content: ""; position: absolute; left: -27px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--fir); border: 3px solid var(--bg); }
+.log time { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.log .mig { font-size: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin-left: 6px; font-family: ui-monospace, Consolas, monospace; }
+.log p { color: var(--muted); }
+.log strong { color: var(--ink); }
+
+.two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.note { border-left: 5px solid var(--yolk); background: var(--card); padding: 14px 16px; border-radius: 0 12px 12px 0; }
+footer { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#inicio">Nido</a>
+    <nav aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#permisos">Permisos</a>
+      <a href="#enlazados">Hogares enlazados</a>
+      <a href="#avisos">Avisos</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#devlog">Devlog</a>
+      <a href="#pendiente">Pendiente</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="chips"><span class="chip y">En pruebas con familia y amigos</span><span class="chip">Español e inglés</span><span class="chip">Datos en la UE</span></div>
+    <h1>La casa organizada en un solo sitio</h1>
+    <p class="lead">Nido junta el calendario, las tareas, la compra, los gastos, la salud, los documentos y el chat de una familia. Cada persona ve solo lo que le corresponde.</p>
+    <div class="cta">
+      <a class="btn" href="/">Abrir Nido</a>
+      <a class="btn alt" href="#instalar">Cómo instalarla en el móvil</a>
+    </div>
+  </section>
+
+  <section id="que-es">
+    <h2>Qué es Nido</h2>
+    <p>Es una aplicación web instalable (PWA) para organizar la vida de un hogar. Una persona crea el hogar e invita al resto con un código. A partir de ahí cada miembro tiene un rol y los permisos que ese rol implica.</p>
+    <div class="two">
+      <div class="card"><h3>Para quién</h3><p>Parejas, familias con hijos, personas mayores con cuidador y familias que viven en casas distintas pero comparten parte de su día a día.</p></div>
+      <div class="card"><h3>Qué la distingue</h3><p>La privacidad es la base, no un añadido. Quien no tiene permiso para ver algo no puede verlo, aunque lo intente desde fuera de la aplicación, porque lo impide la propia base de datos.</p></div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <h2>Qué puedes hacer</h2>
+    <div class="grid">
+      <article class="card"><span class="tag">HOY</span><h3>Panel del día</h3><p>Lo próximo de los siguientes días, tus tareas, avisos y accesos rápidos. Un botón «+» crea evento, tarea, compra o gasto en dos toques.</p></article>
+      <article class="card"><span class="tag">CALENDARIO</span><h3>Eventos</h3>
+        <ul><li>Vistas de día, semana y mes.</li><li>Eventos repetidos; se puede cancelar una sola repetición y restaurarla.</li><li>Participantes, respuesta de asistencia y aviso de solapamientos.</li><li>Visibles para el hogar o privados.</li></ul></article>
+      <article class="card"><span class="tag">TAREAS</span><h3>Tareas</h3><p>Se asignan, se aceptan o rechazan, se inician y se completan. Pueden repetirse. Quien las tiene asignada recibe un aviso antes de que venzan.</p></article>
+      <article class="card"><span class="tag">RESPONSABILIDADES</span><h3>Lo que toca de forma continua</h3><p>Un responsable y un suplente por cada cosa que no es una tarea suelta. Se pueden fijar días de la semana (por ejemplo, limpiar el polvo los domingos) y el responsable recibe un aviso ese día a las 8:00.</p></article>
+      <article class="card"><span class="tag">COMPRA</span><h3>Listas de la compra</h3><p>Varias listas, productos con cantidad y marcado al momento. Sin conexión se pueden marcar productos en el súper y se sincronizan al volver la cobertura.</p></article>
+      <article class="card"><span class="tag">GASTOS</span><h3>Gastos compartidos</h3><p>Importes exactos en céntimos y reparto entre participantes. Resumen mensual por categoría y por quién pagó, con comparación con el mes anterior. Los cuidadores nunca ven los gastos.</p></article>
+      <article class="card"><span class="tag">SALUD</span><h3>Salud y cuidadores</h3><p>Medicación, citas y datos de cada persona, con tres niveles de acceso: ver, ver y registrar tomas, gestionar. Los adultos se ven entre sí en solo lectura. Aviso en el móvil cuando toca una toma propia, sin nombrar el medicamento.</p></article>
+      <article class="card"><span class="tag">DOCUMENTOS</span><h3>Documentos</h3><p>PDF, imágenes y Word de hasta 10 MB en un almacén privado. Se comprueba el tipo real del archivo. Avisos de caducidad. Un documento privado no lo ve nadie más, tampoco el administrador.</p></article>
+      <article class="card"><span class="tag">CHAT</span><h3>Chat del hogar</h3><p>Un canal por hogar con contador de no leídos. Borrar un mensaje elimina su texto y queda constancia en el registro de actividad.</p></article>
+      <article class="card"><span class="tag">MIEMBROS</span><h3>Gente y roles</h3><p>Invitaciones con código de un solo uso, perfiles de menores sin cuenta gestionados por sus padres, cuidadores invitados con caducidad y transferencia de la propiedad del hogar.</p></article>
+    </div>
+  </section>
+
+  <section id="permisos">
+    <h2>Roles y permisos</h2>
+    <p>Hay seis roles, más los menores gestionados por sus padres, que no necesitan cuenta. El propietario o un administrador pueden dar o quitar permisos concretos a una persona.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Rol</th><th>Quién es</th><th>Gastos</th><th>Salud</th><th>Documentos</th><th>Chat</th></tr></thead>
+        <tbody>
+          <tr><td>Propietario</td><td>Creó el hogar</td><td class="y">Sí</td><td class="y">Todo</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+          <tr><td>Administrador</td><td>Gestiona el hogar</td><td class="y">Sí</td><td class="y">Todo</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+          <tr><td>Adulto</td><td>Miembro con cuenta</td><td class="y">Sí</td><td>Lo suyo; lee la de otros adultos</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+          <tr><td>Adolescente</td><td>Cuenta propia</td><td class="n">No</td><td>Lo suyo</td><td class="n">No</td><td class="y">Sí</td></tr>
+          <tr><td>Lector</td><td>Solo mira</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+          <tr><td>Cuidador invitado</td><td>Acceso temporal</td><td class="n">Nunca</td><td class="n">Solo si se le concede</td><td class="n">Solo si se le concede</td><td class="n">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><p>Los valores por defecto se pueden ajustar persona a persona. Si alguien cambia de rol, sus permisos extra se borran. Si es expulsado o su acceso caduca, deja de ver todo al instante.</p></div>
+  </section>
+
+  <section id="enlazados">
+    <h2>Hogares enlazados</h2>
+    <p>Para la familia que vive en otra casa. Dos hogares se enlazan con un código de un solo uso (caduca a las 48 horas) y comparten únicamente lo que decidas, elemento por elemento.</p>
+    <div class="two">
+      <div class="card"><h3>Qué se puede compartir</h3><ul><li>Eventos concretos del calendario.</li><li>Listas de la compra concretas.</li></ul><p>El otro hogar las ve en solo lectura. Dejar de compartir o romper el enlace corta el acceso al instante, desde cualquiera de los dos lados.</p></div>
+      <div class="card"><h3>Qué nunca se comparte</h3><ul><li>Salud.</li><li>Gastos.</li><li>Documentos.</li><li>Lista completa de miembros ni menores gestionados.</li></ul><p>No es un ajuste: la exclusión está fijada en la base de datos.</p></div>
+    </div>
+  </section>
+
+  <section id="avisos">
+    <h2>Avisos en el móvil</h2>
+    <p>Nido envía notificaciones push aunque la aplicación esté cerrada. Se activan desde el panel de cada persona.</p>
+    <div class="grid">
+      <div class="card"><h3>Al crear un evento</h3><p>Una casilla permite avisar o no a todo el hogar, según la importancia.</p></div>
+      <div class="card"><h3>Antes de un evento</h3><p>Quien lo crea elige cuándo avisar a los participantes: 10 min, 30 min, 1 h, 2 h, 1 día o 2 días antes (hasta cuatro avisos).</p></div>
+      <div class="card"><h3>Tareas y documentos</h3><p>Tarea que vence en menos de 2 horas, tarea vencida y documento que caduca en una semana.</p></div>
+      <div class="card"><h3>Responsabilidades y medicación</h3><p>Aviso el día fijado a las 8:00 y aviso a la hora de cada toma propia.</p></div>
+    </div>
+    <div class="note"><p>El servidor revisa los recordatorios cada 15 minutos, así que un aviso puede llegar con hasta 15 minutos de margen. Cada aviso se envía una sola vez. Los eventos repetidos y los de todo el día no tienen recordatorio automático.</p></div>
+  </section>
+
+  <section id="instalar">
+    <h2>Instalarla en el móvil</h2>
+    <p>Nido se usa desde el navegador y se instala sin tienda de aplicaciones. Se necesita una cuenta de correo y contraseña.</p>
+    <div class="two">
+      <div class="card"><h3>iPhone (Safari)</h3>
+        <ol class="steps">
+          <li><span>Abre el enlace de Nido en <strong>Safari</strong>.</span></li>
+          <li><span>Pulsa Compartir y elige <strong>Añadir a pantalla de inicio</strong>.</span></li>
+          <li><span>Abre Nido desde el icono nuevo y activa los avisos en tu panel. En iPhone los avisos solo funcionan con la app instalada así.</span></li>
+        </ol></div>
+      <div class="card"><h3>Android (Chrome)</h3>
+        <ol class="steps">
+          <li><span>Abre el enlace de Nido en <strong>Chrome</strong>.</span></li>
+          <li><span>Menú de tres puntos, <strong>Instalar aplicación</strong> o Añadir a pantalla de inicio.</span></li>
+          <li><span>Abre Nido desde el icono y activa los avisos en tu panel.</span></li>
+        </ol></div>
+    </div>
+    <div class="card"><h3>Primeros pasos en la app</h3>
+      <ol class="steps">
+        <li><span>Crea tu cuenta y un hogar nuevo, o únete a uno con el código que te dé otra persona.</span></li>
+        <li><span>En Miembros, crea una invitación y elige el rol de quien entra.</span></li>
+        <li><span>Añade un evento, una tarea o la lista de la compra y activa los avisos.</span></li>
+      </ol></div>
+  </section>
+
+  <section id="devlog">
+    <h2>Devlog</h2>
+    <p>Nido se ha construido por fases, cada una con pruebas contra una base de datos PostgreSQL real. Hoy hay 209 pruebas automáticas y todas pasan.</p>
+    <ol class="log">
+      <li><time>10 nov 2026</time><h3>Base y hogares</h3><p>Nombre, pila técnica (Next.js y Supabase en región UE, español e inglés) y decisiones de acceso: correo y contraseña, sin SMS. <strong>Fase 0 y 1:</strong> registro, hogares, miembros, roles, invitaciones y auditoría, con 31 pruebas de seguridad (aislamiento entre hogares, cuidador sin acceso a gastos, caducidad inmediata).<span class="mig">0001–0002</span></p></li>
+      <li><time>10 nov 2026</time><h3>Calendario, tareas y responsabilidades</h3><p><strong>Fase 2.</strong> Eventos con repetición y visibilidad, tareas con aceptar o rechazar, responsabilidades con suplente y avisos internos. Toda escritura pasa por funciones de base de datos que comprueban permisos.<span class="mig">0003</span></p></li>
+      <li><time>10 nov 2026</time><h3>Compra, gastos, salud, documentos y chat</h3><p><strong>Fases 3 a 7.</strong> Reparto de gastos exacto al céntimo, salud con tres niveles de acceso, documentos con comprobación del tipo real de archivo y chat sin websockets (se refresca solo cada 8 segundos).</p></li>
+      <li><time>10 nov 2026</time><h3>Primer despliegue y diseño</h3><p>Publicación en Vercel con región en Fráncfort. Identidad visual: verde abeto y amarillo yema, tipografías locales legibles, menú lateral en escritorio y pestañas con iconos en móvil.</p></li>
+      <li><time>10–11 nov 2026</time><h3>Revisión general</h3><p>Cabeceras de seguridad, enlace de invitación que sobrevive al inicio de sesión, transferencia de propiedad, edición de gastos, cancelar y restaurar una repetición, y salud ampliada: los adultos se ven entre sí en solo lectura.<span class="mig">0009–0013</span></p></li>
+      <li><time>11 nov 2026</time><h3>Hogares enlazados</h3><p>Diseño, base de datos, 8 pruebas e interfaz en Miembros. Se comparte evento a evento y romper el enlace corta el acceso al instante.<span class="mig">0014–0015</span></p></li>
+      <li><time>11 nov 2026</time><h3>Notificaciones push</h3><p>Service worker, suscripciones y envío desde un disparador de la base de datos hacia el servidor. Corregido un duplicado de hogares en el panel y añadida la casilla de avisar al hogar al crear un evento.<span class="mig">0016–0017</span></p></li>
+      <li><time>11 nov 2026</time><h3>Recordatorios, modo sin conexión y resumen de gastos</h3><p>Recordatorios automáticos cada 15 minutos, compra utilizable sin cobertura, resumen mensual de gastos, botón «+» y compra compartida con hogares enlazados.<span class="mig">0018–0019</span></p></li>
+      <li><time>11 nov 2026</time><h3>Avisos a medida y días de la semana</h3><p>Quien crea un evento elige cuándo se avisa (de 10 minutos a 2 días antes). Las responsabilidades admiten días de la semana con aviso a las 8:00 ese día.<span class="mig">0020–0021</span></p></li>
+    </ol>
+  </section>
+
+  <section id="pendiente">
+    <h2>Límites actuales y siguientes pasos</h2>
+    <div class="two">
+      <div class="card"><h3>Límites a tener en cuenta</h3>
+        <ul>
+          <li>Sin conexión solo se pueden marcar productos de la compra; añadir o borrar necesita cobertura.</li>
+          <li>Cada dispositivo guarda la última lista de la compra que abrió.</li>
+          <li>Los recordatorios automáticos no cubren eventos repetidos ni de todo el día.</li>
+          <li>Los datos de salud no se editan una vez retirados.</li>
+          <li>Sin versiones de documentos ni escaneo antivirus.</li>
+          <li>Sin verificación en dos pasos ni inicio de sesión con Google todavía.</li>
+        </ul></div>
+      <div class="card"><h3>En el horizonte</h3>
+        <ul>
+          <li>Adjuntos y mensajes directos en el chat.</li>
+          <li>Compartir tareas con hogares enlazados.</li>
+          <li>Proveedor de correo propio para más registros.</li>
+          <li>Funciones de inteligencia artificial: la base está preparada y desactivada, sin coste hasta que se active.</li>
+          <li>Revisión legal (RGPD, datos de salud y menores) antes de abrirla al público general.</li>
+        </ul></div>
+    </div>
+  </section>
+</main>
+<footer>Nido es un proyecto personal en fase de pruebas. Pila técnica: Next.js, Supabase (UE), Vercel, notificaciones Web Push.</footer>
+</body>
+</html>
