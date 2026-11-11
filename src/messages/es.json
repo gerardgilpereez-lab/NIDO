@@ -89,7 +89,9 @@
     "link_code_created": "Código de enlace creado.",
     "link_created": "Hogares enlazados.",
     "link_updated": "Enlace actualizado.",
-    "event_shared": "Evento actualizado."
+    "event_shared": "Evento actualizado.",
+    "event_invited": "Invitación enviada a los hogares enlazados.",
+    "rsvp_saved": "Respuesta guardada."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -136,7 +138,7 @@
       "revoke": "Anular",
       "codeTitle": "Código de invitación",
       "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código».",
-    "moreOptions": "Más opciones"
+      "moreOptions": "Más opciones"
     },
     "member": {
       "changeRole": "Cambiar rol",
@@ -261,7 +263,7 @@
     "noUpcoming": "Nada programado en los próximos 7 días."
   },
   "notif": {
-    "event_invited": "Te han invitado a «{title}»",
+    "event_invited": "Te invitan al evento «{title}»",
     "event_updated": "Se ha modificado «{title}»",
     "event_cancelled": "Se ha cancelado «{title}»",
     "task_assigned": "Te han asignado la tarea «{title}»",
@@ -275,7 +277,8 @@
     "task_overdue": "Tarea vencida: «{title}»",
     "document_expiring": "Caduca pronto el documento «{title}»",
     "responsibility_today": "Hoy te toca «{title}»",
-    "health_dose_due": "Toca una toma de medicación"
+    "health_dose_due": "Toca una toma de medicación",
+    "event_rsvp": "Un hogar ha respondido a «{title}»"
   },
   "cal": {
     "title": "Calendario",
@@ -333,7 +336,21 @@
     "r120": "2 horas antes",
     "r1440": "1 día antes",
     "r2880": "2 días antes",
-    "notifyHousehold": "Avisar a todo el hogar"
+    "notifyHousehold": "Avisar a todo el hogar",
+    "category": "Tipo de evento",
+    "legend": "Guía de colores",
+    "cat": {
+      "family": "Familia",
+      "medical": "Médico",
+      "school": "Colegio",
+      "party": "Fiesta o cumpleaños",
+      "sport": "Deporte",
+      "work": "Trabajo",
+      "other": "Otro"
+    },
+    "inviteLinked": "Avisar a los hogares enlazados",
+    "responses": "Respuestas de otros hogares",
+    "noResponses": "Aún no han respondido"
   },
   "tasks": {
     "title": "Tareas",
@@ -590,7 +607,15 @@
       "ended": "Terminado"
     },
     "shareList": "Compartir con hogares enlazados",
-    "unshareList": "Dejar de compartir"
+    "unshareList": "Dejar de compartir",
+    "yourResponse": "Vuestra respuesta",
+    "going": "Vamos",
+    "notGoing": "No vamos",
+    "guests": "Personas",
+    "invitedBy": "Invita {name}",
+    "answered": "Respondido: {r}",
+    "goingN": "Vamos ({n})",
+    "notGoingShort": "No vamos"
   },
   "push": {
     "title": "Avisos en el móvil",

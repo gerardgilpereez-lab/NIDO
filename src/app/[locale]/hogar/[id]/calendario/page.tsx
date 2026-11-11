@@ -8,7 +8,8 @@ import { addDays, dayKeyOf, isDateKey, startOfDayInTimezone, utcToLocalInput } f
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import { loadOccurrences, type Occ } from '@/lib/planner-data';
-import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent } from '../../planner-actions';
+import { EVENT_CATEGORIES, isCategory } from '@/lib/event-categories';
+import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent, inviteLinkedEvent, respondLinkedEvent } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
 const VIEWS = ['dia', 'semana', 'mes'] as const;
@@ -83,10 +84,17 @@ export default async function CalendarPage({
     ? await supabase.from('events').select('id').eq('household_id', id).eq('shared', true).eq('status', 'active')
     : { data: [] };
   const sharedIds = new Set(((sharedRows ?? []) as Array<{ id: string }>).map((x) => x.id));
-  const { data: linkedRows } = await supabase.from('events')
-    .select('id, title, location, start_at, all_day').neq('household_id', id).eq('shared', true).eq('status', 'active')
-    .gte('start_at', new Date().toISOString()).order('start_at').limit(20);
-  const linked = (linkedRows ?? []) as Array<{ id: string; title: string; location: string | null; start_at: string; all_day: boolean }>;
+  type Linked = { id: string; title: string; location: string | null; start_at: string; all_day: boolean; category: string; host_name: string; my_response: string | null; my_guests: number | null };
+  const { data: linkedRows } = canView ? await supabase.rpc('linked_events', { p_household: id }) : { data: [] };
+  const linked = (linkedRows ?? []) as Linked[];
+  const sharedList = [...sharedIds];
+  type Resp = { household_name: string; response: string; guests: number };
+  const responses = new Map<string, Resp[]>();
+  await Promise.all(sharedList.map(async (eid) => {
+    const { data } = await supabase.rpc('event_responses', { p_event: eid });
+    responses.set(eid, (data ?? []) as Resp[]);
+  }));
+  const cat = (c: string) => (isCategory(c) ? c : 'other');
   const fmtLinked = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
   const hidden = (extra?: string) => (
     <>
@@ -113,9 +121,10 @@ export default async function CalendarPage({
     const mine = o.participants.find((p) => p.user_id === me);
     const e = o.ev;
     return (
-      <li key={o.key} className={o.conflicts.length ? 'conflict' : undefined}>
+      <li key={o.key} className={`cat-${cat(e.category)}${o.conflicts.length ? ' conflict' : ''}`}>
         <div>
-          <strong>{e.title}</strong>{' '}
+          <span className={`dot cat-${cat(e.category)}`} aria-hidden="true" /> <strong>{e.title}</strong>{' '}
+          {e.category !== 'other' && <span className="badge">{t(`cal.cat.${cat(e.category)}`)}</span>}
           <small>{e.all_day ? t('cal.allDay') : `${fmtTime.format(o.start)}–${fmtTime.format(o.end)}`}{e.location ? ` · ${e.location}` : ''}</small>
           {e.visibility === 'private' && <span className="badge">{t('cal.private')}</span>}
           {e.recurrence && <span className="badge">{t('cal.repeats')}</span>}
@@ -140,6 +149,7 @@ export default async function CalendarPage({
               <QuickDate name="start" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fStart')} labels={ql} required defaultValue={utcToLocalInput(e.start_at, tz).slice(0, e.all_day ? 10 : 16)} />
               <QuickDate name="end" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fEnd')} labels={ql} defaultValue={utcToLocalInput(e.end_at, tz).slice(0, e.all_day ? 10 : 16)} />
               <label>{t('cal.fLocation')}<input name="location" defaultValue={e.location ?? ''} maxLength={200} /></label>
+              <label>{t('cal.category')}<select name="category" defaultValue={cat(e.category)}>{EVENT_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cal.cat.${c}`)}</option>)}</select></label>
               {e.all_day && <input type="hidden" name="allDay" value="on" />}
               {e.recurrence && <small>{t('cal.editSeries')}</small>}
               <button className="button small" type="submit">{t('cal.save')}</button>
@@ -158,6 +168,16 @@ export default async function CalendarPage({
                 </button>
               </form>
             )}
+            {sharedIds.has(e.id) && (
+              <>
+                <form action={inviteLinkedEvent} className="inline">
+                  {hidden(e.id)}
+                  <button className="button small" type="submit">{t('cal.inviteLinked')}</button>
+                </form>
+                <small>{t('cal.responses')}: {(responses.get(e.id) ?? []).length === 0 ? t('cal.noResponses')
+                  : (responses.get(e.id) ?? []).map((x) => `${x.household_name} ${x.response === 'accepted' ? `✓ (${x.guests})` : '✗'}`).join(', ')}</small>
+              </>
+            )}
             <form action={cancelEvent} className="inline">
               {hidden(e.id)}
               <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{e.recurrence ? t('cal.cancelAll') : t('cal.cancelEvent')}</button>
@@ -174,6 +194,7 @@ export default async function CalendarPage({
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
       <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
+      <label>{t('cal.category')}<select name="category" defaultValue="family">{EVENT_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cal.cat.${c}`)}</option>)}</select></label>
       <fieldset><legend>{t('cal.participants')}</legend>
         {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
           <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
@@ -219,6 +240,9 @@ export default async function CalendarPage({
           <Link href={nav(today)} className="pill">{t('cal.today')}</Link>
         </p>
         <p className="navrow"><Link href={nav(prev)} className="pill" aria-label={t('cal.prev')}>‹</Link><strong>{title}</strong><Link href={nav(next)} className="pill" aria-label={t('cal.next')}>›</Link></p>
+        <p className="legend" aria-label={t('cal.legend')}>
+          {EVENT_CATEGORIES.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
+        </p>
       </section>
 
       {!canView ? null : view === 'mes' ? (
@@ -235,7 +259,7 @@ export default async function CalendarPage({
                     <b>{Number(k.slice(8))}</b>
                     <span className="chips">
                       {list.slice(0, 3).map((o) => (
-                        <span key={o.key} className={`mini${o.ev.visibility === 'private' ? ' priv' : ''}${o.conflicts.length ? ' warnchip' : ''}`}>
+                        <span key={o.key} className={`mini cat-${cat(o.ev.category)}${o.ev.visibility === 'private' ? ' priv' : ''}${o.conflicts.length ? ' warnchip' : ''}`}>
                           {!o.ev.all_day && <i>{fmtTime.format(o.start)}</i>} {o.ev.title}
                         </span>
                       ))}
@@ -271,7 +295,18 @@ export default async function CalendarPage({
           <h2>{t('links.sharedWithYou')}</h2>
           <ul className="list">
             {linked.map((x) => (
-              <li key={x.id}><strong>{x.title}</strong> <small>{fmtLinked.format(new Date(x.start_at))}{x.location ? ` · ${x.location}` : ''}</small></li>
+              <li key={x.id} className={`cat-${cat(x.category)}`}>
+                <div><span className={`dot cat-${cat(x.category)}`} aria-hidden="true" /> <strong>{x.title}</strong> <small>{fmtLinked.format(new Date(x.start_at))}{x.location ? ` · ${x.location}` : ''}</small></div>
+                <small>{t('links.invitedBy', { name: x.host_name })}{x.my_response ? ` · ${t('links.answered', { r: x.my_response === 'accepted' ? t('links.goingN', { n: x.my_guests ?? 0 }) : t('links.notGoingShort') })}` : ''}</small>
+                {canCreate && (
+                  <form action={respondLinkedEvent} className="inline">
+                    {hidden(x.id)}
+                    <label>{t('links.guests')} <input type="number" name="guests" min={0} max={20} defaultValue={x.my_guests ?? 2} style={{ width: '4.5rem' }} /></label>
+                    <button className="button small" name="response" value="accepted" type="submit">{t('links.going')}</button>
+                    <button className="button small danger" name="response" value="declined" type="submit">{t('links.notGoing')}</button>
+                  </form>
+                )}
+              </li>
             ))}
           </ul>
         </section>

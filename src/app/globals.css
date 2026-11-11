@@ -212,3 +212,22 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 .fab ul { list-style: none; margin: 0 0 12px; padding: 8px; position: absolute; right: 0; bottom: 60px; min-width: 170px; background: var(--surface, #fff); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .fab li a { display: block; padding: 12px 14px; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
 .fab li a:hover { background: var(--spruce-wash, #e8f1ed); }
+
+/* Colores por tipo de evento (el nombre del tipo siempre se muestra al lado: el color no es lo único que lo indica) */
+:root {
+  --cat-family: #2e8b57; --cat-medical: #2f6fd6; --cat-school: #e08a1e; --cat-party: #d6459b;
+  --cat-sport: #12a1a1; --cat-work: #7a4fd1; --cat-other: #7b8a83;
+}
+.dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--cat-other); vertical-align: baseline; }
+.dot.cat-family { background: var(--cat-family); } .dot.cat-medical { background: var(--cat-medical); }
+.dot.cat-school { background: var(--cat-school); } .dot.cat-party { background: var(--cat-party); }
+.dot.cat-sport { background: var(--cat-sport); } .dot.cat-work { background: var(--cat-work); } .dot.cat-other { background: var(--cat-other); }
+.mini.cat-family { border-left: 4px solid var(--cat-family); } .mini.cat-medical { border-left: 4px solid var(--cat-medical); }
+.mini.cat-school { border-left: 4px solid var(--cat-school); } .mini.cat-party { border-left: 4px solid var(--cat-party); }
+.mini.cat-sport { border-left: 4px solid var(--cat-sport); } .mini.cat-work { border-left: 4px solid var(--cat-work); } .mini.cat-other { border-left: 4px solid var(--cat-other); }
+.list li.cat-family { border-left: 4px solid var(--cat-family); } .list li.cat-medical { border-left: 4px solid var(--cat-medical); }
+.list li.cat-school { border-left: 4px solid var(--cat-school); } .list li.cat-party { border-left: 4px solid var(--cat-party); }
+.list li.cat-sport { border-left: 4px solid var(--cat-sport); } .list li.cat-work { border-left: 4px solid var(--cat-work); } .list li.cat-other { border-left: 4px solid var(--cat-other); }
+.list li[class*="cat-"] { padding-left: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; margin: 6px 0 0; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }

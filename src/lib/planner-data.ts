@@ -7,7 +7,7 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 export type EventRow = {
   id: string; title: string; description: string | null; location: string | null;
   start_at: string; end_at: string; all_day: boolean; visibility: 'household' | 'private';
-  recurrence: Recurrence | null; created_by: string | null;
+  recurrence: Recurrence | null; created_by: string | null; category: string;
 };
 export type Occ = {
   key: string; ev: EventRow; start: Date; end: Date;
@@ -19,7 +19,7 @@ export type Occ = {
 export async function loadOccurrences(supabase: Supabase, household: string, from: Date, to: Date, tz: string, opts: { includeCancelled?: boolean } = {}): Promise<Occ[]> {
   const { data } = await supabase
     .from('events')
-    .select('id, title, description, location, start_at, end_at, all_day, visibility, recurrence, created_by')
+    .select('id, title, description, location, start_at, end_at, all_day, visibility, recurrence, created_by, category')
     .eq('household_id', household).eq('status', 'active')
     .or(`recurrence.not.is.null,and(start_at.lt.${to.toISOString()},end_at.gte.${from.toISOString()})`)
     .order('start_at');

@@ -89,7 +89,9 @@
     "link_code_created": "Link code created.",
     "link_created": "Households linked.",
     "link_updated": "Link updated.",
-    "event_shared": "Event updated."
+    "event_shared": "Event updated.",
+    "event_invited": "Invitation sent to the linked households.",
+    "rsvp_saved": "Reply saved."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -136,7 +138,7 @@
       "revoke": "Cancel",
       "codeTitle": "Invitation code",
       "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”.",
-    "moreOptions": "More options"
+      "moreOptions": "More options"
     },
     "member": {
       "changeRole": "Change role",
@@ -261,7 +263,7 @@
     "noUpcoming": "Nothing scheduled in the next 7 days."
   },
   "notif": {
-    "event_invited": "You were invited to \"{title}\"",
+    "event_invited": "You are invited to “{title}”",
     "event_updated": "\"{title}\" was changed",
     "event_cancelled": "\"{title}\" was cancelled",
     "task_assigned": "You were assigned the task \"{title}\"",
@@ -275,7 +277,8 @@
     "task_overdue": "Overdue task: \"{title}\"",
     "document_expiring": "Document expiring soon: \"{title}\"",
     "responsibility_today": "Your turn today: «{title}»",
-    "health_dose_due": "Time to take your medication"
+    "health_dose_due": "Time to take your medication",
+    "event_rsvp": "A household replied to “{title}”"
   },
   "cal": {
     "title": "Calendar",
@@ -333,7 +336,21 @@
     "r120": "2 hours before",
     "r1440": "1 day before",
     "r2880": "2 days before",
-    "notifyHousehold": "Notify the whole household"
+    "notifyHousehold": "Notify the whole household",
+    "category": "Event type",
+    "legend": "Colour guide",
+    "cat": {
+      "family": "Family",
+      "medical": "Medical",
+      "school": "School",
+      "party": "Party or birthday",
+      "sport": "Sport",
+      "work": "Work",
+      "other": "Other"
+    },
+    "inviteLinked": "Notify linked households",
+    "responses": "Responses from other households",
+    "noResponses": "No replies yet"
   },
   "tasks": {
     "title": "Tasks",
@@ -590,7 +607,15 @@
       "ended": "Ended"
     },
     "shareList": "Share with linked households",
-    "unshareList": "Stop sharing"
+    "unshareList": "Stop sharing",
+    "yourResponse": "Your reply",
+    "going": "We're coming",
+    "notGoing": "We can't come",
+    "guests": "People",
+    "invitedBy": "Hosted by {name}",
+    "answered": "Replied: {r}",
+    "goingN": "Coming ({n})",
+    "notGoingShort": "Not coming"
   },
   "push": {
     "title": "Phone notifications",

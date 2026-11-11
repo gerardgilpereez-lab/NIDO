@@ -9,7 +9,7 @@ import { parseSubject } from '@/lib/health';
 import { errorCode } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
 import {
-  eventRespondSchema, eventShareSchema, listShareSchema, eventSchema, eventUpdateSchema, idSchema, responsibilitySchema,
+  eventRespondSchema, eventShareSchema, eventInviteSchema, linkedRsvpSchema, listShareSchema, eventSchema, eventUpdateSchema, idSchema, responsibilitySchema,
   responsibilityUpdateSchema, SECTIONS, taskReassignSchema, taskRespondSchema, taskSchema,
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
@@ -84,6 +84,7 @@ export async function createEvent(fd: FormData) {
       p_start: start, p_end: end, p_all_day: v.allDay, p_visibility: v.visibility,
       p_recurrence: recurrence(v), p_participants: users, p_managed: managed,
     });
+    if (!r.error && r.data) await s.rpc('set_event_category', { p_event: r.data, p_category: v.category });
     if (!r.error && r.data) await s.rpc('set_event_reminders', { p_event: r.data, p_minutes: remind });
     if (!r.error && v.notify && r.data && v.visibility === 'household') await s.rpc('notify_event', { p_event: r.data });
     return r;
@@ -93,10 +94,12 @@ export async function createEvent(fd: FormData) {
 export const updateEvent = async (fd: FormData) =>
   run(fd, eventUpdateSchema, 'event_updated', async (s, v, tz) => {
     const { start, end } = eventTimes(v, tz);
-    return s.rpc('update_event', {
+    const r = await s.rpc('update_event', {
       p_event: v.id, p_title: v.title, p_description: v.description ?? null, p_location: v.location ?? null,
       p_start: start, p_end: end, p_all_day: v.allDay,
     });
+    if (!r.error) await s.rpc('set_event_category', { p_event: v.id, p_category: v.category });
+    return r;
   });
 
 export const cancelEvent = async (fd: FormData) =>
@@ -247,6 +250,14 @@ export const deleteMessage = async (fd: FormData) =>
 
 export const setEventShared = async (fd: FormData) =>
   run(fd, eventShareSchema, 'event_shared', (s, v) => s.rpc('set_event_shared', { p_event: v.id, p_shared: v.shared === 'true' }));
+
+export const inviteLinkedEvent = async (fd: FormData) =>
+  run(fd, eventInviteSchema, 'event_invited', (s, v) => s.rpc('invite_linked_event', { p_event: v.id }));
+
+export const respondLinkedEvent = async (fd: FormData) =>
+  run(fd, linkedRsvpSchema, 'rsvp_saved', (s, v) => s.rpc('respond_linked_event', {
+    p_event: v.id, p_household: v.household, p_response: v.response, p_guests: v.response === 'accepted' ? v.guests : 0,
+  }));
 
 export const setListShared = async (fd: FormData) =>
   run(fd, listShareSchema, 'list_updated', (s, v) => s.rpc('set_list_shared', { p_list: v.id, p_shared: v.shared === 'true' }));

@@ -126,3 +126,14 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Botón flotante «+» (evento, tarea, compra, gasto) y pestañas reordenadas (compra y chat antes).
 - Migración 0019: listas de la compra compartibles con hogares enlazados (solo lectura para el otro hogar).
 - Pendiente: adjuntos y mensajes directos en el chat; compartir tareas con hogares enlazados.
+
+## Recordatorios elegibles, días de semana, avisos de registro (11-11-2026)
+- Migración 0020: cada evento guarda cuándo avisar (10 min, 30 min, 1 h, 2 h, 1 día, 2 días antes; hasta 4). Solo se envía el aviso más cercano ya abierto.
+- Migración 0021: responsabilidades con días de la semana; aviso al responsable ese día a las 8:00 (hora del hogar), una vez al día.
+- Registro: si falla, se conservan nombre y correo (cookie de 1 minuto, nunca la contraseña); errores concretos; el botón se desactiva al enviar. Causa del fallo de un amigo: doble envío con límite de correos de Supabase.
+- Página informativa estática en `public/info.html` (`/info.html`).
+
+## Colores por tipo de evento e invitaciones entre hogares (11-11-2026, migración 0022)
+- Tipos: familia, médico, colegio, fiesta o cumpleaños, deporte, trabajo, otro. Color en el calendario (borde y punto) y guía de colores bajo el título; el nombre del tipo siempre se muestra junto al color.
+- Invitar a otra familia: el evento debe estar compartido con un hogar enlazado; «Avisar a los hogares enlazados» manda un aviso a sus adultos (una vez por persona). El otro hogar responde «Vamos» (con número de personas) o «No vamos»; el anfitrión ve las respuestas por hogar y recibe un aviso. Responden quienes pueden crear eventos en su hogar. Romper el enlace corta todo.
+- Pendiente: invitar a familias que no usan Nido (enlace público con respuesta sin cuenta).

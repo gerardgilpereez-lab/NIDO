@@ -85,11 +85,11 @@ const interval = z.coerce.number().int().min(1).max(52).default(1);
 export const SECTIONS = ['hoy', 'calendario', 'tareas', 'responsabilidades', 'compra', 'gastos', 'salud', 'documentos', 'chat'] as const;
 export const eventSchema = z.object({
   household: uuid, title: z.string().trim().min(1).max(120), description: optText(2000), location: optText(200),
-  start: dtLocal, end: optDt, allDay: checkbox, notify: checkbox, visibility: z.enum(['household', 'private']).default('household'),
+  start: dtLocal, end: optDt, allDay: checkbox, notify: checkbox, category: z.enum(['family', 'medical', 'school', 'party', 'sport', 'work', 'other']).default('other'), visibility: z.enum(['household', 'private']).default('household'),
   freq, interval, until: optionalDate,
 });
 export const eventUpdateSchema = eventSchema.pick({
-  household: true, title: true, description: true, location: true, start: true, end: true, allDay: true,
+  household: true, title: true, description: true, location: true, start: true, end: true, allDay: true, category: true,
 }).extend({ id: uuid });
 export const eventRespondSchema = z.object({ household: uuid, id: uuid, response: z.enum(['accepted', 'declined']) });
 
@@ -164,5 +164,10 @@ export const chatSchema = z.object({ household: uuid, body: z.string().trim().mi
 export const linkCodeSchema = z.object({ household: uuid, code: z.string().trim().min(8).max(20) });
 export const linkStatusSchema = z.object({ household: uuid, id: uuid, status: z.enum(['active', 'paused', 'ended']) });
 export const eventShareSchema = z.object({ household: uuid, id: uuid, shared: z.enum(['true', 'false']) });
+
+export const eventInviteSchema = z.object({ household: uuid, id: uuid });
+export const linkedRsvpSchema = z.object({
+  household: uuid, id: uuid, response: z.enum(['accepted', 'declined']), guests: z.coerce.number().int().min(0).max(20).default(1),
+});
 
 export const listShareSchema = z.object({ household: uuid, id: uuid, shared: z.enum(['true', 'false']) });
