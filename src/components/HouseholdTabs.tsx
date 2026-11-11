@@ -57,7 +57,7 @@ export default async function HouseholdTabs({
     </nav>
     {showFab && (
       <details className="fab">
-        <summary aria-label={t('fabLabel')}>+</summary>
+        <summary aria-label={t("fabLabel")} />
         <ul>
           {quick.filter(([, , ok]) => ok).map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
         </ul>

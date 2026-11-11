@@ -148,6 +148,8 @@ ol.steps strong { color: var(--ink); }
 footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 560px) { .phone.tilt { transform: none; } }
+.bar nav a.open{background:var(--yolk);color:#2a2200;border-radius:10px;padding:4px 12px;font-weight:700;border-bottom:0}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr{width:140px;height:140px;border-radius:12px;background:#fff;padding:6px}
 </style>
 </head>
 <body>
@@ -175,7 +177,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#f2c230"/><path d="M5 15.500 14 8l9 7.500V22a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="#1f4d3a"/><rect x="11.500" y="15" width="5" height="8" rx="1" fill="#f2c230"/></svg>
       Nido
     </a>
-    <nav aria-label="Secciones"><a href="#instalar">Instalar</a><a href="#novedades">Novedades</a></nav>
+    <nav aria-label="Secciones"><a class="open" href="/">Abrir Nido</a><a href="#instalar">Instalar</a><a href="#novedades">Novedades</a></nav>
   </div>
 </header>
 
@@ -273,6 +275,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; color: var(
       <li><span>Compartir y <strong>Añadir a pantalla de inicio</strong>, o menú y <strong>Instalar aplicación</strong>.</span></li>
       <li><span>Crea tu cuenta, confirma el correo y activa los avisos en tu panel.</span></li>
     </ol></div>
+    <div class="card qrbox"><svg class="qr" role="img" aria-label="Código QR de Nido" xmlns="http://www.w3.org/2000/svg" width="124" height="124" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h31v31h-31z"/><path class="qrline" stroke="#1f4d3a" d="M1 1.5h7m3 0h2m2 0h2m1 0h2m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m2 0h1m4 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h6m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m3 0h1m1 0h3m-20 1h1m1 0h4m1 0h6m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m-27 1h1m2 0h1m2 0h1m5 0h7m3 0h5m-27 1h1m4 0h1m3 0h1m3 0h2m5 0h3m2 0h1m-26 1h3m4 0h5m3 0h2m2 0h1m3 0h2m2 0h1m-23 1h2m1 0h1m2 0h1m2 0h2m1 0h5m4 0h1m-26 1h2m1 0h1m1 0h1m1 0h3m6 0h1m3 0h1m1 0h1m1 0h3m-27 1h1m1 0h3m6 0h3m2 0h2m2 0h2m1 0h1m2 0h1m-28 1h2m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h2m1 0h5m-29 1h1m2 0h1m2 0h2m2 0h1m3 0h1m4 0h2m4 0h1m2 0h1m-29 1h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m-26 1h2m1 0h1m1 0h3m1 0h2m1 0h2m1 0h3m1 0h1m3 0h1m4 0h1m-29 1h2m1 0h2m3 0h1m1 0h1m1 0h3m5 0h4m2 0h3m-29 1h2m4 0h3m4 0h5m1 0h8m-19 1h5m1 0h2m4 0h1m3 0h3m-27 1h7m4 0h1m3 0h1m1 0h4m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m1 0h2m2 0h3m1 0h5m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h6m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m9 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m5 0h1m1 0h5m1 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h7m6 0h1m1 0h1m3 0h6"/></g></svg><p>Desde el ordenador: escanea el código con la cámara del móvil y se abre Nido.</p></div>
   </section>
 
 

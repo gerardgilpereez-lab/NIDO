@@ -206,7 +206,11 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 .meter > span { display: block; height: 100%; background: var(--spruce, #144238); border-radius: 99px; }
 
 .fab { position: fixed; right: 18px; bottom: 22px; z-index: 20; }
-.fab summary { list-style: none; width: 56px; height: 56px; border-radius: 50%; background: var(--spruce-deep, #144238); color: #fff; font-size: 32px; line-height: 54px; text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }
+.fab summary { list-style: none; position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--spruce-deep, #144238); color: #fff; font-size: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }
+.fab summary::before, .fab summary::after { content: ""; position: absolute; top: 50%; left: 50%; width: 22px; height: 3px; margin: -1.5px 0 0 -11px; border-radius: 2px; background: currentColor; transition: transform .15s; }
+.fab summary::after { transform: rotate(90deg); }
+.fab[open] summary::before { transform: rotate(45deg); }
+.fab[open] summary::after { transform: rotate(-45deg); }
 .fab summary::-webkit-details-marker { display: none; }
 .fab[open] summary { background: var(--yolk, #f2c230); color: var(--ink, #111); }
 .fab ul { list-style: none; margin: 0 0 12px; padding: 8px; position: absolute; right: 0; bottom: 60px; min-width: 170px; background: var(--surface, #fff); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
