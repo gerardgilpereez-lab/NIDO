@@ -1,0 +1,46 @@
+import { timingSafeEqual } from 'node:crypto';
+import webpush from 'web-push';
+
+export const runtime = 'nodejs';
+
+const TEXTS: Array<[RegExp, string]> = [
+  [/^event\./, 'Hay novedades en un evento del calendario'],
+  [/^task\./, 'Hay novedades en una tarea'],
+  [/^responsibility\./, 'Hay novedades en una responsabilidad'],
+  [/^expense\.|^settlement\./, 'Hay un movimiento nuevo en los gastos'],
+  [/^health\./, 'Hay novedades de salud'],
+  [/^chat\./, 'Tienes un mensaje nuevo'],
+];
+
+function same(a: string, b: string) {
+  const x = Buffer.from(a), y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
+
+export async function POST(req: Request) {
+  const secret = process.env.PUSH_SECRET ?? '';
+  const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  const priv = process.env.VAPID_PRIVATE_KEY;
+  if (!secret || !pub || !priv || !same(req.headers.get('x-push-secret') ?? '', secret)) {
+    return new Response('forbidden', { status: 403 });
+  }
+  const body = (await req.json().catch(() => null)) as
+    | { type?: string; household?: string; subs?: Array<{ endpoint: string; p256dh: string; auth: string }> }
+    | null;
+  if (!body?.subs?.length) return Response.json({ sent: 0 });
+
+  webpush.setVapidDetails('mailto:nido@example.com', pub, priv);
+  const type = String(body.type ?? '');
+  const text = TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
+  const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
+  const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: type });
+
+  let sent = 0;
+  await Promise.all(body.subs.slice(0, 10).map(async (s) => {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600 });
+      sent++;
+    } catch { /* suscripción caducada o inalcanzable */ }
+  }));
+  return Response.json({ sent });
+}

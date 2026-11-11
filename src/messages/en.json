@@ -558,5 +558,14 @@
       "paused": "Paused",
       "ended": "Ended"
     }
+  },
+  "push": {
+    "title": "Phone notifications",
+    "enable": "Enable notifications on this device",
+    "disable": "Turn off",
+    "on": "Enabled",
+    "unsupported": "This browser does not support notifications.",
+    "denied": "You blocked notifications in the browser; enable them in the site settings.",
+    "iosHint": "On iPhone, first add Nido to the Home Screen."
   }
 }

@@ -3,6 +3,7 @@ import { Link, redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, type HouseholdRole } from '@/lib/validation';
+import PushToggle from '@/components/PushToggle';
 import { createHousehold } from '../actions';
 import { joinHousehold } from '../hogar/actions';
 
@@ -54,6 +55,12 @@ export default async function PanelPage({
           ))}
         </ul>
       )}
+
+      <h2>{t('push.title')}</h2>
+      <PushToggle
+        publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
+        labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint') }}
+      />
 
       <h2>{t('panel.newHousehold')}</h2>
       <form action={createHousehold}>
