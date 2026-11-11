@@ -50,3 +50,17 @@ it2('passwordsMatch exige igualdad exacta', () => {
   expect2(passwordsMatch('abc', 'abd')).toBe(false);
   expect2(passwordsMatch('abc', null)).toBe(false);
 });
+
+describe('recuperar contraseña', () => {
+  it('acepta un correo válido y lo normaliza', async () => {
+    const { resetRequestSchema } = await import('../src/lib/validation');
+    expect(resetRequestSchema.parse({ email: '  Ana@Casa.ES ' }).email).toBe('ana@casa.es');
+    expect(resetRequestSchema.safeParse({ email: 'no-es-correo' }).success).toBe(false);
+  });
+  it('exige contraseña nueva de 10 a 72 caracteres', async () => {
+    const { newPasswordSchema } = await import('../src/lib/validation');
+    expect(newPasswordSchema.safeParse({ password: 'corta' }).success).toBe(false);
+    expect(newPasswordSchema.safeParse({ password: 'a'.repeat(73) }).success).toBe(false);
+    expect(newPasswordSchema.safeParse({ password: 'una-clave-larga-1' }).success).toBe(true);
+  });
+});

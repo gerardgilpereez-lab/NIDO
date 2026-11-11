@@ -20,7 +20,15 @@
     "submitLogin": "Entrar",
     "submitRegister": "Crear cuenta",
     "noAccount": "¿No tienes cuenta?",
-    "haveAccount": "¿Ya tienes cuenta?"
+    "haveAccount": "¿Ya tienes cuenta?",
+    "forgot": "¿Has olvidado tu contraseña?",
+    "forgotTitle": "Recuperar contraseña",
+    "forgotHint": "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva. Ábrelo en este mismo navegador.",
+    "sendLink": "Enviar enlace",
+    "backToLogin": "Volver a entrar",
+    "resetTitle": "Elige una contraseña nueva",
+    "newPassword": "Contraseña nueva",
+    "savePassword": "Guardar contraseña"
   },
   "panel": {
     "title": "Hoy",
@@ -75,7 +83,9 @@
     "ownership_transferred": "Propiedad transferida.",
     "expense_updated": "Gasto actualizado.",
     "occurrence_cancelled": "Ocurrencia cancelada.",
-    "occurrence_restored": "Repetición restaurada."
+    "occurrence_restored": "Repetición restaurada.",
+    "reset_sent": "Si existe una cuenta con ese correo, te hemos enviado un enlace para cambiar la contraseña.",
+    "password_changed": "Contraseña cambiada."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -90,7 +100,8 @@
     "not_allowed": "Ese permiso no se puede conceder a esta persona.",
     "generic": "No se ha podido completar la acción. Inténtalo de nuevo.",
     "invalid_file": "Archivo no válido: usa PDF, JPG, PNG, WebP o Word (.docx) de hasta 10 MB.",
-    "rate_limit": "Vas muy rápido: espera un momento."
+    "rate_limit": "Vas muy rápido: espera un momento.",
+    "reset_link_invalid": "El enlace no es válido o ha caducado. Pide uno nuevo y ábrelo en el mismo navegador."
   },
   "join": {
     "title": "Unirme con un código",

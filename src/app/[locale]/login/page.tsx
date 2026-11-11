@@ -28,6 +28,7 @@ export default async function LoginPage({
         <label>{t('auth.password')}<input name="password" type="password" autoComplete="current-password" required /></label>
         <button type="submit" className="button">{t('auth.submitLogin')}</button>
       </form>
+      <p><Link href="/olvide">{t('auth.forgot')}</Link></p>
       <p>{t('auth.noAccount')} <Link href={codigo ? { pathname: '/registro', query: { codigo } } : '/registro'}>{t('nav.register')}</Link></p>
     </section>
   );

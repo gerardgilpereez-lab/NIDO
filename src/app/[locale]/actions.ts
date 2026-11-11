@@ -1,9 +1,12 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { householdSchema, loginSchema, passwordsMatch, signUpSchema } from '@/lib/validation';
+import {
+  householdSchema, loginSchema, newPasswordSchema, passwordsMatch, resetRequestSchema, signUpSchema,
+} from '@/lib/validation';
 
 type Query = Record<string, string>;
 
@@ -56,6 +59,38 @@ export async function signIn(formData: FormData) {
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return go('/login', withCode({ error: 'login_failed' }));
   return codigo ? go('/unirse', { codigo }) : go('/panel');
+}
+
+// Pide el correo de recuperación. Responde siempre igual (exista o no la cuenta) para no revelar quién tiene cuenta.
+export async function requestPasswordReset(formData: FormData) {
+  const parsed = resetRequestSchema.safeParse({ email: formData.get('email') });
+  if (!parsed.success) return go('/olvide', { error: 'invalid' });
+  const locale = await getLocale();
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  const proto = h.get('x-forwarded-proto') ?? (host?.startsWith('localhost') ? 'http' : 'https');
+  if (host) {
+    const supabase = await createClient();
+    // Supabase solo redirige a las direcciones permitidas en su configuración (Redirect URLs).
+    await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo: `${proto}://${host}/${locale}/auth/callback` });
+  }
+  return go('/login', { info: 'reset_sent' });
+}
+
+// Guarda la contraseña nueva; exige la sesión temporal que crea el enlace del correo.
+export async function updatePassword(formData: FormData) {
+  if (!passwordsMatch(formData.get('password'), formData.get('password2'))) {
+    return go('/restablecer', { error: 'password_mismatch' });
+  }
+  const parsed = newPasswordSchema.safeParse({ password: formData.get('password') });
+  if (!parsed.success) return go('/restablecer', { error: 'invalid' });
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return go('/olvide', { error: 'reset_link_invalid' });
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return go('/restablecer', { error: 'generic' });
+  await supabase.auth.signOut({ scope: 'others' }); // cierra la sesión en otros dispositivos
+  return go('/panel', { info: 'password_changed' });
 }
 
 export async function signOut() {

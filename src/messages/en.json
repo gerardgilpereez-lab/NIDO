@@ -20,7 +20,15 @@
     "submitLogin": "Sign in",
     "submitRegister": "Create account",
     "noAccount": "No account yet?",
-    "haveAccount": "Already have an account?"
+    "haveAccount": "Already have an account?",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Enter your email and we will send you a link to choose a new password. Open it in this same browser.",
+    "sendLink": "Send link",
+    "backToLogin": "Back to sign in",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password"
   },
   "panel": {
     "title": "Today",
@@ -75,7 +83,9 @@
     "ownership_transferred": "Ownership transferred.",
     "expense_updated": "Expense updated.",
     "occurrence_cancelled": "Occurrence cancelled.",
-    "occurrence_restored": "Occurrence restored."
+    "occurrence_restored": "Occurrence restored.",
+    "reset_sent": "If an account exists for that email, we have sent a link to change the password.",
+    "password_changed": "Password changed."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -90,7 +100,8 @@
     "not_allowed": "That permission cannot be granted to this person.",
     "generic": "The action could not be completed. Please try again.",
     "invalid_file": "Invalid file: use PDF, JPG, PNG, WebP or Word (.docx) up to 10 MB.",
-    "rate_limit": "You're going too fast: wait a moment."
+    "rate_limit": "You're going too fast: wait a moment.",
+    "reset_link_invalid": "The link is invalid or has expired. Request a new one and open it in the same browser."
   },
   "join": {
     "title": "Join with a code",

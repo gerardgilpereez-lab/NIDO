@@ -14,6 +14,14 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(72),
 });
 
+export const resetRequestSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(254),
+});
+
+export const newPasswordSchema = z.object({
+  password: z.string().min(10).max(72),
+});
+
 export const householdSchema = z.object({
   name: z.string().trim().min(1).max(80),
 });
