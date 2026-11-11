@@ -133,7 +133,7 @@
       "revoke": "Anular",
       "codeTitle": "Código de invitación",
       "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código».",
-      "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones"
     },
     "member": {
       "changeRole": "Cambiar rol",
@@ -271,6 +271,7 @@
     "task_due_soon": "Vence pronto la tarea «{title}»",
     "task_overdue": "Tarea vencida: «{title}»",
     "document_expiring": "Caduca pronto el documento «{title}»",
+    "responsibility_today": "Hoy te toca «{title}»",
     "health_dose_due": "Toca una toma de medicación"
   },
   "cal": {
@@ -322,6 +323,13 @@
     "addOn": "Añadir evento este día",
     "moreOptions": "Más opciones",
     "cancelEvent": "Cancelar evento",
+    "remindMe": "Avisar a los participantes",
+    "r10": "10 min antes",
+    "r30": "30 min antes",
+    "r60": "1 hora antes",
+    "r120": "2 horas antes",
+    "r1440": "1 día antes",
+    "r2880": "2 días antes",
     "notifyHousehold": "Avisar a todo el hogar"
   },
   "tasks": {
@@ -384,6 +392,7 @@
       "monthly": "Mensual",
       "yearly": "Anual"
     },
+    "weekdays": "Días de la semana (te avisamos ese día a las 8:00)",
     "moreOptions": "Más opciones"
   },
   "shop": {

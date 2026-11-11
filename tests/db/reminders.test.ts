@@ -54,3 +54,25 @@ describe('recordatorios automáticos', () => {
     await expect(db.asCommit(owner, (q) => q('select public.send_reminders()'))).rejects.toThrow();
   });
 });
+
+describe('recordatorios elegibles por evento', () => {
+  it('respeta los minutos elegidos y solo envía el más cercano abierto', async () => {
+    const ev = await db.asCommit(owner, async (q) => (await q(
+      "select public.create_event($1,'Cena',null,null,now()+interval '3 hours',now()+interval '4 hours',false,'household',null,$2::uuid[],'{}'::uuid[]) as id", [hid, [adult]])).rows[0].id);
+    await db.asCommit(owner, (q) => q('select public.set_event_reminders($1,$2::int[])', [ev, [30, 1440]]));
+    await run();
+    // 1 día antes ya está abierto (faltan 3 h), 30 min no
+    const n = (await db.admin.query("select count(*)::int n from public.reminders_sent where ref_id=$1 and user_id=$2", [ev, adult])).rows[0].n;
+    expect(n).toBe(1);
+    await run();
+    expect((await db.admin.query("select count(*)::int n from public.reminders_sent where ref_id=$1", [ev])).rows[0].n).toBe(1);
+  });
+  it('rechaza valores no permitidos y a quien no puede editar', async () => {
+    const ev = (await db.admin.query("select id from public.events where title='Cena'")).rows[0].id;
+    await expect(db.asCommit(owner, (q) => q('select public.set_event_reminders($1,$2::int[])', [ev, [7]]))).rejects.toThrow();
+    await db.admin.query("update public.events set remind_minutes='{}' where id=$1", [ev]);
+    await db.admin.query('delete from public.reminders_sent where ref_id=$1', [ev]);
+    await run();
+    expect((await db.admin.query("select count(*)::int n from public.reminders_sent where ref_id=$1", [ev])).rows[0].n).toBe(0);
+  });
+});

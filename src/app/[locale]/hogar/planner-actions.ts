@@ -76,6 +76,7 @@ const ids = (fd: FormData, name: string) => fd.getAll(name).map(String).filter((
 
 export async function createEvent(fd: FormData) {
   const users = ids(fd, 'participants'), managed = ids(fd, 'managed');
+  const remind = fd.getAll('remind').map(Number).filter((n) => [10, 30, 60, 120, 1440, 2880].includes(n));
   return run(fd, eventSchema, 'event_created', async (s, v, tz) => {
     const { start, end } = eventTimes(v, tz);
     const r = await s.rpc('create_event', {
@@ -83,6 +84,7 @@ export async function createEvent(fd: FormData) {
       p_start: start, p_end: end, p_all_day: v.allDay, p_visibility: v.visibility,
       p_recurrence: recurrence(v), p_participants: users, p_managed: managed,
     });
+    if (!r.error && r.data) await s.rpc('set_event_reminders', { p_event: r.data, p_minutes: remind });
     if (!r.error && v.notify && r.data && v.visibility === 'household') await s.rpc('notify_event', { p_event: r.data });
     return r;
   });
@@ -133,16 +135,30 @@ export const reassignTask = async (fd: FormData) =>
 export const cancelTask = async (fd: FormData) =>
   run(fd, idSchema, 'task_cancelled', (s, v) => s.rpc('cancel_task', { p_task: v.id }));
 
-export const createResponsibility = async (fd: FormData) =>
-  run(fd, responsibilitySchema, 'responsibility_saved', (s, v) => s.rpc('create_responsibility', {
-    p_household: v.household, p_title: v.title, p_notes: v.notes ?? null, p_owner: v.owner,
-    p_backup: v.backup ?? null, p_frequency: v.frequency, p_next_review: v.nextReview ?? null,
-  }));
+const weekdays = (fd: FormData) => fd.getAll('weekdays').map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 7);
 
-export const updateResponsibility = async (fd: FormData) =>
-  run(fd, responsibilityUpdateSchema, 'responsibility_saved', (s, v) => s.rpc('update_responsibility', {
-    p_id: v.id, p_owner: v.owner, p_backup: v.backup ?? null, p_next_review: v.nextReview ?? null, p_archived: v.archived,
-  }));
+export const createResponsibility = async (fd: FormData) => {
+  const days = weekdays(fd);
+  return run(fd, responsibilitySchema, 'responsibility_saved', async (s, v) => {
+    const r = await s.rpc('create_responsibility', {
+      p_household: v.household, p_title: v.title, p_notes: v.notes ?? null, p_owner: v.owner,
+      p_backup: v.backup ?? null, p_frequency: v.frequency, p_next_review: v.nextReview ?? null,
+    });
+    if (!r.error && r.data && days.length) await s.rpc('set_responsibility_weekdays', { p_id: r.data, p_days: days });
+    return r;
+  });
+};
+
+export const updateResponsibility = async (fd: FormData) => {
+  const days = weekdays(fd);
+  return run(fd, responsibilityUpdateSchema, 'responsibility_saved', async (s, v) => {
+    const r = await s.rpc('update_responsibility', {
+      p_id: v.id, p_owner: v.owner, p_backup: v.backup ?? null, p_next_review: v.nextReview ?? null, p_archived: v.archived,
+    });
+    if (!r.error) await s.rpc('set_responsibility_weekdays', { p_id: v.id, p_days: days });
+    return r;
+  });
+};
 
 export async function markNotificationsRead(fd: FormData) {
   const household = String(fd.get('household') ?? '');

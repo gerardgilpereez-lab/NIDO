@@ -9,7 +9,7 @@ import { can } from '@/lib/permissions';
 import { createResponsibility, updateResponsibility } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
-type Resp = { id: string; title: string; notes: string | null; owner_id: string; backup_id: string | null; frequency: string; next_review: string | null };
+type Resp = { id: string; title: string; notes: string | null; owner_id: string; backup_id: string | null; frequency: string; next_review: string | null; weekdays: number[] };
 const FREQS = ['ongoing', 'daily', 'weekly', 'monthly', 'yearly'] as const;
 
 export default async function ResponsibilitiesPage({
@@ -24,7 +24,7 @@ export default async function ResponsibilitiesPage({
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
   const { data } = await supabase.from('responsibilities')
-    .select('id, title, notes, owner_id, backup_id, frequency, next_review').eq('household_id', id).eq('status', 'active').order('title');
+    .select('id, title, notes, owner_id, backup_id, frequency, next_review, weekdays').eq('household_id', id).eq('status', 'active').order('title');
   const list = (data ?? []) as Resp[];
   const assignable = members.filter((m) => ASSIGNABLE_ROLES.includes(m.role));
   const name = (uid: string | null) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
@@ -37,6 +37,15 @@ export default async function ResponsibilitiesPage({
     </>
   );
   const today = new Date().toISOString().slice(0, 10);
+  // 1 = lunes ... 7 = domingo (el 1 de enero de 2024 fue lunes)
+  const dayName = (n: number, style: 'short' | 'long') => new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, n)));
+  const dayBoxes = (selected: number[]) => (
+    <fieldset><legend>{t('resp.weekdays')}</legend>
+      {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+        <label key={n} className="check"><input type="checkbox" name="weekdays" value={n} defaultChecked={selected.includes(n)} />{dayName(n, 'short')}</label>
+      ))}
+    </fieldset>
+  );
 
   return (
     <>
@@ -52,7 +61,7 @@ export default async function ResponsibilitiesPage({
           <ul className="list">
             {list.map((r) => (
               <li key={r.id}>
-                <div><strong>{r.title}</strong> <span className="badge">{t(`resp.freq.${r.frequency}`)}</span></div>
+                <div><strong>{r.title}</strong> <span className="badge">{r.weekdays.length ? r.weekdays.map((n) => dayName(n, 'long')).join(', ') : t(`resp.freq.${r.frequency}`)}</span></div>
                 <small>{t('resp.owner')}: {name(r.owner_id)}{r.backup_id ? ` · ${t('resp.backup')}: ${name(r.backup_id)}` : ` · ${t('resp.noBackup')}`}{r.next_review ? ` · ${t('resp.review')}: ${r.next_review}` : ''}</small>
                 {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
                 {r.next_review && r.next_review < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
@@ -67,6 +76,7 @@ export default async function ResponsibilitiesPage({
                       <label>{t('resp.backup')}
                         <select name="backup" defaultValue={r.backup_id ?? ''}><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
                       </label>
+                      {dayBoxes(r.weekdays)}
                       <label>{t('resp.review')}<input type="date" name="nextReview" defaultValue={r.next_review ?? ''} /></label>
                       <label className="check"><input type="checkbox" name="archived" />{t('resp.archive')}</label>
                       <button className="button small" type="submit">{t('cal.save')}</button>
@@ -90,6 +100,7 @@ export default async function ResponsibilitiesPage({
             <label>{t('resp.fFreq')}
               <select name="frequency" defaultValue="ongoing">{FREQS.map((f) => <option key={f} value={f}>{t(`resp.freq.${f}`)}</option>)}</select>
             </label>
+            {dayBoxes([])}
             <details>
               <summary>{t('resp.moreOptions')}</summary>
               <label>{t('resp.backup')}

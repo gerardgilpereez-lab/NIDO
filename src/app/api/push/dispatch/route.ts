@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
   const PREFIX: Record<string, string> = {
     'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
-    'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto',
+    'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca',
   };
   const text = type === 'health.dose_due' ? 'Toca una toma de medicación'
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`

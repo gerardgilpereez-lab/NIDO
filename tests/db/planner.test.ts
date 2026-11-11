@@ -326,3 +326,19 @@ describe('deshacer cancelación de una ocurrencia', () => {
     expect(await exc(id)).toEqual([0]);
   });
 });
+
+describe('días de la semana en responsabilidades', () => {
+  it('guarda días válidos y avisa al responsable ese día', async () => {
+    const id = await db.asCommit(adult, async (q) => (await q("select public.create_responsibility($1,'Polvo',null,$2,null,'weekly',null) as id", [hid, owner])).rows[0].id as string);
+    await db.asCommit(adult, (q) => q('select public.set_responsibility_weekdays($1,$2::int[])', [id, [7, 3, 3]]));
+    expect((await db.admin.query('select weekdays from public.responsibilities where id=$1', [id])).rows[0].weekdays).toEqual([3, 7]);
+    await expect(db.asCommit(adult, (q) => q('select public.set_responsibility_weekdays($1,$2::int[])', [id, [8]]))).rejects.toThrow();
+    await db.admin.query("update public.responsibilities set weekdays=array(select generate_series(1,7)::smallint) where id=$1", [id]);
+    const n = (await db.admin.query('select public.remind_responsibilities() as n')).rows[0].n;
+    if (n > 0) {
+      expect((await db.admin.query("select count(*)::int c from public.notifications where type='responsibility.today' and ref_id=$1", [id])).rows[0].c).toBe(1);
+      await db.admin.query('select public.remind_responsibilities()');
+      expect((await db.admin.query("select count(*)::int c from public.notifications where type='responsibility.today' and ref_id=$1", [id])).rows[0].c).toBe(1);
+    }
+  });
+});

@@ -133,7 +133,7 @@
       "revoke": "Cancel",
       "codeTitle": "Invitation code",
       "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”.",
-      "moreOptions": "More options"
+    "moreOptions": "More options"
     },
     "member": {
       "changeRole": "Change role",
@@ -271,6 +271,7 @@
     "task_due_soon": "Task due soon: \"{title}\"",
     "task_overdue": "Overdue task: \"{title}\"",
     "document_expiring": "Document expiring soon: \"{title}\"",
+    "responsibility_today": "Your turn today: «{title}»",
     "health_dose_due": "Time to take your medication"
   },
   "cal": {
@@ -322,6 +323,13 @@
     "addOn": "Add an event on this day",
     "moreOptions": "More options",
     "cancelEvent": "Cancel event",
+    "remindMe": "Remind participants",
+    "r10": "10 min before",
+    "r30": "30 min before",
+    "r60": "1 hour before",
+    "r120": "2 hours before",
+    "r1440": "1 day before",
+    "r2880": "2 days before",
     "notifyHousehold": "Notify the whole household"
   },
   "tasks": {
@@ -384,6 +392,7 @@
       "monthly": "Monthly",
       "yearly": "Yearly"
     },
+    "weekdays": "Days of the week (we remind you that day at 8:00)",
     "moreOptions": "More options"
   },
   "shop": {

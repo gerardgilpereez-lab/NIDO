@@ -181,6 +181,11 @@ export default async function CalendarPage({
         {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
       </fieldset>
       <label className="check"><input type="checkbox" name="notify" />{t('cal.notifyHousehold')}</label>
+      <fieldset><legend>{t('cal.remindMe')}</legend>
+        {([[10, 'r10'], [30, 'r30'], [60, 'r60'], [120, 'r120'], [1440, 'r1440'], [2880, 'r2880']] as const).map(([m, k]) => (
+          <label key={m} className="check"><input type="checkbox" name="remind" value={m} defaultChecked={m === 60} />{t(`cal.${k}`)}</label>
+        ))}
+      </fieldset>
       <details>
         <summary>{t('cal.moreOptions')}</summary>
         <QuickDate name="end" mode="datetime" label={t('cal.fEnd')} labels={ql} defaultValue="" />
