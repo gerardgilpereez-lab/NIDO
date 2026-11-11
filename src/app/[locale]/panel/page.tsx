@@ -28,7 +28,7 @@ export default async function PanelPage({
   const { data: profile } = await supabase
     .from('profiles').select('display_name').eq('id', auth.user.id).single();
   const { data: rows } = await supabase
-    .from('household_members').select('role, households(id, name)').eq('status', 'active');
+    .from('household_members').select('role, households(id, name)').eq('user_id', auth.user.id).eq('status', 'active');
   const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
 
   const err = pick(ERROR_CODES, error);

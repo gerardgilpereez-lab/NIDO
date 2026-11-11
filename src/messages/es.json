@@ -260,7 +260,8 @@
     "task_rejected": "Han rechazado la tarea «{title}»",
     "responsibility_assigned": "Eres responsable de «{title}»",
     "responsibility_backup": "Eres suplente de «{title}»",
-    "settlement_created": "Se ha registrado un pago entre vosotros"
+    "settlement_created": "Se ha registrado un pago entre vosotros",
+    "event_created": "Nuevo evento «{title}»"
   },
   "cal": {
     "title": "Calendario",
@@ -310,7 +311,8 @@
     "restore": "Restaurar",
     "addOn": "Añadir evento este día",
     "moreOptions": "Más opciones",
-    "cancelEvent": "Cancelar evento"
+    "cancelEvent": "Cancelar evento",
+    "notifyHousehold": "Avisar a todo el hogar"
   },
   "tasks": {
     "title": "Tareas",

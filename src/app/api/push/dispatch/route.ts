@@ -25,13 +25,16 @@ export async function POST(req: Request) {
     return new Response('forbidden', { status: 403 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { type?: string; household?: string; subs?: Array<{ endpoint: string; p256dh: string; auth: string }> }
+    | { type?: string; household?: string; title?: string | null; subs?: Array<{ endpoint: string; p256dh: string; auth: string }> }
     | null;
   if (!body?.subs?.length) return Response.json({ sent: 0 });
 
   setVapidDetails('mailto:nido@example.com', pub, priv);
   const type = String(body.type ?? '');
-  const text = TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
+  const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
+  const text = type === 'event.created' && title
+    ? `Nuevo evento: ${title}`
+    : TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
   const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: type });
 

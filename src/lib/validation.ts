@@ -85,7 +85,7 @@ const interval = z.coerce.number().int().min(1).max(52).default(1);
 export const SECTIONS = ['hoy', 'calendario', 'tareas', 'responsabilidades', 'compra', 'gastos', 'salud', 'documentos', 'chat'] as const;
 export const eventSchema = z.object({
   household: uuid, title: z.string().trim().min(1).max(120), description: optText(2000), location: optText(200),
-  start: dtLocal, end: optDt, allDay: checkbox, visibility: z.enum(['household', 'private']).default('household'),
+  start: dtLocal, end: optDt, allDay: checkbox, notify: checkbox, visibility: z.enum(['household', 'private']).default('household'),
   freq, interval, until: optionalDate,
 });
 export const eventUpdateSchema = eventSchema.pick({

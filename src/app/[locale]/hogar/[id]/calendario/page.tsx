@@ -180,6 +180,7 @@ export default async function CalendarPage({
         ))}
         {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
       </fieldset>
+      <label className="check"><input type="checkbox" name="notify" />{t('cal.notifyHousehold')}</label>
       <details>
         <summary>{t('cal.moreOptions')}</summary>
         <QuickDate name="end" mode="datetime" label={t('cal.fEnd')} labels={ql} defaultValue="" />

@@ -260,7 +260,8 @@
     "task_rejected": "The task \"{title}\" was rejected",
     "responsibility_assigned": "You are responsible for \"{title}\"",
     "responsibility_backup": "You are the backup for \"{title}\"",
-    "settlement_created": "A payment between you was recorded"
+    "settlement_created": "A payment between you was recorded",
+    "event_created": "New event \"{title}\""
   },
   "cal": {
     "title": "Calendar",
@@ -310,7 +311,8 @@
     "restore": "Restore",
     "addOn": "Add an event on this day",
     "moreOptions": "More options",
-    "cancelEvent": "Cancel event"
+    "cancelEvent": "Cancel event",
+    "notifyHousehold": "Notify the whole household"
   },
   "tasks": {
     "title": "Tasks",

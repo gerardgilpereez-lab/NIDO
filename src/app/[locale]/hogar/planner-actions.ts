@@ -78,11 +78,13 @@ export async function createEvent(fd: FormData) {
   const users = ids(fd, 'participants'), managed = ids(fd, 'managed');
   return run(fd, eventSchema, 'event_created', async (s, v, tz) => {
     const { start, end } = eventTimes(v, tz);
-    return s.rpc('create_event', {
+    const r = await s.rpc('create_event', {
       p_household: v.household, p_title: v.title, p_description: v.description ?? null, p_location: v.location ?? null,
       p_start: start, p_end: end, p_all_day: v.allDay, p_visibility: v.visibility,
       p_recurrence: recurrence(v), p_participants: users, p_managed: managed,
     });
+    if (!r.error && v.notify && r.data && v.visibility === 'household') await s.rpc('notify_event', { p_event: r.data });
+    return r;
   });
 }
 
