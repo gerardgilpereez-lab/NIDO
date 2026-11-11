@@ -143,3 +143,8 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Activados por defecto: tomas de medicación, recordatorios de eventos que la persona eligió, tareas asignadas o que vencen y responsabilidades del día, invitaciones/eventos avisados al hogar/cancelaciones.
 - Desactivados por defecto: cambios en eventos, respuestas a invitaciones, saldos, documentos que caducan, rechazos de tareas y cualquier tipo nuevo. El chat no genera push.
 - Pendiente de valorar: horas de silencio por persona (p. ej. 23:00 a 07:00, salvo medicación).
+
+## Borrado de cuenta y privacidad (0024)
+- `delete_my_account()` anonimiza en vez de borrar `auth.users`: gastos y liquidaciones de otros hogares tienen FK sin cascada. Se bloquea si eres propietario de un hogar con más miembros (`transfer_ownership`); los hogares donde estás solo se eliminan.
+- Se borran avisos, suscripciones push, datos de salud propios; el nombre pasa a «Usuario eliminado» y la cuenta de acceso queda inutilizable.
+- `public/privacidad.html` es un borrador: requiere revisión legal antes de publicar.

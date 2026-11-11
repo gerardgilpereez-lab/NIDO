@@ -112,7 +112,9 @@
     "invalid_file": "Invalid file: use PDF, JPG, PNG, WebP or Word (.docx) up to 10 MB.",
     "rate_limit": "You're going too fast: wait a moment.",
     "reset_link_invalid": "The link is invalid or has expired. Request a new one and open it in the same browser.",
-    "already_linked": "These households are already linked."
+    "already_linked": "These households are already linked.",
+    "transfer_ownership": "Transfer ownership of households with other members before deleting your account.",
+    "confirm_delete": "Type ELIMINAR to confirm."
   },
   "join": {
     "title": "Join with a code",
@@ -635,5 +637,13 @@
       "invites": "Invitations, household event notices and cancellations",
       "other": "Everything else (event changes, replies, balances, expiring documents)"
     }
+  },
+  "account": {
+    "title": "Your account",
+    "privacy": "Privacy policy",
+    "delete": "Delete my account",
+    "deleteHelp": "Your alerts, devices and health data are erased and your name is anonymized. Households where you are the only member are deleted. This cannot be undone.",
+    "confirmLabel": "Type ELIMINAR to confirm",
+    "deleteBtn": "Delete account permanently"
   }
 }

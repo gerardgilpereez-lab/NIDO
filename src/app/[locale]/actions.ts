@@ -132,3 +132,12 @@ export async function savePushPrefs(formData: FormData) {
   for (const g of PUSH_GROUPS) await supabase.rpc('set_push_pref', { p_group: g, p_enabled: on.has(g) });
   return go('/panel', { info: 'push_prefs_saved' });
 }
+
+export async function deleteAccount(formData: FormData) {
+  if (String(formData.get('confirm') ?? '').trim().toUpperCase() !== 'ELIMINAR') return go('/panel', { error: 'confirm_delete' });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc('delete_my_account');
+  if (error) return go('/panel', { error: /transfer_ownership/.test(error.message) ? 'transfer_ownership' : 'generic' });
+  await supabase.auth.signOut();
+  return go('/');
+}

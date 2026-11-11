@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
-import { createHousehold, savePushPrefs } from '../actions';
+import { createHousehold, savePushPrefs, deleteAccount } from '../actions';
 import { joinHousehold } from '../hogar/actions';
 
 type Row = { role: HouseholdRole; households: { id: string; name: string } | null };
@@ -86,6 +86,17 @@ export default async function PanelPage({
         <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
         <button type="submit" className="button">{t('join.submit')}</button>
       </form>
+
+      <h2>{t('account.title')}</h2>
+      <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
+      <details>
+        <summary>{t('account.delete')}</summary>
+        <form action={deleteAccount}>
+          <p>{t('account.deleteHelp')}</p>
+          <label>{t('account.confirmLabel')}<input name="confirm" autoComplete="off" required /></label>
+          <button type="submit" className="button">{t('account.deleteBtn')}</button>
+        </form>
+      </details>
     </section>
   );
 }

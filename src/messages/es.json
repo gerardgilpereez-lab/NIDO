@@ -112,7 +112,9 @@
     "invalid_file": "Archivo no válido: usa PDF, JPG, PNG, WebP o Word (.docx) de hasta 10 MB.",
     "rate_limit": "Vas muy rápido: espera un momento.",
     "reset_link_invalid": "El enlace no es válido o ha caducado. Pide uno nuevo y ábrelo en el mismo navegador.",
-    "already_linked": "Estos hogares ya están enlazados."
+    "already_linked": "Estos hogares ya están enlazados.",
+    "transfer_ownership": "Traspasa la propiedad de tus hogares con más miembros antes de eliminar la cuenta.",
+    "confirm_delete": "Escribe ELIMINAR para confirmar."
   },
   "join": {
     "title": "Unirme con un código",
@@ -635,5 +637,13 @@
       "invites": "Invitaciones, eventos avisados al hogar y cancelaciones",
       "other": "Todo lo demás (cambios en eventos, respuestas, saldos, documentos que caducan)"
     }
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "privacy": "Política de privacidad",
+    "delete": "Eliminar mi cuenta",
+    "deleteHelp": "Se borrarán tus avisos, dispositivos y datos de salud, y tu nombre quedará anonimizado. Los hogares en los que estés solo se eliminan. Es irreversible.",
+    "confirmLabel": "Escribe ELIMINAR para confirmar",
+    "deleteBtn": "Eliminar cuenta definitivamente"
   }
 }
