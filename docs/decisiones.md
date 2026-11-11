@@ -115,3 +115,6 @@ Objetivo: que familia que vive en otra casa comparta solo lo que decidáis, sin 
 
 ## Hogares enlazados: capa de base de datos (11-11-2026)
 Escrita y probada en `0014_linked_households.sql` (8 tests), pendiente de aplicar. Compartir = evento con `shared=true` y visibilidad de hogar; romper el enlace corta el acceso al instante.
+
+## Hogares enlazados: aplicado y con interfaz (11-11-2026)
+Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlazados" en Miembros (crear/introducir código, pausar, reanudar, romper), botón compartir/dejar de compartir en eventos no repetidos de visibilidad hogar, y lista "Compartido por hogares enlazados" en el calendario. Pendiente: publicar con publicar3.bat y probarlo con un segundo hogar real.

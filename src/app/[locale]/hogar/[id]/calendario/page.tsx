@@ -8,7 +8,7 @@ import { addDays, dayKeyOf, isDateKey, startOfDayInTimezone, utcToLocalInput } f
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import { loadOccurrences, type Occ } from '@/lib/planner-data';
-import { cancelEvent, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent } from '../../planner-actions';
+import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
 const VIEWS = ['dia', 'semana', 'mes'] as const;
@@ -79,6 +79,15 @@ export default async function CalendarPage({
   const keep = `vista=${view}&fecha=${date}`;
   const today = dayKeyOf(new Date(), tz);
 
+  const { data: sharedRows } = canEdit
+    ? await supabase.from('events').select('id').eq('household_id', id).eq('shared', true).eq('status', 'active')
+    : { data: [] };
+  const sharedIds = new Set(((sharedRows ?? []) as Array<{ id: string }>).map((x) => x.id));
+  const { data: linkedRows } = await supabase.from('events')
+    .select('id, title, location, start_at, all_day').neq('household_id', id).eq('shared', true).eq('status', 'active')
+    .gte('start_at', new Date().toISOString()).order('start_at').limit(20);
+  const linked = (linkedRows ?? []) as Array<{ id: string; title: string; location: string | null; start_at: string; all_day: boolean }>;
+  const fmtLinked = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
   const hidden = (extra?: string) => (
     <>
       <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="calendario" />
@@ -139,6 +148,14 @@ export default async function CalendarPage({
               <form action={cancelOccurrence} className="inline">
                 {hidden(e.id)}<input type="hidden" name="index" value={o.key.split(':')[1]} />
                 <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('cal.cancelOne')}</button>
+              </form>
+            )}
+            {!e.recurrence && e.visibility === 'household' && (
+              <form action={setEventShared} className="inline">
+                {hidden(e.id)}
+                <button className="button small" name="shared" value={sharedIds.has(e.id) ? 'false' : 'true'} type="submit">
+                  {sharedIds.has(e.id) ? t('links.unshare') : t('links.share')}
+                </button>
               </form>
             )}
             <form action={cancelEvent} className="inline">
@@ -243,6 +260,17 @@ export default async function CalendarPage({
         ))
       )}
       
+      {linked.length > 0 && (
+        <section className="card">
+          <h2>{t('links.sharedWithYou')}</h2>
+          <ul className="list">
+            {linked.map((x) => (
+              <li key={x.id}><strong>{x.title}</strong> <small>{fmtLinked.format(new Date(x.start_at))}{x.location ? ` · ${x.location}` : ''}</small></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {canCreate && view !== 'mes' && (
         <section className="card">
           <h2>{t('cal.new')}</h2>

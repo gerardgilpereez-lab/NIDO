@@ -85,7 +85,11 @@
     "occurrence_cancelled": "Ocurrencia cancelada.",
     "occurrence_restored": "Repetición restaurada.",
     "reset_sent": "Si existe una cuenta con ese correo, te hemos enviado un enlace para cambiar la contraseña.",
-    "password_changed": "Contraseña cambiada."
+    "password_changed": "Contraseña cambiada.",
+    "link_code_created": "Código de enlace creado.",
+    "link_created": "Hogares enlazados.",
+    "link_updated": "Enlace actualizado.",
+    "event_shared": "Evento actualizado."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -101,7 +105,8 @@
     "generic": "No se ha podido completar la acción. Inténtalo de nuevo.",
     "invalid_file": "Archivo no válido: usa PDF, JPG, PNG, WebP o Word (.docx) de hasta 10 MB.",
     "rate_limit": "Vas muy rápido: espera un momento.",
-    "reset_link_invalid": "El enlace no es válido o ha caducado. Pide uno nuevo y ábrelo en el mismo navegador."
+    "reset_link_invalid": "El enlace no es válido o ha caducado. Pide uno nuevo y ábrelo en el mismo navegador.",
+    "already_linked": "Estos hogares ya están enlazados."
   },
   "join": {
     "title": "Unirme con un código",
@@ -533,5 +538,25 @@
   "notFoundPage": {
     "title": "No encontramos esa página",
     "back": "Volver al inicio"
+  },
+  "links": {
+    "title": "Hogares enlazados",
+    "help": "Enlaza otro hogar (por ejemplo, el de los abuelos) para compartir solo lo que tú marques. Salud, gastos y documentos nunca se comparten. Puedes pausar o romper el enlace cuando quieras.",
+    "create": "Crear código de enlace",
+    "codeTitle": "Código de enlace (se muestra una vez)",
+    "codeHelp": "Pásaselo al administrador del otro hogar. Caduca en 48 horas y solo sirve una vez.",
+    "enter": "Código del otro hogar",
+    "accept": "Enlazar",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "end": "Romper enlace",
+    "share": "Compartir con hogares enlazados",
+    "unshare": "Dejar de compartir",
+    "sharedWithYou": "Compartido por hogares enlazados",
+    "status": {
+      "active": "Activo",
+      "paused": "En pausa",
+      "ended": "Terminado"
+    }
   }
 }

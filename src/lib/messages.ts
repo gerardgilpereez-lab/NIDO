@@ -1,9 +1,9 @@
 export const ERROR_CODES = [
   'invalid', 'login_failed', 'signup_failed', 'password_mismatch', 'household_failed',
-  'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'reset_link_invalid', 'generic',
+  'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'reset_link_invalid', 'already_linked', 'generic',
 ] as const;
 export const INFO_CODES = [
-  'check_email', 'reset_sent', 'password_changed', 'created', 'invitation_created', 'invitation_revoked', 'role_changed', 'expiry_changed',
+  'link_code_created', 'link_created', 'link_updated', 'event_shared', 'check_email', 'reset_sent', 'password_changed', 'created', 'invitation_created', 'invitation_revoked', 'role_changed', 'expiry_changed',
   'member_revoked', 'ownership_transferred', 'expense_updated', 'occurrence_cancelled', 'occurrence_restored', 'left', 'permission_saved', 'profile_added', 'profile_archived', 'joined',
   'event_created', 'event_updated', 'event_cancelled', 'event_responded', 'task_created', 'task_updated',
   'task_cancelled', 'responsibility_saved',

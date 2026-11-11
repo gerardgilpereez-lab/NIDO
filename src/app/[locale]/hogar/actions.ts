@@ -8,7 +8,7 @@ import { endOfDayInTimezone } from '@/lib/dates';
 import { errorCode } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
 import {
-  expirySchema, idSchema, invitationSchema, joinSchema, managedProfileSchema,
+  expirySchema, idSchema, linkCodeSchema, linkStatusSchema, invitationSchema, joinSchema, managedProfileSchema,
   memberRefSchema, overrideSchema, roleChangeSchema,
 } from '@/lib/validation';
 
@@ -110,3 +110,21 @@ export async function joinHousehold(fd: FormData) {
   if (error) return go('/unirse', { error: errorCode(error.message) });
   return go(`/hogar/${data}`, { info: 'joined' }); // pantalla «Hoy»
 }
+
+export async function createLinkCode(fd: FormData) {
+  const parsed = idSchema.pick({ household: true }).safeParse(obj(fd));
+  if (!parsed.success) return toHome(String(fd.get('household') ?? ''), { error: 'invalid' });
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('create_link_code', { p_household: parsed.data.household, p_valid_hours: 48 });
+  if (error) return toHome(parsed.data.household, { error: errorCode(error.message) });
+  (await cookies()).set('nido_link', String(data), {
+    httpOnly: true, sameSite: 'lax', maxAge: 60, path: '/', secure: process.env.NODE_ENV === 'production',
+  });
+  return toHome(parsed.data.household, { info: 'link_code_created' });
+}
+
+export const acceptLinkCode = async (fd: FormData) =>
+  call(fd, linkCodeSchema, 'accept_link_code', (v) => ({ p_household: v.household, p_code: v.code }), 'link_created');
+
+export const setLinkStatus = async (fd: FormData) =>
+  call(fd, linkStatusSchema, 'set_link_status', (v) => ({ p_link: v.id, p_status: v.status }), 'link_updated');

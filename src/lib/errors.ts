@@ -2,6 +2,8 @@
 export function errorCode(message?: string | null): string {
   const m = message ?? '';
   if (/forbidden/.test(m)) return 'forbidden';
+  if (/already linked/.test(m)) return 'already_linked';
+  if (/invalid code/.test(m)) return 'invalid_invitation';
   if (/invalid invitation/.test(m)) return 'invalid_invitation';
   if (/already member/.test(m)) return 'already_member';
   if (/expiry/.test(m)) return 'expiry_required';

@@ -10,7 +10,7 @@ import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import {
-  addManagedProfile, archiveManagedProfile, changeExpiry, changeRole, createInvitation,
+  addManagedProfile, archiveManagedProfile, changeExpiry, changeRole, createInvitation, createLinkCode, acceptLinkCode, setLinkStatus,
   leaveHousehold, revokeInvitation, revokeMember, setOverride, transferOwnership,
 } from '../../actions';
 
@@ -81,6 +81,10 @@ export default async function HouseholdPage({
     : { data: [] };
   const audit = (auditRows ?? []) as Audit[];
   const nameOf = (uid: string | null) => members.find((m) => m.user_id === uid)?.profiles?.display_name ?? '—';
+
+  const { data: linkRows } = isAdmin ? await supabase.rpc('my_links', { p_household: id }) : { data: [] };
+  const links = (linkRows ?? []) as Array<{ link_id: string; status: string; other_name: string }>;
+  const linkCode = info === 'link_code_created' ? (await cookies()).get('nido_link')?.value : undefined;
 
   // Código recién creado (cookie de vida corta; se muestra una vez).
   const code = info === 'invitation_created' ? (await cookies()).get('nido_invite')?.value : undefined;
@@ -219,6 +223,45 @@ export default async function HouseholdPage({
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {isAdmin && (
+        <section className="card">
+          <h2>{t('links.title')}</h2>
+          <p><small>{t('links.help')}</small></p>
+          {linkCode && (
+            <div className="codebox" role="status">
+              <strong>{t('links.codeTitle')}</strong>
+              <code>{linkCode}</code>
+              <small>{t('links.codeHelp')}</small>
+            </div>
+          )}
+          {links.length > 0 && (
+            <ul className="list">
+              {links.map((l) => (
+                <li key={l.link_id}>
+                  <strong>{l.other_name}</strong> <span className="badge">{t(`links.status.${l.status}`)}</span>
+                  <form action={setLinkStatus} className="inline">
+                    <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={l.link_id} />
+                    {l.status === 'active'
+                      ? <button className="button small" name="status" value="paused" type="submit">{t('links.pause')}</button>
+                      : <button className="button small" name="status" value="active" type="submit">{t('links.resume')}</button>}
+                    <button data-confirm={t('confirm.sure')} className="button small danger" name="status" value="ended" type="submit">{t('links.end')}</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form action={createLinkCode} className="inline">
+            <input type="hidden" name="household" value={id} />
+            <button className="button small" type="submit">{t('links.create')}</button>
+          </form>
+          <form action={acceptLinkCode}>
+            <input type="hidden" name="household" value={id} />
+            <label>{t('links.enter')}<input name="code" required minLength={8} maxLength={20} autoComplete="off" /></label>
+            <button className="button small" type="submit">{t('links.accept')}</button>
+          </form>
         </section>
       )}
 
