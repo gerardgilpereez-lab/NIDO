@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { ASSIGNABLE_ROLES, loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
@@ -17,6 +19,7 @@ export default async function ResponsibilitiesPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const { supabase, members, myRole, overrides, household } = await loadHouseholdContext(locale, id);
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
@@ -83,13 +86,16 @@ export default async function ResponsibilitiesPage({
             <label>{t('resp.owner')}
               <select name="owner" required defaultValue="">{<option value="" disabled>—</option>}{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
             </label>
-            <label>{t('resp.backup')}
-              <select name="backup" defaultValue=""><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-            </label>
             <label>{t('resp.fFreq')}
               <select name="frequency" defaultValue="ongoing">{FREQS.map((f) => <option key={f} value={f}>{t(`resp.freq.${f}`)}</option>)}</select>
             </label>
-            <label>{t('resp.review')}<input type="date" name="nextReview" /></label>
+            <details>
+              <summary>{t('resp.moreOptions')}</summary>
+              <label>{t('resp.backup')}
+                <select name="backup" defaultValue=""><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+              </label>
+              <QuickDate name="nextReview" direction="expiry" label={t('resp.review')} labels={ql} />
+            </details>
             <button className="button" type="submit">{t('resp.create')}</button>
           </form>
         </section>

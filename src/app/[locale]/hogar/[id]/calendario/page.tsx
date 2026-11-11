@@ -48,7 +48,6 @@ export default async function CalendarPage({
   const canCreate = can(myRole, 'calendar', 'create', overrides);
   const canEdit = can(myRole, 'calendar', 'edit', overrides);
   const allOccs = canView ? await loadOccurrences(supabase, id, from, to, tz, { includeCancelled: canEdit }) : [];
-  const occs = allOccs.filter((o) => !o.cancelled);
   const { data: managedRaw } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
   const managed = (managedRaw ?? []) as Array<{ id: string; name: string }>;
   const mName = (mid: string) => managed.find((m) => m.id === mid)?.name ?? '—';

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import TimesPicker from '@/components/TimesPicker';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { dayKeyOf } from '@/lib/dates';
@@ -158,9 +159,12 @@ export default async function HealthPage({
               <select name="kind" defaultValue="medication">{HEALTH_KINDS.map((k) => <option key={k} value={k}>{t(`health.kind.${k}`)}</option>)}</select>
             </label>
             <label>{t('health.fTitle')}<input name="title" required maxLength={120} /></label>
-            <label>{t('health.fDetail')}<input name="detail" maxLength={1000} /></label>
             <label>{t('health.fDose')}<input name="dose" maxLength={80} /></label>
-            <label>{t('health.fTimes')}<input name="times" maxLength={80} placeholder="08:00, 20:00" /></label>
+            <TimesPicker name="times" label={t('health.fTimes')} />
+            <details>
+              <summary>{t('health.moreOptions')}</summary>
+              <label>{t('health.fDetail')}<input name="detail" maxLength={1000} /></label>
+            </details>
             <button className="button" type="submit">{t('health.save')}</button>
           </form>
         </section>

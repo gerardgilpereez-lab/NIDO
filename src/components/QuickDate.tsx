@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
-export type QuickLabels = Record<'today' | 'tomorrow' | 'yesterday' | 'weekend' | 'nextWeek' | 'clear' | 'time', string>;
+export type QuickLabels = Record<'today' | 'tomorrow' | 'yesterday' | 'weekend' | 'nextWeek' | 'inMonth' | 'inSixMonths' | 'inYear' | 'clear' | 'time', string>;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const keyOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const inDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return keyOf(d); };
+const inMonths = (n: number) => { const d = new Date(); d.setMonth(d.getMonth() + n); return keyOf(d); };
 const nextSaturday = () => inDays((6 - new Date().getDay() + 7) % 7);
 
 /**
@@ -16,16 +17,18 @@ const nextSaturday = () => inDays((6 - new Date().getDay() + 7) % 7);
 export default function QuickDate({
   name, label, labels, mode = 'date', direction = 'future', defaultValue = '', defaultTime = '09:00', required = false, max,
 }: {
-  name: string; label: string; labels: QuickLabels; mode?: 'date' | 'datetime'; direction?: 'future' | 'past';
+  name: string; label: string; labels: QuickLabels; mode?: 'date' | 'datetime'; direction?: 'future' | 'past' | 'expiry';
   defaultValue?: string; defaultTime?: string; required?: boolean; max?: string;
 }) {
   const [date, setDate] = useState(defaultValue.slice(0, 10));
   const [time, setTime] = useState(mode === 'datetime' && defaultValue.length >= 16 ? defaultValue.slice(11, 16) : defaultTime);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // false en el servidor y true en el navegador: evita diferencias de fecha entre ambos al pintar los botones.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   const chips: Array<[string, string]> = direction === 'past'
     ? [[labels.today, inDays(0)], [labels.yesterday, inDays(-1)]]
+    : direction === 'expiry'
+    ? [[labels.nextWeek, inDays(7)], [labels.inMonth, inMonths(1)], [labels.inSixMonths, inMonths(6)], [labels.inYear, inMonths(12)]]
     : [[labels.today, inDays(0)], [labels.tomorrow, inDays(1)], [labels.weekend, nextSaturday()], [labels.nextWeek, inDays(7)]];
   const value = date ? (mode === 'datetime' ? `${date}T${time || defaultTime}` : date) : '';
 

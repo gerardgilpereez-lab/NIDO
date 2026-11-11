@@ -127,7 +127,8 @@
       "expires": "expires {date}",
       "revoke": "Cancel",
       "codeTitle": "Invitation code",
-      "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”."
+      "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”.",
+      "moreOptions": "More options"
     },
     "member": {
       "changeRole": "Change role",
@@ -358,7 +359,8 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly"
-    }
+    },
+    "moreOptions": "More options"
   },
   "shop": {
     "title": "Shopping",
@@ -458,7 +460,8 @@
     "noGrants": "Nobody else has access.",
     "selfLabel": "{name} (me)",
     "edit": "Edit",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "moreOptions": "More options"
   },
   "docs": {
     "title": "Documents",
@@ -487,7 +490,8 @@
       "home": "Home",
       "finance": "Finance",
       "other": "Other"
-    }
+    },
+    "moreOptions": "More options"
   },
   "chat": {
     "title": "Chat",
@@ -506,6 +510,9 @@
     "weekend": "Weekend",
     "nextWeek": "In a week",
     "clear": "Clear",
-    "time": "Time"
+    "time": "Time",
+    "inMonth": "In 1 month",
+    "inSixMonths": "In 6 months",
+    "inYear": "In 1 year"
   }
 }

@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf } from '@/lib/dates';
@@ -18,6 +20,7 @@ export default async function DocumentsPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
   const canCreate = can(myRole, 'documents', 'create', overrides);
   const canEdit = can(myRole, 'documents', 'edit', overrides);
@@ -71,10 +74,13 @@ export default async function DocumentsPage({
             <label>{t('docs.fCategory')}
               <select name="category" defaultValue="other">{DOC_CATEGORIES.map((c) => <option key={c} value={c}>{t(`docs.cat.${c}`)}</option>)}</select>
             </label>
-            <label>{t('docs.fVisibility')}
-              <select name="visibility" defaultValue="household"><option value="household">{t('docs.vHousehold')}</option><option value="private">{t('docs.vPrivate')}</option></select>
-            </label>
-            <label>{t('docs.fExpires')}<input type="date" name="expires" /></label>
+            <QuickDate name="expires" direction="expiry" label={t('docs.fExpires')} labels={ql} />
+            <details>
+              <summary>{t('docs.moreOptions')}</summary>
+              <label>{t('docs.fVisibility')}
+                <select name="visibility" defaultValue="household"><option value="household">{t('docs.vHousehold')}</option><option value="private">{t('docs.vPrivate')}</option></select>
+              </label>
+            </details>
             <button className="button" type="submit">{t('docs.upload')}</button>
           </form>
         </section>

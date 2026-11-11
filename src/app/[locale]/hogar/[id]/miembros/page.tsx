@@ -7,6 +7,8 @@ import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
 import { householdIdSchema } from '@/lib/validation';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import QuickDate from '@/components/QuickDate';
+import { quickLabels } from '@/lib/quick-labels';
 import {
   addManagedProfile, archiveManagedProfile, changeExpiry, changeRole, createInvitation,
   leaveHousehold, revokeInvitation, revokeMember, setOverride, transferOwnership,
@@ -35,6 +37,7 @@ export default async function HouseholdPage({
   if (!householdIdSchema.safeParse(id).success) notFound();
   const { error, info } = await searchParams;
   const t = await getTranslations();
+  const ql = quickLabels(t);
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' });
   const fmtDay = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Europe/Madrid' });
 
@@ -192,12 +195,13 @@ export default async function HouseholdPage({
                 {assignable.map((r) => <option key={r} value={r}>{t(`panel.role.${r}`)}</option>)}
               </select>
             </label>
-            <label>{t('hogar.invite.validHours')}
-              <input name="hours" type="number" min={1} max={720} defaultValue={72} />
-            </label>
-            <label>{t('hogar.invite.memberExpires')}
-              <input name="expiresOn" type="date" />
-            </label>
+            <QuickDate name="expiresOn" direction="expiry" label={t('hogar.invite.memberExpires')} labels={ql} />
+            <details>
+              <summary>{t('hogar.invite.moreOptions')}</summary>
+              <label>{t('hogar.invite.validHours')}
+                <input name="hours" type="number" min={1} max={720} defaultValue={72} />
+              </label>
+            </details>
             <button className="button" type="submit">{t('hogar.invite.create')}</button>
           </form>
           <h3>{t('hogar.invite.pending')}</h3>

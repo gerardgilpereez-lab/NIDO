@@ -127,7 +127,8 @@
       "expires": "caduca {date}",
       "revoke": "Anular",
       "codeTitle": "Código de invitación",
-      "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código»."
+      "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código».",
+      "moreOptions": "Más opciones"
     },
     "member": {
       "changeRole": "Cambiar rol",
@@ -358,7 +359,8 @@
       "weekly": "Semanal",
       "monthly": "Mensual",
       "yearly": "Anual"
-    }
+    },
+    "moreOptions": "Más opciones"
   },
   "shop": {
     "title": "Compra",
@@ -458,7 +460,8 @@
     "noGrants": "Nadie más tiene acceso.",
     "selfLabel": "{name} (yo)",
     "edit": "Editar",
-    "saveChanges": "Guardar cambios"
+    "saveChanges": "Guardar cambios",
+    "moreOptions": "Más opciones"
   },
   "docs": {
     "title": "Documentos",
@@ -487,7 +490,8 @@
       "home": "Vivienda",
       "finance": "Finanzas",
       "other": "Otros"
-    }
+    },
+    "moreOptions": "Más opciones"
   },
   "chat": {
     "title": "Chat",
@@ -506,6 +510,9 @@
     "weekend": "Fin de semana",
     "nextWeek": "En una semana",
     "clear": "Quitar",
-    "time": "Hora"
+    "time": "Hora",
+    "inMonth": "En 1 mes",
+    "inSixMonths": "En 6 meses",
+    "inYear": "En 1 año"
   }
 }
