@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 
 export const runtime = 'nodejs';
 
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     | null;
   if (!body?.subs?.length) return Response.json({ sent: 0 });
 
-  webpush.setVapidDetails('mailto:nido@example.com', pub, priv);
+  setVapidDetails('mailto:nido@example.com', pub, priv);
   const type = String(body.type ?? '');
   const text = TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   let sent = 0;
   await Promise.all(body.subs.slice(0, 10).map(async (s) => {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600 });
+      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600 });
       sent++;
     } catch { /* suscripción caducada o inalcanzable */ }
   }));
