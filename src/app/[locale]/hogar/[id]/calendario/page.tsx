@@ -128,8 +128,8 @@ export default async function CalendarPage({
             <form action={updateEvent}>
               {hidden(e.id)}
               <label>{t('cal.fTitle')}<input name="title" defaultValue={e.title} required maxLength={120} /></label>
-              <label>{t('cal.fStart')}<input type={e.all_day ? 'date' : 'datetime-local'} name="start" defaultValue={utcToLocalInput(e.start_at, tz).slice(0, e.all_day ? 10 : 16)} required /></label>
-              <label>{t('cal.fEnd')}<input type={e.all_day ? 'date' : 'datetime-local'} name="end" defaultValue={utcToLocalInput(e.end_at, tz).slice(0, e.all_day ? 10 : 16)} /></label>
+              <QuickDate name="start" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fStart')} labels={ql} required defaultValue={utcToLocalInput(e.start_at, tz).slice(0, e.all_day ? 10 : 16)} />
+              <QuickDate name="end" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fEnd')} labels={ql} defaultValue={utcToLocalInput(e.end_at, tz).slice(0, e.all_day ? 10 : 16)} />
               <label>{t('cal.fLocation')}<input name="location" defaultValue={e.location ?? ''} maxLength={200} /></label>
               {e.all_day && <input type="hidden" name="allDay" value="on" />}
               {e.recurrence && <small>{t('cal.editSeries')}</small>}
@@ -138,12 +138,12 @@ export default async function CalendarPage({
             {e.recurrence && (
               <form action={cancelOccurrence} className="inline">
                 {hidden(e.id)}<input type="hidden" name="index" value={o.key.split(':')[1]} />
-                <button className="button small danger" type="submit">{t('cal.cancelOne')}</button>
+                <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('cal.cancelOne')}</button>
               </form>
             )}
             <form action={cancelEvent} className="inline">
               {hidden(e.id)}
-              <button className="button small danger" type="submit">{e.recurrence ? t('cal.cancelAll') : t('cal.cancel')}</button>
+              <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{e.recurrence ? t('cal.cancelAll') : t('cal.cancelEvent')}</button>
             </form>
           </details>
         )}
@@ -157,7 +157,6 @@ export default async function CalendarPage({
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
       <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
-      <small>{t('cal.allDayHint')}</small>
       <fieldset><legend>{t('cal.participants')}</legend>
         {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
           <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
@@ -188,13 +187,15 @@ export default async function CalendarPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="calendario" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('cal.title')} · {household.name}</h1>
+        <h1>{t('cal.title')}</h1>
+        <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         <p className="inline">
           {VIEWS.map((v) => <Link key={v} href={nav(date, v)} aria-current={v === view ? 'page' : undefined} className="pill">{t(`cal.view.${v}`)}</Link>)}
+          <Link href={nav(today)} className="pill">{t('cal.today')}</Link>
         </p>
-        <p className="inline"><Link href={nav(prev)}>← {t('cal.prev')}</Link><strong>{title}</strong><Link href={nav(next)}>{t('cal.next')} →</Link><Link href={nav(today)}>{t('cal.today')}</Link></p>
+        <p className="navrow"><Link href={nav(prev)} className="pill" aria-label={t('cal.prev')}>‹</Link><strong>{title}</strong><Link href={nav(next)} className="pill" aria-label={t('cal.next')}>›</Link></p>
       </section>
 
       {!canView ? null : view === 'mes' ? (

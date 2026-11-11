@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import DocTitleFill from '@/components/DocTitleFill';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -42,7 +43,8 @@ export default async function DocumentsPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="documentos" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('docs.title')} · {household.name}</h1>
+        <h1>{t('docs.title')}</h1>
+        <p className="sub">{household.name}</p>
         <p><small>{t('docs.intro')}</small></p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
@@ -57,7 +59,7 @@ export default async function DocumentsPage({
                 <div className="inline">
                   {canDownload && <a className="button small" href={`/${locale}/hogar/${id}/documentos/${d.id}`}>{t('docs.download')}</a>}
                   {(d.uploaded_by === me || (canEdit && d.visibility === 'household')) && (
-                    <form action={deleteDocument} className="inline">{hh}<input type="hidden" name="id" value={d.id} /><button className="link" type="submit">{t('docs.delete')}</button></form>
+                    <form action={deleteDocument} className="inline">{hh}<input type="hidden" name="id" value={d.id} /><button data-confirm={t('confirm.sure')} className="link" type="submit">{t('docs.delete')}</button></form>
                   )}
                 </div>
               </li>
@@ -68,7 +70,7 @@ export default async function DocumentsPage({
       {canCreate && (
         <section className="card">
           <h2>{t('docs.new')}</h2>
-          <form action={uploadDocument}>{hh}
+          <form action={uploadDocument}>{hh}<DocTitleFill />
             <label>{t('docs.fFile')}<input type="file" name="file" required accept="application/pdf,image/jpeg,image/png,image/webp,.docx" /></label>
             <label>{t('docs.fTitle')}<input name="title" required maxLength={120} /></label>
             <label>{t('docs.fCategory')}

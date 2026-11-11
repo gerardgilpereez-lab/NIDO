@@ -187,3 +187,17 @@ details[open] > summary { margin-bottom: 4px; }
   .mini { font-size: .68rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Pulido (revisión 11-11) */
+.sub { margin: -4px 0 8px; color: var(--ink-soft); font-weight: 700; }
+.navrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 0; }
+.navrow strong { text-align: center; text-transform: capitalize; }
+.navrow .pill { min-width: 52px; justify-content: center; padding: 8px 14px; font-size: 1.3rem; }
+.quick { margin-top: 12px; }
+form:has(input[name='allDay']:checked) .dt-row { grid-template-columns: 1fr; }
+form:has(input[name='allDay']:checked) .dt-row input[type='time'] { display: none; }
+.med-only { display: none; }
+form:has(select[name='kind'] option[value='medication']:checked) .med-only { display: contents; }
+form.inline input:not([type='hidden']):not([type='checkbox']) { width: auto; flex: 1 1 110px; }
+form.inline input[name='name'] { flex: 2 1 170px; }
+:focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }

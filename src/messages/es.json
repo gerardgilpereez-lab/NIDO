@@ -31,7 +31,7 @@
     "savePassword": "Guardar contraseña"
   },
   "panel": {
-    "title": "Hoy",
+    "title": "Mis hogares",
     "hello": "Hola, {name}",
     "households": "Tus hogares",
     "empty": "Todavía no tienes ningún hogar. Crea el primero.",
@@ -240,7 +240,12 @@
     "review": "Revisar",
     "openTasks": "Ver todas las tareas",
     "myResponsibilities": "Mis responsabilidades",
-    "docsExpiring": "Documentos que caducan pronto"
+    "docsExpiring": "Documentos que caducan pronto",
+    "qEvent": "Evento",
+    "qTask": "Tarea",
+    "qShop": "Compra",
+    "upcoming": "Próximos días",
+    "noUpcoming": "Nada programado en los próximos 7 días."
   },
   "notif": {
     "event_invited": "Te han invitado a «{title}»",
@@ -299,7 +304,8 @@
     "cancelledOne": "Cancelada",
     "restore": "Restaurar",
     "addOn": "Añadir evento este día",
-    "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones",
+    "cancelEvent": "Cancelar evento"
   },
   "tasks": {
     "title": "Tareas",
@@ -336,7 +342,8 @@
       "rejected": "Rechazada",
       "cancelled": "Cancelada"
     },
-    "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones",
+    "cancelTask": "Cancelar tarea"
   },
   "resp": {
     "title": "Responsabilidades",
@@ -437,7 +444,7 @@
     "fTitle": "Nombre",
     "fDetail": "Detalle",
     "fDose": "Dosis",
-    "fTimes": "Horas (08:00, 20:00)",
+    "fTimes": "Horas de toma",
     "fSubject": "Persona",
     "save": "Guardar",
     "kind": {
@@ -514,5 +521,17 @@
     "inMonth": "En 1 mes",
     "inSixMonths": "En 6 meses",
     "inYear": "En 1 año"
+  },
+  "confirm": {
+    "sure": "¿Seguro? Esta acción no se puede deshacer."
+  },
+  "errorPage": {
+    "title": "Algo ha ido mal",
+    "text": "No hemos podido cargar esta pantalla. Inténtalo de nuevo.",
+    "retry": "Reintentar"
+  },
+  "notFoundPage": {
+    "title": "No encontramos esa página",
+    "back": "Volver al inicio"
   }
 }

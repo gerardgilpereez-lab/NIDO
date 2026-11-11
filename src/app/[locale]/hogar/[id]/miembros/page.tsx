@@ -169,7 +169,7 @@ export default async function HouseholdPage({
                     )}
                     <form action={revokeMember} className="inline">
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="user" value={m.user_id} />
-                      <button className="button small danger" type="submit">{t('hogar.member.revoke')}</button>
+                      <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('hogar.member.revoke')}</button>
                     </form>
                   </details>
                 )}
@@ -180,7 +180,7 @@ export default async function HouseholdPage({
         {myRole && myRole !== 'owner' && (
           <form action={leaveHousehold}>
             <input type="hidden" name="household" value={id} />
-            <button className="link" type="submit">{t('hogar.member.leave')}</button>
+            <button data-confirm={t('confirm.sure')} className="link" type="submit">{t('hogar.member.leave')}</button>
           </form>
         )}
       </section>
@@ -213,7 +213,7 @@ export default async function HouseholdPage({
                   <small>{t('hogar.invite.expires', { date: fmt.format(new Date(i.expires_at)) })}</small>
                   <form action={revokeInvitation} className="inline">
                     <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={i.id} />
-                    <button className="button small danger" type="submit">{t('hogar.invite.revoke')}</button>
+                    <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('hogar.invite.revoke')}</button>
                   </form>
                 </li>
               ))}
@@ -234,7 +234,7 @@ export default async function HouseholdPage({
                   {can(myRole, 'members', 'edit') && (
                     <form action={archiveManagedProfile} className="inline">
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={p.id} />
-                      <button className="button small danger" type="submit">{t('hogar.profiles.archive')}</button>
+                      <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('hogar.profiles.archive')}</button>
                     </form>
                   )}
                 </li>

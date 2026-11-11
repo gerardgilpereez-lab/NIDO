@@ -31,7 +31,7 @@
     "savePassword": "Save password"
   },
   "panel": {
-    "title": "Today",
+    "title": "My households",
     "hello": "Hi, {name}",
     "households": "Your households",
     "empty": "You don't have a household yet. Create the first one.",
@@ -240,7 +240,12 @@
     "review": "Review",
     "openTasks": "See all tasks",
     "myResponsibilities": "My responsibilities",
-    "docsExpiring": "Documents expiring soon"
+    "docsExpiring": "Documents expiring soon",
+    "qEvent": "Event",
+    "qTask": "Task",
+    "qShop": "Shopping",
+    "upcoming": "Coming up",
+    "noUpcoming": "Nothing scheduled in the next 7 days."
   },
   "notif": {
     "event_invited": "You were invited to \"{title}\"",
@@ -299,7 +304,8 @@
     "cancelledOne": "Cancelled",
     "restore": "Restore",
     "addOn": "Add an event on this day",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "cancelEvent": "Cancel event"
   },
   "tasks": {
     "title": "Tasks",
@@ -336,7 +342,8 @@
       "rejected": "Rejected",
       "cancelled": "Cancelled"
     },
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "cancelTask": "Cancel task"
   },
   "resp": {
     "title": "Responsibilities",
@@ -437,7 +444,7 @@
     "fTitle": "Name",
     "fDetail": "Details",
     "fDose": "Dose",
-    "fTimes": "Times (08:00, 20:00)",
+    "fTimes": "Dose times",
     "fSubject": "Person",
     "save": "Save",
     "kind": {
@@ -514,5 +521,17 @@
     "inMonth": "In 1 month",
     "inSixMonths": "In 6 months",
     "inYear": "In 1 year"
+  },
+  "confirm": {
+    "sure": "Are you sure? This cannot be undone."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "We could not load this screen. Please try again.",
+    "retry": "Try again"
+  },
+  "notFoundPage": {
+    "title": "We could not find that page",
+    "back": "Back to start"
   }
 }

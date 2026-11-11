@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
+import ConfirmGuard from '@/components/ConfirmGuard';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Logo from '@/components/Logo';
 import { signOut } from './actions';
@@ -14,7 +15,7 @@ export const viewport: Viewport = { themeColor: '#144238' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
-  return { title: t('name'), description: t('tagline'), icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' } };
+  return { title: t('name'), description: t('tagline'), icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' }, robots: { index: false, follow: false } };
 }
 
 export default async function LocaleLayout({
@@ -43,6 +44,7 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body>
         <NextIntlClientProvider>
+          <ConfirmGuard />
           <header className="bar">
             <Link href="/" className="brand"><Logo />Nido</Link>
             <nav>

@@ -28,11 +28,17 @@ export default async function TodayPage({
 
   const today = dayKeyOf(new Date(), tz);
   const from = new Date(startOfDayInTimezone(today, tz));
-  const to = new Date(startOfDayInTimezone(addDays(today, 1), tz));
+  const to = new Date(startOfDayInTimezone(addDays(today, 7), tz));
   const canCal = can(myRole, 'calendar', 'view', overrides);
   const canTasks = can(myRole, 'tasks', 'view', overrides);
 
-  const occs = canCal ? await loadOccurrences(supabase, id, from, to, tz) : [];
+  const weekOccs = canCal ? await loadOccurrences(supabase, id, from, to, tz) : [];
+  const occs = weekOccs.filter((o) => dayKeyOf(o.start, tz) <= today);
+  const upcoming = weekOccs.filter((o) => dayKeyOf(o.start, tz) > today);
+  const fmtUpcoming = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short', timeZone: tz });
+  const canNewEvent = can(myRole, 'calendar', 'create', overrides);
+  const canNewTask = can(myRole, 'tasks', 'create', overrides);
+  const canShop = can(myRole, 'shopping', 'create', overrides);
   const { data: myTasksRaw } = canTasks
     ? await supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
         .eq('household_id', id).eq('assignee_id', me).in('status', ['pending', 'accepted', 'in_progress']).order('due_at', { nullsFirst: false })
@@ -77,9 +83,17 @@ export default async function TodayPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('today.title')} · {household.name}</h1>
+        <h1>{t('today.title')}</h1>
+        <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {(canNewEvent || canNewTask || canShop) && (
+          <p className="inline quick">
+            {canNewEvent && <Link href={`/hogar/${id}/calendario?vista=mes&fecha=${today}#dia`} className="pill">+ {t('today.qEvent')}</Link>}
+            {canNewTask && <Link href={`/hogar/${id}/tareas#nueva`} className="pill">+ {t('today.qTask')}</Link>}
+            {canShop && <Link href={`/hogar/${id}/compra`} className="pill">+ {t('today.qShop')}</Link>}
+          </p>
+        )}
       </section>
 
       <section className="card">
@@ -117,6 +131,22 @@ export default async function TodayPage({
             </ul>
           )}
           <p><Link href={`/hogar/${id}/calendario`}>{t('today.openCalendar')}</Link></p>
+        </section>
+      )}
+
+      {canCal && (
+        <section className="card">
+          <h2>{t('today.upcoming')}</h2>
+          {upcoming.length === 0 ? <p>{t('today.noUpcoming')}</p> : (
+            <ul className="list">
+              {upcoming.map((o) => (
+                <li key={o.key}>
+                  <strong>{o.ev.title}</strong>{' '}
+                  <small>{fmtUpcoming.format(o.start)}{o.ev.all_day ? '' : ` · ${time.format(o.start)}`}</small>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 

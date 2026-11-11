@@ -40,7 +40,6 @@ export default async function PanelPage({
       {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
       {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
 
-      <h2>{t('panel.households')}</h2>
       {memberships.length === 0 ? (
         <p>{t('panel.empty')}</p>
       ) : (

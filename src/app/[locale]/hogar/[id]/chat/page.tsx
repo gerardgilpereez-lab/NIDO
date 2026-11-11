@@ -36,7 +36,8 @@ export default async function ChatPage({
       <HouseholdTabs id={id} current="chat" role={myRole} overrides={overrides} />
       {canView && <AutoRefresh seconds={8} />}
       <section className="card">
-        <h1>{t('chat.title')} · {household.name}</h1>
+        <h1>{t('chat.title')}</h1>
+        <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {msgs.length === 0 ? <p>{t('chat.none')}</p> : (
           <ul className="chat" aria-live="polite">

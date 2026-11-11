@@ -77,7 +77,7 @@ export default async function ShoppingPage({
         )}
         {canEdit && (
           <div className="inline">
-            {done.length > 0 && <form action={clearCheckedItems}>{h(l.id)}<button className="link" type="submit">{t('shop.clear')}</button></form>}
+            {done.length > 0 && <form action={clearCheckedItems}>{h(l.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('shop.clear')}</button></form>}
             <form action={archiveShoppingList}>{h(l.id)}<input type="hidden" name="archived" value={l.status === 'active' ? 'yes' : 'no'} />
               <button className="link" type="submit">{l.status === 'active' ? t('shop.archive') : t('shop.restore')}</button></form>
           </div>
@@ -93,7 +93,8 @@ export default async function ShoppingPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="compra" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('shop.title')} · {household.name}</h1>
+        <h1>{t('shop.title')}</h1>
+        <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         {lists.length === 0 && <p>{t('shop.none')}</p>}

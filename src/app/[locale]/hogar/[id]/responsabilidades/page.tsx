@@ -43,7 +43,8 @@ export default async function ResponsibilitiesPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="responsabilidades" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('resp.title')} · {household.name}</h1>
+        <h1>{t('resp.title')}</h1>
+        <p className="sub">{household.name}</p>
         <p><small>{t('resp.intro')}</small></p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}

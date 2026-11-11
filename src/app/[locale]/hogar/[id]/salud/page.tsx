@@ -83,7 +83,8 @@ export default async function HealthPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="salud" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('health.title')} · {household.name}</h1>
+        <h1>{t('health.title')}</h1>
+        <p className="sub">{household.name}</p>
         <p><small>{t('health.intro')}</small></p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
@@ -138,7 +139,7 @@ export default async function HealthPage({
                     )}
                     {i.status === 'active' && s.level >= 3 && editForm(i)}
                     {i.status === 'active' && s.level >= 3 && (
-                      <form action={stopHealthItem} className="inline">{h(i.id)}<button className="link" type="submit">{t('health.stop')}</button></form>
+                      <form action={stopHealthItem} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.stop')}</button></form>
                     )}
                   </li>
                 );
@@ -159,8 +160,10 @@ export default async function HealthPage({
               <select name="kind" defaultValue="medication">{HEALTH_KINDS.map((k) => <option key={k} value={k}>{t(`health.kind.${k}`)}</option>)}</select>
             </label>
             <label>{t('health.fTitle')}<input name="title" required maxLength={120} /></label>
-            <label>{t('health.fDose')}<input name="dose" maxLength={80} /></label>
-            <TimesPicker name="times" label={t('health.fTimes')} />
+            <div className="med-only">
+              <label>{t('health.fDose')}<input name="dose" maxLength={80} /></label>
+              <TimesPicker name="times" label={t('health.fTimes')} />
+            </div>
             <details>
               <summary>{t('health.moreOptions')}</summary>
               <label>{t('health.fDetail')}<input name="detail" maxLength={1000} /></label>
@@ -179,7 +182,7 @@ export default async function HealthPage({
               {grants.map((g) => (
                 <li key={g.id}>
                   <div><strong>{uname(g.grantee_id)}</strong> → {subjName(g)} <span className="badge">{t(`health.lv.${g.level}`)}</span></div>
-                  <form action={revokeHealth} className="inline">{h(g.id)}<button className="link" type="submit">{t('health.revoke')}</button></form>
+                  <form action={revokeHealth} className="inline">{h(g.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.revoke')}</button></form>
                 </li>
               ))}
             </ul>

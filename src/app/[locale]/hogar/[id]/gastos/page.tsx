@@ -61,7 +61,8 @@ export default async function ExpensesPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('exp.title')} · {household.name}</h1>
+        <h1>{t('exp.title')}</h1>
+        <p className="sub">{household.name}</p>
         <p><small>{t('exp.intro')}</small></p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
@@ -127,7 +128,7 @@ export default async function ExpensesPage({
                         <button className="button small" type="submit">{t('exp.save')}</button>
                       </form>
                     </details>
-                    <form action={deleteExpense} className="inline">{h(e.id)}<button className="link" type="submit">{t('exp.delete')}</button></form>
+                    <form action={deleteExpense} className="inline">{h(e.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('exp.delete')}</button></form>
                   </>
                 )}
               </li>

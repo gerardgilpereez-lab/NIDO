@@ -49,7 +49,8 @@ export default async function TasksPage({
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="tareas" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('tasks.title')} · {household.name}</h1>
+        <h1>{t('tasks.title')}</h1>
+        <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         <p><Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
@@ -90,7 +91,7 @@ export default async function TasksPage({
                         <label>{t('tasks.fPriority')}
                           <select name="priority" defaultValue={k.priority}>{(['low', 'normal', 'high', 'urgent'] as const).map((p) => <option key={p} value={p}>{t(`tasks.priority.${p}`)}</option>)}</select>
                         </label>
-                        <label>{t('tasks.fDue')}<input type="datetime-local" name="due" defaultValue={k.due_at ? utcToLocalInput(k.due_at, tz) : ''} /></label>
+                        <QuickDate name="due" mode="datetime" label={t('tasks.fDue')} labels={ql} defaultTime="20:00" defaultValue={k.due_at ? utcToLocalInput(k.due_at, tz).slice(0, 16) : ''} />
                         <button className="button small" type="submit">{t('cal.save')}</button>
                       </form>
                       <form action={reassignTask} className="inline">{h(k.id)}
@@ -101,7 +102,7 @@ export default async function TasksPage({
                         <button className="button small" type="submit">{t('tasks.reassign')}</button>
                       </form>
                       <form action={cancelTask} className="inline">{h(k.id)}
-                        <button className="button small danger" type="submit">{t('cal.cancel')}</button>
+                        <button data-confirm={t('confirm.sure')} className="button small danger" type="submit">{t('tasks.cancelTask')}</button>
                       </form>
                     </details>
                   )}
@@ -114,7 +115,7 @@ export default async function TasksPage({
 
       {canCreate && (
         <section className="card">
-          <h2>{t('tasks.new')}</h2>
+          <h2 id="nueva">{t('tasks.new')}</h2>
           <form action={createTask}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
             <QuickDate name="due" mode="datetime" label={t('tasks.fDue')} labels={ql} defaultTime="20:00" />
