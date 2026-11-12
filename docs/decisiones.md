@@ -187,3 +187,8 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - `is_household_admin` respeta la caducidad; las funciones de disparador no son invocables; tope de 60 archivos por hogar en Storage (`doc_storage_room`); la subida de documentos se rechaza en el servidor mientras `FEATURES.documents` esté apagado.
 - Rutinas con días de la semana: ventana para marcar antes = días desde el anterior día listado (solo domingos → toda la semana).
 - Pendiente conocido: `emailRedirectTo` se construye con la cabecera Host (lo protege la lista de Redirect URLs de Supabase); la caché offline de la compra no se borra al cerrar sesión; CSP con `unsafe-inline`.
+
+## Cuidado de personas sin cuenta (0034)
+- Modelo: un «hogar» es un espacio de gestión, no una vivienda. La casa del abuelo es un hogar propio (propietario: quien lo cuida) con él como persona dependiente sin cuenta; los ayudantes entran con el rol que les toque (cuidador con caducidad).
+- `remind_managed_doses()` (cron cada 15 min): el aviso «toca una toma» de una persona sin cuenta llega a propietario/administradores y a quien tenga permiso «registrar» o «gestionar» sobre ella; el aviso lleva su nombre, nunca el medicamento.
+- Siguiente: ficha única por persona (medicación, citas, contactos, emergencia) y tareas asociadas.

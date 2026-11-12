@@ -291,7 +291,8 @@
     "responsibility_today": "Your turn today: «{title}»",
     "health_dose_due": "Time to take your medication",
     "event_rsvp": "A household replied to “{title}”",
-    "routine_done": "\"{title}\" was marked as done"
+    "routine_done": "\"{title}\" was marked as done",
+    "health_dose_due_for": "Medication due for {title}"
   },
   "cal": {
     "title": "Calendar",

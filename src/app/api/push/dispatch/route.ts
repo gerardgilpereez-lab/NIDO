@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
     'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca', 'routine.done': 'Rutina hecha', 'event.invited': 'Te invitan a un evento', 'event.rsvp': 'Respuesta a tu evento',
   };
-  const text = type === 'health.dose_due' ? 'Toca una toma de medicación'
+  const text = type === 'health.dose_due' ? (title ? `Toca una toma de medicación de ${title}` : 'Toca una toma de medicación')
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`
     : TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;

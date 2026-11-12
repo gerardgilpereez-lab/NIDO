@@ -41,6 +41,23 @@ describe('recordatorios automáticos', () => {
     const all = await db.admin.query("select count(*)::int n from public.notifications where type in ('event.soon','task.due_soon','task.overdue','document.expiring','health.dose_due')");
     expect(all.rows[0].n).toBe(5);
   });
+  it('medicación de una persona sin cuenta: avisa a propietario y a quien puede registrar, no a quien solo ve', async () => {
+    const t = (await db.admin.query("select to_char(now() at time zone 'Europe/Madrid','HH24:MI') t")).rows[0].t;
+    const m = (await db.admin.query("insert into public.managed_profiles (household_id,name,kind,created_by) values ($1,'Abuelo','dependent',$2) returning id", [hid, owner])).rows[0].id;
+    await db.admin.query("insert into public.health_items (household_id,subject_managed_id,kind,title,dose,times,created_by) values ($1,$2,'medication','Secreta','1',$3::text[],$4)", [hid, m, [t], owner]);
+    await db.admin.query("insert into public.health_grants (household_id,grantee_id,subject_managed_id,level,granted_by) values ($1,$2,$3,'view',$4)", [hid, adult, m, owner]);
+    const n = (await db.admin.query('select public.remind_managed_doses() n')).rows[0].n;
+    expect(n).toBe(1);
+    const rows = (await db.admin.query("select user_id, payload from public.notifications where type='health.dose_due' and payload->>'title' = 'Abuelo'")).rows;
+    expect(rows.map((r) => r.user_id)).toEqual([owner]);
+    expect(JSON.stringify(rows[0].payload)).not.toMatch(/Secreta/);
+    await db.admin.query("update public.health_grants set level='log' where grantee_id=$1", [adult]);
+    await db.admin.query('select public.remind_managed_doses()');
+    expect((await db.admin.query("select count(*)::int c from public.notifications where type='health.dose_due' and payload->>'title' = 'Abuelo'")).rows[0].c).toBe(2);
+    await db.admin.query("delete from public.notifications where payload->>'title' = 'Abuelo'");
+    await db.admin.query("delete from public.reminders_sent where ref_id in (select id from public.health_items where subject_managed_id=$1)", [m]);
+    await db.admin.query("delete from public.health_items where subject_managed_id=$1", [m]);
+  });
   it('no repite recordatorios al volver a ejecutarse', async () => {
     await run(); await run();
     const all = await db.admin.query("select count(*)::int n from public.notifications where type in ('event.soon','task.due_soon','task.overdue','document.expiring','health.dose_due')");

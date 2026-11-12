@@ -10,7 +10,7 @@ import { can } from '@/lib/permissions';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
 type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
-type Notif = { id: string; type: string; ref_id: string | null; created_at: string };
+type Notif = { id: string; type: string; ref_id: string | null; created_at: string; payload: { title?: string } | null };
 
 export const dynamic = 'force-dynamic';
 
@@ -56,7 +56,7 @@ export default async function TodayPage({
     : { data: [] };
   const resp = (respRaw ?? []) as Array<{ id: string; title: string; assignee_id: string | null; backup_id: string | null }>;
 
-  const { data: notifRaw } = await supabase.from('notifications').select('id, type, ref_id, created_at')
+  const { data: notifRaw } = await supabase.from('notifications').select('id, type, ref_id, created_at, payload')
     .eq('household_id', id).is('read_at', null).order('created_at', { ascending: false }).limit(20);
   const notifs = (notifRaw ?? []) as Notif[];
   const refs = notifs.map((n) => n.ref_id).filter(Boolean) as string[];
@@ -104,7 +104,9 @@ export default async function TodayPage({
             <ul className="list">
               {notifs.map((n) => (
                 <li key={n.id}>
-                  {t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}
+                  {n.type === 'health.dose_due' && n.payload?.title
+                    ? t('notif.health_dose_due_for', { title: n.payload.title })
+                    : t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}
                   <small> · {dateTime.format(new Date(n.created_at))}</small>
                 </li>
               ))}

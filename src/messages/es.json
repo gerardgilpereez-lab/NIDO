@@ -291,7 +291,8 @@
     "responsibility_today": "Hoy te toca «{title}»",
     "health_dose_due": "Toca una toma de medicación",
     "event_rsvp": "Un hogar ha respondido a «{title}»",
-    "routine_done": "Han marcado como hecha «{title}»"
+    "routine_done": "Han marcado como hecha «{title}»",
+    "health_dose_due_for": "Toca una toma de medicación de {title}"
   },
   "cal": {
     "title": "Calendario",
