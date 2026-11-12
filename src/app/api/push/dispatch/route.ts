@@ -6,6 +6,7 @@ export const runtime = 'nodejs';
 const TEXTS: Array<[RegExp, string]> = [
   [/^event\./, 'Hay novedades en un evento del calendario'],
   [/^task\./, 'Hay novedades en una tarea'],
+  [/^routine\./, 'Han marcado como hecha una de tus rutinas'],
   [/^responsibility\./, 'Hay novedades en una responsabilidad'],
   [/^expense\.|^settlement\./, 'Hay un movimiento nuevo en los gastos'],
   [/^health\./, 'Hay novedades de salud'],
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
   const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
   const PREFIX: Record<string, string> = {
     'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
-    'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca', 'event.invited': 'Te invitan a un evento', 'event.rsvp': 'Respuesta a tu evento',
+    'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca', 'routine.done': 'Rutina hecha', 'event.invited': 'Te invitan a un evento', 'event.rsvp': 'Respuesta a tu evento',
   };
   const text = type === 'health.dose_due' ? 'Toca una toma de medicación'
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`

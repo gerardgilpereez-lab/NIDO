@@ -76,6 +76,17 @@ describe('rutinas dentro de tareas', () => {
     expect((await row(next)).status).toBe('cancelled');
     await expect(db.asCommit(owner, (q) => q('select public.undo_routine_done($1)', [id]))).rejects.toThrow(/forbidden/);
   });
+  it('avisa al responsable si otra persona marca su rutina', async () => {
+    const id = await mk([], 'daily', adult);
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
+    await db.asCommit(adult, (q) => q("select public.set_task_status($1,'done')", [id]));
+    const n = (await db.admin.query("select count(*)::int c from public.notifications where user_id=$1 and type='routine.done' and ref_id=$2", [owner, id])).rows[0].c;
+    expect(n).toBe(1);
+    const id2 = await mk([], 'daily');
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id2]);
+    await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id2]));
+    expect((await db.admin.query("select count(*)::int c from public.notifications where type='routine.done' and ref_id=$1", [id2])).rows[0].c).toBe(0);
+  });
   it('avisa a las 8:00 del día que vence', async () => {
     const id = await mk([1]);
     await db.admin.query("update public.tasks set due_at = now() where id=$1", [id]);

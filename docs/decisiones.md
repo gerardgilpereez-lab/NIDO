@@ -177,3 +177,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Rutinas: marcar antes de tiempo y deshacer (0031)
 - Se puede marcar como hecha antes de su día dentro de una ventana según la frecuencia (semanal 6 días ×intervalo, mensual 15, anual 60, con días de la semana 1, diaria 0). Al completar antes, la siguiente se calcula desde el día que toca, así que queda fuera de ventana y un doble clic no la adelanta; además hay un antirrebote de 10 min por serie ('not due yet').
 - «Deshacer la última vez» (7 días): reabre la realización anterior y anula la siguiente (`undo_routine_done`). `routine_history` ahora incluye la primera vez.
+
+## Rutinas: aviso, semana y rachas (0032)
+- Trigger `routine_done_notice`: si otra persona marca hecha una rutina, el responsable recibe aviso `routine.done` (grupo push "tareas").
+- Tarjeta «Esta semana» (lunes–domingo en la zona del hogar): hechas / pendientes / atrasadas. Racha 🔥 por periodos consecutivos (día, semana, mes, año) con ≥1 vez hecha; se calcula en `lib/routine-stats.ts`; no hay racha en rutinas continuas ni con intervalo >1.

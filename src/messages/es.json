@@ -290,7 +290,8 @@
     "document_expiring": "Caduca pronto el documento «{title}»",
     "responsibility_today": "Hoy te toca «{title}»",
     "health_dose_due": "Toca una toma de medicación",
-    "event_rsvp": "Un hogar ha respondido a «{title}»"
+    "event_rsvp": "Un hogar ha respondido a «{title}»",
+    "routine_done": "Han marcado como hecha «{title}»"
   },
   "cal": {
     "title": "Calendario",
@@ -439,7 +440,13 @@
     "next": "Próxima vez",
     "lastDone": "Última vez: {name}, {date}",
     "done": "Hecho",
-    "undo": "Deshacer la última vez"
+    "undo": "Deshacer la última vez",
+    "week": "Esta semana",
+    "weekSummary": "{done} de {total} hechas",
+    "doneWeek": "Hecha",
+    "pendingWeek": "Pendiente",
+    "overdue": "Atrasada",
+    "streak": "Racha: {n}"
   },
   "shop": {
     "title": "Compra",

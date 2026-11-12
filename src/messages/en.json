@@ -290,7 +290,8 @@
     "document_expiring": "Document expiring soon: \"{title}\"",
     "responsibility_today": "Your turn today: «{title}»",
     "health_dose_due": "Time to take your medication",
-    "event_rsvp": "A household replied to “{title}”"
+    "event_rsvp": "A household replied to “{title}”",
+    "routine_done": "\"{title}\" was marked as done"
   },
   "cal": {
     "title": "Calendar",
@@ -439,7 +440,13 @@
     "next": "Next time",
     "lastDone": "Last done: {name}, {date}",
     "done": "Done",
-    "undo": "Undo last time"
+    "undo": "Undo last time",
+    "week": "This week",
+    "weekSummary": "{done} of {total} done",
+    "doneWeek": "Done",
+    "pendingWeek": "Pending",
+    "overdue": "Overdue",
+    "streak": "Streak: {n}"
   },
   "shop": {
     "title": "Shopping",

@@ -4,6 +4,7 @@ import { quickLabels } from '@/lib/quick-labels';
 import { ASSIGNABLE_ROLES, type loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf } from '@/lib/dates';
 import { earlyWindowDays } from '@/lib/routines';
+import { streak, weekStart } from '@/lib/routine-stats';
 import { can } from '@/lib/permissions';
 import { createResponsibility, setTaskStatus, undoRoutineDone, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
 
@@ -38,6 +39,15 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
   );
   const today = new Date().toISOString().slice(0, 10);
   const todayLocal = dayKeyOf(new Date(), tz);
+  const wk = weekStart(todayLocal), wkEnd = addDays(wk, 6);
+  const doneThisWeek = (r: Routine) => (history.get(r.id) ?? []).find((x) => dayKeyOf(new Date(x.completed_at), tz) >= wk);
+  const weekItems = list.map((r) => {
+    const d = doneThisWeek(r);
+    const dueDay = r.due_at ? dayKeyOf(new Date(r.due_at), tz) : null;
+    const relevant = !!d || (dueDay !== null && dueDay <= wkEnd);
+    return { r, d, overdue: !d && dueDay !== null && dueDay < todayLocal, relevant };
+  }).filter((x) => x.relevant);
+  const weekDone = weekItems.filter((x) => x.d).length;
   const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz });
   // 1 = lunes ... 7 = domingo (el 1 de enero de 2024 fue lunes)
   const dayName = (n: number, style: 'short' | 'long') => new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, n)));
@@ -52,6 +62,21 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
 
   return (
     <>
+      {weekItems.length > 0 && (
+        <section className="card" aria-label={t('resp.week')}>
+          <h2>{t('resp.week')} <small>· {t('resp.weekSummary', { done: weekDone, total: weekItems.length })}</small></h2>
+          <ul className="list">
+            {weekItems.map(({ r, d, overdue }) => (
+              <li key={r.id}>
+                <strong>{r.title}</strong>{' '}
+                {d ? <span className="badge">✓ {t('resp.doneWeek')} · {dateFmt.format(new Date(d.completed_at))} · {name(d.completed_by)}</span>
+                  : overdue ? <span className="warn">⚠ {t('resp.overdue')}</span>
+                  : <span className="badge">{t('resp.pendingWeek')}{r.due_at ? ` · ${dateFmt.format(new Date(r.due_at))}` : ''}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="card" id="rutinas">
         <h2>{t('resp.title')}</h2>
         <p><small>{t('resp.intro')}</small></p>
@@ -65,6 +90,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   <div><strong>{r.title}</strong> <span className="badge">{r.weekdays.length ? r.weekdays.map((n) => dayName(n, 'long')).join(', ') : t(`resp.freq.${freqOf(r)}`)}</span></div>
                   <small>{t('resp.owner')}: {name(r.assignee_id)}{r.backup_id ? ` · ${t('resp.backup')}: ${name(r.backup_id)}` : ` · ${t('resp.noBackup')}`}{r.review_on ? ` · ${t('resp.review')}: ${r.review_on}` : ''}</small>
                   {r.due_at && <small>{t('resp.next')}: {dateFmt.format(new Date(r.due_at))}</small>}
+                  {(() => { const n = streak((history.get(r.id) ?? []).map((x) => x.completed_at), r.recurrence, r.weekdays, todayLocal, tz); return n >= 2 ? <small>🔥 {t('resp.streak', { n })}</small> : null; })()}
                   {last && <small>{t('resp.lastDone', { name: name(last.completed_by), date: dateFmt.format(new Date(last.completed_at)) })}</small>}
                   {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
                   {r.review_on && r.review_on < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
