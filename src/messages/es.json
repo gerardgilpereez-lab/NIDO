@@ -724,6 +724,10 @@
       "fri": "Vie",
       "sat": "Sáb",
       "sun": "Dom"
-    }
+    },
+    "otherTitle": "Resto de España",
+    "otherText": "De momento solo tenemos datos propios de Reus. Para otras zonas, consulta las guardias oficiales de tu colegio de farmacéuticos.",
+    "otherLink": "Ver farmacias de guardia en toda España (Consejo General)",
+    "otherCamp": "Guardias del Camp de Tarragona (COFT)"
   }
 }

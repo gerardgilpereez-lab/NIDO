@@ -724,6 +724,10 @@
       "fri": "Dv",
       "sat": "Ds",
       "sun": "Dg"
-    }
+    },
+    "otherTitle": "Resta d'Espanya",
+    "otherText": "De moment només tenim dades pròpies de Reus. Per a altres zones, consulta les guàrdies oficials del teu col·legi de farmacèutics.",
+    "otherLink": "Veure farmàcies de guàrdia a tot Espanya (Consell General)",
+    "otherCamp": "Guàrdies del Camp de Tarragona (COFT)"
   }
 }

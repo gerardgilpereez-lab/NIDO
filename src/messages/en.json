@@ -724,6 +724,10 @@
       "fri": "Fri",
       "sat": "Sat",
       "sun": "Sun"
-    }
+    },
+    "otherTitle": "Rest of Spain",
+    "otherText": "For now we only have our own data for Reus. For other areas, check the official duty rota of your pharmacists' association.",
+    "otherLink": "See on-duty pharmacies across Spain (General Council)",
+    "otherCamp": "Camp de Tarragona duty rota (COFT)"
   }
 }

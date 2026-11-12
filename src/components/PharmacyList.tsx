@@ -136,6 +136,13 @@ export default function PharmacyList({ pharmacies, duties, nowISO }: { pharmacie
 
       <h2>{t('others')}</h2>
       <ul className="list">{others.map((p) => card(p))}</ul>
+
+      <h2>{t('otherTitle')}</h2>
+      <p>{t('otherText')}</p>
+      <ul className="list">
+        <li><a href="https://www.farmaceuticos.com/farmacias-de-guardia/" target="_blank" rel="noopener noreferrer">{t('otherLink')}</a></li>
+        <li><a href="https://www.coft.cat/font/gpobles.php?CODI=20" target="_blank" rel="noopener noreferrer">{t('otherCamp')}</a></li>
+      </ul>
     </>
   );
 }
