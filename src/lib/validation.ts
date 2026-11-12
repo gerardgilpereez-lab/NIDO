@@ -1,3 +1,4 @@
+import { CATEGORY_VALUE, CUSTOM_COLORS } from './event-categories';
 import { z } from 'zod';
 
 export const signUpSchema = z.object({
@@ -85,9 +86,12 @@ const interval = z.coerce.number().int().min(1).max(52).default(1);
 export const SECTIONS = ['hoy', 'calendario', 'tareas', 'responsabilidades', 'compra', 'gastos', 'salud', 'documentos', 'chat'] as const;
 export const eventSchema = z.object({
   household: uuid, title: z.string().trim().min(1).max(120), description: optText(2000), location: optText(200),
-  start: dtLocal, end: optDt, allDay: checkbox, notify: checkbox, category: z.enum(['family', 'medical', 'school', 'party', 'sport', 'work', 'other']).default('other'), visibility: z.enum(['household', 'private']).default('household'),
+  start: dtLocal, end: optDt, allDay: checkbox, notify: checkbox, category: z.string().regex(CATEGORY_VALUE).default('other'), visibility: z.enum(['household', 'private']).default('household'),
   freq, interval, until: optionalDate,
 });
+export const householdOnlySchema = z.object({ household: uuid });
+export const eventCategorySchema = z.object({ household: uuid, name: z.string().trim().min(1).max(30), color: z.enum(CUSTOM_COLORS) });
+export const eventCategoryDeleteSchema = z.object({ household: uuid, id: uuid });
 export const eventUpdateSchema = eventSchema.pick({
   household: true, title: true, description: true, location: true, start: true, end: true, allDay: true, category: true,
 }).extend({ id: uuid });

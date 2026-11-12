@@ -244,6 +244,7 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 :root {
   --cat-family: #2e8b57; --cat-medical: #2f6fd6; --cat-school: #e08a1e; --cat-party: #d6459b;
   --cat-sport: #12a1a1; --cat-work: #7a4fd1; --cat-other: #7b8a83;
+  --cat-c1: #e5484d; --cat-c2: #8e6bd8; --cat-c3: #3aa675; --cat-c4: #d9a21b; --cat-c5: #3e63dd; --cat-c6: #c2410c; --cat-c7: #0e7490; --cat-c8: #a1478b;
 }
 .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--cat-other); vertical-align: baseline; }
 .dot.cat-family { background: var(--cat-family); } .dot.cat-medical { background: var(--cat-medical); }
@@ -255,6 +256,14 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 .list li.cat-family { border-left: 4px solid var(--cat-family); } .list li.cat-medical { border-left: 4px solid var(--cat-medical); }
 .list li.cat-school { border-left: 4px solid var(--cat-school); } .list li.cat-party { border-left: 4px solid var(--cat-party); }
 .list li.cat-sport { border-left: 4px solid var(--cat-sport); } .list li.cat-work { border-left: 4px solid var(--cat-work); } .list li.cat-other { border-left: 4px solid var(--cat-other); }
+.dot.cat-c1 { background: var(--cat-c1); } .mini.cat-c1, .list li.cat-c1 { border-left: 4px solid var(--cat-c1); }
+.dot.cat-c2 { background: var(--cat-c2); } .mini.cat-c2, .list li.cat-c2 { border-left: 4px solid var(--cat-c2); }
+.dot.cat-c3 { background: var(--cat-c3); } .mini.cat-c3, .list li.cat-c3 { border-left: 4px solid var(--cat-c3); }
+.dot.cat-c4 { background: var(--cat-c4); } .mini.cat-c4, .list li.cat-c4 { border-left: 4px solid var(--cat-c4); }
+.dot.cat-c5 { background: var(--cat-c5); } .mini.cat-c5, .list li.cat-c5 { border-left: 4px solid var(--cat-c5); }
+.dot.cat-c6 { background: var(--cat-c6); } .mini.cat-c6, .list li.cat-c6 { border-left: 4px solid var(--cat-c6); }
+.dot.cat-c7 { background: var(--cat-c7); } .mini.cat-c7, .list li.cat-c7 { border-left: 4px solid var(--cat-c7); }
+.dot.cat-c8 { background: var(--cat-c8); } .mini.cat-c8, .list li.cat-c8 { border-left: 4px solid var(--cat-c8); }
 .list li[class*="cat-"] { padding-left: 10px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; margin: 6px 0 0; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -269,3 +278,9 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .badge { color: var(--ink); } :root:not([data-theme="light"]) .more { color: #8fbdf0; }
 }
+
+.catform { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.catlist { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.catlist li { display: flex; align-items: center; gap: 8px; }
+.colorpick { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.colorpick label { display: inline-flex; align-items: center; gap: 4px; }

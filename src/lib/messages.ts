@@ -1,6 +1,6 @@
 export const ERROR_CODES = [
   'invalid', 'login_failed', 'signup_failed', 'weak_password', 'email_taken', 'email_rate_limit', 'password_mismatch', 'household_failed',
-  'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'reset_link_invalid', 'already_linked', 'transfer_ownership', 'duplicate_household', 'quota', 'email_not_confirmed', 'confirm_delete', 'generic',
+  'forbidden', 'invalid_invitation', 'already_member', 'expiry_required', 'not_allowed', 'invalid_file', 'rate_limit', 'reset_link_invalid', 'already_linked', 'transfer_ownership', 'duplicate_household', 'duplicate_category', 'quota', 'email_not_confirmed', 'confirm_delete', 'generic',
 ] as const;
 export const INFO_CODES = [
   'link_code_created', 'link_created', 'link_updated', 'event_shared', 'push_prefs_saved', 'email_confirmed', 'confirm_try_login', 'event_invited', 'rsvp_saved', 'check_email', 'reset_sent', 'password_changed', 'created', 'invitation_created', 'invitation_revoked', 'role_changed', 'expiry_changed',

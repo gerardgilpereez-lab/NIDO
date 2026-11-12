@@ -121,7 +121,8 @@
     "confirm_delete": "Type ELIMINAR to confirm.",
     "duplicate_household": "You already have a household with that name. Pick another.",
     "quota": "This household reached the document limit (40 files or 100 MB). Delete some to upload more.",
-    "email_not_confirmed": "You haven't confirmed your email yet. Open the message we sent (check spam too) and click the link."
+    "email_not_confirmed": "You haven't confirmed your email yet. Open the message we sent (check spam too) and click the link.",
+    "duplicate_category": "A type with that name already exists."
   },
   "join": {
     "title": "Join with a code",
@@ -360,7 +361,17 @@
     },
     "inviteLinked": "Notify linked households",
     "responses": "Responses from other households",
-    "noResponses": "No replies yet"
+    "noResponses": "No replies yet",
+    "catManage": "Event types",
+    "catManageHelp": "Create your own types with a color and hide the ones you do not use.",
+    "catNew": "New type",
+    "catName": "Name",
+    "catColor": "Color",
+    "catAdd": "Add type",
+    "catShown": "Types shown",
+    "catSave": "Save",
+    "catDelete": "Delete",
+    "catMine": "Your types"
   },
   "tasks": {
     "title": "Tasks",

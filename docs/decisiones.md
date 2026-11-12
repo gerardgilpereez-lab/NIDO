@@ -168,3 +168,8 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Las responsabilidades se migran a `tasks` (`routine = true`) con `backup_id`, `weekdays`, `review_on` y `series_id`. La tabla antigua queda archivada, sin uso.
 - Al completar una rutina se crea la siguiente: con días de la semana, el siguiente día listado posterior a hoy y al vencimiento anterior (a las 20:00 del hogar); sin días, la periodicidad habitual. El suplente también puede completarla.
 - `routine_history` muestra quién la hizo las últimas veces. `remind_routines()` avisa a las 8:00 del día que vence (sustituye a `remind_responsibilities`, cuyo cron se retira).
+
+## Tipos de evento propios por hogar (0030)
+- Los 7 tipos por defecto siguen; cada hogar puede ocultar los que no use (`households.hidden_categories`, "Otro" no se oculta) y crear los suyos (`event_categories`: nombre 1–30, 8 colores, máx. 20, nombre único por hogar).
+- `events.category` guarda la clave por defecto o `c:<uuid>`; al borrar un tipo propio sus eventos pasan a "Otro". Los hogares enlazados ven un tipo propio ajeno como "Otro" (gris).
+- Permisos: crear/borrar/ocultar requiere `calendar:edit`; lectura `calendar:view`.

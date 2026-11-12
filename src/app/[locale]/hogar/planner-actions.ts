@@ -13,7 +13,7 @@ import {
   responsibilityUpdateSchema, SECTIONS, taskReassignSchema, taskRespondSchema, taskSchema,
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
-  healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema,
+  eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema,
 } from '@/lib/validation';
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -101,6 +101,19 @@ export const updateEvent = async (fd: FormData) =>
     if (!r.error) await s.rpc('set_event_category', { p_event: v.id, p_category: v.category });
     return r;
   });
+
+export const createEventCategory = async (fd: FormData) =>
+  run(fd, eventCategorySchema, 'event_updated', (s, v) => s.rpc('create_event_category', { p_household: v.household, p_name: v.name, p_color: v.color }));
+
+export const deleteEventCategory = async (fd: FormData) =>
+  run(fd, eventCategoryDeleteSchema, 'event_updated', (s, v) => s.rpc('delete_event_category', { p_category: v.id }));
+
+export const saveHiddenCategories = async (fd: FormData) => {
+  // Las casillas marcadas son los tipos que se MUESTRAN; el resto se ocultan.
+  const shown = new Set(fd.getAll('shown').map(String));
+  const hidden = ['family', 'medical', 'school', 'party', 'sport', 'work'].filter((c) => !shown.has(c));
+  return run(fd, householdOnlySchema, 'event_updated', (s, v) => s.rpc('set_hidden_categories', { p_household: v.household, p_hidden: hidden }));
+};
 
 export const cancelEvent = async (fd: FormData) =>
   run(fd, idSchema, 'event_cancelled', (s, v) => s.rpc('cancel_event', { p_event: v.id }));

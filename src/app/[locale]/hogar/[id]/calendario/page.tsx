@@ -8,8 +8,8 @@ import { addDays, dayKeyOf, isDateKey, startOfDayInTimezone, utcToLocalInput } f
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import { loadOccurrences, type Occ } from '@/lib/planner-data';
-import { EVENT_CATEGORIES, isCategory } from '@/lib/event-categories';
-import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent, inviteLinkedEvent, respondLinkedEvent } from '../../planner-actions';
+import { CUSTOM_COLORS, EVENT_CATEGORIES, resolveCategory, type CustomCategory } from '@/lib/event-categories';
+import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent, inviteLinkedEvent, respondLinkedEvent, createEventCategory, deleteEventCategory, saveHiddenCategories } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
 const VIEWS = ['dia', 'semana', 'mes'] as const;
@@ -94,7 +94,19 @@ export default async function CalendarPage({
     const { data } = await supabase.rpc('event_responses', { p_event: eid });
     responses.set(eid, (data ?? []) as Resp[]);
   }));
-  const cat = (c: string) => (isCategory(c) ? c : 'other');
+  const { data: customRaw } = canView ? await supabase.from('event_categories').select('id, name, color').eq('household_id', id).order('created_at') : { data: [] };
+  const customCats = (customRaw ?? []) as CustomCategory[];
+  const { data: hh } = await supabase.from('households').select('hidden_categories').eq('id', id).maybeSingle();
+  const hiddenCats = ((hh?.hidden_categories ?? []) as string[]);
+  const shownDefaults = EVENT_CATEGORIES.filter((c) => !hiddenCats.includes(c));
+  const cat = (c: string) => resolveCategory(c, customCats).cls;
+  const catLabel = (c: string) => { const r = resolveCategory(c, customCats); return r.custom ? r.custom.name : t(`cal.cat.${r.cls}`); };
+  const catOptions = (current?: string) => (
+    <>
+      {EVENT_CATEGORIES.filter((c) => !hiddenCats.includes(c) || c === current).map((c) => <option key={c} value={c}>{t(`cal.cat.${c}`)}</option>)}
+      {customCats.map((c) => <option key={c.id} value={`c:${c.id}`}>{c.name}</option>)}
+    </>
+  );
   const fmtLinked = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
   const hidden = (extra?: string) => (
     <>
@@ -124,7 +136,7 @@ export default async function CalendarPage({
       <li key={o.key} className={`cat-${cat(e.category)}${o.conflicts.length ? ' conflict' : ''}`}>
         <div>
           <span className={`dot cat-${cat(e.category)}`} aria-hidden="true" /> <strong>{e.title}</strong>{' '}
-          {e.category !== 'other' && <span className="badge">{t(`cal.cat.${cat(e.category)}`)}</span>}
+          {e.category !== 'other' && <span className="badge">{catLabel(e.category)}</span>}
           <small>{e.all_day ? t('cal.allDay') : `${fmtTime.format(o.start)}–${fmtTime.format(o.end)}`}{e.location ? ` · ${e.location}` : ''}</small>
           {e.visibility === 'private' && <span className="badge">{t('cal.private')}</span>}
           {e.recurrence && <span className="badge">{t('cal.repeats')}</span>}
@@ -149,7 +161,7 @@ export default async function CalendarPage({
               <QuickDate name="start" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fStart')} labels={ql} required defaultValue={utcToLocalInput(e.start_at, tz).slice(0, e.all_day ? 10 : 16)} />
               <QuickDate name="end" mode={e.all_day ? 'date' : 'datetime'} label={t('cal.fEnd')} labels={ql} defaultValue={utcToLocalInput(e.end_at, tz).slice(0, e.all_day ? 10 : 16)} />
               <label>{t('cal.fLocation')}<input name="location" defaultValue={e.location ?? ''} maxLength={200} /></label>
-              <label>{t('cal.category')}<select name="category" defaultValue={cat(e.category)}>{EVENT_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cal.cat.${c}`)}</option>)}</select></label>
+              <label>{t('cal.category')}<select name="category" defaultValue={resolveCategory(e.category, customCats).custom ? e.category : cat(e.category)}>{catOptions(e.category)}</select></label>
               {e.all_day && <input type="hidden" name="allDay" value="on" />}
               {e.recurrence && <small>{t('cal.editSeries')}</small>}
               <button className="button small" type="submit">{t('cal.save')}</button>
@@ -194,7 +206,7 @@ export default async function CalendarPage({
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
       <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
-      <label>{t('cal.category')}<select name="category" defaultValue="family">{EVENT_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cal.cat.${c}`)}</option>)}</select></label>
+      <label>{t('cal.category')}<select name="category" defaultValue={shownDefaults.includes('family') ? 'family' : 'other'}>{catOptions()}</select></label>
       <fieldset><legend>{t('cal.participants')}</legend>
         {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
           <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
@@ -241,7 +253,8 @@ export default async function CalendarPage({
         </p>
         <p className="navrow"><Link href={nav(prev)} className="pill" aria-label={t('cal.prev')}>‹</Link><strong>{title}</strong><Link href={nav(next)} className="pill" aria-label={t('cal.next')}>›</Link></p>
         <p className="legend" aria-label={t('cal.legend')}>
-          {EVENT_CATEGORIES.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
+          {shownDefaults.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
+          {customCats.map((c) => <span key={c.id} className="legend-item"><span className={`dot cat-${c.color}`} aria-hidden="true" />{c.name}</span>)}
         </p>
       </section>
 
@@ -290,6 +303,51 @@ export default async function CalendarPage({
         ))
       )}
       
+      {canEdit && (
+        <section className="card">
+          <details>
+            <summary><strong>{t('cal.catManage')}</strong></summary>
+            <p className="sub">{t('cal.catManageHelp')}</p>
+            <form action={saveHiddenCategories}>
+              {hidden()}
+              <fieldset><legend>{t('cal.catShown')}</legend>
+                {EVENT_CATEGORIES.filter((c) => c !== 'other').map((c) => (
+                  <label key={c} className="check"><input type="checkbox" name="shown" value={c} defaultChecked={!hiddenCats.includes(c)} /> <span className={`dot cat-${c}`} aria-hidden="true" /> {t(`cal.cat.${c}`)}</label>
+                ))}
+              </fieldset>
+              <button className="button" type="submit">{t('cal.catSave')}</button>
+            </form>
+            {customCats.length > 0 && (
+              <>
+                <h3>{t('cal.catMine')}</h3>
+                <ul className="catlist">
+                  {customCats.map((c) => (
+                    <li key={c.id}>
+                      <span className={`dot cat-${c.color}`} aria-hidden="true" /> <span>{c.name}</span>
+                      <form action={deleteEventCategory}>
+                        {hidden(c.id)}
+                        <button className="button secondary" type="submit">{t('cal.catDelete')}</button>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <h3>{t('cal.catNew')}</h3>
+            <form action={createEventCategory}>
+              {hidden()}
+              <label>{t('cal.catName')}<input name="name" required maxLength={30} /></label>
+              <fieldset className="colorpick"><legend>{t('cal.catColor')}</legend>
+                {CUSTOM_COLORS.map((c, i) => (
+                  <label key={c}><input type="radio" name="color" value={c} defaultChecked={i === 0} /> <span className={`dot cat-${c}`} aria-hidden="true" /></label>
+                ))}
+              </fieldset>
+              <button className="button" type="submit">{t('cal.catAdd')}</button>
+            </form>
+          </details>
+        </section>
+      )}
+
       {linked.length > 0 && (
         <section className="card">
           <h2>{t('links.sharedWithYou')}</h2>
