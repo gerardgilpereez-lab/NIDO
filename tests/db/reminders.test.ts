@@ -76,3 +76,18 @@ describe('recordatorios elegibles por evento', () => {
     expect((await db.admin.query("select count(*)::int n from public.reminders_sent where ref_id=$1", [ev])).rows[0].n).toBe(0);
   });
 });
+
+describe('eventos de todo el día', () => {
+  it('avisan el mismo día una sola vez y no antes de la hora', async () => {
+    const ev = (await db.asCommit(owner, (q) => q(
+      "select public.create_event($1,'Excursión',null,null,date_trunc('day', now()),date_trunc('day', now()) + interval '1 day',true,'household',null,$2::uuid[],'{}'::uuid[]) as id", [hid, [adult]]))).rows[0].id;
+    const early = (await db.admin.query('select public.remind_all_day_events(25) n')).rows[0].n;
+    expect(early).toBe(0);
+    const first = (await db.admin.query('select public.remind_all_day_events(0) n')).rows[0].n;
+    expect(first).toBeGreaterThanOrEqual(1);
+    const n1 = (await db.admin.query("select count(*)::int n from public.notifications where type='event.soon' and ref_id=$1 and user_id=$2", [ev, adult])).rows[0].n;
+    await db.admin.query('select public.remind_all_day_events(0)');
+    const n2 = (await db.admin.query("select count(*)::int n from public.notifications where type='event.soon' and ref_id=$1 and user_id=$2", [ev, adult])).rows[0].n;
+    expect(n1).toBe(1); expect(n2).toBe(1);
+  });
+});
