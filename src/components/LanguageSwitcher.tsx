@@ -1,17 +1,23 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 
-/** Cambia de idioma manteniéndose en la página actual. */
+const NAMES: Record<string, string> = { ca: 'Català', es: 'Español', en: 'English' };
+
+/** Cambia de idioma manteniéndose en la página actual (muestra los otros dos). */
 export default function LanguageSwitcher() {
   const locale = useLocale();
   const pathname = usePathname();
-  const t = useTranslations('nav');
-  const other = locale === 'es' ? 'en' : 'es';
   return (
-    <Link href={pathname} locale={other}>
-      {t('language')}
-    </Link>
+    <>
+      {Object.keys(NAMES)
+        .filter((l) => l !== locale)
+        .map((l) => (
+          <Link key={l} href={pathname} locale={l as 'es' | 'ca' | 'en'} lang={l} hrefLang={l}>
+            {NAMES[l]}
+          </Link>
+        ))}
+    </>
   );
 }
