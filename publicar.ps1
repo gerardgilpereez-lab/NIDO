@@ -6,7 +6,9 @@ $tmp = Join-Path $env:TEMP "nido-deploy"
 robocopy "$PSScriptRoot" "$tmp" /MIR /XD .git node_modules .next /XF publicar-log.txt /NFL /NDL /NJH /NJS /NP | Out-Null
 Set-Location $tmp
 npx --yes vercel deploy --prod --yes --scope nido-6dbf 2>&1
-Write-Host "FIN" -ForegroundColor Green
 Set-Location $PSScriptRoot
+Write-Host "== Copia en GitHub ==" -ForegroundColor Green
+git push origin main 2>&1
+Write-Host "FIN" -ForegroundColor Green
 Stop-Transcript | Out-Null
 Read-Host "Enter para cerrar"
