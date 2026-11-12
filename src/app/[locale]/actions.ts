@@ -36,6 +36,14 @@ async function go(pathname: string, query?: Query): Promise<never> {
   return redirect({ href: { pathname, query }, locale });
 }
 
+async function siteOrigin(): Promise<string | null> {
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  if (!host) return null;
+  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
+  return `${proto}://${host}`;
+}
+
 export async function signUp(formData: FormData) {
   const codigo = codeOf(formData);
   const withCode = (q: Query): Query => (codigo ? { ...q, codigo } : q);
@@ -51,11 +59,12 @@ export async function signUp(formData: FormData) {
   });
   if (!parsed.success) return go('/registro', withCode({ error: 'invalid' }));
 
+  const origin = await siteOrigin();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { display_name: parsed.data.name, locale } },
+    options: { data: { display_name: parsed.data.name, locale }, ...(origin ? { emailRedirectTo: `${origin}/${locale}/auth/callback?tipo=registro` } : {}) },
   });
   if (error) return go('/registro', withCode({ error: signUpError(error.code) }));
   if (!data.session) return go('/login', withCode({ info: 'check_email' }));
@@ -74,7 +83,7 @@ export async function signIn(formData: FormData) {
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return go('/login', withCode({ error: 'login_failed' }));
+  if (error) return go('/login', withCode({ error: error.code === 'email_not_confirmed' ? 'email_not_confirmed' : 'login_failed' }));
   return codigo ? go('/unirse', { codigo }) : go('/panel');
 }
 
@@ -122,7 +131,7 @@ export async function createHousehold(formData: FormData) {
 
   const supabase = await createClient();
   const { error } = await supabase.rpc('create_household', { p_name: parsed.data.name });
-  if (error) return go('/panel', { error: 'household_failed' });
+  if (error) return go('/panel', { error: /duplicate name/.test(error.message) ? 'duplicate_household' : 'household_failed' });
   return go('/panel', { info: 'created' });
 }
 

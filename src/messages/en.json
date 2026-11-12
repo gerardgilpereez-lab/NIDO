@@ -94,7 +94,9 @@
     "event_shared": "Event updated.",
     "event_invited": "Invitation sent to the linked households.",
     "rsvp_saved": "Reply saved.",
-    "push_prefs_saved": "Alert preferences saved."
+    "push_prefs_saved": "Alert preferences saved.",
+    "email_confirmed": "Email confirmed! Your account is active.",
+    "confirm_try_login": "If you already confirmed your email, sign in."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -116,7 +118,10 @@
     "reset_link_invalid": "The link is invalid or has expired. Request a new one and open it in the same browser.",
     "already_linked": "These households are already linked.",
     "transfer_ownership": "Transfer ownership of households with other members before deleting your account.",
-    "confirm_delete": "Type ELIMINAR to confirm."
+    "confirm_delete": "Type ELIMINAR to confirm.",
+    "duplicate_household": "You already have a household with that name. Pick another.",
+    "quota": "This household reached the document limit (40 files or 100 MB). Delete some to upload more.",
+    "email_not_confirmed": "You haven't confirmed your email yet. Open the message we sent (check spam too) and click the link."
   },
   "join": {
     "title": "Join with a code",

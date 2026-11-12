@@ -265,3 +265,7 @@ form.inline input[name='name'] { flex: 2 1 170px; }
   :root:not([data-theme="light"]) .theme-toggle .to-night { display: none; }
   :root:not([data-theme="light"]) .theme-toggle .to-day { display: inline; }
 }
+:root[data-theme="dark"] .badge { color: var(--ink); } :root[data-theme="dark"] .more { color: #8fbdf0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .badge { color: var(--ink); } :root:not([data-theme="light"]) .more { color: #8fbdf0; }
+}

@@ -94,7 +94,9 @@
     "event_shared": "Evento actualizado.",
     "event_invited": "Invitación enviada a los hogares enlazados.",
     "rsvp_saved": "Respuesta guardada.",
-    "push_prefs_saved": "Preferencias de avisos guardadas."
+    "push_prefs_saved": "Preferencias de avisos guardadas.",
+    "email_confirmed": "¡Correo confirmado! Tu cuenta ya está activa.",
+    "confirm_try_login": "Si ya has confirmado tu correo, inicia sesión."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -116,7 +118,10 @@
     "reset_link_invalid": "El enlace no es válido o ha caducado. Pide uno nuevo y ábrelo en el mismo navegador.",
     "already_linked": "Estos hogares ya están enlazados.",
     "transfer_ownership": "Traspasa la propiedad de tus hogares con más miembros antes de eliminar la cuenta.",
-    "confirm_delete": "Escribe ELIMINAR para confirmar."
+    "confirm_delete": "Escribe ELIMINAR para confirmar.",
+    "duplicate_household": "Ya tienes un hogar con ese nombre. Elige otro.",
+    "quota": "Este hogar ha llegado al límite de documentos (40 archivos o 100 MB). Borra alguno para subir más.",
+    "email_not_confirmed": "Aún no has confirmado tu correo. Abre el mensaje que te enviamos (mira también el spam) y pulsa el enlace."
   },
   "join": {
     "title": "Unirme con un código",

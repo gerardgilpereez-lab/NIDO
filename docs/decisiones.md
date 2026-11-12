@@ -155,3 +155,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 
 ## Avisos de eventos repetidos (0027)
 - `remind_recurring_events()` (cron cada 15 min) calcula en SQL la ocurrencia próxima (3 días) con la misma aritmética que el calendario, respeta ocurrencias canceladas y la ventana de aviso más pequeña abierta. Clave de deduplicación: `<índice>:<minutos>`.
+
+## Pruebas de un tester (12 nov)
+- Logo de la web igual que el de la app; mensaje claro si el correo no está confirmado y aviso al confirmar (`/auth/callback?tipo=registro`); "Propietario" legible en modo noche.
+- 0028: un propietario no puede repetir nombre de hogar; cuota de 40 documentos y 100 MB por hogar (alojamiento gratuito).

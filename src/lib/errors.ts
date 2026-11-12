@@ -9,6 +9,8 @@ export function errorCode(message?: string | null): string {
   if (/expiry/.test(m)) return 'expiry_required';
   if (/not delegable|not allowed/.test(m)) return 'not_allowed';
   if (/rate limit/.test(m)) return 'rate_limit';
+  if (/duplicate name/.test(m)) return 'duplicate_household';
+  if (/quota exceeded/.test(m)) return 'quota';
   if (/invalid file/.test(m)) return 'invalid_file';
   if (/invalid/.test(m)) return 'invalid';
   return 'generic';

@@ -1,6 +1,6 @@
 -- Avisos de eventos que se repiten: misma lógica que los puntuales, ocurrencia a ocurrencia.
 -- La aritmética mensual y anual (31 de enero + 1 mes = 28 de febrero) coincide con la que usa el calendario.
-create function public.remind_recurring_events() returns int
+create or replace function public.remind_recurring_events() returns int
 language plpgsql security definer set search_path = public as $$
 declare
   e record; base timestamp; s timestamptz; i int; k int; unit text; step interval;
