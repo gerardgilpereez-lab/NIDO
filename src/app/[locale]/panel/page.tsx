@@ -26,6 +26,9 @@ export default async function PanelPage({
   if (!auth.user) return redirect({ href: '/login', locale });
 
   const { data: prefRows } = await supabase.rpc('my_push_prefs');
+  const { data: quietRows } = await supabase.rpc('my_push_quiet');
+  const quiet = ((quietRows ?? []) as Array<{ enabled: boolean; start_hour: number; end_hour: number }>)[0] ?? { enabled: false, start_hour: 22, end_hour: 8 };
+  const hours = Array.from({ length: 24 }, (_, i) => i);
   const prefs = new Map(((prefRows ?? []) as Array<{ grp: string; enabled: boolean }>).map((r) => [r.grp, r.enabled]));
   const { data: profile } = await supabase
     .from('profiles').select('display_name').eq('id', auth.user.id).single();
@@ -71,6 +74,13 @@ export default async function PanelPage({
           {PUSH_GROUPS.map((g) => (
             <label key={g} className="check"><input type="checkbox" name="groups" value={g} defaultChecked={prefs.get(g) ?? g !== 'other'} />{t(`push.group.${g}`)}</label>
           ))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('push.quietTitle')}</legend>
+          <label className="check"><input type="checkbox" name="quiet" defaultChecked={quiet.enabled} />{t('push.quietOn')}</label>
+          <label>{t('push.quietFrom')}<select name="quiet_from" defaultValue={quiet.start_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select></label>
+          <label>{t('push.quietTo')}<select name="quiet_to" defaultValue={quiet.end_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select></label>
+          <small>{t('push.quietHelp')}</small>
         </fieldset>
         <button type="submit" className="button small">{t('cal.save')}</button>
       </form>

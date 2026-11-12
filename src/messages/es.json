@@ -638,7 +638,12 @@
       "tasks": "Tareas que te asignan o vencen, y responsabilidades del día",
       "invites": "Invitaciones, eventos avisados al hogar y cancelaciones",
       "other": "Todo lo demás (cambios en eventos, respuestas, saldos, documentos que caducan)"
-    }
+    },
+    "quietTitle": "Horas de silencio",
+    "quietOn": "No sonar en el móvil durante estas horas",
+    "quietFrom": "Desde",
+    "quietTo": "Hasta",
+    "quietHelp": "Los avisos siguen apareciendo dentro de la app. Los de medicación siempre suenan."
   },
   "account": {
     "title": "Tu cuenta",

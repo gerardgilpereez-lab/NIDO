@@ -130,6 +130,8 @@ export async function savePushPrefs(formData: FormData) {
   const supabase = await createClient();
   const on = new Set(formData.getAll('groups').map(String));
   for (const g of PUSH_GROUPS) await supabase.rpc('set_push_pref', { p_group: g, p_enabled: on.has(g) });
+  const hour = (k: string, d: number) => { const n = Number(formData.get(k)); return Number.isInteger(n) && n >= 0 && n <= 23 ? n : d; };
+  await supabase.rpc('set_push_quiet', { p_enabled: formData.get('quiet') === 'on', p_start: hour('quiet_from', 22), p_end: hour('quiet_to', 8) });
   return go('/panel', { info: 'push_prefs_saved' });
 }
 

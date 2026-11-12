@@ -53,3 +53,32 @@ describe('qué avisos llegan al móvil', () => {
     await expect(db.asCommit(a, (q) => q("select public.set_push_pref('nada', true)"))).rejects.toThrow(/invalid/);
   });
 });
+
+describe('horas de silencio', () => {
+  const wanted = (u: string, t: string) => db.admin.query('select public.push_wanted($1,$2) w', [u, t]).then((r) => r.rows[0].w);
+  const hourNow = async () => (await db.admin.query("select extract(hour from now() at time zone 'Europe/Madrid')::int h")).rows[0].h as number;
+  it('desactivado por defecto', async () => {
+    await db.asCommit(a, (q) => q("select public.set_push_pref('tasks', true)"));
+    const q = await db.as(a, async (qq) => (await qq('select * from public.my_push_quiet()')).rows[0]);
+    expect(q.enabled).toBe(false);
+    expect(await wanted(a, 'task.assigned')).toBe(true);
+  });
+  it('dentro de la franja no suena, salvo la medicación', async () => {
+    const h = await hourNow();
+    await db.asCommit(a, (q) => q("select public.set_push_pref('health', true), public.set_push_pref('tasks', true)"));
+    await db.asCommit(a, (q) => q('select public.set_push_quiet(true,$1,$2)', [h, (h + 1) % 24]));
+    expect(await wanted(a, 'task.assigned')).toBe(false);
+    expect(await wanted(a, 'health.dose_due')).toBe(true);
+  });
+  it('fuera de la franja suena y valida las horas', async () => {
+    const h = await hourNow();
+    await db.asCommit(a, (q) => q('select public.set_push_quiet(true,$1,$2)', [(h + 2) % 24, (h + 3) % 24]));
+    expect(await wanted(a, 'task.assigned')).toBe(true);
+    await expect(db.asCommit(a, (q) => q('select public.set_push_quiet(true,25,3)'))).rejects.toThrow(/invalid/);
+  });
+  it('una franja que cruza la medianoche funciona', async () => {
+    const h = await hourNow();
+    await db.asCommit(a, (q) => q('select public.set_push_quiet(true,$1,$2)', [(h + 23) % 24, (h + 1) % 24]));
+    expect(await wanted(a, 'task.assigned')).toBe(false);
+  });
+});

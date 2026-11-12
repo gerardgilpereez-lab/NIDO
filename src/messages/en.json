@@ -638,7 +638,12 @@
       "tasks": "Tasks assigned to you or due, and today's responsibilities",
       "invites": "Invitations, household event notices and cancellations",
       "other": "Everything else (event changes, replies, balances, expiring documents)"
-    }
+    },
+    "quietTitle": "Quiet hours",
+    "quietOn": "Don't ring my phone during these hours",
+    "quietFrom": "From",
+    "quietTo": "To",
+    "quietHelp": "Alerts still show up inside the app. Medication alerts always ring."
   },
   "account": {
     "title": "Your account",

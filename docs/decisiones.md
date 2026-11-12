@@ -148,3 +148,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - `delete_my_account()` anonimiza en vez de borrar `auth.users`: gastos y liquidaciones de otros hogares tienen FK sin cascada. Se bloquea si eres propietario de un hogar con más miembros (`transfer_ownership`); los hogares donde estás solo se eliminan.
 - Se borran avisos, suscripciones push, datos de salud propios; el nombre pasa a «Usuario eliminado» y la cuenta de acceso queda inutilizable.
 - `public/privacidad.html` es un borrador: requiere revisión legal antes de publicar.
+
+## Todo el día y horas de silencio (0025, 0026)
+- Eventos de todo el día: un aviso el mismo día desde las 8:00 (hora del hogar), clave `allday:<fecha>`. Los repetidos siguen sin aviso automático.
+- Horas de silencio por persona (`push_quiet`, franja que puede cruzar la medianoche, hora del perfil). Solo afectan al push del móvil; los avisos de medicación se saltan el silencio a propósito.
