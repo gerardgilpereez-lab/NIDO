@@ -181,3 +181,9 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Rutinas: aviso, semana y rachas (0032)
 - Trigger `routine_done_notice`: si otra persona marca hecha una rutina, el responsable recibe aviso `routine.done` (grupo push "tareas").
 - Tarjeta «Esta semana» (lunes–domingo en la zona del hogar): hechas / pendientes / atrasadas. Racha 🔥 por periodos consecutivos (día, semana, mes, año) con ≥1 vez hecha; se calcula en `lib/routine-stats.ts`; no hay racha en rutinas continuas ni con intervalo >1.
+
+## Revisión completa y endurecimiento (0033, 12-11-2026)
+- Se retiran las únicas políticas de UPDATE directo (`households_update_admin`, `profiles_update_own`): un administrador podía cambiar `owner_id` o la zona horaria del hogar sin pasar por funciones. Ahora toda escritura va por funciones SQL.
+- `is_household_admin` respeta la caducidad; las funciones de disparador no son invocables; tope de 60 archivos por hogar en Storage (`doc_storage_room`); la subida de documentos se rechaza en el servidor mientras `FEATURES.documents` esté apagado.
+- Rutinas con días de la semana: ventana para marcar antes = días desde el anterior día listado (solo domingos → toda la semana).
+- Pendiente conocido: `emailRedirectTo` se construye con la cabecera Host (lo protege la lista de Redirect URLs de Supabase); la caché offline de la compra no se borra al cerrar sesión; CSP con `unsafe-inline`.

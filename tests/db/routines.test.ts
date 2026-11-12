@@ -66,6 +66,15 @@ describe('rutinas dentro de tareas', () => {
     const next = (await db.admin.query("select id from public.tasks where series_id=$1 and status='accepted'", [id])).rows[0].id;
     await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [next]))).rejects.toThrow(/not due yet/);
   });
+  it('solo domingos: se puede hacer cualquier día de la semana y la siguiente queda bloqueada', async () => {
+    const id = await mk([7]);
+    await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]));
+    const next = (await db.admin.query("select id from public.tasks where series_id=$1 and status='accepted'", [id])).rows[0].id;
+    await db.admin.query("update public.tasks set completed_at = now() - interval '1 hour' where id=$1", [id]);
+    await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [next]))).rejects.toThrow(/not due yet/);
+    const w = (await db.admin.query("select public.routine_early_days(null, '{1,4}', date '2026-11-12') a, public.routine_early_days(null, '{7}', date '2026-11-15') b, public.routine_early_days(null, '{1,2,3,4,5,6,7}', date '2026-11-12') c")).rows[0];
+    expect(w).toEqual({ a: 2, b: 6, c: 0 });
+  });
   it('deshacer la última vez reabre la anterior y anula la siguiente', async () => {
     const id = await mk([], 'daily');
     await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);

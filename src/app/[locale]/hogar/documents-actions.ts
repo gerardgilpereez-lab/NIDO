@@ -3,6 +3,7 @@
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { errorCode } from '@/lib/errors';
+import { FEATURES } from '@/lib/features';
 import { checkUpload } from '@/lib/files';
 import { createClient } from '@/lib/supabase/server';
 import { documentSchema, idSchema } from '@/lib/validation';
@@ -14,6 +15,7 @@ async function back(household: string, query: Record<string, string>): Promise<n
 
 export async function uploadDocument(fd: FormData) {
   const household = String(fd.get('household') ?? '');
+  if (!FEATURES.documents) return back(household, { error: 'forbidden' });
   const parsed = documentSchema.safeParse(Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === 'string')));
   const file = fd.get('file');
   if (!parsed.success || !(file instanceof File)) return back(household, { error: 'invalid' });

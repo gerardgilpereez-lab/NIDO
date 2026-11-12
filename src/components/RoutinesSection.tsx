@@ -37,7 +37,6 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
       {rid && <input type="hidden" name="id" value={rid} />}
     </>
   );
-  const today = new Date().toISOString().slice(0, 10);
   const todayLocal = dayKeyOf(new Date(), tz);
   const wk = weekStart(todayLocal), wkEnd = addDays(wk, 6);
   const doneThisWeek = (r: Routine) => (history.get(r.id) ?? []).find((x) => dayKeyOf(new Date(x.completed_at), tz) >= wk);
@@ -93,9 +92,9 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   {(() => { const n = streak((history.get(r.id) ?? []).map((x) => x.completed_at), r.recurrence, r.weekdays, todayLocal, tz); return n >= 2 ? <small>🔥 {t('resp.streak', { n })}</small> : null; })()}
                   {last && <small>{t('resp.lastDone', { name: name(last.completed_by), date: dateFmt.format(new Date(last.completed_at)) })}</small>}
                   {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
-                  {r.review_on && r.review_on < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
+                  {r.review_on && r.review_on < todayLocal && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
                   {r.notes && <p>{r.notes}</p>}
-                  {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= addDays(todayLocal, earlyWindowDays(r.recurrence, r.weekdays)) && (
+                  {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= addDays(todayLocal, earlyWindowDays(r.recurrence, r.weekdays, dayKeyOf(new Date(r.due_at), tz))) && (
                     <form action={setTaskStatus} className="inline">{h(r.id)}
                       <button className="button small" name="status" value="done" type="submit">{t('resp.done')}</button>
                     </form>

@@ -62,13 +62,12 @@ export default async function TodayPage({
   const refs = notifs.map((n) => n.ref_id).filter(Boolean) as string[];
   const titles = new Map<string, string>();
   if (refs.length) {
-    const [e, tk, r, dc] = await Promise.all([
+    const [e, tk, dc] = await Promise.all([
       supabase.from('events').select('id, title').in('id', refs),
       supabase.from('tasks').select('id, title').in('id', refs),
-      supabase.from('responsibilities').select('id, title').in('id', refs),
       supabase.from('documents').select('id, title').in('id', refs),
     ]);
-    for (const row of [...(e.data ?? []), ...(tk.data ?? []), ...(r.data ?? []), ...(dc.data ?? [])] as Array<{ id: string; title: string }>) titles.set(row.id, row.title);
+    for (const row of [...(e.data ?? []), ...(tk.data ?? []), ...(dc.data ?? [])] as Array<{ id: string; title: string }>) titles.set(row.id, row.title);
   }
 
   const { data: expRaw } = FEATURES.documents && can(myRole, 'documents', 'view', overrides)

@@ -8,7 +8,7 @@ import { endOfDayInTimezone } from '@/lib/dates';
 import { errorCode } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
 import {
-  expirySchema, idSchema, linkCodeSchema, linkStatusSchema, invitationSchema, joinSchema, managedProfileSchema,
+  expirySchema, householdIdSchema, idSchema, linkCodeSchema, linkStatusSchema, invitationSchema, joinSchema, managedProfileSchema,
   memberRefSchema, overrideSchema, roleChangeSchema,
 } from '@/lib/validation';
 
@@ -41,7 +41,7 @@ async function call<T extends { household: string }>(
 
 export async function createInvitation(fd: FormData) {
   const parsed = invitationSchema.safeParse(obj(fd));
-  if (!parsed.success) return toHome(String(fd.get('household') ?? ''), { error: 'invalid' });
+  if (!parsed.success) return go('/panel', { error: 'invalid' });
   const v = parsed.data;
 
   const supabase = await createClient();
@@ -80,6 +80,7 @@ export const transferOwnership = async (fd: FormData) =>
 
 export async function leaveHousehold(fd: FormData) {
   const household = String(fd.get('household') ?? '');
+  if (!householdIdSchema.safeParse(household).success) return go('/panel', { error: 'invalid' });
   const supabase = await createClient();
   const { error } = await supabase.rpc('leave_household', { p_household: household });
   if (error) return toHome(household, { error: errorCode(error.message) });

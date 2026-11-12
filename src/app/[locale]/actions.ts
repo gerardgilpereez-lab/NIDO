@@ -92,13 +92,11 @@ export async function requestPasswordReset(formData: FormData) {
   const parsed = resetRequestSchema.safeParse({ email: formData.get('email') });
   if (!parsed.success) return go('/olvide', { error: 'invalid' });
   const locale = await getLocale();
-  const h = await headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host');
-  const proto = h.get('x-forwarded-proto') ?? (host?.startsWith('localhost') ? 'http' : 'https');
-  if (host) {
+  const origin = await siteOrigin();
+  if (origin) {
     const supabase = await createClient();
     // Supabase solo redirige a las direcciones permitidas en su configuración (Redirect URLs).
-    await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo: `${proto}://${host}/${locale}/auth/callback` });
+    await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo: `${origin}/${locale}/auth/callback` });
   }
   return go('/login', { info: 'reset_sent' });
 }
