@@ -11,6 +11,7 @@ export function errorCode(message?: string | null): string {
   if (/rate limit/.test(m)) return 'rate_limit';
   if (/duplicate name/.test(m)) return 'duplicate_household';
   if (/duplicate category/.test(m)) return 'duplicate_category';
+  if (/not due yet/.test(m)) return 'not_due';
   if (/quota exceeded/.test(m)) return 'quota';
   if (/invalid file/.test(m)) return 'invalid_file';
   if (/invalid/.test(m)) return 'invalid';

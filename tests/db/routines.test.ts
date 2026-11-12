@@ -32,6 +32,7 @@ describe('rutinas dentro de tareas', () => {
   });
   it('al completarla se crea la siguiente en el siguiente día listado, de la misma serie', async () => {
     const id = await mk([1, 4]);
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
     await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]));
     const next = (await db.admin.query('select * from public.tasks where series_id=$1 and status <> $2', [id, 'done'])).rows;
     expect(next).toHaveLength(1);
@@ -43,6 +44,7 @@ describe('rutinas dentro de tareas', () => {
   });
   it('el suplente puede completarla', async () => {
     const id = await mk([2], 'ongoing', adult);
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
     await expect(db.asCommit(adult, (q) => q("select public.set_task_status($1,'done')", [id]))).resolves.toBeTruthy();
   });
   it('se puede editar y archivar; valida días y miembros', async () => {
@@ -53,6 +55,15 @@ describe('rutinas dentro de tareas', () => {
     await expect(db.asCommit(owner, (q) => q('select public.update_routine($1,$2,null,$3::int[],null,false)', [id, owner, [9]]))).rejects.toThrow(/invalid/);
     await db.asCommit(owner, (q) => q('select public.update_routine($1,$2,null,$3::int[],null,true)', [id, owner, [5]]));
     expect((await row(id)).status).toBe('cancelled');
+  });
+  it('no se puede marcar como hecha antes de su día (doble clic)', async () => {
+    const id = await mk([1, 4]);
+    await db.admin.query("update public.tasks set due_at = now() + interval '3 days' where id=$1", [id]);
+    await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]))).rejects.toThrow(/not due yet/);
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
+    await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]));
+    const next = (await db.admin.query("select id from public.tasks where series_id=$1 and status='accepted'", [id])).rows[0].id;
+    await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [next]))).rejects.toThrow(/not due yet/);
   });
   it('avisa a las 8:00 del día que vence', async () => {
     const id = await mk([1]);

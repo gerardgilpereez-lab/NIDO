@@ -173,3 +173,6 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Los 7 tipos por defecto siguen; cada hogar puede ocultar los que no use (`households.hidden_categories`, "Otro" no se oculta) y crear los suyos (`event_categories`: nombre 1–30, 8 colores, máx. 20, nombre único por hogar).
 - `events.category` guarda la clave por defecto o `c:<uuid>`; al borrar un tipo propio sus eventos pasan a "Otro". Los hogares enlazados ven un tipo propio ajeno como "Otro" (gris).
 - Permisos: crear/borrar/ocultar requiere `calendar:edit`; lectura `calendar:view`.
+
+## Rutinas: no se marcan antes de su día (0031)
+- `set_task_status` rechaza ('not due yet') completar una rutina cuyo día aún no ha llegado en la zona del hogar; la interfaz oculta el botón "Hecho" hasta ese día. Incluye una reparación puntual de rutinas adelantadas por error.

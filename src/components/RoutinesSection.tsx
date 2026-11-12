@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { ASSIGNABLE_ROLES, type loadHouseholdContext } from '@/lib/context';
+import { dayKeyOf } from '@/lib/dates';
 import { can } from '@/lib/permissions';
 import { createResponsibility, setTaskStatus, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
 
@@ -35,6 +36,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
     </>
   );
   const today = new Date().toISOString().slice(0, 10);
+  const todayLocal = dayKeyOf(new Date(), tz);
   const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz });
   // 1 = lunes ... 7 = domingo (el 1 de enero de 2024 fue lunes)
   const dayName = (n: number, style: 'short' | 'long') => new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, n)));
@@ -66,7 +68,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
                   {r.review_on && r.review_on < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
                   {r.notes && <p>{r.notes}</p>}
-                  {canConfirm && mineOrBackup && r.due_at && (
+                  {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= todayLocal && (
                     <form action={setTaskStatus} className="inline">{h(r.id)}
                       <button className="button small" name="status" value="done" type="submit">{t('resp.done')}</button>
                     </form>
