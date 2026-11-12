@@ -7,6 +7,7 @@ import { ASSIGNABLE_ROLES, loadHouseholdContext } from '@/lib/context';
 import { nowMs, utcToLocalInput } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
+import RoutinesSection from '@/components/RoutinesSection';
 import { cancelTask, createTask, reassignTask, respondTask, setTaskStatus, updateTask } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,8 @@ export default async function TasksPage({
   const sp = await searchParams;
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const { supabase, me, members, myRole, overrides, tz, household } = await loadHouseholdContext(locale, id);
+  const ctx = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz, household } = ctx;
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
   const canConfirm = can(myRole, 'tasks', 'confirm', overrides);
@@ -53,7 +55,7 @@ export default async function TasksPage({
         <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
-        <p><Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
+        <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
         {tasks.length === 0 ? <p>{t('tasks.none')}</p> : (
           <ul className="list">
             {tasks.map((k) => {
@@ -141,6 +143,7 @@ export default async function TasksPage({
           </form>
         </section>
       )}
+      <RoutinesSection locale={locale} id={id} ctx={ctx} />
     </>
   );
 }

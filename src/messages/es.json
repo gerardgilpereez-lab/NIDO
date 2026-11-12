@@ -401,8 +401,8 @@
     "cancelTask": "Cancelar tarea"
   },
   "resp": {
-    "title": "Responsabilidades",
-    "intro": "Qué le toca a quién de forma continuada, con un suplente por si falta alguien.",
+    "title": "Rutinas del hogar",
+    "intro": "Lo que toca de forma continua o por días de la semana, con un suplente por si falta alguien.",
     "none": "Aún no hay responsabilidades.",
     "owner": "Responsable",
     "backup": "Suplente",
@@ -410,7 +410,7 @@
     "review": "Próxima revisión",
     "reviewDue": "Revisión vencida",
     "archive": "Archivar",
-    "new": "Nueva responsabilidad",
+    "new": "Nueva rutina",
     "create": "Crear responsabilidad",
     "fFreq": "Frecuencia",
     "youOwn": "Eres responsable",

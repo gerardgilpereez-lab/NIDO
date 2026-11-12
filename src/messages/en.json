@@ -401,8 +401,8 @@
     "cancelTask": "Cancel task"
   },
   "resp": {
-    "title": "Responsibilities",
-    "intro": "Who is in charge of what on an ongoing basis, with a backup in case someone is out.",
+    "title": "Household routines",
+    "intro": "What recurs continuously or on set weekdays, with a backup in case someone is away.",
     "none": "No responsibilities yet.",
     "owner": "Owner",
     "backup": "Backup",
@@ -410,7 +410,7 @@
     "review": "Next review",
     "reviewDue": "Review overdue",
     "archive": "Archive",
-    "new": "New responsibility",
+    "new": "New routine",
     "create": "Create responsibility",
     "fFreq": "Frequency",
     "youOwn": "You are responsible",

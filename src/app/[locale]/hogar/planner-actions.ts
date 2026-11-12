@@ -21,7 +21,7 @@ type Result = { error: { message: string } | null };
 const obj = (fd: FormData) => Object.fromEntries(fd.entries());
 
 const PATHS: Record<(typeof SECTIONS)[number], string> = {
-  hoy: '', calendario: '/calendario', tareas: '/tareas', responsabilidades: '/responsabilidades', compra: '/compra', gastos: '/gastos', salud: '/salud', documentos: '/documentos', chat: '/chat',
+  hoy: '', calendario: '/calendario', tareas: '/tareas', responsabilidades: '/tareas', compra: '/compra', gastos: '/gastos', salud: '/salud', documentos: '/documentos', chat: '/chat',
 };
 
 async function back(fd: FormData, household: string, query: Record<string, string>): Promise<never> {

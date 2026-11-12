@@ -5,6 +5,7 @@ import { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf, nowMs, startOfDayInTimezone } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { loadOccurrences } from '@/lib/planner-data';
+import { FEATURES } from '@/lib/features';
 import { can } from '@/lib/permissions';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
@@ -70,7 +71,7 @@ export default async function TodayPage({
     for (const row of [...(e.data ?? []), ...(tk.data ?? []), ...(r.data ?? []), ...(dc.data ?? [])] as Array<{ id: string; title: string }>) titles.set(row.id, row.title);
   }
 
-  const { data: expRaw } = can(myRole, 'documents', 'view', overrides)
+  const { data: expRaw } = FEATURES.documents && can(myRole, 'documents', 'view', overrides)
     ? await supabase.from('documents').select('id, title, expires_on').eq('household_id', id).eq('status', 'active')
         .not('expires_on', 'is', null).lte('expires_on', addDays(today, 30)).order('expires_on')
     : { data: [] };

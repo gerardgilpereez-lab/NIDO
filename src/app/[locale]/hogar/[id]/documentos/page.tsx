@@ -1,4 +1,6 @@
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FEATURES } from '@/lib/features';
 import DocTitleFill from '@/components/DocTitleFill';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
@@ -17,6 +19,7 @@ type Doc = { id: string; title: string; category: string; visibility: string; ex
 export default async function DocumentsPage({
   params, searchParams,
 }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string }> }) {
+  if (!FEATURES.documents) notFound();
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;

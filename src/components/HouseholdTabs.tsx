@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { can, type Override, type Role } from '@/lib/permissions';
+import { FEATURES } from '@/lib/features';
 
 type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'chat' | 'miembros';
 
@@ -35,9 +36,8 @@ export default async function HouseholdTabs({
     ['compra', `/hogar/${id}/compra`, can(role, 'shopping', 'view', overrides)],
     ['chat', `/hogar/${id}/chat`, can(role, 'chat', 'view', overrides)],
     ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
-    ['responsabilidades', `/hogar/${id}/responsabilidades`, can(role, 'tasks', 'view', overrides)],
     ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
-    ['documentos', `/hogar/${id}/documentos`, can(role, 'documents', 'view', overrides)],
+    ['documentos', `/hogar/${id}/documentos`, FEATURES.documents && can(role, 'documents', 'view', overrides)],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
   const quick: Array<[string, string, boolean]> = [

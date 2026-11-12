@@ -159,3 +159,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Pruebas de un tester (12 nov)
 - Logo de la web igual que el de la app; mensaje claro si el correo no está confirmado y aviso al confirmar (`/auth/callback?tipo=registro`); "Propietario" legible en modo noche.
 - 0028: un propietario no puede repetir nombre de hogar; cuota de 40 documentos y 100 MB por hogar (alojamiento gratuito).
+
+## Documentos ocultos y rutinas dentro de Tareas (12 nov)
+- `src/lib/features.ts` (`documents: false`) oculta la pestaña, el aviso de caducidad en Hoy y la página de documentos; el código, las tablas y la cuota (0028) se conservan para reactivarlo.
+- Las responsabilidades pasan a ser «Rutinas» dentro de la página de Tareas (`RoutinesSection`), con suplente y días de la semana. La URL antigua redirige a `/tareas#rutinas`. El modelo de datos sigue separado (tabla `responsibilities`); unificarlo del todo queda para más adelante.
