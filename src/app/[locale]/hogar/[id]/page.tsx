@@ -51,10 +51,10 @@ export default async function TodayPage({
     : { data: [] };
   const attention = (attentionRaw ?? []) as Task[];
   const { data: respRaw } = canTasks
-    ? await supabase.from('responsibilities').select('id, title, owner_id, backup_id, frequency')
-        .eq('household_id', id).eq('status', 'active').or(`owner_id.eq.${me},backup_id.eq.${me}`)
+    ? await supabase.from('tasks').select('id, title, assignee_id, backup_id')
+        .eq('household_id', id).eq('routine', true).in('status', ['pending', 'accepted', 'in_progress']).eq('backup_id', me)
     : { data: [] };
-  const resp = (respRaw ?? []) as Array<{ id: string; title: string; owner_id: string; backup_id: string | null }>;
+  const resp = (respRaw ?? []) as Array<{ id: string; title: string; assignee_id: string | null; backup_id: string | null }>;
 
   const { data: notifRaw } = await supabase.from('notifications').select('id, type, ref_id, created_at')
     .eq('household_id', id).is('read_at', null).order('created_at', { ascending: false }).limit(20);
@@ -207,7 +207,7 @@ export default async function TodayPage({
             {resp.map((r) => (
               <li key={r.id}>
                 <strong>{r.title}</strong>{' '}
-                <small>{r.owner_id === me ? t('resp.youOwn') : t('resp.youBackup', { name: name(r.owner_id) })}</small>
+                <small>{t('resp.youBackup', { name: name(r.assignee_id) })}</small>
               </li>
             ))}
           </ul>

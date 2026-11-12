@@ -163,3 +163,8 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Documentos ocultos y rutinas dentro de Tareas (12 nov)
 - `src/lib/features.ts` (`documents: false`) oculta la pestaña, el aviso de caducidad en Hoy y la página de documentos; el código, las tablas y la cuota (0028) se conservan para reactivarlo.
 - Las responsabilidades pasan a ser «Rutinas» dentro de la página de Tareas (`RoutinesSection`), con suplente y días de la semana. La URL antigua redirige a `/tareas#rutinas`. El modelo de datos sigue separado (tabla `responsibilities`); unificarlo del todo queda para más adelante.
+
+## Rutinas = tareas recurrentes (0029)
+- Las responsabilidades se migran a `tasks` (`routine = true`) con `backup_id`, `weekdays`, `review_on` y `series_id`. La tabla antigua queda archivada, sin uso.
+- Al completar una rutina se crea la siguiente: con días de la semana, el siguiente día listado posterior a hoy y al vencimiento anterior (a las 20:00 del hogar); sin días, la periodicidad habitual. El suplente también puede completarla.
+- `routine_history` muestra quién la hizo las últimas veces. `remind_routines()` avisa a las 8:00 del día que vence (sustituye a `remind_responsibilities`, cuyo cron se retira).

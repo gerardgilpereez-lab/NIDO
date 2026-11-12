@@ -3,22 +3,29 @@ import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { ASSIGNABLE_ROLES, type loadHouseholdContext } from '@/lib/context';
 import { can } from '@/lib/permissions';
-import { createResponsibility, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
+import { createResponsibility, setTaskStatus, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
 
 type Ctx = Awaited<ReturnType<typeof loadHouseholdContext>>;
-type Resp = { id: string; title: string; notes: string | null; owner_id: string; backup_id: string | null; frequency: string; next_review: string | null; weekdays: number[] };
+type Routine = { id: string; title: string; notes: string | null; assignee_id: string | null; backup_id: string | null; due_at: string | null; weekdays: number[]; recurrence: { freq?: string } | null; review_on: string | null };
 const FREQS = ['ongoing', 'daily', 'weekly', 'monthly', 'yearly'] as const;
 
-/** Rutinas del hogar (antes «Responsabilidades»): lo que toca de forma continua, con suplente y días de la semana. */
+/** Rutinas del hogar: tareas recurrentes con responsable, suplente, días de la semana e historial de quién las hizo. */
 export default async function RoutinesSection({ locale, id, ctx }: { locale: string; id: string; ctx: Ctx }) {
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const { supabase, members, myRole, overrides } = ctx;
+  const { supabase, me, members, myRole, overrides, tz } = ctx;
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
-  const { data } = await supabase.from('responsibilities')
-    .select('id, title, notes, owner_id, backup_id, frequency, next_review, weekdays').eq('household_id', id).eq('status', 'active').order('title');
-  const list = (data ?? []) as Resp[];
+  const canConfirm = can(myRole, 'tasks', 'confirm', overrides);
+  const { data } = await supabase.from('tasks')
+    .select('id, title, notes, assignee_id, backup_id, due_at, weekdays, recurrence, review_on')
+    .eq('household_id', id).eq('routine', true).in('status', ['pending', 'accepted', 'in_progress']).order('title');
+  const list = (data ?? []) as Routine[];
+  const history = new Map<string, Array<{ completed_at: string; completed_by: string | null }>>();
+  await Promise.all(list.map(async (r) => {
+    const { data: hRows } = await supabase.rpc('routine_history', { p_task: r.id });
+    history.set(r.id, (hRows ?? []) as Array<{ completed_at: string; completed_by: string | null }>);
+  }));
   const assignable = members.filter((m) => ASSIGNABLE_ROLES.includes(m.role));
   const name = (uid: string | null) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
   const h = (rid?: string) => (
@@ -28,8 +35,10 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
     </>
   );
   const today = new Date().toISOString().slice(0, 10);
+  const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz });
   // 1 = lunes ... 7 = domingo (el 1 de enero de 2024 fue lunes)
   const dayName = (n: number, style: 'short' | 'long') => new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, n)));
+  const freqOf = (r: Routine) => (r.recurrence?.freq ?? 'ongoing');
   const dayBoxes = (selected: number[]) => (
     <fieldset><legend>{t('resp.weekdays')}</legend>
       {[1, 2, 3, 4, 5, 6, 7].map((n) => (
@@ -45,32 +54,43 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
         <p><small>{t('resp.intro')}</small></p>
         {list.length === 0 ? <p>{t('resp.none')}</p> : (
           <ul className="list">
-            {list.map((r) => (
-              <li key={r.id}>
-                <div><strong>{r.title}</strong> <span className="badge">{r.weekdays.length ? r.weekdays.map((n) => dayName(n, 'long')).join(', ') : t(`resp.freq.${r.frequency}`)}</span></div>
-                <small>{t('resp.owner')}: {name(r.owner_id)}{r.backup_id ? ` · ${t('resp.backup')}: ${name(r.backup_id)}` : ` · ${t('resp.noBackup')}`}{r.next_review ? ` · ${t('resp.review')}: ${r.next_review}` : ''}</small>
-                {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
-                {r.next_review && r.next_review < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
-                {r.notes && <p>{r.notes}</p>}
-                {canEdit && (
-                  <details>
-                    <summary>{t('tasks.manage')}</summary>
-                    <form action={updateResponsibility}>{h(r.id)}
-                      <label>{t('resp.owner')}
-                        <select name="owner" defaultValue={r.owner_id}>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-                      </label>
-                      <label>{t('resp.backup')}
-                        <select name="backup" defaultValue={r.backup_id ?? ''}><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-                      </label>
-                      {dayBoxes(r.weekdays)}
-                      <label>{t('resp.review')}<input type="date" name="nextReview" defaultValue={r.next_review ?? ''} /></label>
-                      <label className="check"><input type="checkbox" name="archived" />{t('resp.archive')}</label>
-                      <button className="button small" type="submit">{t('cal.save')}</button>
+            {list.map((r) => {
+              const last = history.get(r.id)?.[0];
+              const mineOrBackup = r.assignee_id === me || r.backup_id === me || canEdit;
+              return (
+                <li key={r.id}>
+                  <div><strong>{r.title}</strong> <span className="badge">{r.weekdays.length ? r.weekdays.map((n) => dayName(n, 'long')).join(', ') : t(`resp.freq.${freqOf(r)}`)}</span></div>
+                  <small>{t('resp.owner')}: {name(r.assignee_id)}{r.backup_id ? ` · ${t('resp.backup')}: ${name(r.backup_id)}` : ` · ${t('resp.noBackup')}`}{r.review_on ? ` · ${t('resp.review')}: ${r.review_on}` : ''}</small>
+                  {r.due_at && <small>{t('resp.next')}: {dateFmt.format(new Date(r.due_at))}</small>}
+                  {last && <small>{t('resp.lastDone', { name: name(last.completed_by), date: dateFmt.format(new Date(last.completed_at)) })}</small>}
+                  {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
+                  {r.review_on && r.review_on < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
+                  {r.notes && <p>{r.notes}</p>}
+                  {canConfirm && mineOrBackup && r.due_at && (
+                    <form action={setTaskStatus} className="inline">{h(r.id)}
+                      <button className="button small" name="status" value="done" type="submit">{t('resp.done')}</button>
                     </form>
-                  </details>
-                )}
-              </li>
-            ))}
+                  )}
+                  {canEdit && (
+                    <details>
+                      <summary>{t('tasks.manage')}</summary>
+                      <form action={updateResponsibility}>{h(r.id)}
+                        <label>{t('resp.owner')}
+                          <select name="owner" defaultValue={r.assignee_id ?? ''}>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+                        </label>
+                        <label>{t('resp.backup')}
+                          <select name="backup" defaultValue={r.backup_id ?? ''}><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+                        </label>
+                        {dayBoxes(r.weekdays)}
+                        <label>{t('resp.review')}<input type="date" name="nextReview" defaultValue={r.review_on ?? ''} /></label>
+                        <label className="check"><input type="checkbox" name="archived" />{t('resp.archive')}</label>
+                        <button className="button small" type="submit">{t('cal.save')}</button>
+                      </form>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

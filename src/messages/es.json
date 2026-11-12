@@ -423,7 +423,10 @@
       "yearly": "Anual"
     },
     "weekdays": "Días de la semana (te avisamos ese día a las 8:00)",
-    "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones",
+    "next": "Próxima vez",
+    "lastDone": "Última vez: {name}, {date}",
+    "done": "Hecho"
   },
   "shop": {
     "title": "Compra",

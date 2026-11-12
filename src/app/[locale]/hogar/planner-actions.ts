@@ -142,25 +142,17 @@ const weekdays = (fd: FormData) => fd.getAll('weekdays').map(Number).filter((n) 
 
 export const createResponsibility = async (fd: FormData) => {
   const days = weekdays(fd);
-  return run(fd, responsibilitySchema, 'responsibility_saved', async (s, v) => {
-    const r = await s.rpc('create_responsibility', {
-      p_household: v.household, p_title: v.title, p_notes: v.notes ?? null, p_owner: v.owner,
-      p_backup: v.backup ?? null, p_frequency: v.frequency, p_next_review: v.nextReview ?? null,
-    });
-    if (!r.error && r.data && days.length) await s.rpc('set_responsibility_weekdays', { p_id: r.data, p_days: days });
-    return r;
-  });
+  return run(fd, responsibilitySchema, 'responsibility_saved', (s, v) => s.rpc('create_routine', {
+    p_household: v.household, p_title: v.title, p_notes: v.notes ?? null, p_owner: v.owner,
+    p_backup: v.backup ?? null, p_days: days, p_frequency: v.frequency, p_review: v.nextReview ?? null,
+  }));
 };
 
 export const updateResponsibility = async (fd: FormData) => {
   const days = weekdays(fd);
-  return run(fd, responsibilityUpdateSchema, 'responsibility_saved', async (s, v) => {
-    const r = await s.rpc('update_responsibility', {
-      p_id: v.id, p_owner: v.owner, p_backup: v.backup ?? null, p_next_review: v.nextReview ?? null, p_archived: v.archived,
-    });
-    if (!r.error) await s.rpc('set_responsibility_weekdays', { p_id: v.id, p_days: days });
-    return r;
-  });
+  return run(fd, responsibilityUpdateSchema, 'responsibility_saved', (s, v) => s.rpc('update_routine', {
+    p_task: v.id, p_owner: v.owner, p_backup: v.backup ?? null, p_days: days, p_review: v.nextReview ?? null, p_archive: v.archived,
+  }));
 };
 
 export async function markNotificationsRead(fd: FormData) {

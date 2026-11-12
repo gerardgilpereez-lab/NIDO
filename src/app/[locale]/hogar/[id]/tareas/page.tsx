@@ -28,7 +28,7 @@ export default async function TasksPage({
   const canConfirm = can(myRole, 'tasks', 'confirm', overrides);
   const showAll = sp.ver === 'todas';
   const { data } = await supabase.from('tasks')
-    .select('id, title, notes, status, priority, due_at, assignee_id, recurrence').eq('household_id', id)
+    .select('id, title, notes, status, priority, due_at, assignee_id, recurrence').eq('household_id', id).eq('routine', false)
     .in('status', showAll ? ['pending', 'accepted', 'in_progress', 'done', 'rejected', 'cancelled'] : ['pending', 'accepted', 'in_progress', 'rejected'])
     .order('due_at', { nullsFirst: false }).limit(200);
   const tasks = (data ?? []) as Task[];

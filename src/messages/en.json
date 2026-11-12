@@ -423,7 +423,10 @@
       "yearly": "Yearly"
     },
     "weekdays": "Days of the week (we remind you that day at 8:00)",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "next": "Next time",
+    "lastDone": "Last done: {name}, {date}",
+    "done": "Done"
   },
   "shop": {
     "title": "Shopping",
