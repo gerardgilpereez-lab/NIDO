@@ -87,6 +87,7 @@ export default function PharmacyList({ pharmacies, duties, nowISO }: { pharmacie
     );
   };
 
+  const dayIds = new Set(todays.filter((d) => d.shift === 'day').map((d) => d.pharmacy_id));
   const shiftBlock = (shift: 'day' | 'night') => {
     const rows = todays.filter((d) => d.shift === shift).map((d) => ({ d, p: byId.get(d.pharmacy_id) })).filter((x): x is { d: Duty; p: Pharmacy } => !!x.p);
     const sorted = order(rows.map((r) => ({ ...r.p, note: r.d.note })));
@@ -97,7 +98,11 @@ export default function PharmacyList({ pharmacies, duties, nowISO }: { pharmacie
           {nowShift === shift && <span className="badge">{t('nowShift')}</span>}
         </h2>
         {sorted.length === 0 ? <p><small>{t('noDuty')}</small></p> : (
-          <ul className="list">{sorted.map((p) => card(p, p.note))}</ul>
+          <ul className="list">{sorted.map((p) => (
+            shift === 'night' && dayIds.has(p.id)
+              ? <li key={p.id}><strong>{p.name}</strong> <small>{t('sameAsDay')}</small></li>
+              : card(p, p.note)
+          ))}</ul>
         )}
       </section>
     );
