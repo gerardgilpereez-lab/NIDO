@@ -123,7 +123,7 @@
     "quota": "This household reached the document limit (40 files or 100 MB). Delete some to upload more.",
     "email_not_confirmed": "You haven't confirmed your email yet. Open the message we sent (check spam too) and click the link.",
     "duplicate_category": "A type with that name already exists.",
-    "not_due": "This routine is not due yet: you can mark it done on its due day."
+    "not_due": "It is too early to mark this routine: you can do it a few days before its date."
   },
   "join": {
     "title": "Join with a code",
@@ -438,7 +438,8 @@
     "moreOptions": "More options",
     "next": "Next time",
     "lastDone": "Last done: {name}, {date}",
-    "done": "Done"
+    "done": "Done",
+    "undo": "Undo last time"
   },
   "shop": {
     "title": "Shopping",

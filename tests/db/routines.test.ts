@@ -56,14 +56,25 @@ describe('rutinas dentro de tareas', () => {
     await db.asCommit(owner, (q) => q('select public.update_routine($1,$2,null,$3::int[],null,true)', [id, owner, [5]]));
     expect((await row(id)).status).toBe('cancelled');
   });
-  it('no se puede marcar como hecha antes de su día (doble clic)', async () => {
-    const id = await mk([1, 4]);
-    await db.admin.query("update public.tasks set due_at = now() + interval '3 days' where id=$1", [id]);
-    await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]))).rejects.toThrow(/not due yet/);
-    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
+  it('se puede marcar antes de tiempo dentro de su ventana, y el doble clic no adelanta la siguiente', async () => {
+    const id = await mk([], 'weekly');
+    const far = await mk([], 'weekly');
+    await db.admin.query("update public.tasks set due_at = now() + interval '20 days' where id=$1", [far]);
+    await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [far]))).rejects.toThrow(/not due yet/);
+    await db.admin.query("update public.tasks set due_at = now() + interval '1 day' where id=$1", [id]);
     await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]));
     const next = (await db.admin.query("select id from public.tasks where series_id=$1 and status='accepted'", [id])).rows[0].id;
     await expect(db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [next]))).rejects.toThrow(/not due yet/);
+  });
+  it('deshacer la última vez reabre la anterior y anula la siguiente', async () => {
+    const id = await mk([], 'daily');
+    await db.admin.query('update public.tasks set due_at = now() where id=$1', [id]);
+    await db.asCommit(owner, (q) => q("select public.set_task_status($1,'done')", [id]));
+    const next = (await db.admin.query("select id from public.tasks where series_id=$1 and status='accepted'", [id])).rows[0].id;
+    await db.asCommit(owner, (q) => q('select public.undo_routine_done($1)', [next]));
+    expect((await row(id)).status).toBe('accepted');
+    expect((await row(next)).status).toBe('cancelled');
+    await expect(db.asCommit(owner, (q) => q('select public.undo_routine_done($1)', [id]))).rejects.toThrow(/forbidden/);
   });
   it('avisa a las 8:00 del día que vence', async () => {
     const id = await mk([1]);

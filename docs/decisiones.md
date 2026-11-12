@@ -174,5 +174,6 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - `events.category` guarda la clave por defecto o `c:<uuid>`; al borrar un tipo propio sus eventos pasan a "Otro". Los hogares enlazados ven un tipo propio ajeno como "Otro" (gris).
 - Permisos: crear/borrar/ocultar requiere `calendar:edit`; lectura `calendar:view`.
 
-## Rutinas: no se marcan antes de su día (0031)
-- `set_task_status` rechaza ('not due yet') completar una rutina cuyo día aún no ha llegado en la zona del hogar; la interfaz oculta el botón "Hecho" hasta ese día. Incluye una reparación puntual de rutinas adelantadas por error.
+## Rutinas: marcar antes de tiempo y deshacer (0031)
+- Se puede marcar como hecha antes de su día dentro de una ventana según la frecuencia (semanal 6 días ×intervalo, mensual 15, anual 60, con días de la semana 1, diaria 0). Al completar antes, la siguiente se calcula desde el día que toca, así que queda fuera de ventana y un doble clic no la adelanta; además hay un antirrebote de 10 min por serie ('not due yet').
+- «Deshacer la última vez» (7 días): reabre la realización anterior y anula la siguiente (`undo_routine_done`). `routine_history` ahora incluye la primera vez.

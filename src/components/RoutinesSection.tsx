@@ -2,9 +2,10 @@ import { getTranslations } from 'next-intl/server';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { ASSIGNABLE_ROLES, type loadHouseholdContext } from '@/lib/context';
-import { dayKeyOf } from '@/lib/dates';
+import { addDays, dayKeyOf } from '@/lib/dates';
+import { earlyWindowDays } from '@/lib/routines';
 import { can } from '@/lib/permissions';
-import { createResponsibility, setTaskStatus, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
+import { createResponsibility, setTaskStatus, undoRoutineDone, updateResponsibility } from '@/app/[locale]/hogar/planner-actions';
 
 type Ctx = Awaited<ReturnType<typeof loadHouseholdContext>>;
 type Routine = { id: string; title: string; notes: string | null; assignee_id: string | null; backup_id: string | null; due_at: string | null; weekdays: number[]; recurrence: { freq?: string } | null; review_on: string | null };
@@ -68,9 +69,14 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
                   {r.review_on && r.review_on < today && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
                   {r.notes && <p>{r.notes}</p>}
-                  {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= todayLocal && (
+                  {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= addDays(todayLocal, earlyWindowDays(r.recurrence, r.weekdays)) && (
                     <form action={setTaskStatus} className="inline">{h(r.id)}
                       <button className="button small" name="status" value="done" type="submit">{t('resp.done')}</button>
+                    </form>
+                  )}
+                  {canConfirm && mineOrBackup && last && dayKeyOf(new Date(last.completed_at), tz) >= addDays(todayLocal, -7) && (
+                    <form action={undoRoutineDone} className="inline">{h(r.id)}
+                      <button className="button small secondary" type="submit">{t('resp.undo')}</button>
                     </form>
                   )}
                   {canEdit && (

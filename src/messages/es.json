@@ -123,7 +123,7 @@
     "quota": "Este hogar ha llegado al límite de documentos (40 archivos o 100 MB). Borra alguno para subir más.",
     "email_not_confirmed": "Aún no has confirmado tu correo. Abre el mensaje que te enviamos (mira también el spam) y pulsa el enlace.",
     "duplicate_category": "Ya existe un tipo con ese nombre.",
-    "not_due": "Esta rutina aún no toca: podrás marcarla como hecha el día que le corresponde."
+    "not_due": "Aún es pronto para marcar esta rutina: podrás hacerlo unos días antes de su fecha."
   },
   "join": {
     "title": "Unirme con un código",
@@ -438,7 +438,8 @@
     "moreOptions": "Más opciones",
     "next": "Próxima vez",
     "lastDone": "Última vez: {name}, {date}",
-    "done": "Hecho"
+    "done": "Hecho",
+    "undo": "Deshacer la última vez"
   },
   "shop": {
     "title": "Compra",

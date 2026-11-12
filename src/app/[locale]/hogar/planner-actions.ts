@@ -145,6 +145,9 @@ export const respondTask = async (fd: FormData) =>
 export const setTaskStatus = async (fd: FormData) =>
   run(fd, taskStatusSchema, 'task_updated', (s, v) => s.rpc('set_task_status', { p_task: v.id, p_status: v.status }));
 
+export const undoRoutineDone = async (fd: FormData) =>
+  run(fd, idSchema, 'task_updated', (s, v) => s.rpc('undo_routine_done', { p_task: v.id }));
+
 export const reassignTask = async (fd: FormData) =>
   run(fd, taskReassignSchema, 'task_updated', (s, v) => s.rpc('reassign_task', { p_task: v.id, p_assignee: v.assignee ?? null }));
 
