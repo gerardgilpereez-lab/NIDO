@@ -91,3 +91,24 @@ describe('eventos de todo el día', () => {
     expect(n1).toBe(1); expect(n2).toBe(1);
   });
 });
+
+describe('eventos que se repiten', () => {
+  it('avisan de la ocurrencia próxima, una vez, y respetan las canceladas', async () => {
+    // Serie diaria que empezó hace 5 días a esta hora + 30 min: la ocurrencia de hoy es en 30 min.
+    const ev = (await db.asCommit(owner, (q) => q(
+      "select public.create_event($1,'Pastilla familiar',null,null,now()-interval '5 days'+interval '30 minutes',now()-interval '5 days'+interval '90 minutes',false,'household','{\"freq\":\"daily\"}'::jsonb,$2::uuid[],'{}'::uuid[]) as id", [hid, [adult]]))).rows[0].id;
+    const cnt = async () => (await db.admin.query("select count(*)::int n from public.notifications where type='event.soon' and ref_id=$1 and user_id=$2", [ev, adult])).rows[0].n;
+    expect((await db.admin.query('select public.remind_recurring_events() n')).rows[0].n).toBeGreaterThanOrEqual(1);
+    expect(await cnt()).toBe(1);
+    await db.admin.query('select public.remind_recurring_events()');
+    expect(await cnt()).toBe(1);
+  });
+  it('una ocurrencia cancelada no avisa', async () => {
+    const ev = (await db.asCommit(owner, (q) => q(
+      "select public.create_event($1,'Cancelada',null,null,now()-interval '5 days'+interval '30 minutes',now()-interval '5 days'+interval '90 minutes',false,'household','{\"freq\":\"daily\"}'::jsonb,$2::uuid[],'{}'::uuid[]) as id", [hid, [adult]]))).rows[0].id;
+    await db.admin.query('insert into public.event_exceptions (event_id, occurrence_index) values ($1, 5)', [ev]);
+    await db.admin.query('select public.remind_recurring_events()');
+    const n = (await db.admin.query("select count(*)::int n from public.notifications where type='event.soon' and ref_id=$1", [ev])).rows[0].n;
+    expect(n).toBe(0);
+  });
+});

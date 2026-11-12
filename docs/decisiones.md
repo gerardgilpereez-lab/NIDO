@@ -152,3 +152,6 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Todo el día y horas de silencio (0025, 0026)
 - Eventos de todo el día: un aviso el mismo día desde las 8:00 (hora del hogar), clave `allday:<fecha>`. Los repetidos siguen sin aviso automático.
 - Horas de silencio por persona (`push_quiet`, franja que puede cruzar la medianoche, hora del perfil). Solo afectan al push del móvil; los avisos de medicación se saltan el silencio a propósito.
+
+## Avisos de eventos repetidos (0027)
+- `remind_recurring_events()` (cron cada 15 min) calcula en SQL la ocurrencia próxima (3 días) con la misma aritmética que el calendario, respeta ocurrencias canceladas y la ventana de aviso más pequeña abierta. Clave de deduplicación: `<índice>:<minutos>`.
