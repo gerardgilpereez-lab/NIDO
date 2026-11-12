@@ -8,7 +8,7 @@ Set-Location $tmp
 npx --yes vercel deploy --prod --yes --scope nido-6dbf 2>&1
 Set-Location $PSScriptRoot
 Write-Host "== Copia en GitHub ==" -ForegroundColor Green
-git push origin main 2>&1
+cmd /c "git push origin main 2>&1"
 Write-Host "FIN" -ForegroundColor Green
 Stop-Transcript | Out-Null
 Read-Host "Enter para cerrar"
