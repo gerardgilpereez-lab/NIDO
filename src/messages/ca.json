@@ -251,7 +251,8 @@
     "fabEvent": "Esdeveniment",
     "fabTask": "Tasca",
     "fabShop": "Article de la compra",
-    "fabExpense": "Despesa"
+    "fabExpense": "Despesa",
+    "farmacias": "Farmàcies"
   },
   "today": {
     "title": "Avui",
@@ -681,5 +682,48 @@
     "deleteHelp": "S'esborraran els teus avisos, dispositius i dades de salut, i el teu nom quedarà anonimitzat. Les llars on siguis només tu s'eliminen. És irreversible.",
     "confirmLabel": "Escriu ELIMINAR per confirmar",
     "deleteBtn": "Eliminar el compte definitivament"
+  },
+  "pharm": {
+    "title": "Farmàcies de guàrdia",
+    "pilot": "Prova pilot: només Reus.",
+    "verified": "Dades comprovades el {date}",
+    "stale": "Fa més d'una setmana que no es comproven aquestes dades: poden estar desfasades.",
+    "noData": "Encara no hi ha dades de farmàcies.",
+    "dutyDay": "Guàrdies del {date}",
+    "dayShift": "Torn de dia (9:00–22:00)",
+    "nightShift": "Torn de nit (22:00–9:00)",
+    "nowShift": "Ara",
+    "noDuty": "No hi ha cap farmàcia de guàrdia registrada per a aquest torn.",
+    "open24": "24 hores",
+    "openNow": "Oberta ara",
+    "closedNow": "Tancada ara",
+    "others": "Altres farmàcies (horari normal)",
+    "hours": "Horari",
+    "closed": "Tancat",
+    "summerHours": "Horari d'estiu (juliol i agost)",
+    "source": "Font",
+    "call": "Trucar",
+    "checkPhone": "Confirma-ho per telèfon abans d'anar-hi: els horaris i les guàrdies poden canviar.",
+    "nearBtn": "Farmàcies properes",
+    "nearTitle": "Ordenar per distància",
+    "nearText": "Per ordenar-les per distància, el teu navegador et demanarà la ubicació. Només s'usa ara, al teu dispositiu: no s'envia a cap servidor ni es desa.",
+    "nearGo": "Continuar",
+    "nearCancel": "Cancel·lar",
+    "locating": "Cercant la teva ubicació…",
+    "sortedBy": "Ordenades per distància a tu.",
+    "clearSort": "Treure l'ordre per distància",
+    "denied": "No has donat permís d'ubicació. La llista continua funcionant, sense distàncies.",
+    "unavailable": "No s'ha pogut obtenir la teva ubicació. La llista continua funcionant, sense distàncies.",
+    "noDistance": "Sense distància (falta la posició d'aquesta farmàcia)",
+    "away": "a {distance}",
+    "day": {
+      "mon": "Dl",
+      "tue": "Dt",
+      "wed": "Dc",
+      "thu": "Dj",
+      "fri": "Dv",
+      "sat": "Ds",
+      "sun": "Dg"
+    }
   }
 }

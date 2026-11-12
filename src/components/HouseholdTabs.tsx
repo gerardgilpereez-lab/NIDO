@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { can, type Override, type Role } from '@/lib/permissions';
 import { FEATURES } from '@/lib/features';
 
-type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'chat' | 'miembros';
+type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'farmacias' | 'chat' | 'miembros';
 
 const ICONS: Record<Tab, string> = {
   hoy: 'M4 11l8-7 8 7M6 10v9h12v-9',
@@ -15,6 +15,7 @@ const ICONS: Record<Tab, string> = {
   gastos: 'M4 8h16v10H4zM4 12h16M15 15h2',
   salud: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
   documentos: 'M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5',
+  farmacias: 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',
   chat: 'M4 5h16v11H9l-5 4z',
   miembros: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a2.5 2.5 0 1 0 0-5M17 14c2.5 0 4 2 4 5',
 };
@@ -38,6 +39,7 @@ export default async function HouseholdTabs({
     ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
     ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
     ['documentos', `/hogar/${id}/documentos`, FEATURES.documents && can(role, 'documents', 'view', overrides)],
+    ['farmacias', `/hogar/${id}/farmacias`, role !== null],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
   const quick: Array<[string, string, boolean]> = [
@@ -46,7 +48,7 @@ export default async function HouseholdTabs({
     [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides)],
     [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides)],
   ];
-  const showFab = !['chat', 'miembros', 'salud', 'documentos'].includes(current) && quick.some(([, , ok]) => ok);
+  const showFab = !['chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
   return (
     <>
     <nav className="tabs" aria-label={t('label')}>

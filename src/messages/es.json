@@ -251,7 +251,8 @@
     "fabEvent": "Evento",
     "fabTask": "Tarea",
     "fabShop": "Artículo de la compra",
-    "fabExpense": "Gasto"
+    "fabExpense": "Gasto",
+    "farmacias": "Farmacias"
   },
   "today": {
     "title": "Hoy",
@@ -681,5 +682,48 @@
     "deleteHelp": "Se borrarán tus avisos, dispositivos y datos de salud, y tu nombre quedará anonimizado. Los hogares en los que estés solo se eliminan. Es irreversible.",
     "confirmLabel": "Escribe ELIMINAR para confirmar",
     "deleteBtn": "Eliminar cuenta definitivamente"
+  },
+  "pharm": {
+    "title": "Farmacias de guardia",
+    "pilot": "Prueba piloto: solo Reus.",
+    "verified": "Datos comprobados el {date}",
+    "stale": "Hace más de una semana que no se comprueban estos datos: pueden estar desfasados.",
+    "noData": "Todavía no hay datos de farmacias.",
+    "dutyDay": "Guardias del {date}",
+    "dayShift": "Turno de día (9:00–22:00)",
+    "nightShift": "Turno de noche (22:00–9:00)",
+    "nowShift": "Ahora",
+    "noDuty": "No hay ninguna farmacia de guardia registrada para este turno.",
+    "open24": "24 horas",
+    "openNow": "Abierta ahora",
+    "closedNow": "Cerrada ahora",
+    "others": "Otras farmacias (horario normal)",
+    "hours": "Horario",
+    "closed": "Cerrado",
+    "summerHours": "Horario de verano (julio y agosto)",
+    "source": "Fuente",
+    "call": "Llamar",
+    "checkPhone": "Confirma por teléfono antes de ir: los horarios y las guardias pueden cambiar.",
+    "nearBtn": "Farmacias cercanas",
+    "nearTitle": "Ordenar por distancia",
+    "nearText": "Para ordenarlas por distancia, tu navegador te pedirá la ubicación. Se usa solo ahora, en tu dispositivo: no se envía a ningún servidor ni se guarda.",
+    "nearGo": "Continuar",
+    "nearCancel": "Cancelar",
+    "locating": "Buscando tu ubicación…",
+    "sortedBy": "Ordenadas por distancia a ti.",
+    "clearSort": "Quitar el orden por distancia",
+    "denied": "No has dado permiso de ubicación. La lista sigue funcionando, sin distancias.",
+    "unavailable": "No se ha podido obtener tu ubicación. La lista sigue funcionando, sin distancias.",
+    "noDistance": "Sin distancia (falta la posición de esta farmacia)",
+    "away": "a {distance}",
+    "day": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    }
   }
 }

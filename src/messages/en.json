@@ -251,7 +251,8 @@
     "fabEvent": "Event",
     "fabTask": "Task",
     "fabShop": "Shopping item",
-    "fabExpense": "Expense"
+    "fabExpense": "Expense",
+    "farmacias": "Pharmacies"
   },
   "today": {
     "title": "Today",
@@ -681,5 +682,48 @@
     "deleteHelp": "Your alerts, devices and health data are erased and your name is anonymized. Households where you are the only member are deleted. This cannot be undone.",
     "confirmLabel": "Type ELIMINAR to confirm",
     "deleteBtn": "Delete account permanently"
+  },
+  "pharm": {
+    "title": "Pharmacies on duty",
+    "pilot": "Pilot test: Reus only.",
+    "verified": "Data checked on {date}",
+    "stale": "This data hasn't been checked for over a week and may be out of date.",
+    "noData": "There is no pharmacy data yet.",
+    "dutyDay": "On duty on {date}",
+    "dayShift": "Day shift (9:00–22:00)",
+    "nightShift": "Night shift (22:00–9:00)",
+    "nowShift": "Now",
+    "noDuty": "No on-duty pharmacy is recorded for this shift.",
+    "open24": "24 hours",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "others": "Other pharmacies (regular hours)",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "summerHours": "Summer hours (July and August)",
+    "source": "Source",
+    "call": "Call",
+    "checkPhone": "Please confirm by phone before going: hours and duty rotas can change.",
+    "nearBtn": "Nearby pharmacies",
+    "nearTitle": "Sort by distance",
+    "nearText": "To sort by distance your browser will ask for your location. It is used only now, on your device: it isn't sent to any server or stored.",
+    "nearGo": "Continue",
+    "nearCancel": "Cancel",
+    "locating": "Finding your location…",
+    "sortedBy": "Sorted by distance from you.",
+    "clearSort": "Remove distance sorting",
+    "denied": "Location permission was not given. The list still works, without distances.",
+    "unavailable": "Your location could not be found. The list still works, without distances.",
+    "noDistance": "No distance (this pharmacy's position is missing)",
+    "away": "{distance} away",
+    "day": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
   }
 }

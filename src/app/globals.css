@@ -284,3 +284,13 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 .catlist li { display: flex; align-items: center; gap: 8px; }
 .colorpick { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
 .colorpick label { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Farmacias */
+.pharm-near { margin: 12px 0 4px; }
+.pharm-ask { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); max-width: 520px; }
+.pharm-open { background: var(--spruce); color: #fff; }
+.pharm-closed { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.pharm-hours { list-style: none; margin: 6px 0; padding: 0; }
+.pharm-hours li { display: flex; gap: 10px; }
+.pharm-hours li > span { min-width: 2.6em; font-weight: 700; }
+.pharm-hours li[aria-current='date'] { font-weight: 700; }
