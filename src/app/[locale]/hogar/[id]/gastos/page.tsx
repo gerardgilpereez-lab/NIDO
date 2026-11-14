@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -124,7 +125,7 @@ export default async function ExpensesPage({
 
       <section className="card">
         <h2>{t('exp.recent')}</h2>
-        {expenses.length === 0 ? <p>{t('exp.none')}</p> : (
+        {expenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
             {expenses.slice(0, 50).map((e) => (
               <li key={e.id}>
@@ -187,4 +188,10 @@ export default async function ExpensesPage({
       )}
     </>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('exp.title') };
 }

@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState';
 import { getTranslations } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import QuickDate from '@/components/QuickDate';
@@ -105,7 +106,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
       <section className="card" id="rutinas">
         <h2>{t('resp.title')}</h2>
         <p><small>{t('resp.intro')}</small></p>
-        {list.length === 0 ? <p>{t('resp.none')}</p> : (
+        {list.length === 0 ? <EmptyState text={t('resp.none')}>{canCreate && <a href="#nueva-rutina" className="button">+ {t('resp.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
             {list.map((r) => {
               const last = history.get(r.id)?.[0];

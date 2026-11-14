@@ -17,7 +17,7 @@ export const viewport: Viewport = { themeColor: '#2c5282' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
-  return { title: t('name'), description: t('tagline'), icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' }, robots: { index: false, follow: false } };
+  return { title: { default: t('name'), template: `%s · ${t('name')}` }, description: t('tagline'), icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' }, robots: { index: false, follow: false } };
 }
 
 export default async function LocaleLayout({
@@ -46,6 +46,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
       </head>
       <body>

@@ -33,7 +33,9 @@
     "backToLogin": "Back to sign in",
     "resetTitle": "Choose a new password",
     "newPassword": "New password",
-    "savePassword": "Save password"
+    "savePassword": "Save password",
+    "showPassword": "Show",
+    "hidePassword": "Hide"
   },
   "panel": {
     "title": "My households",
@@ -412,7 +414,7 @@
   },
   "tasks": {
     "title": "Tasks",
-    "none": "No tasks.",
+    "none": "No tasks yet. Share out the housework in a minute.",
     "showDone": "Also show finished",
     "hideDone": "Hide finished",
     "unassigned": "Unassigned",
@@ -446,12 +448,13 @@
       "cancelled": "Cancelled"
     },
     "moreOptions": "More options",
-    "cancelTask": "Cancel task"
+    "cancelTask": "Cancel task",
+    "firstCta": "Create the first task"
   },
   "resp": {
     "title": "Household routines",
     "intro": "What recurs continuously or on set weekdays, with a backup in case someone is away.",
-    "none": "No responsibilities yet.",
+    "none": "No routines yet. They are for things that repeat: bins, plants, pets.",
     "owner": "Owner",
     "backup": "Backup",
     "noBackup": "No backup",
@@ -481,11 +484,12 @@
     "doneWeek": "Done",
     "pendingWeek": "Pending",
     "overdue": "Overdue",
-    "streak": "Streak: {n}"
+    "streak": "Streak: {n}",
+    "firstCta": "Create the first routine"
   },
   "shop": {
     "title": "Shopping",
-    "none": "No lists yet.",
+    "none": "No lists yet. Create one and share it with everyone.",
     "empty": "Empty list.",
     "newList": "New list",
     "listName": "List name",
@@ -504,7 +508,8 @@
       "offline": "Offline: showing the last saved list. Items you tick will sync when you are back online.",
       "pending": "Waiting to sync: {n}.",
       "syncing": "Syncing…"
-    }
+    },
+    "firstCta": "Create the first list"
   },
   "exp": {
     "title": "Expenses",
@@ -518,7 +523,7 @@
     "owe": "Owes {amount}",
     "even": "Even",
     "recent": "Recent expenses",
-    "none": "No expenses yet.",
+    "none": "No expenses yet. Note who pays what and the sums work themselves out.",
     "new": "New expense",
     "fDesc": "Description",
     "fAmount": "Amount (€)",
@@ -544,7 +549,8 @@
     "edit": "Edit",
     "save": "Save changes",
     "summary": "This month",
-    "prevMonth": "Previous month: {amount}"
+    "prevMonth": "Previous month: {amount}",
+    "firstCta": "Add the first expense"
   },
   "health": {
     "title": "Health",
@@ -788,5 +794,28 @@
     "otherLink": "See on-duty pharmacies across Spain (General Council)",
     "otherCamp": "Camp de Tarragona duty rota (COFT)",
     "sameAsDay": "Same pharmacy as the day shift (see above)."
+  },
+  "landing": {
+    "lead": "Calendar, tasks, shopping, expenses and care for your loved ones, whether they live with you or not.",
+    "cta": "Create my household for free",
+    "more": "See how it works",
+    "featuresTitle": "Everything about home, in one place",
+    "f1Title": "Shared calendar",
+    "f1Text": "Everyone's appointments, school and shifts, with reminders beforehand.",
+    "f2Title": "Tasks and routines",
+    "f2Text": "Share out the housework and see who did what.",
+    "f3Title": "Shopping list",
+    "f3Text": "Shared and instant. It also works with no signal.",
+    "f4Title": "Clear expenses",
+    "f4Text": "Note who pays what and settle up without arguments.",
+    "f5Title": "Caring for older relatives",
+    "f5Text": "Medication reminders and a warning when the pills are running out.",
+    "f6Title": "Phone notifications",
+    "f6Text": "Each person chooses which alerts they get and at what times.",
+    "trustTitle": "Made for families",
+    "t1": "Free",
+    "t2": "No ads",
+    "t3": "You decide who sees what",
+    "t4": "In Spanish, Catalan and English"
   }
 }

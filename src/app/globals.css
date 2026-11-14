@@ -445,3 +445,37 @@ details[open]:not(.section):not(.menu):not(.more):not(.fab):not(.addday) { paddi
 .card:has(> details.section:only-child) > details.section[open] { padding: 0 16px 16px; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 12px 16px; background: var(--spruce-deep); color: #fff; border-radius: 10px; }
 .skip:focus { top: 8px; }
+
+/* Auditoría, segunda pasada */
+.pill[aria-current='page'], .more-sheet a[aria-current='page'] { color: #fff !important; }
+@media (min-width: 960px) { .tabs a[aria-current='page'] { color: #fff !important; } }
+.fab[open] summary { background: var(--spruce); color: #fff; }
+input[type='checkbox']:not(.switch) { width: 28px; height: 28px; }
+label.check { min-height: 48px; }
+.empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 24px 14px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-soft); }
+.empty p { margin: 0; max-width: 36ch; }
+.pwfield { display: grid; gap: 6px; }
+.pwfield > label { font-weight: 700; }
+.pwrow { display: flex; gap: 8px; align-items: stretch; }
+.pwrow input { flex: 1 1 auto; min-width: 0; }
+.pwtoggle { flex: none; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--raised); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.hero h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+.hero svg { width: 64px; height: 64px; }
+.trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.trust li { padding: 6px 12px; border-radius: 99px; background: var(--spruce-wash); color: var(--ink); font-weight: 700; font-size: .92rem; }
+.trust li::before { content: "✓ "; }
+.features { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 16px; }
+.features li { display: flex; gap: 14px; align-items: flex-start; }
+.ficon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--spruce-wash); color: var(--spruce); }
+:root:not([data-theme="light"]) .ficon { color: var(--yolk); }
+.ficon svg { width: 24px; height: 24px; }
+.card > .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.legend-card { padding: 0; background: transparent; border: 0; }
+@media (min-width: 640px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .card > h1 { font-size: 1.6rem; }
+  .card > h1 + .sub { font-size: .85rem; margin: -2px 0 6px; }
+  .seg { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .seg .pill { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 4px; font-size: .95rem; }
+}
+.brand { min-height: 44px; }

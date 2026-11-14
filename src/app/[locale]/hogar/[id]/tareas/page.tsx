@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -57,7 +58,7 @@ export default async function TasksPage({
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
-        {tasks.length === 0 ? <p>{t('tasks.none')}</p> : (
+        {tasks.length === 0 ? <EmptyState text={t('tasks.none')}>{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
             {tasks.map((k) => {
               const mine = k.assignee_id === me;
@@ -148,4 +149,10 @@ export default async function TasksPage({
       <RoutinesSection locale={locale} id={id} ctx={ctx} />
     </>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('tasks.title') };
 }

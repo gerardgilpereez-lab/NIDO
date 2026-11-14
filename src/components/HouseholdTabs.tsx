@@ -52,7 +52,7 @@ export default async function HouseholdTabs({
     [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides)],
     [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides)],
   ];
-  const showFab = !['chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
+  const showFab = !['hoy', 'chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
   const visible = tabs.filter(([, , show]) => show);
   const secondary = visible.slice(PRIMARY);
   const icon = (d: string) => (

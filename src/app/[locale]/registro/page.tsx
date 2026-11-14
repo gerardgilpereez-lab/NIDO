@@ -1,3 +1,4 @@
+import PasswordField from '@/components/PasswordField';
 import { cookies } from 'next/headers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import SubmitButton from '@/components/SubmitButton';
@@ -28,12 +29,17 @@ export default async function RegisterPage({
         {codigo && <input type="hidden" name="codigo" value={codigo} />}
         <label>{t('auth.name')}<input name="name" defaultValue={kept.name ?? ''} autoComplete="name" required maxLength={80} /></label>
         <label>{t('auth.email')}<input name="email" type="email" defaultValue={kept.email ?? ''} autoComplete="email" required /></label>
-        <label>{t('auth.password')}<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
-        <label>{t('auth.confirmPassword')}<input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
-        <small>{t('auth.passwordHint')}</small>
+        <PasswordField label={t('auth.password')} show={t('auth.showPassword')} hide={t('auth.hidePassword')} mirror />
+        <small id="pw-hint">{t('auth.passwordHint')}</small>
         <SubmitButton>{t('auth.submitRegister')}</SubmitButton>
       </form>
       <p>{t('auth.haveAccount')} <Link href={codigo ? { pathname: '/login', query: { codigo } } : '/login'}>{t('nav.login')}</Link></p>
     </section>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('auth.registerTitle') };
 }

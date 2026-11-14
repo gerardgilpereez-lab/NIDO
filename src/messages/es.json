@@ -33,7 +33,9 @@
     "backToLogin": "Volver a entrar",
     "resetTitle": "Elige una contraseña nueva",
     "newPassword": "Contraseña nueva",
-    "savePassword": "Guardar contraseña"
+    "savePassword": "Guardar contraseña",
+    "showPassword": "Mostrar",
+    "hidePassword": "Ocultar"
   },
   "panel": {
     "title": "Mis hogares",
@@ -412,7 +414,7 @@
   },
   "tasks": {
     "title": "Tareas",
-    "none": "No hay tareas.",
+    "none": "Aún no hay tareas. Reparte lo de casa en un minuto.",
     "showDone": "Ver también las terminadas",
     "hideDone": "Ocultar terminadas",
     "unassigned": "Sin asignar",
@@ -446,12 +448,13 @@
       "cancelled": "Cancelada"
     },
     "moreOptions": "Más opciones",
-    "cancelTask": "Cancelar tarea"
+    "cancelTask": "Cancelar tarea",
+    "firstCta": "Crear la primera tarea"
   },
   "resp": {
     "title": "Rutinas del hogar",
     "intro": "Lo que toca de forma continua o por días de la semana, con un suplente por si falta alguien.",
-    "none": "Aún no hay responsabilidades.",
+    "none": "Aún no hay rutinas. Sirven para lo que se repite: basura, plantas, mascotas.",
     "owner": "Responsable",
     "backup": "Suplente",
     "noBackup": "Sin suplente",
@@ -481,11 +484,12 @@
     "doneWeek": "Hecha",
     "pendingWeek": "Pendiente",
     "overdue": "Atrasada",
-    "streak": "Racha: {n}"
+    "streak": "Racha: {n}",
+    "firstCta": "Crear la primera rutina"
   },
   "shop": {
     "title": "Compra",
-    "none": "Aún no hay listas.",
+    "none": "Aún no hay listas. Crea una y compartidla entre todos.",
     "empty": "Lista vacía.",
     "newList": "Nueva lista",
     "listName": "Nombre de la lista",
@@ -504,7 +508,8 @@
       "offline": "Sin conexión: mostrando la última lista guardada. Lo que marques se sincronizará al volver.",
       "pending": "Pendientes de sincronizar: {n}.",
       "syncing": "Sincronizando…"
-    }
+    },
+    "firstCta": "Crear la primera lista"
   },
   "exp": {
     "title": "Gastos",
@@ -518,7 +523,7 @@
     "owe": "Debe {amount}",
     "even": "A cero",
     "recent": "Gastos recientes",
-    "none": "Aún no hay gastos.",
+    "none": "Aún no hay gastos. Apunta quién paga qué y las cuentas salen solas.",
     "new": "Nuevo gasto",
     "fDesc": "Descripción",
     "fAmount": "Importe (€)",
@@ -544,7 +549,8 @@
     "edit": "Editar",
     "save": "Guardar cambios",
     "summary": "Este mes",
-    "prevMonth": "Mes anterior: {amount}"
+    "prevMonth": "Mes anterior: {amount}",
+    "firstCta": "Apuntar el primer gasto"
   },
   "health": {
     "title": "Salud",
@@ -788,5 +794,28 @@
     "otherLink": "Ver farmacias de guardia en toda España (Consejo General)",
     "otherCamp": "Guardias del Camp de Tarragona (COFT)",
     "sameAsDay": "Misma farmacia que en el turno de día (ver arriba)."
+  },
+  "landing": {
+    "lead": "Calendario, tareas, compra, gastos y el cuidado de los tuyos, vivan en casa o no.",
+    "cta": "Crear mi hogar gratis",
+    "more": "Ver cómo funciona",
+    "featuresTitle": "Todo lo de casa, en un sitio",
+    "f1Title": "Calendario compartido",
+    "f1Text": "Citas, colegio y turnos de todos, con avisos antes de cada cosa.",
+    "f2Title": "Tareas y rutinas",
+    "f2Text": "Reparte lo de casa y mira quién ha hecho qué.",
+    "f3Title": "Lista de la compra",
+    "f3Text": "Compartida y al momento. También funciona sin cobertura.",
+    "f4Title": "Gastos claros",
+    "f4Text": "Apunta quién paga qué y salda cuentas sin discusiones.",
+    "f5Title": "Cuidar de los mayores",
+    "f5Text": "Medicación con recordatorios y aviso cuando se acaban las pastillas.",
+    "f6Title": "Avisos en el móvil",
+    "f6Text": "Cada persona elige qué avisos recibe y a qué horas.",
+    "trustTitle": "Hecha para familias",
+    "t1": "Gratis",
+    "t2": "Sin anuncios",
+    "t3": "Tú decides quién ve cada cosa",
+    "t4": "En español, catalán e inglés"
   }
 }

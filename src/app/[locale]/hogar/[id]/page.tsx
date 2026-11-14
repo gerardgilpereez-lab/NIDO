@@ -260,3 +260,9 @@ export default async function TodayPage({
     </>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('today.title') };
+}

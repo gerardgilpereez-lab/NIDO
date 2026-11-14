@@ -279,3 +279,9 @@ export default async function HealthPage({
     </>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('health.title') };
+}

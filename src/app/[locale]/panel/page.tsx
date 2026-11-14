@@ -136,3 +136,9 @@ export default async function PanelPage({
     </section>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('panel.title') };
+}

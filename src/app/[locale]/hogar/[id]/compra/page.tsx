@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
 import HashDetails from '@/components/HashDetails';
@@ -113,7 +114,7 @@ export default async function ShoppingPage({
         <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
-        {lists.length === 0 && <p>{t('shop.none')}</p>}
+        {lists.length === 0 && <EmptyState text={t('shop.none')}>{canCreate && <a href="#nueva-lista" className="button">+ {t('shop.firstCta')}</a>}</EmptyState>}
         {canCreate && (
           <HashDetails id="nueva-lista" className="section"><summary>{t('shop.createList')}</summary>
           <form action={createShoppingList} className="inline">{h()}
@@ -139,4 +140,10 @@ export default async function ShoppingPage({
       {archived.length > 0 && <details><summary>{t('shop.archived')}</summary>{archived.map(renderList)}</details>}
     </>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('shop.title') };
 }

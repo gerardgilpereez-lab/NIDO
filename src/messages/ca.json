@@ -33,7 +33,9 @@
     "backToLogin": "Tornar a entrar",
     "resetTitle": "Tria una contrasenya nova",
     "newPassword": "Contrasenya nova",
-    "savePassword": "Desar la contrasenya"
+    "savePassword": "Desar la contrasenya",
+    "showPassword": "Mostra",
+    "hidePassword": "Amaga"
   },
   "panel": {
     "title": "Les meves llars",
@@ -412,7 +414,7 @@
   },
   "tasks": {
     "title": "Tasques",
-    "none": "No hi ha tasques.",
+    "none": "Encara no hi ha tasques. Reparteix les feines de casa en un minut.",
     "showDone": "Veure també les acabades",
     "hideDone": "Amagar les acabades",
     "unassigned": "Sense assignar",
@@ -446,12 +448,13 @@
       "cancelled": "Cancel·lada"
     },
     "moreOptions": "Més opcions",
-    "cancelTask": "Cancel·lar tasca"
+    "cancelTask": "Cancel·lar tasca",
+    "firstCta": "Crea la primera tasca"
   },
   "resp": {
     "title": "Rutines de la llar",
     "intro": "El que toca de manera contínua o per dies de la setmana, amb un suplent per si falta algú.",
-    "none": "Encara no hi ha responsabilitats.",
+    "none": "Encara no hi ha rutines. Serveixen per al que es repeteix: escombraries, plantes, mascotes.",
     "owner": "Responsable",
     "backup": "Suplent",
     "noBackup": "Sense suplent",
@@ -481,11 +484,12 @@
     "doneWeek": "Feta",
     "pendingWeek": "Pendent",
     "overdue": "Endarrerida",
-    "streak": "Ratxa: {n}"
+    "streak": "Ratxa: {n}",
+    "firstCta": "Crea la primera rutina"
   },
   "shop": {
     "title": "Compra",
-    "none": "Encara no hi ha llistes.",
+    "none": "Encara no hi ha llistes. Crea'n una i compartiu-la entre tots.",
     "empty": "Llista buida.",
     "newList": "Nova llista",
     "listName": "Nom de la llista",
@@ -504,7 +508,8 @@
       "offline": "Sense connexió: es mostra l'última llista desada. El que marquis se sincronitzarà en tornar.",
       "pending": "Pendents de sincronitzar: {n}.",
       "syncing": "Sincronitzant…"
-    }
+    },
+    "firstCta": "Crea la primera llista"
   },
   "exp": {
     "title": "Despeses",
@@ -518,7 +523,7 @@
     "owe": "Deu {amount}",
     "even": "A zero",
     "recent": "Despeses recents",
-    "none": "Encara no hi ha despeses.",
+    "none": "Encara no hi ha despeses. Apunta qui paga què i els comptes surten sols.",
     "new": "Nova despesa",
     "fDesc": "Descripció",
     "fAmount": "Import (€)",
@@ -544,7 +549,8 @@
     "edit": "Editar",
     "save": "Desar els canvis",
     "summary": "Aquest mes",
-    "prevMonth": "Mes anterior: {amount}"
+    "prevMonth": "Mes anterior: {amount}",
+    "firstCta": "Apunta la primera despesa"
   },
   "health": {
     "title": "Salut",
@@ -788,5 +794,28 @@
     "otherLink": "Veure farmàcies de guàrdia a tot Espanya (Consell General)",
     "otherCamp": "Guàrdies del Camp de Tarragona (COFT)",
     "sameAsDay": "Mateixa farmàcia que al torn de dia (vegeu a dalt)."
+  },
+  "landing": {
+    "lead": "Calendari, tasques, compra, despeses i la cura dels teus, visquin a casa o no.",
+    "cta": "Crea la meva llar gratis",
+    "more": "Mira com funciona",
+    "featuresTitle": "Tot el de casa, en un sol lloc",
+    "f1Title": "Calendari compartit",
+    "f1Text": "Cites, escola i torns de tothom, amb avisos abans de cada cosa.",
+    "f2Title": "Tasques i rutines",
+    "f2Text": "Reparteix les feines de casa i mira qui ha fet què.",
+    "f3Title": "Llista de la compra",
+    "f3Text": "Compartida i al moment. També funciona sense cobertura.",
+    "f4Title": "Despeses clares",
+    "f4Text": "Apunta qui paga què i salda comptes sense discussions.",
+    "f5Title": "Cuidar de la gent gran",
+    "f5Text": "Medicació amb recordatoris i avís quan s'acaben les pastilles.",
+    "f6Title": "Avisos al mòbil",
+    "f6Text": "Cada persona tria quins avisos rep i a quines hores.",
+    "trustTitle": "Feta per a famílies",
+    "t1": "Gratis",
+    "t2": "Sense anuncis",
+    "t3": "Tu decideixes qui veu cada cosa",
+    "t4": "En castellà, català i anglès"
   }
 }

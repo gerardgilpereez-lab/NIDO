@@ -257,18 +257,11 @@ export default async function CalendarPage({
         <p className="sub">{household.name}</p>
         {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
-        <p className="inline">
+        <p className="inline seg">
           {VIEWS.map((v) => <Link key={v} href={nav(date, v)} aria-current={v === view ? 'page' : undefined} className="pill">{t(`cal.view.${v}`)}</Link>)}
           <Link href={nav(today)} className="pill">{t('cal.today')}</Link>
         </p>
         <p className="navrow"><Link href={nav(prev)} className="pill" aria-label={t('cal.prev')}>‹</Link><strong>{title}</strong><Link href={nav(next)} className="pill" aria-label={t('cal.next')}>›</Link></p>
-        <details className="legend-fold">
-          <summary>{t('cal.legend')}</summary>
-        <p className="legend" aria-label={t('cal.legend')}>
-          {shownDefaults.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
-          {customCats.map((c) => <span key={c.id} className="legend-item"><span className={`dot cat-${c.color}`} aria-hidden="true" />{c.name}</span>)}
-        </p>
-        </details>
       </section>
 
       {!canView ? null : view === 'mes' ? (
@@ -391,6 +384,16 @@ export default async function CalendarPage({
         </section>
       )}
 
+      <section className="card legend-card">
+        <details className="legend-fold">
+          <summary>{t('cal.legend')}</summary>
+        <p className="legend" aria-label={t('cal.legend')}>
+          {shownDefaults.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
+          {customCats.map((c) => <span key={c.id} className="legend-item"><span className={`dot cat-${c.color}`} aria-hidden="true" />{c.name}</span>)}
+        </p>
+        </details>
+      </section>
+
       <details className="section">
         <summary>{t('cal.feedTitle')}</summary>
         <p><small>{t('cal.feedHelp')}</small></p>
@@ -416,4 +419,10 @@ export default async function CalendarPage({
       </details>
     </>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('cal.title') };
 }

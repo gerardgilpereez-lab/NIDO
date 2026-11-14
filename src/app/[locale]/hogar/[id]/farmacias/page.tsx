@@ -38,3 +38,9 @@ export default async function PharmaciesPage({ params }: { params: Promise<{ loc
     </>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('pharm.title') };
+}
