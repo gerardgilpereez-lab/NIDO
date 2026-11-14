@@ -77,6 +77,31 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
           </ul>
         </section>
       )}
+      {canCreate && (
+        <section className="card">
+          <HashDetails id="nueva-rutina" className="section"><summary>{t('resp.new')}</summary>
+          <form action={createResponsibility}>{h()}
+            <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
+            <label>{t('tasks.fNotes')}<input name="notes" maxLength={2000} /></label>
+            <label>{t('resp.owner')}
+              <select name="owner" required defaultValue="">{<option value="" disabled>—</option>}{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+            </label>
+            <label>{t('resp.fFreq')}
+              <select name="frequency" defaultValue="ongoing">{FREQS.map((f) => <option key={f} value={f}>{t(`resp.freq.${f}`)}</option>)}</select>
+            </label>
+            {dayBoxes([])}
+            <details>
+              <summary>{t('resp.moreOptions')}</summary>
+              <label>{t('resp.backup')}
+                <select name="backup" defaultValue=""><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+              </label>
+              <QuickDate name="nextReview" direction="expiry" label={t('resp.review')} labels={ql} />
+            </details>
+            <button className="button" type="submit">{t('resp.create')}</button>
+          </form>
+          </HashDetails>
+        </section>
+      )}
       <section className="card" id="rutinas">
         <h2>{t('resp.title')}</h2>
         <p><small>{t('resp.intro')}</small></p>
@@ -128,31 +153,6 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
           </ul>
         )}
       </section>
-      {canCreate && (
-        <section className="card">
-          <HashDetails id="nueva-rutina" className="section"><summary>{t('resp.new')}</summary>
-          <form action={createResponsibility}>{h()}
-            <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
-            <label>{t('tasks.fNotes')}<input name="notes" maxLength={2000} /></label>
-            <label>{t('resp.owner')}
-              <select name="owner" required defaultValue="">{<option value="" disabled>—</option>}{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-            </label>
-            <label>{t('resp.fFreq')}
-              <select name="frequency" defaultValue="ongoing">{FREQS.map((f) => <option key={f} value={f}>{t(`resp.freq.${f}`)}</option>)}</select>
-            </label>
-            {dayBoxes([])}
-            <details>
-              <summary>{t('resp.moreOptions')}</summary>
-              <label>{t('resp.backup')}
-                <select name="backup" defaultValue=""><option value="">—</option>{assignable.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-              </label>
-              <QuickDate name="nextReview" direction="expiry" label={t('resp.review')} labels={ql} />
-            </details>
-            <button className="button" type="submit">{t('resp.create')}</button>
-          </form>
-          </HashDetails>
-        </section>
-      )}
     </>
   );
 }

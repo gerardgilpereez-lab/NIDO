@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf, nowMs, startOfDayInTimezone } from '@/lib/dates';
@@ -126,7 +127,11 @@ export default async function TodayPage({
         );
       })()}
 
-      <section className="card">
+      {(() => {
+        // Primero lo que hay hoy; los bloques vacíos bajan al final.
+        const blocks: Array<{ show: boolean; has: boolean; node: ReactNode }> = [
+          { show: true, has: notifs.length > 0, node: (
+      <section key="notices" className="card">
         <h2>{t('today.notices')}</h2>
         {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
           <>
@@ -151,9 +156,9 @@ export default async function TodayPage({
           </>
         )}
       </section>
-
-      {canCal && (
-        <section className="card">
+          ) },
+          { show: canCal, has: occs.length > 0, node: (
+        <section key="events" className="card">
           <h2>{t('today.events')}</h2>
           {occs.length === 0 ? <p>{t('today.noEvents')}</p> : (
             <ul className="list">
@@ -168,26 +173,9 @@ export default async function TodayPage({
           )}
           <p><Link href={`/hogar/${id}/calendario`}>{t('today.openCalendar')}</Link></p>
         </section>
-      )}
-
-      {canCal && (
-        <section className="card">
-          <h2>{t('today.upcoming')}</h2>
-          {upcoming.length === 0 ? <p>{t('today.noUpcoming')}</p> : (
-            <ul className="list">
-              {upcoming.map((o) => (
-                <li key={o.key}>
-                  <strong>{o.ev.title}</strong>{' '}
-                  <small>{fmtUpcoming.format(o.start)}{o.ev.all_day ? '' : ` · ${time.format(o.start)}`}</small>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-
-      {canTasks && (
-        <section className="card">
+          ) },
+          { show: canTasks, has: myTasks.length > 0 || attention.length > 0, node: (
+        <section key="tasks" className="card">
           <h2>{t('today.myTasks')}</h2>
           {myTasks.length === 0 ? <p>{t('today.noTasks')}</p> : (
             <ul className="list">
@@ -222,20 +210,9 @@ export default async function TodayPage({
           )}
           <p><Link href={`/hogar/${id}/tareas`}>{t('today.openTasks')}</Link></p>
         </section>
-      )}
-
-      {expiring.length > 0 && (
-        <section className="card">
-          <h2>{t('today.docsExpiring')}</h2>
-          <ul className="list">
-            {expiring.map((d) => <li key={d.id}><strong>{d.title}</strong> <span className="warn">⚠ {d.expires_on < today ? t('docs.expired') : t('docs.expires', { date: d.expires_on })}</span></li>)}
-          </ul>
-          <p><Link href={`/hogar/${id}/documentos`}>{t('docs.title')}</Link></p>
-        </section>
-      )}
-
-      {canTasks && resp.length > 0 && (
-        <section className="card">
+          ) },
+          { show: canTasks && resp.length > 0, has: true, node: (
+        <section key="resp" className="card">
           <h2>{t('today.myResponsibilities')}</h2>
           <ul className="list">
             {resp.map((r) => (
@@ -246,7 +223,40 @@ export default async function TodayPage({
             ))}
           </ul>
         </section>
-      )}
+          ) },
+          { show: expiring.length > 0, has: true, node: (
+        <section key="expiring" className="card">
+          <h2>{t('today.docsExpiring')}</h2>
+          <ul className="list">
+            {expiring.map((d) => <li key={d.id}><strong>{d.title}</strong> <span className="warn">⚠ {d.expires_on < today ? t('docs.expired') : t('docs.expires', { date: d.expires_on })}</span></li>)}
+          </ul>
+          <p><Link href={`/hogar/${id}/documentos`}>{t('docs.title')}</Link></p>
+        </section>
+          ) },
+          { show: canCal, has: upcoming.length > 0, node: (
+        <section key="upcoming" className="card">
+          <h2>{t('today.upcoming')}</h2>
+          {upcoming.length === 0 ? <p>{t('today.noUpcoming')}</p> : (
+            <ul className="list">
+              {upcoming.map((o) => (
+                <li key={o.key}>
+                  <strong>{o.ev.title}</strong>{' '}
+                  <small>{fmtUpcoming.format(o.start)}{o.ev.all_day ? '' : ` · ${time.format(o.start)}`}</small>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+          ) },
+        ];
+        const shown = blocks.filter((b) => b.show);
+        return [...shown.filter((b) => b.has), ...shown.filter((b) => !b.has)].map((b) => b.node);
+      })()}
+
+
+
+
+
     </>
   );
 }

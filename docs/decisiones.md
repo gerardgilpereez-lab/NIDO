@@ -216,3 +216,6 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 
 ## Desplegables que se notan (14-11-2026)
 - Todos los `<summary>` (salvo menús, «Más» y el botón flotante) llevan caja con borde, flecha a la derecha y respuesta al tocar; abiertos se resaltan. «Nueva rutina» pasa a ser desplegable.
+
+## Hoy ordenado por lo que hay (14-11-2026)
+- En «Hoy», los bloques con contenido (avisos, eventos de hoy, mis tareas, responsabilidades, documentos que caducan, próximos días) van primero; los vacíos («sin eventos», «sin tareas») bajan al final. «Nueva rutina» sube justo encima de la lista de rutinas.
