@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import CopyButton from '@/components/CopyButton';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import ReminderPicker from '@/components/ReminderPicker';
@@ -210,12 +211,14 @@ export default async function CalendarPage({
       <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
       <label>{t('cal.category')}<select name="category" defaultValue={shownDefaults.includes('family') ? 'family' : 'other'}>{catOptions()}</select></label>
-      <fieldset><legend>{t('cal.participants')}</legend>
+      <details><summary>{t('cal.participants')}</summary>
+      <fieldset className="plain">
         {members.filter((m) => ['owner', 'administrator', 'adult', 'teen'].includes(m.role)).map((m) => (
           <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} />{m.display_name}</label>
         ))}
         {managed.map((m) => <label key={m.id} className="check"><input type="checkbox" name="managed" value={m.id} />{m.name}</label>)}
       </fieldset>
+      </details>
       <label className="check"><input type="checkbox" name="notify" />{t('cal.notifyHousehold')}</label>
       <ReminderPicker
         name="remind" label={t('cal.remindMe')} noneLabel={t('cal.rNone')} defaultValues={[60]}
@@ -259,10 +262,13 @@ export default async function CalendarPage({
           <Link href={nav(today)} className="pill">{t('cal.today')}</Link>
         </p>
         <p className="navrow"><Link href={nav(prev)} className="pill" aria-label={t('cal.prev')}>‹</Link><strong>{title}</strong><Link href={nav(next)} className="pill" aria-label={t('cal.next')}>›</Link></p>
+        <details className="legend-fold">
+          <summary>{t('cal.legend')}</summary>
         <p className="legend" aria-label={t('cal.legend')}>
           {shownDefaults.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
           {customCats.map((c) => <span key={c.id} className="legend-item"><span className={`dot cat-${c.color}`} aria-hidden="true" />{c.name}</span>)}
         </p>
+        </details>
       </section>
 
       {!canView ? null : view === 'mes' ? (
@@ -294,10 +300,10 @@ export default async function CalendarPage({
             <h2>{fmtDay.format(utcNoon(date))}</h2>
             {dayList.length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{dayList.map(eventItem)}</ul>}
             {canCreate && (
-              <details className="addday" open={dayList.length === 0}>
+              <HashDetails id="agregar" openOn="dia" openKey={date} className="addday">
                 <summary className="button">+ {t('cal.addOn')}</summary>
                 {createForm()}
-              </details>
+              </HashDetails>
             )}
           </section>
         </>
@@ -379,8 +385,9 @@ export default async function CalendarPage({
 
       {canCreate && view !== 'mes' && (
         <section className="card">
-          <h2>{t('cal.new')}</h2>
+          <HashDetails id="nuevo-evento" className="section"><summary>{t('cal.new')}</summary>
           {createForm()}
+        </HashDetails>
         </section>
       )}
 

@@ -7,6 +7,7 @@ import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
 import { householdIdSchema } from '@/lib/validation';
 import ShareInvite from '@/components/ShareInvite';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -197,7 +198,7 @@ export default async function HouseholdPage({
 
       {isAdmin && (
         <section className="card">
-          <h2>{t('hogar.invite.title')}</h2>
+          <HashDetails id="invitar" className="section"><summary>{t('hogar.invite.title')}</summary>
           <form action={createInvitation}>
             <input type="hidden" name="household" value={id} />
             <label>{t('hogar.invite.role')}
@@ -229,12 +230,13 @@ export default async function HouseholdPage({
               ))}
             </ul>
           )}
+        </HashDetails>
         </section>
       )}
 
       {isAdmin && (
         <section className="card">
-          <h2>{t('links.title')}</h2>
+          <HashDetails id="vincular" className="section"><summary>{t('links.title')}</summary>
           <p><small>{t('links.help')}</small></p>
           {linkCode && (
             <div className="codebox" role="status">
@@ -268,6 +270,7 @@ export default async function HouseholdPage({
             <label>{t('links.enter')}<input name="code" required minLength={8} maxLength={20} autoComplete="off" /></label>
             <button className="button small" type="submit">{t('links.accept')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
 
@@ -291,6 +294,7 @@ export default async function HouseholdPage({
             </ul>
           )}
           {can(myRole, 'members', 'create') && (
+            <HashDetails id="nuevo-perfil" className="section"><summary>{t('hogar.profiles.add')}</summary>
             <form action={addManagedProfile}>
               <input type="hidden" name="household" value={id} />
               <label>{t('hogar.profiles.name')}<input name="name" required maxLength={80} /></label>
@@ -300,6 +304,7 @@ export default async function HouseholdPage({
               <label>{t('hogar.profiles.birth')}<input name="birthDate" type="date" max={new Date().toISOString().slice(0, 10)} /></label>
               <button className="button" type="submit">{t('hogar.profiles.add')}</button>
             </form>
+            </HashDetails>
           )}
         </section>
       )}

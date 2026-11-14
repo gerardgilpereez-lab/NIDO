@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -117,7 +118,7 @@ export default async function TasksPage({
 
       {canCreate && (
         <section className="card">
-          <h2 id="nueva">{t('tasks.new')}</h2>
+          <HashDetails id="nueva" className="section"><summary>{t('tasks.new')}</summary>
           <form action={createTask}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
             <QuickDate name="due" mode="datetime" label={t('tasks.fDue')} labels={ql} defaultTime="20:00" />
@@ -141,6 +142,7 @@ export default async function TasksPage({
             </details>
             <button className="button" type="submit">{t('tasks.create')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
       <RoutinesSection locale={locale} id={id} ctx={ctx} />

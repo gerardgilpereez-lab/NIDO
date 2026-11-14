@@ -207,7 +207,7 @@ details[open] > summary { margin-bottom: 4px; }
   body { font-size: 17px; }
   .bar nav { gap: 12px; }
   .cell { min-height: 60px; font-size: .72rem; }
-  .mini { font-size: .68rem; }
+
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
@@ -392,3 +392,10 @@ details.section[open] { background: transparent; padding: 0 0 14px; margin-top: 
 .sk-title { height: 28px; width: 55%; }
 .sk-line.short { width: 70%; }
 @keyframes sk-pulse { 50% { opacity: .45; } }
+
+/* Bloques plegables: crear cosas y leyendas solo cuando hacen falta */
+.card > details.section:only-child { border-top: 0; }
+.card > details.section:only-child > summary { min-height: 48px; }
+.legend-fold { margin-top: 6px; }
+.legend-fold > summary { font-weight: 600; color: var(--ink-soft); min-height: 36px; }
+fieldset.plain legend { padding: 0; }

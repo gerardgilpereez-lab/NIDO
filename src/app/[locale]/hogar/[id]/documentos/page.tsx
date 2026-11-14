@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FEATURES } from '@/lib/features';
 import DocTitleFill from '@/components/DocTitleFill';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -72,7 +73,7 @@ export default async function DocumentsPage({
       </section>
       {canCreate && (
         <section className="card">
-          <h2>{t('docs.new')}</h2>
+          <HashDetails id="nuevo-doc" className="section"><summary>{t('docs.new')}</summary>
           <form action={uploadDocument}>{hh}<DocTitleFill />
             <label>{t('docs.fFile')}<input type="file" name="file" required accept="application/pdf,image/jpeg,image/png,image/webp,.docx" /></label>
             <label>{t('docs.fTitle')}<input name="title" required maxLength={120} /></label>
@@ -88,6 +89,7 @@ export default async function DocumentsPage({
             </details>
             <button className="button" type="submit">{t('docs.upload')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
     </>

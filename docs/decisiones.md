@@ -209,3 +209,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - **Calendario .ics** (`calendar_feeds`): enlace secreto de 256 bits por usuario y hogar, ruta pública `/api/calendario/<token>.ics` vía `calendar_feed_events` (solo eventos del hogar, nunca privados). Se desactiva/regenera desde Calendario.
 - **Invitar con un toque**: `ShareInvite` (WhatsApp, compartir del sistema, copiar) y lista «Primeros pasos» en Hoy.
 - **Resumen de la mañana** (`push_digest`, opcional, apagado por defecto): cron cada 15 min `send_morning_digest`, un aviso diario con eventos/tareas/tomas; sin nada que contar no se envía.
+
+## Más desplegables (14-11-2026)
+- Formularios de crear (tarea, gasto, documento, dato de salud, accesos, invitar, vincular hogares, perfil, lista de compra, evento en vista día/semana) van plegados con `HashDetails`; se abren con su ancla (`#nueva`, `#nuevo`…).
+- Calendario: al elegir un día (enlace `#dia`) se abre el desplegable «Añadir en este día»; la leyenda y los participantes van plegados. En pantallas estrechas las celdas del mes muestran solo puntos de color (antes una regla de 520 px mostraba los títulos).

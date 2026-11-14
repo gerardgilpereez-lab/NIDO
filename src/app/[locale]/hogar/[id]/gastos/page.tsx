@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -165,7 +166,7 @@ export default async function ExpensesPage({
 
       {canCreate && (
         <section className="card">
-          <h2 id="nuevo">{t('exp.new')}</h2>
+          <HashDetails id="nuevo" className="section"><summary>{t('exp.new')}</summary>
           <form action={createExpense}>{h()}
             <label>{t('exp.fDesc')}<input name="description" required maxLength={120} /></label>
             <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="12,50" /></label>
@@ -181,6 +182,7 @@ export default async function ExpensesPage({
             </fieldset>
             <button className="button" type="submit">{t('exp.create')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
     </>

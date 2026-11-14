@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import TimesPicker from '@/components/TimesPicker';
 import { Link } from '@/i18n/navigation';
@@ -223,7 +224,7 @@ export default async function HealthPage({
 
       {manageable.length > 0 && (
         <section className="card">
-          <h2>{t('health.add')}</h2>
+          <HashDetails id="nuevo-dato" className="section"><summary>{t('health.add')}</summary>
           <form action={addHealthItem}>{h()}
             <label>{t('health.fSubject')}
               <select name="subject" defaultValue={manageable[0].key}>{manageable.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</select>
@@ -242,12 +243,13 @@ export default async function HealthPage({
             </details>
             <button className="button" type="submit">{t('health.save')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
 
       {isAdmin && (
         <section className="card">
-          <h2>{t('health.access')}</h2>
+          <HashDetails id="acceso" className="section"><summary>{t('health.access')}</summary>
           <p><small>{t('health.accessIntro')}</small></p>
           {grants.length === 0 ? <p>{t('health.noGrants')}</p> : (
             <ul className="list">
@@ -271,6 +273,7 @@ export default async function HealthPage({
             </label>
             <button className="button" type="submit">{t('health.grant')}</button>
           </form>
+        </HashDetails>
         </section>
       )}
     </>

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
+import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
@@ -114,10 +115,12 @@ export default async function ShoppingPage({
         {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
         {lists.length === 0 && <p>{t('shop.none')}</p>}
         {canCreate && (
+          <HashDetails id="nueva-lista" className="section"><summary>{t('shop.createList')}</summary>
           <form action={createShoppingList} className="inline">{h()}
             <input name="name" placeholder={t('shop.listName')} aria-label={t('shop.listName')} required maxLength={80} />
             <button className="button" type="submit">{t('shop.createList')}</button>
           </form>
+          </HashDetails>
         )}
       </section>
       {active.map(renderList)}
