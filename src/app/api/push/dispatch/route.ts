@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { sendNotification, setVapidDetails } from 'web-push';
 
 export const runtime = 'nodejs';
@@ -41,14 +41,21 @@ export async function POST(req: Request) {
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`
     : TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
-  const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: type });
+  const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: `${type}:${randomUUID()}` });
+  // Cada aviso lleva su propia etiqueta: con una etiqueta fija (p. ej. «health.dose_due») el móvil sustituye en silencio
+  // la notificación anterior que siga en pantalla y la nueva no suena ni sale como banner.
+  const urgency = type === 'health.dose_due' ? 'high' : 'normal';
 
-  let sent = 0;
+  let sent = 0, failed = 0;
   await Promise.all(body.subs.slice(0, 10).map(async (s) => {
     try {
-      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600 });
+      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency });
       sent++;
-    } catch { /* suscripción caducada o inalcanzable */ }
+    } catch (e) {
+      failed++;
+      // Solo el código de estado (404/410: suscripción caducada; 403: claves VAPID). Nunca el endpoint ni las claves.
+      console.error('push: envío fallido', (e as { statusCode?: number }).statusCode ?? 'sin-codigo', type);
+    }
   }));
-  return Response.json({ sent });
+  return Response.json({ sent, failed });
 }

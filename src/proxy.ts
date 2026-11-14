@@ -11,6 +11,8 @@ export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) return response;
+  // Visitas sin sesión (portada, entrar, registro): no hay nada que refrescar.
+  if (!request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) return response;
 
   // Refresca la sesión de Supabase y devuelve las cookies actualizadas.
   const supabase = createServerClient(url, anonKey, {

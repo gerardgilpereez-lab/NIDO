@@ -33,7 +33,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    const longCache = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/fonts/:path*', headers: longCache },
+    ];
   },
   experimental: { serverActions: { bodySizeLimit: '11mb' } },
 };

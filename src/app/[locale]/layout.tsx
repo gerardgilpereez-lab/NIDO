@@ -36,8 +36,8 @@ export default async function LocaleLayout({
   let signedIn = false;
   try {
     const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    signedIn = !!data.user;
+    const { data } = await supabase.auth.getClaims();
+    signedIn = !!data?.claims.sub;
   } catch {
     // Supabase sin configurar: la app se muestra igualmente (ver README).
   }

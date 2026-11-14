@@ -33,31 +33,39 @@ export default async function TodayPage({
   const canCal = can(myRole, 'calendar', 'view', overrides);
   const canTasks = can(myRole, 'tasks', 'view', overrides);
 
-  const weekOccs = canCal ? await loadOccurrences(supabase, id, from, to, tz) : [];
+  const showDocs = FEATURES.documents && can(myRole, 'documents', 'view', overrides);
+  const canEditTasks = canTasks && can(myRole, 'tasks', 'edit', overrides);
+  const [weekOccs, { data: myTasksRaw }, { data: attentionRaw }, { data: respRaw }, { data: notifRaw }, { data: expRaw }] = await Promise.all([
+    canCal ? loadOccurrences(supabase, id, from, to, tz) : Promise.resolve([]),
+    canTasks
+      ? supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
+          .eq('household_id', id).eq('assignee_id', me).in('status', ['pending', 'accepted', 'in_progress']).order('due_at', { nullsFirst: false })
+      : Promise.resolve({ data: [] }),
+    canEditTasks
+      ? supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
+          .eq('household_id', id).or('status.eq.rejected,and(assignee_id.is.null,status.eq.pending)')
+      : Promise.resolve({ data: [] }),
+    canTasks
+      ? supabase.from('tasks').select('id, title, assignee_id, backup_id')
+          .eq('household_id', id).eq('routine', true).in('status', ['pending', 'accepted', 'in_progress']).eq('backup_id', me)
+      : Promise.resolve({ data: [] }),
+    supabase.from('notifications').select('id, type, ref_id, created_at, payload')
+      .eq('household_id', id).is('read_at', null).order('created_at', { ascending: false }).limit(20),
+    showDocs
+      ? supabase.from('documents').select('id, title, expires_on').eq('household_id', id).eq('status', 'active')
+          .not('expires_on', 'is', null).lte('expires_on', addDays(today, 30)).order('expires_on')
+      : Promise.resolve({ data: [] }),
+  ]);
   const occs = weekOccs.filter((o) => dayKeyOf(o.start, tz) <= today);
   const upcoming = weekOccs.filter((o) => dayKeyOf(o.start, tz) > today);
   const fmtUpcoming = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short', timeZone: tz });
   const canNewEvent = can(myRole, 'calendar', 'create', overrides);
   const canNewTask = can(myRole, 'tasks', 'create', overrides);
   const canShop = can(myRole, 'shopping', 'create', overrides);
-  const { data: myTasksRaw } = canTasks
-    ? await supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
-        .eq('household_id', id).eq('assignee_id', me).in('status', ['pending', 'accepted', 'in_progress']).order('due_at', { nullsFirst: false })
-    : { data: [] };
   const myTasks = (myTasksRaw ?? []) as Task[];
-  const { data: attentionRaw } = canTasks && can(myRole, 'tasks', 'edit', overrides)
-    ? await supabase.from('tasks').select('id, title, status, priority, due_at, assignee_id')
-        .eq('household_id', id).or('status.eq.rejected,and(assignee_id.is.null,status.eq.pending)')
-    : { data: [] };
   const attention = (attentionRaw ?? []) as Task[];
-  const { data: respRaw } = canTasks
-    ? await supabase.from('tasks').select('id, title, assignee_id, backup_id')
-        .eq('household_id', id).eq('routine', true).in('status', ['pending', 'accepted', 'in_progress']).eq('backup_id', me)
-    : { data: [] };
   const resp = (respRaw ?? []) as Array<{ id: string; title: string; assignee_id: string | null; backup_id: string | null }>;
 
-  const { data: notifRaw } = await supabase.from('notifications').select('id, type, ref_id, created_at, payload')
-    .eq('household_id', id).is('read_at', null).order('created_at', { ascending: false }).limit(20);
   const notifs = (notifRaw ?? []) as Notif[];
   const refs = notifs.map((n) => n.ref_id).filter(Boolean) as string[];
   const titles = new Map<string, string>();
@@ -70,10 +78,6 @@ export default async function TodayPage({
     for (const row of [...(e.data ?? []), ...(tk.data ?? []), ...(dc.data ?? [])] as Array<{ id: string; title: string }>) titles.set(row.id, row.title);
   }
 
-  const { data: expRaw } = FEATURES.documents && can(myRole, 'documents', 'view', overrides)
-    ? await supabase.from('documents').select('id, title, expires_on').eq('household_id', id).eq('status', 'active')
-        .not('expires_on', 'is', null).lte('expires_on', addDays(today, 30)).order('expires_on')
-    : { data: [] };
   const expiring = (expRaw ?? []) as Array<{ id: string; title: string; expires_on: string }>;
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);

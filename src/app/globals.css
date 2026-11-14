@@ -385,3 +385,10 @@ details.section > summary::after { content: ""; width: 10px; height: 10px; margi
 details.section[open] > summary::after { transform: rotate(-135deg); }
 details.section[open] { background: transparent; padding: 0 0 14px; margin-top: 0; }
 .households + details.section[open], p + details.section[open] { margin-top: 18px; }
+
+/* Esqueleto de carga */
+.skeleton { display: grid; gap: 12px; }
+.sk { display: block; height: 16px; border-radius: 8px; background: var(--line); animation: sk-pulse 1.2s ease-in-out infinite; }
+.sk-title { height: 28px; width: 55%; }
+.sk-line.short { width: 70%; }
+@keyframes sk-pulse { 50% { opacity: .45; } }
