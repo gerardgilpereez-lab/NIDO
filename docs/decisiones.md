@@ -219,3 +219,16 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 
 ## Hoy ordenado por lo que hay (14-11-2026)
 - En «Hoy», los bloques con contenido (avisos, eventos de hoy, mis tareas, responsabilidades, documentos que caducan, próximos días) van primero; los vacíos («sin eventos», «sin tareas») bajan al final. «Nueva rutina» sube justo encima de la lista de rutinas.
+
+## Auditoría UX/UI (15-11-2026)
+
+- Estado activo de píldoras y pestañas: fondo `--spruce` con texto blanco (antes `--yolk` con `--ink`, 1,16:1 en oscuro).
+- Nuevo token `--link` (claro #3f6fa6, oscuro #8fbdf0) para enlaces, resúmenes de desplegables, botón fantasma e iconos: en oscuro `--spruce` no daba contraste sobre el fondo.
+- Si una tarjeta solo contiene un desplegable, el desplegable es la tarjeta (sin caja doble).
+- Móvil: sin «← Mis hogares», margen inferior para el botón flotante, calendario con Día/Semana/Mes/Hoy en una fila y la guía de colores debajo de la rejilla; el mes entero cabe en pantalla.
+- «Hoy» ya no muestra el botón flotante (tiene sus atajos arriba). «Empezar» es botón secundario y «Completar» el principal.
+- Estados vacíos con `EmptyState` (frase + botón que abre el formulario) en Tareas, Rutinas, Compra y Gastos.
+- Título de pestaña por pantalla («Calendario · Nido») y enlace «Saltar al contenido».
+- Portada con propuesta de valor, seis funciones y confianza (gratis, sin anuncios). Enlaza a `/info.html`.
+- Registro: una sola contraseña con botón «Mostrar» (`PasswordField` envía `password2` igual para la validación del servidor).
+- Pendiente a propósito: renombrar tokens `--yolk`/`--spruce`, avisos tipo toast, nombre del hogar en la barra superior, gesto de deslizar en el calendario.

@@ -197,7 +197,7 @@ export default async function TodayPage({
                   ) : can(myRole, 'tasks', 'confirm', overrides) && (
                     <form action={setTaskStatus} className="inline">
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
-                      {k.status === 'accepted' && <button className="button small" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
+                      {k.status === 'accepted' && <button className="button small ghost" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
                       <button className="button small" name="status" value="done" type="submit">{t('tasks.complete')}</button>
                     </form>
                   )}

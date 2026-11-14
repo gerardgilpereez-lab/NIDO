@@ -82,7 +82,7 @@ export default async function TasksPage({
                   )}
                   {mine && canConfirm && ['accepted', 'in_progress'].includes(k.status) && (
                     <form action={setTaskStatus} className="inline">{h(k.id)}
-                      {k.status === 'accepted' && <button className="button small" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
+                      {k.status === 'accepted' && <button className="button small ghost" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
                       <button className="button small" name="status" value="done" type="submit">{t('tasks.complete')}</button>
                     </form>
                   )}
