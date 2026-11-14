@@ -105,7 +105,7 @@ export default async function ShoppingPage({
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="compra" role={myRole} overrides={overrides} />
       <OfflineShopping labels={{ offline: t.raw('shop.offlineBanner.offline') as string, pending: t.raw('shop.offlineBanner.pending') as string, syncing: t.raw('shop.offlineBanner.syncing') as string }} />
       <section className="card">

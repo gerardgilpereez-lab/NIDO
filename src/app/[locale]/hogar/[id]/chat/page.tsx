@@ -32,7 +32,7 @@ export default async function ChatPage({
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="chat" role={myRole} overrides={overrides} />
       {canView && <AutoRefresh seconds={8} />}
       <section className="card">

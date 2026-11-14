@@ -32,6 +32,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const t = await getTranslations('nav');
+  const ta = await getTranslations('app');
 
   let signedIn = false;
   try {
@@ -50,6 +51,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider>
           <ConfirmGuard />
+          <a href="#main" className="skip">{ta('skipLink')}</a>
           <header className="bar">
             <Link href="/" className="brand"><Logo />Nido</Link>
             <nav>
@@ -74,7 +76,7 @@ export default async function LocaleLayout({
               </MenuDetails>
             </nav>
           </header>
-          <main>{children}</main>
+          <main id="main" tabIndex={-1}>{children}</main>
         </NextIntlClientProvider>
       </body>
     </html>

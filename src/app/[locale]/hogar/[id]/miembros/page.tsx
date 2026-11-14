@@ -102,7 +102,7 @@ export default async function HouseholdPage({
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="miembros" role={myRole} />
       <section className="card">
         <h1>{household.name}</h1>

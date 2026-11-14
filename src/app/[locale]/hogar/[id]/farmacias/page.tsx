@@ -28,7 +28,7 @@ export default async function PharmaciesPage({ params }: { params: Promise<{ loc
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="farmacias" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('pharm.title')}</h1>

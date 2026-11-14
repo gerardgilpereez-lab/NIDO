@@ -86,7 +86,7 @@ export default async function TodayPage({
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('today.title')}</h1>

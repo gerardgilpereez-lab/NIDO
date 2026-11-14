@@ -49,7 +49,7 @@ export default async function TasksPage({
 
   return (
     <>
-      <p><Link href="/panel">← {t('hogar.back')}</Link></p>
+      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="tareas" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('tasks.title')}</h1>
