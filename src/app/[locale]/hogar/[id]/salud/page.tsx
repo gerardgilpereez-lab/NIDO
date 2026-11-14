@@ -7,10 +7,12 @@ import { dayKeyOf } from '@/lib/dates';
 import { dosesForDay, type DoseLog, type Level } from '@/lib/health';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HEALTH_KINDS } from '@/lib/validation';
-import { addHealthItem, grantHealth, logDose, revokeHealth, stopHealthItem, updateHealthItem } from '../../planner-actions';
+import { addHealthItem, checkinPerson, grantHealth, logDose, revokeHealth, savePersonCard, setMedStock, stopHealthItem, updateHealthItem } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
-type Item = { id: string; subject_user_id: string | null; subject_managed_id: string | null; kind: string; title: string; detail: string | null; dose: string | null; times: string[]; status: string };
+type Item = { id: string; subject_user_id: string | null; subject_managed_id: string | null; kind: string; title: string; detail: string | null; dose: string | null; times: string[]; status: string; stock_units: number | null };
+type Card = { subject_user_id: string | null; subject_managed_id: string | null; contacts: string | null; doctor: string | null; insurance: string | null; emergency: string | null };
+type Checkin = { subject_user_id: string | null; subject_managed_id: string | null; checked_by: string | null; checked_at: string };
 type Grant = { id: string; grantee_id: string; subject_user_id: string | null; subject_managed_id: string | null; level: 'view' | 'log' | 'manage' };
 const LV: Record<string, Level> = { view: 1, log: 2, manage: 3 };
 
@@ -25,11 +27,17 @@ export default async function HealthPage({
   const isAdmin = myRole === 'owner' || myRole === 'administrator';
   const { data: mr } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
   const managed = (mr ?? []) as Array<{ id: string; name: string }>;
-  const { data: ir } = await supabase.from('health_items').select('id, subject_user_id, subject_managed_id, kind, title, detail, dose, times, status')
+  const { data: ir } = await supabase.from('health_items').select('id, subject_user_id, subject_managed_id, kind, title, detail, dose, times, status, stock_units')
     .eq('household_id', id).order('created_at');
   const items = (ir ?? []) as Item[];
   const { data: gr } = await supabase.from('health_grants').select('id, grantee_id, subject_user_id, subject_managed_id, level').eq('household_id', id);
   const grants = (gr ?? []) as Grant[];
+  const [{ data: cr }, { data: kr }] = await Promise.all([
+    supabase.from('person_cards').select('subject_user_id, subject_managed_id, contacts, doctor, insurance, emergency').eq('household_id', id),
+    supabase.from('care_checkins').select('subject_user_id, subject_managed_id, checked_by, checked_at').eq('household_id', id).order('checked_at', { ascending: false }).limit(60),
+  ]);
+  const cards = (cr ?? []) as Card[];
+  const checkins = (kr ?? []) as Checkin[];
   const itemIds = items.map((i) => i.id);
   const today = dayKeyOf(new Date(), tz);
   const { data: lr } = itemIds.length ? await supabase.from('medication_logs').select('item_id, dose_date, slot, status').in('item_id', itemIds).gte('dose_date', today) : { data: [] };
@@ -60,6 +68,8 @@ export default async function HealthPage({
       {rid && <input type="hidden" name="id" value={rid} />}
     </>
   );
+  const fmtSeen = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: tz });
+  const fmtSeenDay = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz });
   const manageable = visible.filter((s) => s.level >= 3);
   const editForm = (i: Item) => (
     <details>
@@ -98,6 +108,58 @@ export default async function HealthPage({
         return (
           <section className="card" key={s.key}>
             <h2>{s.user === me ? t('health.selfLabel', { name: s.name }) : s.name}</h2>
+            {(() => {
+              const card = cards.find((c) => c.subject_user_id === s.user && c.subject_managed_id === s.managed);
+              const seen = checkins.find((c) => c.subject_user_id === s.user && c.subject_managed_id === s.managed);
+              const seenToday = seen && dayKeyOf(seen.checked_at, tz) === today;
+              const has = card && (card.contacts || card.doctor || card.insurance || card.emergency);
+              return (
+                <>
+                  <p className="inline">
+                    {seen && (
+                      <span className={`badge${seenToday ? '' : ' warn'}`}>
+                        {seenToday
+                          ? t('health.seenToday', { name: seen.checked_by ? uname(seen.checked_by) : '—', time: fmtSeen.format(new Date(seen.checked_at)) })
+                          : t('health.seenLast', { name: seen.checked_by ? uname(seen.checked_by) : '—', when: fmtSeenDay.format(new Date(seen.checked_at)) })}
+                      </span>
+                    )}
+                    {!seen && s.level >= 2 && <small>{t('health.neverSeen')}</small>}
+                    {s.level >= 2 && (
+                      <form action={checkinPerson} className="inline">{h()}
+                        <input type="hidden" name="subject" value={s.key} />
+                        <button className="button small" type="submit">{t('health.checkin')}</button>
+                      </form>
+                    )}
+                  </p>
+                  {(has || s.level >= 3) && (
+                    <details>
+                      <summary>{t('health.card')}</summary>
+                      {has && (
+                        <dl className="card-facts">
+                          {card!.emergency && <><dt>{t('health.cardEmergency')}</dt><dd>{card!.emergency}</dd></>}
+                          {card!.contacts && <><dt>{t('health.cardContacts')}</dt><dd>{card!.contacts}</dd></>}
+                          {card!.doctor && <><dt>{t('health.cardDoctor')}</dt><dd>{card!.doctor}</dd></>}
+                          {card!.insurance && <><dt>{t('health.cardInsurance')}</dt><dd>{card!.insurance}</dd></>}
+                        </dl>
+                      )}
+                      {s.level >= 3 && (
+                        <details>
+                          <summary>{t('health.cardEdit')}</summary>
+                          <form action={savePersonCard}>{h()}
+                            <input type="hidden" name="subject" value={s.key} />
+                            <label>{t('health.cardEmergency')}<textarea name="emergency" rows={2} maxLength={1000} defaultValue={card?.emergency ?? ''} placeholder={t('health.cardEmergencyHint')} /></label>
+                            <label>{t('health.cardContacts')}<textarea name="contacts" rows={3} maxLength={1000} defaultValue={card?.contacts ?? ''} placeholder={t('health.cardContactsHint')} /></label>
+                            <label>{t('health.cardDoctor')}<input name="doctor" maxLength={300} defaultValue={card?.doctor ?? ''} /></label>
+                            <label>{t('health.cardInsurance')}<input name="insurance" maxLength={300} defaultValue={card?.insurance ?? ''} /></label>
+                            <button className="button small" type="submit">{t('health.saveChanges')}</button>
+                          </form>
+                        </details>
+                      )}
+                    </details>
+                  )}
+                </>
+              );
+            })()}
             {mine.length === 0 && <p><small>{t('health.none')}</small></p>}
             {others.length > 0 && (
               <ul className="list">
@@ -119,6 +181,16 @@ export default async function HealthPage({
                     <div><strong>{i.title}</strong>{i.dose ? ` · ${i.dose}` : ''} {i.status === 'stopped' && <span className="badge">{t('health.stopped')}</span>}</div>
                     {i.detail && <small>{i.detail}</small>}
                     {i.status === 'active' && i.times.length === 0 && <small>{t('health.asNeeded')}</small>}
+                    {i.status === 'active' && i.stock_units !== null && (() => {
+                      const days = i.times.length ? Math.floor(i.stock_units / i.times.length) : null;
+                      return <div><span className={`badge${days !== null && days <= 5 ? ' warn' : ''}`}>{days === null ? t('health.stockLeft', { n: i.stock_units }) : t('health.stockDays', { n: i.stock_units, days })}</span></div>;
+                    })()}
+                    {i.status === 'active' && s.level >= 2 && (
+                      <form action={setMedStock} className="inline">{h(i.id)}
+                        <label>{t('health.stockLabel')} <input name="units" type="number" min={0} max={10000} defaultValue={i.stock_units ?? ''} style={{ width: '5.5rem' }} /></label>
+                        <button className="button small" type="submit">{t('health.stockSave')}</button>
+                      </form>
+                    )}
                     {i.status === 'active' && slots.map((d) => (
                       <div className="inline" key={d.slot}>
                         <span>{d.slot}</span>

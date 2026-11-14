@@ -99,7 +99,12 @@
     "rsvp_saved": "Resposta desada.",
     "push_prefs_saved": "Preferències d'avisos desades.",
     "email_confirmed": "Correu confirmat! El teu compte ja està actiu.",
-    "confirm_try_login": "Si ja has confirmat el teu correu, inicia la sessió."
+    "confirm_try_login": "Si ja has confirmat el teu correu, inicia la sessió.",
+    "stock_saved": "Estoc desat",
+    "card_saved": "Fitxa desada",
+    "checked_in": "Marcat com a vist",
+    "feed_saved": "Enllaç del calendari creat",
+    "feed_removed": "Enllaç del calendari desactivat"
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
@@ -153,7 +158,12 @@
       "revoke": "Anul·lar",
       "codeTitle": "Codi d'invitació",
       "codeHelp": "Copia'l ara: només es mostra una vegada. Qui el rebi ha d'entrar a Nido i escriure'l a «Unir-me amb un codi».",
-      "moreOptions": "Més opcions"
+      "moreOptions": "Més opcions",
+      "shareMessage": "Et convido a «{name}» a Nido, la nostra app de família. Entra amb aquest enllaç:",
+      "whatsapp": "Envia per WhatsApp",
+      "share": "Comparteix…",
+      "copyLink": "Copia l'enllaç",
+      "copied": "Copiat"
     },
     "member": {
       "changeRole": "Canviar el rol",
@@ -277,7 +287,13 @@
     "qTask": "Tasca",
     "qShop": "Compra",
     "upcoming": "Propers dies",
-    "noUpcoming": "No hi ha res programat els propers 7 dies."
+    "noUpcoming": "No hi ha res programat els propers 7 dies.",
+    "firstSteps": "Primers passos",
+    "firstStepsHelp": "Et queden {n} per treure'n profit de Nido.",
+    "stepInvite": "Convida la teva família",
+    "stepEvent": "Crea el primer esdeveniment",
+    "stepTask": "Crea la primera tasca",
+    "stepPush": "Activa els avisos al mòbil"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",
@@ -297,7 +313,9 @@
     "health_dose_due": "Toca una presa de medicació",
     "event_rsvp": "Una llar ha respost a «{title}»",
     "routine_done": "Han marcat com a feta «{title}»",
-    "health_dose_due_for": "Toca una presa de medicació de {title}"
+    "health_dose_due_for": "Toca una presa de medicació de {title}",
+    "health_stock_low": "Queden poques pastilles de {title}",
+    "digest_morning": "El teu dia: {events, plural, one {# esdeveniment} other {# esdeveniments}}, {tasks, plural, one {# tasca} other {# tasques}}, {doses, plural, one {# presa} other {# preses}}"
   },
   "cal": {
     "title": "Calendari",
@@ -380,7 +398,16 @@
     "catSave": "Desar",
     "catDelete": "Eliminar",
     "catMine": "Els teus tipus",
-    "rNone": "Sense avís"
+    "rNone": "Sense avís",
+    "feedTitle": "Veure aquest calendari a Google o Apple",
+    "feedHelp": "Un enllaç privat perquè els esdeveniments de la llar apareguin al calendari del mòbil. No inclou els esdeveniments privats. Qui tingui l'enllaç el pot veure: no el comparteixis.",
+    "feedCreate": "Crea l'enllaç",
+    "feedCopy": "Copia l'enllaç",
+    "feedCopied": "Copiat",
+    "feedApple": "Afegeix a Apple Calendar",
+    "feedGoogle": "A Google Calendar: «Altres calendaris» → «Des d'URL» i enganxa l'enllaç.",
+    "feedStop": "Desactiva l'enllaç",
+    "feedStopConfirm": "Vols desactivar l'enllaç? Deixarà de funcionar allà on ja l'hagis afegit."
   },
   "tasks": {
     "title": "Tasques",
@@ -562,7 +589,23 @@
     "edit": "Editar",
     "saveChanges": "Desar els canvis",
     "moreOptions": "Més opcions",
-    "addTime": "Afegeix hora"
+    "addTime": "Afegeix hora",
+    "seenToday": "Vist avui per {name} a les {time}",
+    "seenLast": "Vist per últim cop: {name}, {when}",
+    "neverSeen": "Encara sense visites registrades.",
+    "checkin": "Marca com a vist avui",
+    "card": "Fitxa i dades d'emergència",
+    "cardEdit": "Edita la fitxa",
+    "cardEmergency": "En cas d'emergència",
+    "cardEmergencyHint": "Al·lèrgies greus, grup sanguini, què fer…",
+    "cardContacts": "Contactes",
+    "cardContactsHint": "Nom i telèfon, un per línia",
+    "cardDoctor": "Metge / centre de salut",
+    "cardInsurance": "Assegurança / targeta sanitària",
+    "stockLabel": "Unitats que queden",
+    "stockSave": "Desa",
+    "stockLeft": "Queden {n}",
+    "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})"
   },
   "docs": {
     "title": "Documents",
@@ -679,7 +722,15 @@
     "quietOn": "No sonar al mòbil durant aquestes hores",
     "quietFrom": "Des de",
     "quietTo": "Fins a",
-    "quietHelp": "Els avisos continuen apareixent dins de l'app. Els de medicació sempre sonen."
+    "quietHelp": "Els avisos continuen apareixent dins de l'app. Els de medicació sempre sonen.",
+    "test": "Envia un avís de prova",
+    "testOk": "Avís enviat: hauria de sonar al mòbil d'aquí a uns segons.",
+    "testNone": "Aquest mòbil encara no està registrat. Prem «Desactiva» i torna a activar els avisos.",
+    "testFail": "No s'ha pogut enviar l'avís. Si no arriba, desactiva i torna a activar els avisos.",
+    "digestTitle": "Resum del matí",
+    "digestOn": "Un sol avís amb el d'avui (esdeveniments, tasques i preses)",
+    "digestAt": "A les",
+    "digestHelp": "Només arriba si tens alguna cosa aquell dia. És opcional i està desactivat per defecte."
   },
   "account": {
     "title": "El teu compte",

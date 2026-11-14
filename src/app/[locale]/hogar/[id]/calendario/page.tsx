@@ -1,3 +1,5 @@
+import { headers } from 'next/headers';
+import CopyButton from '@/components/CopyButton';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
@@ -10,7 +12,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import { loadOccurrences, type Occ } from '@/lib/planner-data';
 import { CUSTOM_COLORS, EVENT_CATEGORIES, resolveCategory, type CustomCategory } from '@/lib/event-categories';
-import { cancelEvent, setEventShared, cancelOccurrence, createEvent, restoreOccurrence, respondEvent, updateEvent, inviteLinkedEvent, respondLinkedEvent, createEventCategory, deleteEventCategory, saveHiddenCategories } from '../../planner-actions';
+import { cancelEvent, setEventShared, cancelOccurrence, createEvent, createCalendarFeed, revokeCalendarFeed, restoreOccurrence, respondEvent, updateEvent, inviteLinkedEvent, respondLinkedEvent, createEventCategory, deleteEventCategory, saveHiddenCategories } from '../../planner-actions';
 
 export const dynamic = 'force-dynamic';
 const VIEWS = ['dia', 'semana', 'mes'] as const;
@@ -238,6 +240,11 @@ export default async function CalendarPage({
     </form>
   );
 
+  const { data: feedToken } = await supabase.rpc('my_calendar_feed', { p_household: id });
+  const hdr = await headers();
+  const host = hdr.get('host') ?? 'localhost:3000';
+  const feedPath = typeof feedToken === 'string' ? `${host}/api/calendario/${feedToken}.ics` : null;
+
   return (
     <>
       <p><Link href="/panel">← {t('hogar.back')}</Link></p>
@@ -376,6 +383,30 @@ export default async function CalendarPage({
           {createForm()}
         </section>
       )}
+
+      <details className="section">
+        <summary>{t('cal.feedTitle')}</summary>
+        <p><small>{t('cal.feedHelp')}</small></p>
+        {feedPath ? (
+          <>
+            <input readOnly aria-label={t('cal.feedTitle')} value={`https://${feedPath}`} />
+            <p className="inline quick">
+              <CopyButton value={`https://${feedPath}`} label={t('cal.feedCopy')} doneLabel={t('cal.feedCopied')} />
+              <a className="button small" href={`webcal://${feedPath}`}>{t('cal.feedApple')}</a>
+            </p>
+            <p><small>{t('cal.feedGoogle')}</small></p>
+            <form action={revokeCalendarFeed} className="inline">
+              <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="calendario" />
+              <button className="link" data-confirm={t('cal.feedStopConfirm')} type="submit">{t('cal.feedStop')}</button>
+            </form>
+          </>
+        ) : (
+          <form action={createCalendarFeed}>
+            <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="calendario" />
+            <button className="button small" type="submit">{t('cal.feedCreate')}</button>
+          </form>
+        )}
+      </details>
     </>
   );
 }

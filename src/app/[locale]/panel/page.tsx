@@ -28,6 +28,8 @@ export default async function PanelPage({
   const { data: prefRows } = await supabase.rpc('my_push_prefs');
   const { data: quietRows } = await supabase.rpc('my_push_quiet');
   const quiet = ((quietRows ?? []) as Array<{ enabled: boolean; start_hour: number; end_hour: number }>)[0] ?? { enabled: false, start_hour: 22, end_hour: 8 };
+  const { data: digestRows } = await supabase.rpc('my_push_digest');
+  const digest = ((digestRows ?? []) as Array<{ enabled: boolean; hour: number }>)[0] ?? { enabled: false, hour: 8 };
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const prefs = new Map(((prefRows ?? []) as Array<{ grp: string; enabled: boolean }>).map((r) => [r.grp, r.enabled]));
   const { data: profile } = await supabase
@@ -79,7 +81,7 @@ export default async function PanelPage({
         <summary>{t('push.title')}</summary>
         <PushToggle
           publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
-          labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint') }}
+          labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint'), test: t('push.test'), testOk: t('push.testOk'), testNone: t('push.testNone'), testFail: t('push.testFail') }}
         />
         <form action={savePushPrefs}>
           <fieldset className="plain">
@@ -90,6 +92,17 @@ export default async function PanelPage({
                 <label key={g} className="row">{t(`push.group.${g}`)}<input type="checkbox" className="switch" name="groups" value={g} defaultChecked={prefs.get(g) ?? g !== 'other'} /></label>
               ))}
             </div>
+          </fieldset>
+          <fieldset className="plain">
+            <legend>{t('push.digestTitle')}</legend>
+            <div className="rows">
+              <label className="row">{t('push.digestOn')}<input type="checkbox" className="switch" name="digest" defaultChecked={digest.enabled} /></label>
+            </div>
+            <div className="quiet-range">
+              <span>{t('push.digestAt')}</span>
+              <select name="digest_hour" aria-label={t('push.digestAt')} defaultValue={digest.hour}>{[5, 6, 7, 8, 9, 10, 11].map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select>
+            </div>
+            <small>{t('push.digestHelp')}</small>
           </fieldset>
           <fieldset className="plain">
             <legend>{t('push.quietTitle')}</legend>

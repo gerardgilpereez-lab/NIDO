@@ -10,7 +10,7 @@ import { can } from '@/lib/permissions';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
 type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
-type Notif = { id: string; type: string; ref_id: string | null; created_at: string; payload: { title?: string } | null };
+type Notif = { id: string; type: string; ref_id: string | null; created_at: string; payload: { title?: string; events?: number; tasks?: number; doses?: number } | null };
 
 export const dynamic = 'force-dynamic';
 
@@ -101,6 +101,31 @@ export default async function TodayPage({
         )}
       </section>
 
+      {(() => {
+        const isAdminRole = myRole === 'owner' || myRole === 'administrator';
+        const steps = [
+          { done: members.length > 1, href: `/hogar/${id}/miembros`, label: t('today.stepInvite'), show: isAdminRole },
+          { done: weekOccs.length > 0, href: `/hogar/${id}/calendario`, label: t('today.stepEvent'), show: canNewEvent },
+          { done: myTasks.length > 0 || attention.length > 0, href: `/hogar/${id}/tareas#nueva`, label: t('today.stepTask'), show: canNewTask },
+          { done: false, href: '/panel', label: t('today.stepPush'), show: true },
+        ].filter((x) => x.show);
+        const pending = steps.filter((x) => !x.done).length;
+        if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasks.length > 0 || attention.length > 0))) return null;
+        return (
+          <section className="card">
+            <h2>{t('today.firstSteps')}</h2>
+            <p><small>{t('today.firstStepsHelp', { n: pending })}</small></p>
+            <ul className="list">
+              {steps.map((x) => (
+                <li key={x.href + x.label} className={x.done ? 'done' : undefined}>
+                  <span aria-hidden="true">{x.done ? '✓' : '○'}</span> <Link href={x.href}>{x.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
+
       <section className="card">
         <h2>{t('today.notices')}</h2>
         {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
@@ -110,6 +135,10 @@ export default async function TodayPage({
                 <li key={n.id}>
                   {n.type === 'health.dose_due' && n.payload?.title
                     ? t('notif.health_dose_due_for', { title: n.payload.title })
+                    : n.type === 'health.stock_low' && n.payload?.title
+                    ? t('notif.health_stock_low', { title: n.payload.title })
+                    : n.type === 'digest.morning'
+                    ? t('notif.digest_morning', { events: n.payload?.events ?? 0, tasks: n.payload?.tasks ?? 0, doses: n.payload?.doses ?? 0 })
                     : t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}
                   <small> · {dateTime.format(new Date(n.created_at))}</small>
                 </li>

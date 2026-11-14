@@ -139,6 +139,8 @@ export async function savePushPrefs(formData: FormData) {
   for (const g of PUSH_GROUPS) await supabase.rpc('set_push_pref', { p_group: g, p_enabled: on.has(g) });
   const hour = (k: string, d: number) => { const n = Number(formData.get(k)); return Number.isInteger(n) && n >= 0 && n <= 23 ? n : d; };
   await supabase.rpc('set_push_quiet', { p_enabled: formData.get('quiet') === 'on', p_start: hour('quiet_from', 22), p_end: hour('quiet_to', 8) });
+  const dh = Number(formData.get('digest_hour'));
+  await supabase.rpc('set_push_digest', { p_enabled: formData.get('digest') === 'on', p_hour: Number.isInteger(dh) && dh >= 5 && dh <= 11 ? dh : 8 });
   return go('/panel', { info: 'push_prefs_saved' });
 }
 

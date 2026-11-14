@@ -153,6 +153,14 @@ export const healthItemUpdateSchema = z.object({
 }).transform((v) => ({ ...v, timesList: v.times.split(/[\s,;]+/).filter(Boolean) }))
   .refine((v) => v.timesList.every((t) => hhmm.test(t)) && v.timesList.length <= 8);
 
+export const stockSchema = z.object({ household: uuid, id: uuid, units: z.string().trim().max(6).default('') })
+  .transform((v) => ({ ...v, unitsNum: v.units === '' ? null : Number(v.units) }))
+  .refine((v) => v.unitsNum === null || (Number.isInteger(v.unitsNum) && v.unitsNum >= 0 && v.unitsNum <= 10000));
+export const personCardSchema = z.object({
+  household: uuid, subject, contacts: optText(1000), doctor: optText(300), insurance: optText(300), emergency: optText(1000),
+});
+export const checkinSchema = z.object({ household: uuid, subject, note: optText(200) });
+
 export const healthDoseSchema = z.object({
   household: uuid, id: uuid, slot: z.string().regex(/^(([01]\d|2[0-3]):[0-5]\d|prn)$/), status: z.enum(['given', 'skipped']), date: isoDate,
 });

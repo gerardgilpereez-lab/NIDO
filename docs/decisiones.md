@@ -201,3 +201,11 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - **Horas de toma**: atajos + selector de hora nativo en vez de texto libre (`TimesPicker`); sigue enviando `times` como "08:00, 20:00".
 - **Panel**: hogares arriba; «Añadir un hogar», «Avisos en el móvil» y «Tu cuenta» plegados. Avisos con interruptores y horas de silencio en una sola línea que solo aparece al activarlas.
 - `MenuDetails`: `<details>` que se cierra al tocar fuera, con Escape o al navegar (menú, «Más» y botón +).
+
+## Mejoras de cuidado y avisos (14-11-2026)
+- **Aviso de prueba** (`/api/push/test`, función `my_push_subs`) y reenvío silencioso de la suscripción al abrir el panel.
+- **Stock de medicación**: `health_items.stock_units`; cada toma «dada» descuenta una; cron diario `remind_stock_low` avisa con ≤5 días (`health.stock_low`, grupo «health»). Al fijar unidades se rearma el aviso.
+- **Ficha de la persona** (`person_cards`) y **«visto hoy»** (`care_checkins`): visibles con nivel ≥1, editar nivel 3, marcar visto nivel ≥2 (mismo modelo `health_level`).
+- **Calendario .ics** (`calendar_feeds`): enlace secreto de 256 bits por usuario y hogar, ruta pública `/api/calendario/<token>.ics` vía `calendar_feed_events` (solo eventos del hogar, nunca privados). Se desactiva/regenera desde Calendario.
+- **Invitar con un toque**: `ShareInvite` (WhatsApp, compartir del sistema, copiar) y lista «Primeros pasos» en Hoy.
+- **Resumen de la mañana** (`push_digest`, opcional, apagado por defecto): cron cada 15 min `send_morning_digest`, un aviso diario con eventos/tareas/tomas; sin nada que contar no se envía.

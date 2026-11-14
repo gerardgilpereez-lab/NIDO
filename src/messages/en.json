@@ -99,7 +99,12 @@
     "rsvp_saved": "Reply saved.",
     "push_prefs_saved": "Alert preferences saved.",
     "email_confirmed": "Email confirmed! Your account is active.",
-    "confirm_try_login": "If you already confirmed your email, sign in."
+    "confirm_try_login": "If you already confirmed your email, sign in.",
+    "stock_saved": "Stock saved",
+    "card_saved": "Profile saved",
+    "checked_in": "Marked as seen",
+    "feed_saved": "Calendar link created",
+    "feed_removed": "Calendar link turned off"
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -153,7 +158,12 @@
       "revoke": "Cancel",
       "codeTitle": "Invitation code",
       "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”.",
-      "moreOptions": "More options"
+      "moreOptions": "More options",
+      "shareMessage": "I invite you to “{name}” on Nido, our family app. Join with this link:",
+      "whatsapp": "Send via WhatsApp",
+      "share": "Share…",
+      "copyLink": "Copy link",
+      "copied": "Copied"
     },
     "member": {
       "changeRole": "Change role",
@@ -277,7 +287,13 @@
     "qTask": "Task",
     "qShop": "Shopping",
     "upcoming": "Coming up",
-    "noUpcoming": "Nothing scheduled in the next 7 days."
+    "noUpcoming": "Nothing scheduled in the next 7 days.",
+    "firstSteps": "First steps",
+    "firstStepsHelp": "{n} left to get the most out of Nido.",
+    "stepInvite": "Invite your family",
+    "stepEvent": "Create the first event",
+    "stepTask": "Create the first task",
+    "stepPush": "Turn on phone notifications"
   },
   "notif": {
     "event_invited": "You are invited to “{title}”",
@@ -297,7 +313,9 @@
     "health_dose_due": "Time to take your medication",
     "event_rsvp": "A household replied to “{title}”",
     "routine_done": "\"{title}\" was marked as done",
-    "health_dose_due_for": "Medication due for {title}"
+    "health_dose_due_for": "Medication due for {title}",
+    "health_stock_low": "Running low on {title}",
+    "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}"
   },
   "cal": {
     "title": "Calendar",
@@ -380,7 +398,16 @@
     "catSave": "Save",
     "catDelete": "Delete",
     "catMine": "Your types",
-    "rNone": "No reminder"
+    "rNone": "No reminder",
+    "feedTitle": "See this calendar in Google or Apple",
+    "feedHelp": "A private link so the household events show up in your phone calendar. Private events are not included. Anyone with the link can see it: do not share it.",
+    "feedCreate": "Create link",
+    "feedCopy": "Copy link",
+    "feedCopied": "Copied",
+    "feedApple": "Add to Apple Calendar",
+    "feedGoogle": "In Google Calendar: “Other calendars” → “From URL” and paste the link.",
+    "feedStop": "Turn off the link",
+    "feedStopConfirm": "Turn off the link? It will stop working wherever you already added it."
   },
   "tasks": {
     "title": "Tasks",
@@ -562,7 +589,23 @@
     "edit": "Edit",
     "saveChanges": "Save changes",
     "moreOptions": "More options",
-    "addTime": "Add time"
+    "addTime": "Add time",
+    "seenToday": "Seen today by {name} at {time}",
+    "seenLast": "Last seen: {name}, {when}",
+    "neverSeen": "No visits recorded yet.",
+    "checkin": "Mark as seen today",
+    "card": "Profile and emergency info",
+    "cardEdit": "Edit profile",
+    "cardEmergency": "In an emergency",
+    "cardEmergencyHint": "Severe allergies, blood type, what to do…",
+    "cardContacts": "Contacts",
+    "cardContactsHint": "Name and phone, one per line",
+    "cardDoctor": "Doctor / health centre",
+    "cardInsurance": "Insurance / health card",
+    "stockLabel": "Units left",
+    "stockSave": "Save",
+    "stockLeft": "{n} left",
+    "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})"
   },
   "docs": {
     "title": "Documents",
@@ -679,7 +722,15 @@
     "quietOn": "Don't ring my phone during these hours",
     "quietFrom": "From",
     "quietTo": "To",
-    "quietHelp": "Alerts still show up inside the app. Medication alerts always ring."
+    "quietHelp": "Alerts still show up inside the app. Medication alerts always ring.",
+    "test": "Send a test notification",
+    "testOk": "Sent: it should ring on your phone in a few seconds.",
+    "testNone": "This phone is not registered yet. Tap “Turn off” and enable notifications again.",
+    "testFail": "The notification could not be sent. If it does not arrive, turn notifications off and on again.",
+    "digestTitle": "Morning summary",
+    "digestOn": "One notification with today (events, tasks and doses)",
+    "digestAt": "At",
+    "digestHelp": "It only arrives if you have something that day. Optional and off by default."
   },
   "account": {
     "title": "Your account",

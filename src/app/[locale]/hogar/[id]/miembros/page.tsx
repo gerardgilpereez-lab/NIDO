@@ -6,6 +6,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
 import { householdIdSchema } from '@/lib/validation';
+import ShareInvite from '@/components/ShareInvite';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -113,6 +114,11 @@ export default async function HouseholdPage({
             <code>{code}</code>
             <small>{t('hogar.invite.codeHelp')}</small>
             <small>{origin}/{locale}/unirse?codigo={code}</small>
+            <ShareInvite
+              url={`${origin}/${locale}/unirse?codigo=${code}`}
+              message={t('hogar.invite.shareMessage', { name: household.name })}
+              labels={{ whatsapp: t('hogar.invite.whatsapp'), share: t('hogar.invite.share'), copy: t('hogar.invite.copyLink'), copied: t('hogar.invite.copied') }}
+            />
           </div>
         )}
       </section>

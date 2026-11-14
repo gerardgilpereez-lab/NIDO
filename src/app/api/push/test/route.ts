@@ -1,0 +1,32 @@
+import { randomUUID } from 'node:crypto';
+import { sendNotification, setVapidDetails } from 'web-push';
+import { createClient } from '@/lib/supabase/server';
+
+export const runtime = 'nodejs';
+
+/** Envía un aviso de prueba a los móviles del usuario que lo pide. Sirve para comprobar que el canal funciona. */
+export async function POST() {
+  const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  const priv = process.env.VAPID_PRIVATE_KEY;
+  if (!pub || !priv) return Response.json({ sent: 0, failed: 0, error: 'config' }, { status: 500 });
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims.sub) return new Response('forbidden', { status: 403 });
+  const { data } = await supabase.rpc('my_push_subs');
+  const subs = ((data ?? []) as Array<{ endpoint: string; p256dh: string; auth: string }>).slice(0, 10);
+  if (subs.length === 0) return Response.json({ sent: 0, failed: 0 });
+
+  setVapidDetails('mailto:nido@example.com', pub, priv);
+  const payload = JSON.stringify({ title: 'Nido', body: 'Aviso de prueba: ¡las notificaciones funcionan!', url: '/es/panel', tag: `test:${randomUUID()}` });
+  let sent = 0, failed = 0;
+  await Promise.all(subs.map(async (s) => {
+    try {
+      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 600, urgency: 'high' });
+      sent++;
+    } catch (e) {
+      failed++;
+      console.error('push: prueba fallida', (e as { statusCode?: number }).statusCode ?? 'sin-codigo');
+    }
+  }));
+  return Response.json({ sent, failed });
+}

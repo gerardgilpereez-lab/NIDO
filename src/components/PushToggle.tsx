@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-type Labels = { enable: string; disable: string; on: string; unsupported: string; denied: string; iosHint: string };
+type Labels = { enable: string; disable: string; on: string; unsupported: string; denied: string; iosHint: string; test: string; testOk: string; testNone: string; testFail: string };
 
 function b64ToBytes(b64: string) {
   const pad = '='.repeat((4 - (b64.length % 4)) % 4);
@@ -12,6 +12,8 @@ function b64ToBytes(b64: string) {
 
 export default function PushToggle({ publicKey, labels }: { publicKey: string; labels: Labels }) {
   const [state, setState] = useState<'loading' | 'unsupported' | 'denied' | 'off' | 'on'>('loading');
+  const [testMsg, setTestMsg] = useState<string | null>(null);
+  const [testing, setTesting] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -20,6 +22,8 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
       const reg = await navigator.serviceWorker.register('/sw.js');
       const sub = await reg.pushManager.getSubscription();
       setState(sub ? 'on' : 'off');
+      // Reenvía la suscripción en silencio: si el servidor la perdió o caducó, así se repara sola.
+      if (sub) fetch('/api/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) }).catch(() => {});
     })().catch(() => setState('unsupported'));
   }, [publicKey]);
 
@@ -42,10 +46,29 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
     setState('off');
   }
 
+  async function sendTest() {
+    setTesting(true); setTestMsg(null);
+    try {
+      const res = await fetch('/api/push/test', { method: 'POST' });
+      const j = (await res.json().catch(() => null)) as { sent?: number; failed?: number } | null;
+      setTestMsg(!res.ok || !j ? labels.testFail : j.sent ? labels.testOk : j.failed ? labels.testFail : labels.testNone);
+    } catch { setTestMsg(labels.testFail); }
+    setTesting(false);
+  }
+
   if (state === 'loading') return null;
   if (state === 'unsupported') return <p><small>{labels.unsupported} {labels.iosHint}</small></p>;
   if (state === 'denied') return <p><small>{labels.denied}</small></p>;
   return state === 'on'
-    ? <p><span className="badge">{labels.on}</span> <button type="button" className="button small" onClick={disable}>{labels.disable}</button></p>
+    ? (
+      <div>
+        <p>
+          <span className="badge">{labels.on}</span>{' '}
+          <button type="button" className="button small" onClick={sendTest} disabled={testing}>{labels.test}</button>{' '}
+          <button type="button" className="link" onClick={disable}>{labels.disable}</button>
+        </p>
+        {testMsg && <p role="status"><small>{testMsg}</small></p>}
+      </div>
+    )
     : <p><button type="button" className="button small" onClick={enable}>{labels.enable}</button></p>;
 }

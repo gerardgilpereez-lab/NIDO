@@ -99,7 +99,12 @@
     "rsvp_saved": "Respuesta guardada.",
     "push_prefs_saved": "Preferencias de avisos guardadas.",
     "email_confirmed": "¡Correo confirmado! Tu cuenta ya está activa.",
-    "confirm_try_login": "Si ya has confirmado tu correo, inicia sesión."
+    "confirm_try_login": "Si ya has confirmado tu correo, inicia sesión.",
+    "stock_saved": "Stock guardado",
+    "card_saved": "Ficha guardada",
+    "checked_in": "Marcado como visto",
+    "feed_saved": "Enlace del calendario creado",
+    "feed_removed": "Enlace del calendario desactivado"
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -153,7 +158,12 @@
       "revoke": "Anular",
       "codeTitle": "Código de invitación",
       "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código».",
-      "moreOptions": "Más opciones"
+      "moreOptions": "Más opciones",
+      "shareMessage": "Te invito a «{name}» en Nido, nuestra app de familia. Entra con este enlace:",
+      "whatsapp": "Enviar por WhatsApp",
+      "share": "Compartir…",
+      "copyLink": "Copiar enlace",
+      "copied": "Copiado"
     },
     "member": {
       "changeRole": "Cambiar rol",
@@ -277,7 +287,13 @@
     "qTask": "Tarea",
     "qShop": "Compra",
     "upcoming": "Próximos días",
-    "noUpcoming": "Nada programado en los próximos 7 días."
+    "noUpcoming": "Nada programado en los próximos 7 días.",
+    "firstSteps": "Primeros pasos",
+    "firstStepsHelp": "Te quedan {n} para sacarle partido a Nido.",
+    "stepInvite": "Invita a tu familia",
+    "stepEvent": "Crea el primer evento",
+    "stepTask": "Crea la primera tarea",
+    "stepPush": "Activa los avisos en el móvil"
   },
   "notif": {
     "event_invited": "Te invitan al evento «{title}»",
@@ -297,7 +313,9 @@
     "health_dose_due": "Toca una toma de medicación",
     "event_rsvp": "Un hogar ha respondido a «{title}»",
     "routine_done": "Han marcado como hecha «{title}»",
-    "health_dose_due_for": "Toca una toma de medicación de {title}"
+    "health_dose_due_for": "Toca una toma de medicación de {title}",
+    "health_stock_low": "Quedan pocas pastillas de {title}",
+    "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}"
   },
   "cal": {
     "title": "Calendario",
@@ -380,7 +398,16 @@
     "catSave": "Guardar",
     "catDelete": "Eliminar",
     "catMine": "Tus tipos",
-    "rNone": "Sin aviso"
+    "rNone": "Sin aviso",
+    "feedTitle": "Ver este calendario en Google o Apple",
+    "feedHelp": "Un enlace privado para que los eventos del hogar aparezcan en tu calendario del móvil. No incluye los eventos privados. Quien tenga el enlace puede verlo: no lo compartas.",
+    "feedCreate": "Crear enlace",
+    "feedCopy": "Copiar enlace",
+    "feedCopied": "Copiado",
+    "feedApple": "Añadir a Apple Calendar",
+    "feedGoogle": "En Google Calendar: «Otros calendarios» → «Desde URL» y pega el enlace.",
+    "feedStop": "Desactivar el enlace",
+    "feedStopConfirm": "¿Desactivar el enlace? Dejará de funcionar donde ya lo hayas añadido."
   },
   "tasks": {
     "title": "Tareas",
@@ -562,7 +589,23 @@
     "edit": "Editar",
     "saveChanges": "Guardar cambios",
     "moreOptions": "Más opciones",
-    "addTime": "Añadir hora"
+    "addTime": "Añadir hora",
+    "seenToday": "Visto hoy por {name} a las {time}",
+    "seenLast": "Visto por última vez: {name}, {when}",
+    "neverSeen": "Aún sin registrar visitas.",
+    "checkin": "Marcar como visto hoy",
+    "card": "Ficha y datos de emergencia",
+    "cardEdit": "Editar ficha",
+    "cardEmergency": "En caso de emergencia",
+    "cardEmergencyHint": "Alergias graves, grupo sanguíneo, qué hacer…",
+    "cardContacts": "Contactos",
+    "cardContactsHint": "Nombre y teléfono, uno por línea",
+    "cardDoctor": "Médico / centro de salud",
+    "cardInsurance": "Seguro / tarjeta sanitaria",
+    "stockLabel": "Unidades que quedan",
+    "stockSave": "Guardar",
+    "stockLeft": "Quedan {n}",
+    "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})"
   },
   "docs": {
     "title": "Documentos",
@@ -679,7 +722,15 @@
     "quietOn": "No sonar en el móvil durante estas horas",
     "quietFrom": "Desde",
     "quietTo": "Hasta",
-    "quietHelp": "Los avisos siguen apareciendo dentro de la app. Los de medicación siempre suenan."
+    "quietHelp": "Los avisos siguen apareciendo dentro de la app. Los de medicación siempre suenan.",
+    "test": "Enviar aviso de prueba",
+    "testOk": "Aviso enviado: debería sonar en tu móvil en unos segundos.",
+    "testNone": "Este móvil aún no está registrado. Pulsa «Desactivar» y vuelve a activar los avisos.",
+    "testFail": "No se pudo enviar el aviso. Si no llega, desactiva y vuelve a activar los avisos.",
+    "digestTitle": "Resumen de la mañana",
+    "digestOn": "Un solo aviso con lo de hoy (eventos, tareas y tomas)",
+    "digestAt": "A las",
+    "digestHelp": "Solo llega si tienes algo ese día. Es opcional y está desactivado por defecto."
   },
   "account": {
     "title": "Tu cuenta",

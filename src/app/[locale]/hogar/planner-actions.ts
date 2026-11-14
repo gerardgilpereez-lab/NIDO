@@ -13,7 +13,7 @@ import {
   responsibilityUpdateSchema, SECTIONS, taskReassignSchema, taskRespondSchema, taskSchema,
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
-  eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema,
+  eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema, stockSchema, personCardSchema, checkinSchema,
 } from '@/lib/validation';
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -269,3 +269,23 @@ export const respondLinkedEvent = async (fd: FormData) =>
 
 export const setListShared = async (fd: FormData) =>
   run(fd, listShareSchema, 'list_updated', (s, v) => s.rpc('set_list_shared', { p_list: v.id, p_shared: v.shared === 'true' }));
+
+export const setMedStock = async (fd: FormData) =>
+  run(fd, stockSchema, 'stock_saved', (s, v) => s.rpc('set_med_stock', { p_item: v.id, p_units: v.unitsNum }));
+export const savePersonCard = async (fd: FormData) =>
+  run(fd, personCardSchema, 'card_saved', (s, v) => {
+    const sub = parseSubject(v.subject)!;
+    return s.rpc('save_person_card', {
+      p_household: v.household, p_subject_user: sub.user, p_subject_managed: sub.managed,
+      p_contacts: v.contacts ?? null, p_doctor: v.doctor ?? null, p_insurance: v.insurance ?? null, p_emergency: v.emergency ?? null,
+    });
+  });
+export const checkinPerson = async (fd: FormData) =>
+  run(fd, checkinSchema, 'checked_in', (s, v) => {
+    const sub = parseSubject(v.subject)!;
+    return s.rpc('checkin_person', { p_household: v.household, p_subject_user: sub.user, p_subject_managed: sub.managed, p_note: v.note ?? null });
+  });
+export const createCalendarFeed = async (fd: FormData) =>
+  run(fd, householdOnlySchema, 'feed_saved', (s, v) => s.rpc('create_calendar_feed', { p_household: v.household }));
+export const revokeCalendarFeed = async (fd: FormData) =>
+  run(fd, householdOnlySchema, 'feed_removed', (s, v) => s.rpc('revoke_calendar_feed', { p_household: v.household }));
