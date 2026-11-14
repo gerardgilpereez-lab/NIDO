@@ -399,3 +399,28 @@ details.section[open] { background: transparent; padding: 0 0 14px; margin-top: 
 .legend-fold { margin-top: 6px; }
 .legend-fold > summary { font-weight: 600; color: var(--ink-soft); min-height: 36px; }
 fieldset.plain legend { padding: 0; }
+
+/* Los desplegables se notan: caja con borde, flecha a la derecha y respuesta al tocar */
+details:not(.menu):not(.more):not(.fab):not(.addday) > summary {
+  border: 1.5px solid var(--line); background: var(--raised); border-radius: 12px; padding: 0 14px;
+  justify-content: space-between; list-style: none; min-height: 48px; transition: background .12s, border-color .12s;
+}
+details:not(.menu):not(.more):not(.fab):not(.addday) > summary::-webkit-details-marker { display: none; }
+details:not(.menu):not(.more):not(.fab):not(.addday) > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-left: 12px; border-right: 2.5px solid var(--spruce);
+  border-bottom: 2.5px solid var(--spruce); transform: translateY(-2px) rotate(45deg); transition: transform .15s;
+}
+details[open]:not(.menu):not(.more):not(.fab):not(.addday) > summary::after { transform: translateY(2px) rotate(-135deg); }
+details:not(.menu):not(.more):not(.fab):not(.addday) > summary:hover { border-color: var(--spruce); }
+details:not(.menu):not(.more):not(.fab):not(.addday) > summary:active { background: var(--spruce-wash); }
+details[open]:not(.menu):not(.more):not(.fab):not(.addday) > summary { border-color: var(--spruce); background: var(--spruce-wash); }
+details > summary:focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }
+/* El botón «Añadir» del día también muestra que se despliega */
+.addday > summary::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 12px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.addday[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+/* Bloques de sección: separados entre sí, sin la línea superior antigua */
+details.section { border-top: 0; margin-top: 10px; }
+details.section > summary { font-size: 1.1rem; }
+details.section > summary::after { margin-right: 0; }
+details.section[open] { padding: 0 0 12px; }
+details[open]:not(.section):not(.menu):not(.more):not(.fab):not(.addday) { padding: 6px 12px 12px; border: 1px solid var(--line); background: var(--shell); }

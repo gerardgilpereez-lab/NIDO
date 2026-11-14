@@ -213,3 +213,6 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Más desplegables (14-11-2026)
 - Formularios de crear (tarea, gasto, documento, dato de salud, accesos, invitar, vincular hogares, perfil, lista de compra, evento en vista día/semana) van plegados con `HashDetails`; se abren con su ancla (`#nueva`, `#nuevo`…).
 - Calendario: al elegir un día (enlace `#dia`) se abre el desplegable «Añadir en este día»; la leyenda y los participantes van plegados. En pantallas estrechas las celdas del mes muestran solo puntos de color (antes una regla de 520 px mostraba los títulos).
+
+## Desplegables que se notan (14-11-2026)
+- Todos los `<summary>` (salvo menús, «Más» y el botón flotante) llevan caja con borde, flecha a la derecha y respuesta al tocar; abiertos se resaltan. «Nueva rutina» pasa a ser desplegable.

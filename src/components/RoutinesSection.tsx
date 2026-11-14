@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import HashDetails from '@/components/HashDetails';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { ASSIGNABLE_ROLES, type loadHouseholdContext } from '@/lib/context';
@@ -129,7 +130,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
       </section>
       {canCreate && (
         <section className="card">
-          <h2>{t('resp.new')}</h2>
+          <HashDetails id="nueva-rutina" className="section"><summary>{t('resp.new')}</summary>
           <form action={createResponsibility}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
             <label>{t('tasks.fNotes')}<input name="notes" maxLength={2000} /></label>
@@ -149,6 +150,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
             </details>
             <button className="button" type="submit">{t('resp.create')}</button>
           </form>
+          </HashDetails>
         </section>
       )}
     </>
