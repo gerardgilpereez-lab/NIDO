@@ -162,7 +162,7 @@ export default async function HealthPage({
             <label>{t('health.fTitle')}<input name="title" required maxLength={120} /></label>
             <div className="med-only">
               <label>{t('health.fDose')}<input name="dose" maxLength={80} /></label>
-              <TimesPicker name="times" label={t('health.fTimes')} />
+              <TimesPicker name="times" label={t('health.fTimes')} addLabel={t('health.addTime')} />
             </div>
             <details>
               <summary>{t('health.moreOptions')}</summary>

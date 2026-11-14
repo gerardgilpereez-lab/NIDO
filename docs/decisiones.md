@@ -192,3 +192,12 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Modelo: un «hogar» es un espacio de gestión, no una vivienda. La casa del abuelo es un hogar propio (propietario: quien lo cuida) con él como persona dependiente sin cuenta; los ayudantes entran con el rol que les toque (cuidador con caducidad).
 - `remind_managed_doses()` (cron cada 15 min): el aviso «toca una toma» de una persona sin cuenta llega a propietario/administradores y a quien tenga permiso «registrar» o «gestionar» sobre ella; el aviso lleva su nombre, nunca el medicamento.
 - Siguiente: ficha única por persona (medicación, citas, contactos, emergencia) y tareas asociadas.
+
+## Revisión de usabilidad (14-11-2026)
+
+- **Navegación del hogar en móvil**: barra fija abajo con cuatro secciones (Hoy, Calendario, Tareas, Compra) y «Más» para el resto (Chat, Gastos, Salud, Farmacias, Miembros). En pantalla ancha sigue el menú lateral completo. El aviso de mensajes sin leer se ve también sobre «Más».
+- **Cabecera**: un enlace principal («Mis hogares» o Entrar/Crear cuenta) y un único menú ☰ con modo noche, idiomas y salir.
+- **Avisos de un evento**: los seis casillas pasan a un desplegable de una línea (`ReminderPicker`) con resumen de lo elegido y «Sin aviso». Envía los mismos campos `remind`; el servidor no cambia.
+- **Horas de toma**: atajos + selector de hora nativo en vez de texto libre (`TimesPicker`); sigue enviando `times` como "08:00, 20:00".
+- **Panel**: hogares arriba; «Añadir un hogar», «Avisos en el móvil» y «Tu cuenta» plegados. Avisos con interruptores y horas de silencio en una sola línea que solo aparece al activarlas.
+- `MenuDetails`: `<details>` que se cierra al tocar fuera, con Escape o al navegar (menú, «Más» y botón +).

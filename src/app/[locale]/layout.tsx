@@ -9,6 +9,7 @@ import ConfirmGuard from '@/components/ConfirmGuard';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import Logo from '@/components/Logo';
+import MenuDetails from '@/components/MenuDetails';
 import { signOut } from './actions';
 import '../globals.css';
 
@@ -52,16 +53,25 @@ export default async function LocaleLayout({
           <header className="bar">
             <Link href="/" className="brand"><Logo />Nido</Link>
             <nav>
-              <ThemeToggle night={t('night')} day={t('day')} />
-              <LanguageSwitcher />
               {signedIn ? (
-                <form action={signOut}><button type="submit" className="link">{t('logout')}</button></form>
+                <Link href="/panel" className="bar-link">{t('households')}</Link>
               ) : (
                 <>
-                  <Link href="/login">{t('login')}</Link>
-                  <Link href="/registro">{t('register')}</Link>
+                  <Link href="/login" className="bar-link">{t('login')}</Link>
+                  <Link href="/registro" className="bar-link strong">{t('register')}</Link>
                 </>
               )}
+              <MenuDetails
+                className="menu"
+                summaryLabel={t('menu')}
+                summary={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}
+              >
+                <div className="menu-panel">
+                  <ThemeToggle night={t('night')} day={t('day')} />
+                  <LanguageSwitcher />
+                  {signedIn && <form action={signOut}><button type="submit" className="menu-item danger">{t('logout')}</button></form>}
+                </div>
+              </MenuDetails>
             </nav>
           </header>
           <main>{children}</main>

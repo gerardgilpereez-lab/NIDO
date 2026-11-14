@@ -9,7 +9,9 @@
     "logout": "Salir",
     "language": "English",
     "night": "Modo noche",
-    "day": "Modo día"
+    "day": "Modo día",
+    "menu": "Menú",
+    "households": "Mis hogares"
   },
   "auth": {
     "loginTitle": "Entrar en Nido",
@@ -47,7 +49,8 @@
       "teen": "Adolescente",
       "viewer": "Solo lectura",
       "caregiver_guest": "Cuidador invitado"
-    }
+    },
+    "addHousehold": "Añadir un hogar"
   },
   "messages": {
     "event_cancelled": "Evento cancelado.",
@@ -252,7 +255,8 @@
     "fabTask": "Tarea",
     "fabShop": "Artículo de la compra",
     "fabExpense": "Gasto",
-    "farmacias": "Farmacias"
+    "farmacias": "Farmacias",
+    "more": "Más"
   },
   "today": {
     "title": "Hoy",
@@ -375,7 +379,8 @@
     "catShown": "Tipos que se muestran",
     "catSave": "Guardar",
     "catDelete": "Eliminar",
-    "catMine": "Tus tipos"
+    "catMine": "Tus tipos",
+    "rNone": "Sin aviso"
   },
   "tasks": {
     "title": "Tareas",
@@ -556,7 +561,8 @@
     "selfLabel": "{name} (yo)",
     "edit": "Editar",
     "saveChanges": "Guardar cambios",
-    "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones",
+    "addTime": "Añadir hora"
   },
   "docs": {
     "title": "Documentos",

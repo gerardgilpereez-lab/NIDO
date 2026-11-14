@@ -61,51 +61,64 @@ export default async function PanelPage({
         </ul>
       )}
 
-      <h2>{t('push.title')}</h2>
-      <PushToggle
-        publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
-        labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint') }}
-      />
-
-      <form action={savePushPrefs}>
-        <fieldset>
-          <legend>{t('push.prefsTitle')}</legend>
-          <small>{t('push.prefsHelp')}</small>
-          {PUSH_GROUPS.map((g) => (
-            <label key={g} className="check"><input type="checkbox" name="groups" value={g} defaultChecked={prefs.get(g) ?? g !== 'other'} />{t(`push.group.${g}`)}</label>
-          ))}
-        </fieldset>
-        <fieldset>
-          <legend>{t('push.quietTitle')}</legend>
-          <label className="check"><input type="checkbox" name="quiet" defaultChecked={quiet.enabled} />{t('push.quietOn')}</label>
-          <label>{t('push.quietFrom')}<select name="quiet_from" defaultValue={quiet.start_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select></label>
-          <label>{t('push.quietTo')}<select name="quiet_to" defaultValue={quiet.end_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select></label>
-          <small>{t('push.quietHelp')}</small>
-        </fieldset>
-        <button type="submit" className="button small">{t('cal.save')}</button>
-      </form>
-
-      <h2>{t('panel.newHousehold')}</h2>
-      <form action={createHousehold}>
-        <label>{t('panel.householdName')}<input name="name" required maxLength={80} /></label>
-        <button type="submit" className="button">{t('panel.create')}</button>
-      </form>
-
-      <h2>{t('join.title')}</h2>
-      <form action={joinHousehold}>
-        <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
-        <button type="submit" className="button">{t('join.submit')}</button>
-      </form>
-
-      <h2>{t('account.title')}</h2>
-      <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
-      <details>
-        <summary>{t('account.delete')}</summary>
-        <form action={deleteAccount}>
-          <p>{t('account.deleteHelp')}</p>
-          <label>{t('account.confirmLabel')}<input name="confirm" autoComplete="off" required /></label>
-          <button type="submit" className="button">{t('account.deleteBtn')}</button>
+      <details className="section" open={memberships.length === 0}>
+        <summary>{t('panel.addHousehold')}</summary>
+        <h3>{t('panel.newHousehold')}</h3>
+        <form action={createHousehold}>
+          <label>{t('panel.householdName')}<input name="name" required maxLength={80} /></label>
+          <button type="submit" className="button">{t('panel.create')}</button>
         </form>
+        <h3>{t('join.title')}</h3>
+        <form action={joinHousehold}>
+          <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
+          <button type="submit" className="button">{t('join.submit')}</button>
+        </form>
+      </details>
+
+      <details className="section">
+        <summary>{t('push.title')}</summary>
+        <PushToggle
+          publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
+          labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint') }}
+        />
+        <form action={savePushPrefs}>
+          <fieldset className="plain">
+            <legend>{t('push.prefsTitle')}</legend>
+            <small>{t('push.prefsHelp')}</small>
+            <div className="rows">
+              {PUSH_GROUPS.map((g) => (
+                <label key={g} className="row">{t(`push.group.${g}`)}<input type="checkbox" className="switch" name="groups" value={g} defaultChecked={prefs.get(g) ?? g !== 'other'} /></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="plain">
+            <legend>{t('push.quietTitle')}</legend>
+            <div className="rows">
+              <label className="row">{t('push.quietOn')}<input type="checkbox" className="switch" name="quiet" defaultChecked={quiet.enabled} /></label>
+            </div>
+            <div className="quiet-range">
+              <span>{t('push.quietFrom')}</span>
+              <select name="quiet_from" aria-label={t('push.quietFrom')} defaultValue={quiet.start_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select>
+              <span>{t('push.quietTo')}</span>
+              <select name="quiet_to" aria-label={t('push.quietTo')} defaultValue={quiet.end_hour}>{hours.map((h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>)}</select>
+            </div>
+            <small>{t('push.quietHelp')}</small>
+          </fieldset>
+          <button type="submit" className="button small">{t('cal.save')}</button>
+        </form>
+      </details>
+
+      <details className="section">
+        <summary>{t('account.title')}</summary>
+        <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
+        <details>
+          <summary>{t('account.delete')}</summary>
+          <form action={deleteAccount}>
+            <p>{t('account.deleteHelp')}</p>
+            <label>{t('account.confirmLabel')}<input name="confirm" autoComplete="off" required /></label>
+            <button type="submit" className="button danger">{t('account.deleteBtn')}</button>
+          </form>
+        </details>
       </details>
     </section>
   );

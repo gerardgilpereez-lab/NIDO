@@ -9,7 +9,9 @@
     "logout": "Sortir",
     "language": "Idioma",
     "night": "Mode nit",
-    "day": "Mode dia"
+    "day": "Mode dia",
+    "menu": "Menú",
+    "households": "Les meves llars"
   },
   "auth": {
     "loginTitle": "Entrar a Nido",
@@ -47,7 +49,8 @@
       "teen": "Adolescent",
       "viewer": "Només lectura",
       "caregiver_guest": "Cuidador convidat"
-    }
+    },
+    "addHousehold": "Afegeix una llar"
   },
   "messages": {
     "event_cancelled": "Esdeveniment cancel·lat.",
@@ -252,7 +255,8 @@
     "fabTask": "Tasca",
     "fabShop": "Article de la compra",
     "fabExpense": "Despesa",
-    "farmacias": "Farmàcies"
+    "farmacias": "Farmàcies",
+    "more": "Més"
   },
   "today": {
     "title": "Avui",
@@ -375,7 +379,8 @@
     "catShown": "Tipus que es mostren",
     "catSave": "Desar",
     "catDelete": "Eliminar",
-    "catMine": "Els teus tipus"
+    "catMine": "Els teus tipus",
+    "rNone": "Sense avís"
   },
   "tasks": {
     "title": "Tasques",
@@ -556,7 +561,8 @@
     "selfLabel": "{name} (jo)",
     "edit": "Editar",
     "saveChanges": "Desar els canvis",
-    "moreOptions": "Més opcions"
+    "moreOptions": "Més opcions",
+    "addTime": "Afegeix hora"
   },
   "docs": {
     "title": "Documents",

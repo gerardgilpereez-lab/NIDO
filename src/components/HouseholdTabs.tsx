@@ -3,6 +3,10 @@ import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { can, type Override, type Role } from '@/lib/permissions';
 import { FEATURES } from '@/lib/features';
+import MenuDetails from '@/components/MenuDetails';
+
+const MORE_ICON = 'M5 12h.01M12 12h.01M19 12h.01';
+const PRIMARY = 4; // en móvil: cuatro secciones fijas abajo y el resto dentro de «Más»
 
 type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'farmacias' | 'chat' | 'miembros';
 
@@ -49,21 +53,37 @@ export default async function HouseholdTabs({
     [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides)],
   ];
   const showFab = !['chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
+  const visible = tabs.filter(([, , show]) => show);
+  const secondary = visible.slice(PRIMARY);
+  const icon = (d: string) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+  );
+  const badge = unread > 0 ? <span className="badge" aria-label={`${unread}`}>{unread > 99 ? '99+' : unread}</span> : null;
+  const item = ([key, href]: [Tab, string, boolean], cls?: string) => (
+    <Link key={key} href={href} className={cls} aria-current={key === current ? 'page' : undefined}>
+      {icon(ICONS[key])}<span>{t(key)}</span>{key === 'chat' && badge}
+    </Link>
+  );
+  const inMore = secondary.some(([key]) => key === current);
   return (
     <>
     <nav className="tabs" aria-label={t('label')}>
-      {tabs.filter(([, , show]) => show).map(([key, href]) => (
-        <Link key={key} href={href} aria-current={key === current ? 'page' : undefined}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[key]} /></svg>{t(key)}{key === 'chat' && unread > 0 ? <span className="badge" aria-label={`${unread}`}> {unread > 99 ? '99+' : unread}</span> : null}</Link>
-      ))}
+      {visible.map((tab, i) => item(tab, i >= PRIMARY ? 'sec' : undefined))}
+      {secondary.length > 0 && (
+        <MenuDetails
+          className={`more${inMore ? ' active' : ''}`}
+          summary={<>{icon(MORE_ICON)}<span>{t('more')}</span>{secondary.some(([key]) => key === 'chat') && badge}</>}
+        >
+          <div className="more-sheet">{secondary.map((tab) => item(tab))}</div>
+        </MenuDetails>
+      )}
     </nav>
     {showFab && (
-      <details className="fab">
-        <summary aria-label={t("fabLabel")} />
+      <MenuDetails className="fab" summaryLabel={t('fabLabel')}>
         <ul>
           {quick.filter(([, , ok]) => ok).map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
         </ul>
-      </details>
+      </MenuDetails>
     )}
     </>
   );

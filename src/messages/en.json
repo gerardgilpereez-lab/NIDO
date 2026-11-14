@@ -9,7 +9,9 @@
     "logout": "Sign out",
     "language": "Español",
     "night": "Night mode",
-    "day": "Day mode"
+    "day": "Day mode",
+    "menu": "Menu",
+    "households": "My households"
   },
   "auth": {
     "loginTitle": "Sign in to Nido",
@@ -47,7 +49,8 @@
       "teen": "Teen",
       "viewer": "Viewer",
       "caregiver_guest": "Guest caregiver"
-    }
+    },
+    "addHousehold": "Add a household"
   },
   "messages": {
     "event_cancelled": "Event cancelled.",
@@ -252,7 +255,8 @@
     "fabTask": "Task",
     "fabShop": "Shopping item",
     "fabExpense": "Expense",
-    "farmacias": "Pharmacies"
+    "farmacias": "Pharmacies",
+    "more": "More"
   },
   "today": {
     "title": "Today",
@@ -375,7 +379,8 @@
     "catShown": "Types shown",
     "catSave": "Save",
     "catDelete": "Delete",
-    "catMine": "Your types"
+    "catMine": "Your types",
+    "rNone": "No reminder"
   },
   "tasks": {
     "title": "Tasks",
@@ -556,7 +561,8 @@
     "selfLabel": "{name} (me)",
     "edit": "Edit",
     "saveChanges": "Save changes",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "addTime": "Add time"
   },
   "docs": {
     "title": "Documents",
