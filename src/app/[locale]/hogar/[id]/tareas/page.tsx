@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
@@ -55,8 +56,8 @@ export default async function TasksPage({
       <section className="card">
         <h1>{t('tasks.title')}</h1>
         <p className="sub">{household.name}</p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
         {tasks.length === 0 ? <EmptyState text={t('tasks.none')}>{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
           <ul className="list">

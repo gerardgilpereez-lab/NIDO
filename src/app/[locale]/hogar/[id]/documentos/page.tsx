@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FEATURES } from '@/lib/features';
@@ -50,8 +51,8 @@ export default async function DocumentsPage({
         <h1>{t('docs.title')}</h1>
         <p className="sub">{household.name}</p>
         <p><small>{t('docs.intro')}</small></p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {docs.length === 0 ? <p>{t('docs.none')}</p> : (
           <ul className="list">
             {docs.map((d) => (

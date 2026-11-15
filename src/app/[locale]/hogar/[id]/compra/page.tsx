@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
@@ -112,8 +113,8 @@ export default async function ShoppingPage({
       <section className="card">
         <h1>{t('shop.title')}</h1>
         <p className="sub">{household.name}</p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {lists.length === 0 && <EmptyState text={t('shop.none')}>{canCreate && <a href="#nueva-lista" className="button">+ {t('shop.firstCta')}</a>}</EmptyState>}
         {canCreate && (
           <HashDetails id="nueva-lista" className="section"><summary>{t('shop.createList')}</summary>

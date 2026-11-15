@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
@@ -73,8 +74,8 @@ export default async function ExpensesPage({
         <h1>{t('exp.title')}</h1>
         <p className="sub">{household.name}</p>
         <p><small>{t('exp.intro')}</small></p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p>{t('exp.month', { amount: eur(monthTotal) })}</p>
         {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
       </section>

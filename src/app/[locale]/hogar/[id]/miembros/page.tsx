@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { cookies, headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -107,8 +108,8 @@ export default async function HouseholdPage({
       <section className="card">
         <h1>{household.name}</h1>
         {myRole && <p><span className="badge">{t(`panel.role.${myRole}`)}</span></p>}
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {code && isAdmin && (
           <div className="codebox" role="status">
             <strong>{t('hogar.invite.codeTitle')}</strong>

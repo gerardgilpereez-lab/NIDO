@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AutoRefresh from '@/components/AutoRefresh';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -38,7 +39,7 @@ export default async function ChatPage({
       <section className="card">
         <h1>{t('chat.title')}</h1>
         <p className="sub">{household.name}</p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {msgs.length === 0 ? <p>{t('chat.none')}</p> : (
           <ul className="chat" aria-live="polite">
             {msgs.map((m) => (

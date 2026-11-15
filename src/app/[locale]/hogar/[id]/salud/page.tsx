@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -97,8 +98,8 @@ export default async function HealthPage({
         <h1>{t('health.title')}</h1>
         <p className="sub">{household.name}</p>
         <p><small>{t('health.intro')}</small></p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {visible.length === 0 && <p>{t('health.noAccess')}</p>}
       </section>
 

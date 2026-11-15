@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { headers } from 'next/headers';
 import CopyButton from '@/components/CopyButton';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -255,8 +256,8 @@ export default async function CalendarPage({
       <section className="card">
         <h1>{t('cal.title')}</h1>
         <p className="sub">{household.name}</p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p className="inline seg">
           {VIEWS.map((v) => <Link key={v} href={nav(date, v)} aria-current={v === view ? 'page' : undefined} className="pill">{t(`cal.view.${v}`)}</Link>)}
           <Link href={nav(today)} className="pill">{t('cal.today')}</Link>

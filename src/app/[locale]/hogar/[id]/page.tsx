@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import type { ReactNode } from 'react';
@@ -91,8 +92,8 @@ export default async function TodayPage({
       <section className="card">
         <h1>{t('today.title')}</h1>
         <p className="sub">{household.name}</p>
-        {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-        {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+        {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+        {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {(canNewEvent || canNewTask || canShop) && (
           <p className="inline quick">
             {canNewEvent && <Link href={`/hogar/${id}/calendario?vista=mes&fecha=${today}#dia`} className="pill">+ {t('today.qEvent')}</Link>}

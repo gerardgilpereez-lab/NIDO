@@ -2,7 +2,8 @@
   "app": {
     "name": "Nido",
     "tagline": "Toda la familia, organizada en un solo lugar.",
-    "skipLink": "Saltar al contenido"
+    "skipLink": "Saltar al contenido",
+    "close": "Cerrar aviso"
   },
   "nav": {
     "login": "Entrar",

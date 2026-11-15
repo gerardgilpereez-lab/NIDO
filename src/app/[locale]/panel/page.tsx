@@ -1,3 +1,4 @@
+import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
@@ -45,8 +46,8 @@ export default async function PanelPage({
     <section className="card">
       <h1>{t('panel.title')}</h1>
       <p>{t('panel.hello', { name: profile?.display_name ?? '' })}</p>
-      {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
-      {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+      {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
+      {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
 
       {memberships.length === 0 ? (
         <p>{t('panel.empty')}</p>
