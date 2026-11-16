@@ -507,3 +507,6 @@ label.check { min-height: 48px; }
     box-shadow: 0 -10px 14px -6px var(--surface), 0 6px 16px rgba(0,0,0,.25);
   }
 }
+@media (max-width: 959.98px) {
+  body:has(details.section[open] > form:not(.inline), .addday[open] > form:not(.inline)) .fab:not([open]) { display: none; }
+}
