@@ -251,3 +251,13 @@ Cada cambio visible para la gente (función nueva, quitada o cambiada) se reflej
 - El push del chat muestra el nombre de quien escribe como título y el mensaje (máx. 140 caracteres) como texto. A petición del usuario; implica que el mensaje se ve en la pantalla de bloqueo (se ajusta en los ajustes del móvil).
 - Los avisos de medicación dicen qué toca: «Toca tomar Ultra Levura · 1 pastilla» o, para personas sin cuenta, «Toca dar a Abuelo: …».
 - `remind()` admite un `p_detail` opcional; `dispatch_push` lo envía como `detail`. Aplicar la migración antes de desplegar.
+
+## Hecha para cualquier hogar: familia o piso compartido (16-11-2026)
+
+- Repaso de todos los textos de cara al usuario (es/ca/en) para que ninguno asuma que Nido solo se usa en familia: titular de portada, aria-label de confianza, mensaje de invitación por WhatsApp, primer paso de «Hoy», intro de Documentos, y título/meta/portada de `public/info.html`.
+- `hogar.invite.shareMessage` ya no dice «nuestra app de familia» sino «nuestra app para organizar la casa»: es el texto que literalmente recibe la otra persona (familiar o compañero de piso) al invitarla.
+- `today.stepInvite`: «Invita a tu familia» → «Invita a quien vive contigo».
+- En INFO, la función de hogares enlazados pasa de «Otras familias» a «Otros hogares» (el enlace sirve igual para el colegio, la familia o los amigos). Nueva entrada en «Ultimas novedades» (`n_top`) en los tres idiomas.
+- Revisado a fondo: el modelo de roles (propietario/administrador/adulto/adolescente/cuidador invitado/solo lectura) y los módulos de Tareas, Rutinas, Compra y Gastos ya eran neutros y no asumían familia; no hizo falta tocar código, solo portada e invitación.
+- Validado a mano (vitest no corre en este entorno, ver nota anterior): las 741 claves y los marcadores `{...}` siguen coincidiendo en es/ca/en.
+- Pendiente de decidir con Gerard: añadir una categoría «Alquiler» en Gastos (hoy solo hay «Facturas», sin una para el alquiler o la hipoteca, que es el gasto compartido más habitual en un piso compartido); requeriría migración porque la categoría está en un CHECK de la base de datos.

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Nido",
-    "tagline": "Your whole family, organised in one place.",
+    "tagline": "Your home organised in one place — family or flatshare.",
     "skipLink": "Skip to content",
     "close": "Dismiss"
   },
@@ -165,7 +165,7 @@
       "codeTitle": "Invitation code",
       "codeHelp": "Copy it now: it is shown only once. The recipient must sign in to Nido and enter it under “Join with a code”.",
       "moreOptions": "More options",
-      "shareMessage": "I invite you to “{name}” on Nido, our family app. Join with this link:",
+      "shareMessage": "I invite you to “{name}” on Nido, our app for running the household. Join with this link:",
       "whatsapp": "Send via WhatsApp",
       "share": "Share…",
       "copyLink": "Copy link",
@@ -296,7 +296,7 @@
     "noUpcoming": "Nothing scheduled in the next 7 days.",
     "firstSteps": "First steps",
     "firstStepsHelp": "{n} left to get the most out of Nido.",
-    "stepInvite": "Invite your family",
+    "stepInvite": "Invite the people you live with",
     "stepEvent": "Create the first event",
     "stepTask": "Create the first task",
     "stepPush": "Turn on phone notifications"
@@ -623,7 +623,7 @@
   },
   "docs": {
     "title": "Documents",
-    "intro": "Important family files (ID, insurance, school…). Stored privately and downloaded via a link that expires in one minute.",
+    "intro": "Important household files (ID, insurance, school…). Stored privately and downloaded via a link that expires in one minute.",
     "none": "No documents yet.",
     "new": "Upload document",
     "fFile": "File (PDF, image or Word, max 10 MB)",
@@ -820,7 +820,7 @@
     "f5Text": "Medication reminders and a warning when the pills are running out.",
     "f6Title": "Phone notifications",
     "f6Text": "Each person chooses which alerts they get and at what times.",
-    "trustTitle": "Made for families",
+    "trustTitle": "Made for families and flatshares",
     "t1": "Free",
     "t2": "No ads",
     "t3": "You decide who sees what",

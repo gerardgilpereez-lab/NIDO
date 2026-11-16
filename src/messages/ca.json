@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Nido",
-    "tagline": "Tota la família, organitzada en un sol lloc.",
+    "tagline": "La teva llar organitzada en un sol lloc, en família o compartint pis.",
     "skipLink": "Salta al contingut",
     "close": "Tanca l'avís"
   },
@@ -165,7 +165,7 @@
       "codeTitle": "Codi d'invitació",
       "codeHelp": "Copia'l ara: només es mostra una vegada. Qui el rebi ha d'entrar a Nido i escriure'l a «Unir-me amb un codi».",
       "moreOptions": "Més opcions",
-      "shareMessage": "Et convido a «{name}» a Nido, la nostra app de família. Entra amb aquest enllaç:",
+      "shareMessage": "Et convido a «{name}» a Nido, la nostra app per organitzar la casa. Entra amb aquest enllaç:",
       "whatsapp": "Envia per WhatsApp",
       "share": "Comparteix…",
       "copyLink": "Copia l'enllaç",
@@ -296,7 +296,7 @@
     "noUpcoming": "No hi ha res programat els propers 7 dies.",
     "firstSteps": "Primers passos",
     "firstStepsHelp": "Et queden {n} per treure'n profit de Nido.",
-    "stepInvite": "Convida la teva família",
+    "stepInvite": "Convida qui viu amb tu",
     "stepEvent": "Crea el primer esdeveniment",
     "stepTask": "Crea la primera tasca",
     "stepPush": "Activa els avisos al mòbil"
@@ -623,7 +623,7 @@
   },
   "docs": {
     "title": "Documents",
-    "intro": "Arxius importants de la família (DNI, assegurances, escola…). Es desen en privat i es baixen amb un enllaç que caduca en un minut.",
+    "intro": "Arxius importants de casa (DNI, assegurances, escola…). Es desen en privat i es baixen amb un enllaç que caduca en un minut.",
     "none": "Encara no hi ha documents.",
     "new": "Pujar document",
     "fFile": "Arxiu (PDF, imatge o Word, màx. 10 MB)",
@@ -820,7 +820,7 @@
     "f5Text": "Medicació amb recordatoris i avís quan s'acaben les pastilles.",
     "f6Title": "Avisos al mòbil",
     "f6Text": "Cada persona tria quins avisos rep i a quines hores.",
-    "trustTitle": "Feta per a famílies",
+    "trustTitle": "Feta per a famílies i pisos compartits",
     "t1": "Gratis",
     "t2": "Sense anuncis",
     "t3": "Tu decideixes qui veu cada cosa",

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Nido",
-    "tagline": "Toda la familia, organizada en un solo lugar.",
+    "tagline": "Tu hogar organizado en un solo lugar, en familia o compartiendo piso.",
     "skipLink": "Saltar al contenido",
     "close": "Cerrar aviso"
   },
@@ -165,7 +165,7 @@
       "codeTitle": "Código de invitación",
       "codeHelp": "Cópialo ahora: solo se muestra una vez. Quien lo reciba debe entrar en Nido y escribirlo en «Unirme con un código».",
       "moreOptions": "Más opciones",
-      "shareMessage": "Te invito a «{name}» en Nido, nuestra app de familia. Entra con este enlace:",
+      "shareMessage": "Te invito a «{name}» en Nido, nuestra app para organizar la casa. Entra con este enlace:",
       "whatsapp": "Enviar por WhatsApp",
       "share": "Compartir…",
       "copyLink": "Copiar enlace",
@@ -296,7 +296,7 @@
     "noUpcoming": "Nada programado en los próximos 7 días.",
     "firstSteps": "Primeros pasos",
     "firstStepsHelp": "Te quedan {n} para sacarle partido a Nido.",
-    "stepInvite": "Invita a tu familia",
+    "stepInvite": "Invita a quien vive contigo",
     "stepEvent": "Crea el primer evento",
     "stepTask": "Crea la primera tarea",
     "stepPush": "Activa los avisos en el móvil"
@@ -623,7 +623,7 @@
   },
   "docs": {
     "title": "Documentos",
-    "intro": "Archivos importantes de la familia (DNI, seguros, colegio…). Se guardan en privado y se descargan con un enlace que caduca en un minuto.",
+    "intro": "Archivos importantes de casa (DNI, seguros, colegio…). Se guardan en privado y se descargan con un enlace que caduca en un minuto.",
     "none": "Aún no hay documentos.",
     "new": "Subir documento",
     "fFile": "Archivo (PDF, imagen o Word, máx. 10 MB)",
@@ -820,7 +820,7 @@
     "f5Text": "Medicación con recordatorios y aviso cuando se acaban las pastillas.",
     "f6Title": "Avisos en el móvil",
     "f6Text": "Cada persona elige qué avisos recibe y a qué horas.",
-    "trustTitle": "Hecha para familias",
+    "trustTitle": "Hecha para familias y pisos compartidos",
     "t1": "Gratis",
     "t2": "Sin anuncios",
     "t3": "Tú decides quién ve cada cosa",
