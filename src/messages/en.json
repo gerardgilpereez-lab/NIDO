@@ -817,6 +817,24 @@
     "t1": "Free",
     "t2": "No ads",
     "t3": "You decide who sees what",
-    "t4": "In Spanish, Catalan and English"
+    "t4": "In Spanish, Catalan and English",
+    "preview": {
+      "title": "What it looks like",
+      "note": "Example with made-up data.",
+      "todayTitle": "Today at home",
+      "event1": "Luke's paediatrician",
+      "event1When": "5:30 pm · Health centre",
+      "task1": "Take out the bins",
+      "task1Who": "Luke · today",
+      "task2": "Put the washing on",
+      "task2Who": "Marta · before 8 pm",
+      "careTitle": "Looking after Grandma Rosa",
+      "med": "Blood pressure pill",
+      "medWhen": "10:00 pm · Marta notified",
+      "medStock": "4 days left",
+      "shopTitle": "Shopping",
+      "shop1": "Milk and eggs",
+      "shop2": "Bread"
+    }
   }
 }

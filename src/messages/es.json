@@ -817,6 +817,24 @@
     "t1": "Gratis",
     "t2": "Sin anuncios",
     "t3": "Tú decides quién ve cada cosa",
-    "t4": "En español, catalán e inglés"
+    "t4": "En español, catalán e inglés",
+    "preview": {
+      "title": "Así se ve",
+      "note": "Ejemplo con datos inventados.",
+      "todayTitle": "Hoy en casa",
+      "event1": "Pediatra de Lucas",
+      "event1When": "17:30 · Centro de salud",
+      "task1": "Sacar la basura",
+      "task1Who": "Lucas · hoy",
+      "task2": "Poner la lavadora",
+      "task2Who": "Marta · antes de las 20:00",
+      "careTitle": "Cuidado de la abuela Rosa",
+      "med": "Pastilla de la tensión",
+      "medWhen": "22:00 · Marta avisada",
+      "medStock": "Quedan 4 días",
+      "shopTitle": "Compra",
+      "shop1": "Leche y huevos",
+      "shop2": "Pan"
+    }
   }
 }

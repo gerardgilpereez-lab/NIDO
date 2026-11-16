@@ -817,6 +817,24 @@
     "t1": "Gratis",
     "t2": "Sense anuncis",
     "t3": "Tu decideixes qui veu cada cosa",
-    "t4": "En castellà, català i anglès"
+    "t4": "En castellà, català i anglès",
+    "preview": {
+      "title": "Així es veu",
+      "note": "Exemple amb dades inventades.",
+      "todayTitle": "Avui a casa",
+      "event1": "Pediatre d'en Lluc",
+      "event1When": "17:30 · Centre de salut",
+      "task1": "Treure les escombraries",
+      "task1Who": "Lluc · avui",
+      "task2": "Posar la rentadora",
+      "task2Who": "Marta · abans de les 20:00",
+      "careTitle": "Cura de l'àvia Rosa",
+      "med": "Pastilla de la tensió",
+      "medWhen": "22:00 · Marta avisada",
+      "medStock": "Queden 4 dies",
+      "shopTitle": "Compra",
+      "shop1": "Llet i ous",
+      "shop2": "Pa"
+    }
   }
 }

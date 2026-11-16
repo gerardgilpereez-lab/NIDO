@@ -1,3 +1,4 @@
+import LandingPreview from '@/components/LandingPreview';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
 import Logo from '@/components/Logo';
@@ -40,6 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Link href="/login" className="button ghost">{t('nav.login')}</Link>
         </div>
       </section>
+      <LandingPreview />
       <section className="card">
         <h2>{t('landing.featuresTitle')}</h2>
         <ul className="features">
