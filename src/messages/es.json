@@ -36,7 +36,8 @@
     "newPassword": "Contraseña nueva",
     "savePassword": "Guardar contraseña",
     "showPassword": "Mostrar",
-    "hidePassword": "Ocultar"
+    "hidePassword": "Ocultar",
+    "resendConfirm": "Reenviar correo de confirmación"
   },
   "panel": {
     "title": "Mis hogares",
@@ -112,7 +113,7 @@
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
-    "login_failed": "Correo o contraseña incorrectos.",
+    "login_failed": "Correo o contraseña incorrectos. Si acabas de crear la cuenta, confirma antes tu correo con el enlace que te enviamos.",
     "password_mismatch": "Las contraseñas no coinciden.",
     "signup_failed": "No se ha podido crear la cuenta. Inténtalo de nuevo.",
     "weak_password": "La contraseña es demasiado débil o muy común. Usa 10 o más caracteres y mézclalos.",

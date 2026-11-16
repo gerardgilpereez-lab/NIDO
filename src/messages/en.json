@@ -36,7 +36,8 @@
     "newPassword": "New password",
     "savePassword": "Save password",
     "showPassword": "Show",
-    "hidePassword": "Hide"
+    "hidePassword": "Hide",
+    "resendConfirm": "Resend confirmation email"
   },
   "panel": {
     "title": "My households",
@@ -112,7 +113,7 @@
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
-    "login_failed": "Wrong email or password.",
+    "login_failed": "Wrong email or password. If you just created the account, confirm your email first using the link we sent you.",
     "password_mismatch": "The passwords do not match.",
     "signup_failed": "The account could not be created. Please try again.",
     "weak_password": "That password is too weak or too common. Use 10 or more characters and mix them.",

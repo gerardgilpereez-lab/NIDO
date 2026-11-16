@@ -87,6 +87,21 @@ export async function signIn(formData: FormData) {
   return codigo ? go('/unirse', { codigo }) : go('/panel');
 }
 
+// Reenvía el correo de confirmación. Responde siempre igual (exista o no la cuenta) para no revelar quién tiene cuenta.
+export async function resendConfirmation(formData: FormData) {
+  const parsed = resetRequestSchema.safeParse({ email: formData.get('email') });
+  if (!parsed.success) return go('/login', { error: 'invalid' });
+  const locale = await getLocale();
+  const origin = await siteOrigin();
+  const supabase = await createClient();
+  await supabase.auth.resend({
+    type: 'signup',
+    email: parsed.data.email,
+    ...(origin ? { options: { emailRedirectTo: `${origin}/${locale}/auth/callback?tipo=registro` } } : {}),
+  });
+  return go('/login', { info: 'check_email' });
+}
+
 // Pide el correo de recuperación. Responde siempre igual (exista o no la cuenta) para no revelar quién tiene cuenta.
 export async function requestPasswordReset(formData: FormData) {
   const parsed = resetRequestSchema.safeParse({ email: formData.get('email') });

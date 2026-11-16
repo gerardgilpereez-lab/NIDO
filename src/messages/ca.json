@@ -36,7 +36,8 @@
     "newPassword": "Contrasenya nova",
     "savePassword": "Desar la contrasenya",
     "showPassword": "Mostra",
-    "hidePassword": "Amaga"
+    "hidePassword": "Amaga",
+    "resendConfirm": "Reenviar el correu de confirmació"
   },
   "panel": {
     "title": "Les meves llars",
@@ -112,7 +113,7 @@
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
-    "login_failed": "Correu o contrasenya incorrectes.",
+    "login_failed": "Correu o contrasenya incorrectes. Si acabes de crear el compte, confirma abans el correu amb l'enllaç que et vam enviar.",
     "password_mismatch": "Les contrasenyes no coincideixen.",
     "signup_failed": "No s'ha pogut crear el compte. Torna-ho a provar.",
     "weak_password": "La contrasenya és massa feble o molt comuna. Usa 10 o més caràcters i barreja'ls.",

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import SubmitButton from '@/components/SubmitButton';
 import { Link } from '@/i18n/navigation';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
-import { signIn } from '../actions';
+import { resendConfirmation, signIn } from '../actions';
 
 export default async function LoginPage({
   params,
@@ -26,6 +26,12 @@ export default async function LoginPage({
       <h1>{t('auth.loginTitle')}</h1>
       {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
       {inf && <p role="status" className="info">{t(`messages.${inf}`)}</p>}
+      {(err === 'login_failed' || err === 'email_not_confirmed') && kept.email && (
+        <form action={resendConfirmation}>
+          <input type="hidden" name="email" value={kept.email} />
+          <SubmitButton className="button ghost small">{t('auth.resendConfirm')}</SubmitButton>
+        </form>
+      )}
       <form action={signIn}>
         {codigo && <input type="hidden" name="codigo" value={codigo} />}
         <label>{t('auth.email')}<input name="email" type="email" defaultValue={kept.email ?? ''} autoComplete="email" required /></label>
