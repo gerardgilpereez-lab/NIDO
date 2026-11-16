@@ -94,11 +94,12 @@ export async function resendConfirmation(formData: FormData) {
   const locale = await getLocale();
   const origin = await siteOrigin();
   const supabase = await createClient();
-  await supabase.auth.resend({
+  const { error } = await supabase.auth.resend({
     type: 'signup',
     email: parsed.data.email,
     ...(origin ? { options: { emailRedirectTo: `${origin}/${locale}/auth/callback?tipo=registro` } } : {}),
   });
+  if (error?.code === 'over_email_send_rate_limit' || error?.status === 429) return go('/login', { error: 'email_rate_limit' });
   return go('/login', { info: 'check_email' });
 }
 
