@@ -236,3 +236,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Variables de color con nombre por rol (16-11-2026)
 
 `--spruce`→`--action`, `--spruce-deep`→`--action-strong`, `--spruce-wash`→`--action-wash`, `--yolk`→`--accent` (azul claro), `--yolk-wash`→`--warn-wash` (amarillo suave, solo avisos). Antes `--yolk` era azul y causó el fallo de contraste del estado activo. `public/info.html` tiene sus propios colores y no se toca.
+
+## Norma: mantener `public/info.html` al día (16-11-2026)
+
+Cada cambio visible para la gente (función nueva, quitada o cambiada) se refleja también en la página INFO: tarjeta de «Todo lo de casa» si procede, línea en «Últimas novedades» y sus textos en catalán e inglés (objeto `D` del script). Farmacias se quitó de INFO al desactivarse.
