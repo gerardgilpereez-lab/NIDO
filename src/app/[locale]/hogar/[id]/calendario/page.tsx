@@ -1,3 +1,4 @@
+import SwipeNav from '@/components/SwipeNav';
 import Toast from '@/components/Toast';
 import { headers } from 'next/headers';
 import CopyButton from '@/components/CopyButton';
@@ -267,7 +268,7 @@ export default async function CalendarPage({
 
       {!canView ? null : view === 'mes' ? (
         <>
-          <section className="card">
+          <SwipeNav className="card" prev={nav(prev)} next={nav(next)}>
             <div className="month">
               {Array.from({ length: 7 }, (_, i) => (
                 <span key={`wd${i}`} className="wdh">{fmtWd.format(utcNoon(addDays(r.start, i)))}</span>
@@ -289,7 +290,7 @@ export default async function CalendarPage({
                 );
               })}
             </div>
-          </section>
+          </SwipeNav>
           <section className="card" id="dia">
             <h2>{fmtDay.format(utcNoon(date))}</h2>
             {dayList.length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{dayList.map(eventItem)}</ul>}
