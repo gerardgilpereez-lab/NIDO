@@ -43,7 +43,6 @@ export default async function HouseholdTabs({
     ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
     ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
     ['documentos', `/hogar/${id}/documentos`, FEATURES.documents && can(role, 'documents', 'view', overrides)],
-    ['farmacias', `/hogar/${id}/farmacias`, role !== null],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
   const quick: Array<[string, string, boolean]> = [
