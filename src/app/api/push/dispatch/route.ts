@@ -37,7 +37,8 @@ export async function POST(req: Request) {
     'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
     'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca', 'routine.done': 'Rutina hecha', 'event.invited': 'Te invitan a un evento', 'event.rsvp': 'Respuesta a tu evento',
   };
-  const text = type === 'health.stock_low' ? (title ? `Quedan pocas pastillas: ${title}` : 'Quedan pocas pastillas de un medicamento')
+  const text = type === 'chat.message' ? (title ? `${title} ha escrito en el chat` : 'Tienes un mensaje nuevo')
+    : type === 'health.stock_low' ? (title ? `Quedan pocas pastillas: ${title}` : 'Quedan pocas pastillas de un medicamento')
     : type === 'digest.morning' ? (title ? `Tu día: ${title}` : 'Resumen de tu día')
     : type === 'health.dose_due' ? (title ? `Toca una toma de medicación de ${title}` : 'Toca una toma de medicación')
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`

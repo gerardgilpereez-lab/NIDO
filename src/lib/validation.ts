@@ -177,7 +177,7 @@ export const linkCodeSchema = z.object({ household: uuid, code: z.string().trim(
 export const linkStatusSchema = z.object({ household: uuid, id: uuid, status: z.enum(['active', 'paused', 'ended']) });
 export const eventShareSchema = z.object({ household: uuid, id: uuid, shared: z.enum(['true', 'false']) });
 
-export const PUSH_GROUPS = ['health', 'reminders', 'tasks', 'invites', 'other'] as const;
+export const PUSH_GROUPS = ['health', 'reminders', 'tasks', 'invites', 'chat', 'other'] as const;
 export const eventInviteSchema = z.object({ household: uuid, id: uuid });
 export const linkedRsvpSchema = z.object({
   household: uuid, id: uuid, response: z.enum(['accepted', 'declined']), guests: z.coerce.number().int().min(0).max(20).default(1),

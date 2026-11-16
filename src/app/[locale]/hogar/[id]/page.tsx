@@ -143,6 +143,8 @@ export default async function TodayPage({
                     ? t('notif.health_dose_due_for', { title: n.payload.title })
                     : n.type === 'health.stock_low' && n.payload?.title
                     ? t('notif.health_stock_low', { title: n.payload.title })
+                    : n.type === 'chat.message'
+                    ? t('notif.chat_message', { title: n.payload?.title || '…' })
                     : n.type === 'digest.morning'
                     ? t('notif.digest_morning', { events: n.payload?.events ?? 0, tasks: n.payload?.tasks ?? 0, doses: n.payload?.doses ?? 0 })
                     : t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}

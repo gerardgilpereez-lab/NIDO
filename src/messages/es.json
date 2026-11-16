@@ -320,7 +320,8 @@
     "routine_done": "Han marcado como hecha «{title}»",
     "health_dose_due_for": "Toca una toma de medicación de {title}",
     "health_stock_low": "Quedan pocas pastillas de {title}",
-    "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}"
+    "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}",
+    "chat_message": "{title} ha escrito en el chat"
   },
   "cal": {
     "title": "Calendario",
@@ -726,6 +727,7 @@
       "reminders": "Recordatorios de eventos que tú elegiste",
       "tasks": "Tareas que te asignan o vencen, y responsabilidades del día",
       "invites": "Invitaciones, eventos avisados al hogar y cancelaciones",
+      "chat": "Mensajes nuevos del chat",
       "other": "Todo lo demás (cambios en eventos, respuestas, saldos, documentos que caducan)"
     },
     "quietTitle": "Horas de silencio",

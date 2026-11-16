@@ -320,7 +320,8 @@
     "routine_done": "\"{title}\" was marked as done",
     "health_dose_due_for": "Medication due for {title}",
     "health_stock_low": "Running low on {title}",
-    "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}"
+    "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}",
+    "chat_message": "{title} wrote in the chat"
   },
   "cal": {
     "title": "Calendar",
@@ -726,6 +727,7 @@
       "reminders": "Reminders for events you chose",
       "tasks": "Tasks assigned to you or due, and today's responsibilities",
       "invites": "Invitations, household event notices and cancellations",
+      "chat": "New chat messages",
       "other": "Everything else (event changes, replies, balances, expiring documents)"
     },
     "quietTitle": "Quiet hours",

@@ -320,7 +320,8 @@
     "routine_done": "Han marcat com a feta «{title}»",
     "health_dose_due_for": "Toca una presa de medicació de {title}",
     "health_stock_low": "Queden poques pastilles de {title}",
-    "digest_morning": "El teu dia: {events, plural, one {# esdeveniment} other {# esdeveniments}}, {tasks, plural, one {# tasca} other {# tasques}}, {doses, plural, one {# presa} other {# preses}}"
+    "digest_morning": "El teu dia: {events, plural, one {# esdeveniment} other {# esdeveniments}}, {tasks, plural, one {# tasca} other {# tasques}}, {doses, plural, one {# presa} other {# preses}}",
+    "chat_message": "{title} ha escrit al xat"
   },
   "cal": {
     "title": "Calendari",
@@ -726,6 +727,7 @@
       "reminders": "Recordatoris d'esdeveniments que tu has triat",
       "tasks": "Tasques que t'assignen o venen, i responsabilitats del dia",
       "invites": "Invitacions, esdeveniments avisats a la llar i cancel·lacions",
+      "chat": "Missatges nous del xat",
       "other": "Tota la resta (canvis en esdeveniments, respostes, saldos, documents que caduquen)"
     },
     "quietTitle": "Hores de silenci",

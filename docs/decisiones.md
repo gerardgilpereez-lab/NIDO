@@ -240,3 +240,9 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 ## Norma: mantener `public/info.html` al día (16-11-2026)
 
 Cada cambio visible para la gente (función nueva, quitada o cambiada) se refleja también en la página INFO: tarjeta de «Todo lo de casa» si procede, línea en «Últimas novedades» y sus textos en catalán e inglés (objeto `D` del script). Farmacias se quitó de INFO al desactivarse.
+
+## Avisos del chat y tareas a 8 h (migración 0037)
+- Cada mensaje del chat crea un aviso `chat.message` para los demás miembros con permiso de ver el chat. Para no saturar: no avisa a quien lo está leyendo (últimos 2 min) ni a quien ya tiene un aviso de chat sin leer de los últimos 10 min. El texto del push solo lleva el nombre de quien escribe, nunca el mensaje.
+- Nuevo grupo de avisos `chat` (activado por defecto, se puede quitar en el panel).
+- Tareas sin terminar: aviso a 8 h, a 2 h y al vencer (antes solo a 2 h y al vencer). Se saltan las horas de silencio como el resto de avisos de tareas.
+- La migración debe ejecutarse en Supabase ANTES de desplegar la app: la app guarda el grupo `chat` con `set_push_pref`, que antes de la migración lo rechaza.
