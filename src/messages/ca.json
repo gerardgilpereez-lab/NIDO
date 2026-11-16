@@ -614,7 +614,8 @@
     "stockLabel": "Unitats que queden",
     "stockSave": "Desa",
     "stockLeft": "Queden {n}",
-    "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})"
+    "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})",
+    "stockHint": "Indica quantes pastilles tens i es restaran soles cada cop que marquis «Donada»."
   },
   "docs": {
     "title": "Documents",

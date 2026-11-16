@@ -614,7 +614,8 @@
     "stockLabel": "Unidades que quedan",
     "stockSave": "Guardar",
     "stockLeft": "Quedan {n}",
-    "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})"
+    "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})",
+    "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada»."
   },
   "docs": {
     "title": "Documentos",

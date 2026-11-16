@@ -614,7 +614,8 @@
     "stockLabel": "Units left",
     "stockSave": "Save",
     "stockLeft": "{n} left",
-    "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})"
+    "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})",
+    "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given»."
   },
   "docs": {
     "title": "Documents",
