@@ -321,7 +321,9 @@
     "health_dose_due_for": "Medication due for {title}",
     "health_stock_low": "Running low on {title}",
     "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}",
-    "chat_message": "{title} wrote in the chat"
+    "chat_message": "{title}: {detail}",
+    "health_dose_due_take": "Time to take {detail}",
+    "health_dose_due_give": "Time to give {title}: {detail}"
   },
   "cal": {
     "title": "Calendar",

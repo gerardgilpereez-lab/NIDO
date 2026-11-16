@@ -12,7 +12,7 @@ import { can } from '@/lib/permissions';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
 type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
-type Notif = { id: string; type: string; ref_id: string | null; created_at: string; payload: { title?: string; events?: number; tasks?: number; doses?: number } | null };
+type Notif = { id: string; type: string; ref_id: string | null; created_at: string; payload: { title?: string; detail?: string; events?: number; tasks?: number; doses?: number } | null };
 
 export const dynamic = 'force-dynamic';
 
@@ -139,12 +139,14 @@ export default async function TodayPage({
             <ul className="list">
               {notifs.map((n) => (
                 <li key={n.id}>
-                  {n.type === 'health.dose_due' && n.payload?.title
+                  {n.type === 'health.dose_due' && n.payload?.detail
+                    ? (n.payload.title ? t('notif.health_dose_due_give', { title: n.payload.title, detail: n.payload.detail }) : t('notif.health_dose_due_take', { detail: n.payload.detail }))
+                    : n.type === 'health.dose_due' && n.payload?.title
                     ? t('notif.health_dose_due_for', { title: n.payload.title })
                     : n.type === 'health.stock_low' && n.payload?.title
                     ? t('notif.health_stock_low', { title: n.payload.title })
                     : n.type === 'chat.message'
-                    ? t('notif.chat_message', { title: n.payload?.title || '…' })
+                    ? t('notif.chat_message', { title: n.payload?.title || '…', detail: n.payload?.detail || '' })
                     : n.type === 'digest.morning'
                     ? t('notif.digest_morning', { events: n.payload?.events ?? 0, tasks: n.payload?.tasks ?? 0, doses: n.payload?.doses ?? 0 })
                     : t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}

@@ -26,25 +26,26 @@ export async function POST(req: Request) {
     return new Response('forbidden', { status: 403 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { type?: string; household?: string; title?: string | null; subs?: Array<{ endpoint: string; p256dh: string; auth: string }> }
+    | { type?: string; household?: string; title?: string | null; detail?: string | null; subs?: Array<{ endpoint: string; p256dh: string; auth: string }> }
     | null;
   if (!body?.subs?.length) return Response.json({ sent: 0 });
 
   setVapidDetails('mailto:nido@example.com', pub, priv);
   const type = String(body.type ?? '');
   const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
+  const detail = typeof body.detail === 'string' ? body.detail.slice(0, 140) : '';
   const PREFIX: Record<string, string> = {
     'event.created': 'Nuevo evento', 'event.soon': 'Empieza pronto', 'task.due_soon': 'Vence pronto',
     'task.overdue': 'Tarea vencida', 'document.expiring': 'Caduca pronto', 'responsibility.today': 'Hoy te toca', 'routine.done': 'Rutina hecha', 'event.invited': 'Te invitan a un evento', 'event.rsvp': 'Respuesta a tu evento',
   };
-  const text = type === 'chat.message' ? (title ? `${title} ha escrito en el chat` : 'Tienes un mensaje nuevo')
+  const text = type === 'chat.message' ? (detail || (title ? `${title} ha escrito en el chat` : 'Tienes un mensaje nuevo'))
     : type === 'health.stock_low' ? (title ? `Quedan pocas pastillas: ${title}` : 'Quedan pocas pastillas de un medicamento')
     : type === 'digest.morning' ? (title ? `Tu día: ${title}` : 'Resumen de tu día')
-    : type === 'health.dose_due' ? (title ? `Toca una toma de medicación de ${title}` : 'Toca una toma de medicación')
+    : type === 'health.dose_due' ? (detail ? (title ? `Toca dar a ${title}: ${detail}` : `Toca tomar ${detail}`) : title ? `Toca una toma de medicación de ${title}` : 'Toca una toma de medicación')
     : PREFIX[type] && title ? `${PREFIX[type]}: ${title}`
     : TEXTS.find(([re]) => re.test(type))?.[1] ?? 'Tienes un aviso nuevo';
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
-  const payload = JSON.stringify({ title: 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: `${type}:${randomUUID()}` });
+  const payload = JSON.stringify({ title: type === 'chat.message' && title ? title : 'Nido', body: text, url: hh ? `/es/hogar/${hh}` : '/es/panel', tag: `${type}:${randomUUID()}` });
   // Cada aviso lleva su propia etiqueta: con una etiqueta fija (p. ej. «health.dose_due») el móvil sustituye en silencio
   // la notificación anterior que siga en pantalla y la nueva no suena ni sale como banner.
   const urgency = type === 'health.dose_due' ? 'high' : 'normal';

@@ -321,7 +321,9 @@
     "health_dose_due_for": "Toca una toma de medicación de {title}",
     "health_stock_low": "Quedan pocas pastillas de {title}",
     "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}",
-    "chat_message": "{title} ha escrito en el chat"
+    "chat_message": "{title}: {detail}",
+    "health_dose_due_take": "Toca tomar {detail}",
+    "health_dose_due_give": "Toca dar a {title}: {detail}"
   },
   "cal": {
     "title": "Calendario",

@@ -246,3 +246,8 @@ Cada cambio visible para la gente (función nueva, quitada o cambiada) se reflej
 - Nuevo grupo de avisos `chat` (activado por defecto, se puede quitar en el panel).
 - Tareas sin terminar: aviso a 8 h, a 2 h y al vencer (antes solo a 2 h y al vencer). Se saltan las horas de silencio como el resto de avisos de tareas.
 - La migración debe ejecutarse en Supabase ANTES de desplegar la app: la app guarda el grupo `chat` con `set_push_pref`, que antes de la migración lo rechaza.
+
+## Avisos con contenido (migración 0038)
+- El push del chat muestra el nombre de quien escribe como título y el mensaje (máx. 140 caracteres) como texto. A petición del usuario; implica que el mensaje se ve en la pantalla de bloqueo (se ajusta en los ajustes del móvil).
+- Los avisos de medicación dicen qué toca: «Toca tomar Ultra Levura · 1 pastilla» o, para personas sin cuenta, «Toca dar a Abuelo: …».
+- `remind()` admite un `p_detail` opcional; `dispatch_push` lo envía como `detail`. Aplicar la migración antes de desplegar.
