@@ -232,3 +232,7 @@ Migraciones 0014 y 0015 aplicadas en Supabase. Interfaz: sección "Hogares enlaz
 - Portada con propuesta de valor, seis funciones y confianza (gratis, sin anuncios). Enlaza a `/info.html`.
 - Registro: una sola contraseña con botón «Mostrar» (`PasswordField` envía `password2` igual para la validación del servidor).
 - Pendiente a propósito: renombrar tokens `--yolk`/`--spruce`, avisos tipo toast, nombre del hogar en la barra superior, gesto de deslizar en el calendario.
+
+## Variables de color con nombre por rol (16-11-2026)
+
+`--spruce`→`--action`, `--spruce-deep`→`--action-strong`, `--spruce-wash`→`--action-wash`, `--yolk`→`--accent` (azul claro), `--yolk-wash`→`--warn-wash` (amarillo suave, solo avisos). Antes `--yolk` era azul y causó el fallo de contraste del estado activo. `public/info.html` tiene sus propios colores y no se toca.
