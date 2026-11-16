@@ -32,6 +32,7 @@ export default async function RegisterPage({
         <PasswordField label={t('auth.password')} show={t('auth.showPassword')} hide={t('auth.hidePassword')} mirror />
         <small id="pw-hint">{t('auth.passwordHint')}</small>
         <SubmitButton>{t('auth.submitRegister')}</SubmitButton>
+        <small>{t('auth.spamNote')}</small>
       </form>
       <p>{t('auth.haveAccount')} <Link href={codigo ? { pathname: '/login', query: { codigo } } : '/login'}>{t('nav.login')}</Link></p>
     </section>

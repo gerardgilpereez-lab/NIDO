@@ -37,7 +37,8 @@
     "savePassword": "Save password",
     "showPassword": "Show",
     "hidePassword": "Hide",
-    "resendConfirm": "Resend confirmation email"
+    "resendConfirm": "Resend confirmation email",
+    "spamNote": "Nido is in testing: the confirmation email may land in your spam folder. If you don't see it, look there and mark it as «not spam»."
   },
   "panel": {
     "title": "My households",
@@ -66,7 +67,7 @@
     "event_updated": "Event updated.",
     "task_created": "Task created.",
     "task_updated": "Task updated.",
-    "check_email": "We sent you an email to confirm your account.",
+    "check_email": "We sent you an email to confirm your account. While Nido is in testing it may land in spam: check there too.",
     "created": "Household created.",
     "invitation_created": "Invitation created.",
     "invitation_revoked": "Invitation cancelled.",

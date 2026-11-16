@@ -37,7 +37,8 @@
     "savePassword": "Desar la contrasenya",
     "showPassword": "Mostra",
     "hidePassword": "Amaga",
-    "resendConfirm": "Reenviar el correu de confirmació"
+    "resendConfirm": "Reenviar el correu de confirmació",
+    "spamNote": "Nido està en fase de proves: el correu de confirmació pot arribar a la carpeta de correu brossa. Si no el veus, cerca'l allà i marca'l com a «no és brossa»."
   },
   "panel": {
     "title": "Les meves llars",
@@ -66,7 +67,7 @@
     "event_updated": "Esdeveniment actualitzat.",
     "task_created": "Tasca creada.",
     "task_updated": "Tasca actualitzada.",
-    "check_email": "T'hem enviat un correu per confirmar el teu compte.",
+    "check_email": "T'hem enviat un correu per confirmar el teu compte. Mentre Nido és en proves pot arribar a correu brossa: mira també allà.",
     "created": "Llar creada.",
     "invitation_created": "Invitació creada.",
     "invitation_revoked": "Invitació anul·lada.",

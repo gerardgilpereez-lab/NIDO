@@ -37,7 +37,8 @@
     "savePassword": "Guardar contraseña",
     "showPassword": "Mostrar",
     "hidePassword": "Ocultar",
-    "resendConfirm": "Reenviar correo de confirmación"
+    "resendConfirm": "Reenviar correo de confirmación",
+    "spamNote": "Nido está en fase de pruebas: el correo de confirmación puede llegar a la carpeta de spam. Si no lo ves, búscalo ahí y márcalo como «no es spam»."
   },
   "panel": {
     "title": "Mis hogares",
@@ -66,7 +67,7 @@
     "event_updated": "Evento actualizado.",
     "task_created": "Tarea creada.",
     "task_updated": "Tarea actualizada.",
-    "check_email": "Te hemos enviado un correo para confirmar tu cuenta.",
+    "check_email": "Te hemos enviado un correo para confirmar tu cuenta. Mientras Nido está en pruebas puede llegar a spam: mira también ahí.",
     "created": "Hogar creado.",
     "invitation_created": "Invitación creada.",
     "invitation_revoked": "Invitación anulada.",
