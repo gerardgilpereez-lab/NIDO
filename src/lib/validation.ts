@@ -127,7 +127,7 @@ export const shoppingCheckSchema = z.object({ household: uuid, id: uuid, checked
 export const shoppingListArchiveSchema = z.object({ household: uuid, id: uuid, archived: z.enum(['yes', 'no']) });
 export const shoppingListRefSchema = z.object({ household: uuid, id: uuid });
 
-export const EXPENSE_CATEGORIES = ['food', 'home', 'bills', 'health', 'leisure', 'transport', 'kids', 'other'] as const;
+export const EXPENSE_CATEGORIES = ['food', 'home', 'bills', 'rent', 'health', 'leisure', 'transport', 'kids', 'other'] as const;
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const expenseSchema = z.object({
   household: uuid, description: z.string().trim().min(1).max(120), amount: z.string().max(20),
