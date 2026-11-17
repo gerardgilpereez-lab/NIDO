@@ -324,7 +324,16 @@
     "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}",
     "chat_message": "{title}: {detail}",
     "health_dose_due_take": "Toca tomar {detail}",
-    "health_dose_due_give": "Toca dar a {title}: {detail}"
+    "health_dose_due_give": "Toca dar a {title}: {detail}",
+    "chat_wrote": "{title} ha escrito en el chat",
+    "generic_event": "Hay novedades en un evento del calendario",
+    "generic_task": "Hay novedades en una tarea",
+    "generic_routine": "Han marcado como hecha una de tus rutinas",
+    "generic_responsibility": "Hay novedades en una responsabilidad",
+    "generic_expense": "Hay un movimiento nuevo en los gastos",
+    "generic_health": "Hay novedades de salud",
+    "generic_chat": "Tienes un mensaje nuevo",
+    "generic_default": "Tienes un aviso nuevo"
   },
   "cal": {
     "title": "Calendario",

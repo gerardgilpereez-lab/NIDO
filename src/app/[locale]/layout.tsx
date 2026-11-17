@@ -38,7 +38,13 @@ export default async function LocaleLayout({
   try {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
-    signedIn = !!data?.claims.sub;
+    const userId = data?.claims.sub;
+    signedIn = !!userId;
+    if (userId) {
+      // Recuerda el idioma con el que navega cada persona para que los avisos
+      // push le lleguen en el mismo (ver supabase/migrations/0040_push_locale.sql).
+      await supabase.from('profiles').update({ locale }).eq('id', userId).neq('locale', locale);
+    }
   } catch {
     // Supabase sin configurar: la app se muestra igualmente (ver README).
   }

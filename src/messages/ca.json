@@ -324,7 +324,16 @@
     "digest_morning": "El teu dia: {events, plural, one {# esdeveniment} other {# esdeveniments}}, {tasks, plural, one {# tasca} other {# tasques}}, {doses, plural, one {# presa} other {# preses}}",
     "chat_message": "{title}: {detail}",
     "health_dose_due_take": "Toca prendre {detail}",
-    "health_dose_due_give": "Toca donar a {title}: {detail}"
+    "health_dose_due_give": "Toca donar a {title}: {detail}",
+    "chat_wrote": "{title} ha escrit al xat",
+    "generic_event": "Hi ha novetats en un esdeveniment del calendari",
+    "generic_task": "Hi ha novetats en una tasca",
+    "generic_routine": "Han marcat com a feta una de les teves rutines",
+    "generic_responsibility": "Hi ha novetats en una responsabilitat",
+    "generic_expense": "Hi ha un moviment nou a les despeses",
+    "generic_health": "Hi ha novetats de salut",
+    "generic_chat": "Tens un missatge nou",
+    "generic_default": "Tens un avís nou"
   },
   "cal": {
     "title": "Calendari",

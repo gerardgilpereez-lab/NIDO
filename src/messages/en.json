@@ -324,7 +324,16 @@
     "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}",
     "chat_message": "{title}: {detail}",
     "health_dose_due_take": "Time to take {detail}",
-    "health_dose_due_give": "Time to give {title}: {detail}"
+    "health_dose_due_give": "Time to give {title}: {detail}",
+    "chat_wrote": "{title} wrote in the chat",
+    "generic_event": "There is news about a calendar event",
+    "generic_task": "There is news about a task",
+    "generic_routine": "One of your routines was marked as done",
+    "generic_responsibility": "There is news about a responsibility",
+    "generic_expense": "There is a new expense update",
+    "generic_health": "There is a health update",
+    "generic_chat": "You have a new message",
+    "generic_default": "You have a new notification"
   },
   "cal": {
     "title": "Calendar",
