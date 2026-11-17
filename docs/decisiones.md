@@ -265,3 +265,13 @@ Cada cambio visible para la gente (función nueva, quitada o cambiada) se reflej
 ## Se mantiene el nombre «Nido» (se descarta renombrar) (16-11-2026)
 
 Se valoró renombrar la app para que "sonara" más internacional (candidatos probados en vivo contra el registrador de Vercel: Nestly, Nookly, Dwelly, Flockly, Domu, Convive). Conclusión: prácticamente cualquier palabra corta y pronunciable, en cualquier idioma, tiene los dominios `.com`/`.app`/`.io` acaparados por reventa de dominios — el problema no era específico de "Nido". Cambiar de nombre no solucionaba el problema de dominio y sí tenía coste real (perder reconocimiento, rehacer textos es/ca/en, info.html, identidad). Se decide mantener "Nido": es corto, se pronuncia bien en varios idiomas y no tiene connotaciones negativas conocidas (en italiano "nido" es incluso el término para guardería infantil). Sobre el dominio: de momento se sigue con `nido-rho-two.vercel.app` (gratis, sin caducidad); si en el futuro se quiere un dominio propio, las opciones más baratas localizadas fueron `nidoapp.xyz` (1,49 $/año) y `mynido.org` (9,99 $/año) — `.es` no lo vende Vercel como registrador.
+
+## Dominio propio: nidohub.app (17-11-2026)
+
+Se compra `nidohub.app` (15 $/año de renovación) y se conecta como dominio del proyecto en Vercel, con redirección permanente (308) desde `nido-rho-two.vercel.app` para que los enlaces e iconos de acceso directo ya guardados sigan funcionando. Al cambiar de origen, la sesión guardada (localStorage) y las suscripciones de notificaciones push quedan atadas al dominio antiguo: hay que iniciar sesión otra vez en el nuevo dominio, y se recomienda (no obligatorio) volver a añadir el icono de acceso directo desde `nidohub.app` para que quede limpio.
+
+Correo propio con Zoho Mail (plan gratis, hasta 5 cuentas, 5 GB cada una): dominio verificado, cuenta `gerard@nidohub.app` (superadministrador) y alias `nidohub@nidohub.app` sobre la misma cuenta (sin gastar una segunda plaza). Registros MX/SPF/DKIM añadidos en Vercel y verificados.
+
+Supabase Auth ya no usa Brevo para los correos de la app (confirmación de registro, recuperación de contraseña): SMTP propio vía Zoho (`smtp.zoho.eu`, puerto 587, usuario `gerard@nidohub.app`), remitente `nidohub@nidohub.app`. Probado en producción por el usuario con «olvidé mi contraseña»: llega bien.
+
+Pendiente: completar la dirección de facturación en Vercel (aviso previo a la renovación de nov-2027) y el WHOIS de `nidohub.app`; decidir si se envía aviso a los usuarios existentes sobre el cambio de dominio.
