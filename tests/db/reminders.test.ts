@@ -50,7 +50,10 @@ describe('recordatorios automáticos', () => {
     expect(n).toBe(1);
     const rows = (await db.admin.query("select user_id, payload from public.notifications where type='health.dose_due' and payload->>'title' = 'Abuelo'")).rows;
     expect(rows.map((r) => r.user_id)).toEqual([owner]);
-    expect(JSON.stringify(rows[0].payload)).not.toMatch(/Secreta/);
+    // Desde el 16 de noviembre el aviso dice qué medicamento y con qué dosis (a propósito:
+    // ver docs/decisiones.md y 0038_push_with_content.sql); lo que sigue sin pasar es que
+    // llegue a quien solo tiene permiso de "ver" (comprobado arriba: solo avisa al dueño).
+    expect(rows[0].payload.detail).toContain('Secreta');
     await db.admin.query("update public.health_grants set level='log' where grantee_id=$1", [adult]);
     await db.admin.query('select public.remind_managed_doses()');
     expect((await db.admin.query("select count(*)::int c from public.notifications where type='health.dose_due' and payload->>'title' = 'Abuelo'")).rows[0].c).toBe(2);
@@ -63,9 +66,9 @@ describe('recordatorios automáticos', () => {
     const all = await db.admin.query("select count(*)::int n from public.notifications where type in ('event.soon','task.due_soon','task.overdue','document.expiring','health.dose_due')");
     expect(all.rows[0].n).toBe(5);
   });
-  it('el aviso de medicación no revela el medicamento', async () => {
-    const r = await db.admin.query("select payload from public.notifications where type='health.dose_due'");
-    expect(JSON.stringify(r.rows[0].payload)).not.toMatch(/Pastilla/);
+  it('el aviso de medicación dice cuál y su dosis (desde el 16-nov, a propósito)', async () => {
+    const r = await db.admin.query("select payload from public.notifications where type='health.dose_due' and payload->>'title' is null");
+    expect(r.rows[0].payload.detail).toBe('Pastilla · 1');
   });
   it('no se puede llamar desde un cliente', async () => {
     await expect(db.asCommit(owner, (q) => q('select public.send_reminders()'))).rejects.toThrow();

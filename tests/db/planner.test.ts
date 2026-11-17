@@ -241,37 +241,6 @@ describe('tareas', () => {
   });
 });
 
-describe('responsabilidades', () => {
-  const mk = (uid: string, owner_: string, backup: string | null, freq = 'monthly') =>
-    db.asCommit(uid, async (q) => (await q("select public.create_responsibility($1,'Facturas',null,$2,$3,$4,'2031-07-01') as id", [hid, owner_, backup, freq])).rows[0].id as string);
-  it('se crean con responsable y sustituto válidos y avisan a ambos', async () => {
-    const n0 = (await notif(teen)).length;
-    await mk(adult, owner, teen);
-    expect((await notif(owner)).filter((t) => t === 'responsibility.assigned').length).toBe(1);
-    expect((await notif(teen)).slice(n0)).toEqual(['responsibility.backup']);
-  });
-  it('rechaza sustituto igual al responsable, personas no asignables y frecuencias inventadas', async () => {
-    await expect(mk(adult, owner, owner)).rejects.toThrow(/invalid assignee/);
-    await expect(mk(adult, viewer, null)).rejects.toThrow(/invalid assignee/);
-    await expect(mk(adult, stranger, null)).rejects.toThrow(/invalid assignee/);
-    await expect(mk(adult, owner, carer)).rejects.toThrow(/invalid assignee/);
-    await expect(mk(adult, owner, null, 'cada luna')).rejects.toThrow(/invalid frequency/);
-  });
-  it('solo lectura y extraños no crean ni editan; se puede reasignar y archivar', async () => {
-    await expect(mk(viewer, owner, null)).rejects.toThrow(/forbidden/);
-    await expect(mk(stranger, owner, null)).rejects.toThrow(/forbidden/);
-    const id = await mk(adult, adult, null);
-    await expect(db.as(viewer, (q) => q("select public.update_responsibility($1,$2,null,null,false)", [id, owner]))).rejects.toThrow(/forbidden/);
-    await expect(db.as(stranger, (q) => q("select public.update_responsibility($1,$2,null,null,false)", [id, owner]))).rejects.toThrow(/forbidden/);
-    await db.asCommit(adult, (q) => q("select public.update_responsibility($1,$2,$3,null,false)", [id, teen, adult]));
-    expect((await db.admin.query('select owner_id, backup_id from public.responsibilities where id=$1', [id])).rows[0]).toEqual({ owner_id: teen, backup_id: adult });
-    await db.asCommit(adult, (q) => q("select public.update_responsibility($1,$2,$3,null,true)", [id, teen, adult]));
-    expect((await db.admin.query('select status from public.responsibilities where id=$1', [id])).rows[0].status).toBe('archived');
-    expect((await rows(stranger, 'select * from public.responsibilities')).length).toBe(0);
-    await expect(db.as(adult, (q) => q("insert into public.responsibilities (household_id,title,owner_id) values ($1,'x',$2)", [hid, adult]))).rejects.toThrow(/row-level security/);
-  });
-});
-
 describe('cancelar una ocurrencia', () => {
   const cancelOcc = (u: string, id: string, i: number) =>
     db.asCommit(u, (q) => q('select public.cancel_occurrence($1,$2)', [id, i]));
@@ -324,21 +293,5 @@ describe('deshacer cancelación de una ocurrencia', () => {
     await cancelOcc(adult, id, 0);
     for (const u of [viewer, stranger]) await expect(restore(u, id, 0)).rejects.toThrow(/forbidden/);
     expect(await exc(id)).toEqual([0]);
-  });
-});
-
-describe('días de la semana en responsabilidades', () => {
-  it('guarda días válidos y avisa al responsable ese día', async () => {
-    const id = await db.asCommit(adult, async (q) => (await q("select public.create_responsibility($1,'Polvo',null,$2,null,'weekly',null) as id", [hid, owner])).rows[0].id as string);
-    await db.asCommit(adult, (q) => q('select public.set_responsibility_weekdays($1,$2::int[])', [id, [7, 3, 3]]));
-    expect((await db.admin.query('select weekdays from public.responsibilities where id=$1', [id])).rows[0].weekdays).toEqual([3, 7]);
-    await expect(db.asCommit(adult, (q) => q('select public.set_responsibility_weekdays($1,$2::int[])', [id, [8]]))).rejects.toThrow();
-    await db.admin.query("update public.responsibilities set weekdays=array(select generate_series(1,7)::smallint) where id=$1", [id]);
-    const n = (await db.admin.query('select public.remind_responsibilities() as n')).rows[0].n;
-    if (n > 0) {
-      expect((await db.admin.query("select count(*)::int c from public.notifications where type='responsibility.today' and ref_id=$1", [id])).rows[0].c).toBe(1);
-      await db.admin.query('select public.remind_responsibilities()');
-      expect((await db.admin.query("select count(*)::int c from public.notifications where type='responsibility.today' and ref_id=$1", [id])).rows[0].c).toBe(1);
-    }
   });
 });

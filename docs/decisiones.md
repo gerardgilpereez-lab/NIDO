@@ -336,3 +336,30 @@ misma migración. `supabase/migrations/0041_drop_responsibilities.sql` la quita 
 
 Pendiente aplicarla en producción (igual que `0040`: el editor SQL de Supabase bloquea la
 ejecución automática de cambios de esquema destructivos; hay que pulsar «Run» a mano).
+
+## vitest funcionando en local (17-11-2026)
+
+No se había podido ejecutar nunca: `npm install` no se había corrido tras añadirse
+`embedded-postgres`/`pg`/`web-push` a `package.json` (faltaban en `node_modules`; `tsc` ya
+avisaba de ello). Corregido con un `npm install`.
+
+Al arrancar, todos los test que importan con el alias `@/...` (7 de 14 archivos) fallaban con
+«Cannot find package». Causa: `vitest.config.ts` construía la ruta del alias con
+`new URL('./src', import.meta.url).pathname`, y esa carpeta tiene un espacio en el nombre
+(«APP FAMILIAR»): `.pathname` deja ese espacio codificado como `%20` en vez de decodificarlo,
+así que el alias apuntaba a una ruta que no existe en disco. Cambiado a `fileURLToPath`, que sí
+lo decodifica.
+
+Al correr `tests/db` salieron 7 fallos más, todos consecuencia de la limpieza de
+`responsibilities` de hoy: `tests/db/planner.test.ts` tenía tests para
+`create_responsibility`/`update_responsibility`/`set_responsibility_weekdays`, que ya no
+existen tras `0041_drop_responsibilities.sql` (se quitan esos tests); y
+`tests/db/reminders.test.ts` comprobaba que el aviso de «toca medicación» nunca revelara el
+nombre del medicamento — eso dejó de ser cierto a propósito el 16 de noviembre
+(`0038_push_with_content.sql`: el aviso ahora dice qué pastilla y su dosis, ver el changelog
+que se quitó de info.html). Los tests estaban desactualizados, no el código; se actualizan para
+comprobar el comportamiento actual (y lo que sigue intacto: que ese aviso con nombre solo le
+llega a quien puede registrar la toma, no a quien solo tiene permiso de ver).
+
+Con todo eso: 33 archivos, 288 tests, todos en verde (`npm test`). `tests/db` tarda ~1 minuto
+(levanta un Postgres embebido de verdad por archivo).
