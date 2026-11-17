@@ -10,6 +10,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import Logo from '@/components/Logo';
 import MenuDetails from '@/components/MenuDetails';
+import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { signOut } from './actions';
 import '../globals.css';
 
@@ -79,7 +80,7 @@ export default async function LocaleLayout({
                 <div className="menu-panel">
                   <ThemeToggle night={t('night')} day={t('day')} />
                   <LanguageSwitcher />
-                  {signedIn && <form action={signOut}><button type="submit" className="menu-item danger">{t('logout')}</button></form>}
+                  {signedIn && <ClearOfflineQueue action={signOut}><button type="submit" className="menu-item danger">{t('logout')}</button></ClearOfflineQueue>}
                 </div>
               </MenuDetails>
             </nav>

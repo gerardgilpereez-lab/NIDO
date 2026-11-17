@@ -6,6 +6,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
 import { createHousehold, savePushPrefs, deleteAccount } from '../actions';
+import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { joinHousehold } from '../hogar/actions';
 
 type Row = { role: HouseholdRole; households: { id: string; name: string } | null };
@@ -127,11 +128,11 @@ export default async function PanelPage({
         <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
         <details>
           <summary>{t('account.delete')}</summary>
-          <form action={deleteAccount}>
+          <ClearOfflineQueue action={deleteAccount}>
             <p>{t('account.deleteHelp')}</p>
             <label>{t('account.confirmLabel')}<input name="confirm" autoComplete="off" required /></label>
             <button type="submit" className="button danger">{t('account.deleteBtn')}</button>
-          </form>
+          </ClearOfflineQueue>
         </details>
       </details>
     </section>
