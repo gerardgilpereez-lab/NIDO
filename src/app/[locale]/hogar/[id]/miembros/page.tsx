@@ -1,5 +1,6 @@
 import Toast from '@/components/Toast';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
+import { siteOrigin } from '@/lib/site-url';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
@@ -91,8 +92,7 @@ export default async function HouseholdPage({
 
   // Código recién creado (cookie de vida corta; se muestra una vez).
   const code = info === 'invitation_created' ? (await cookies()).get('nido_invite')?.value : undefined;
-  const h = await headers();
-  const origin = `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host') ?? 'localhost:3000'}`;
+  const origin = (await siteOrigin()) ?? 'http://localhost:3000';
 
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);

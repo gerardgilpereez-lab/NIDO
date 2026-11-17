@@ -1,6 +1,6 @@
 import SwipeNav from '@/components/SwipeNav';
 import Toast from '@/components/Toast';
-import { headers } from 'next/headers';
+import { siteOrigin } from '@/lib/site-url';
 import CopyButton from '@/components/CopyButton';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
@@ -246,8 +246,8 @@ export default async function CalendarPage({
   );
 
   const { data: feedToken } = await supabase.rpc('my_calendar_feed', { p_household: id });
-  const hdr = await headers();
-  const host = hdr.get('host') ?? 'localhost:3000';
+  const origin = await siteOrigin();
+  const host = origin ? origin.replace(/^https?:\/\//, '') : 'localhost:3000';
   const feedPath = typeof feedToken === 'string' ? `${host}/api/calendario/${feedToken}.ics` : null;
 
   return (

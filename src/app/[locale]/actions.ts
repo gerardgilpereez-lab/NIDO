@@ -1,6 +1,7 @@
 'use server';
 
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
+import { siteOrigin } from '@/lib/site-url';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
@@ -34,14 +35,6 @@ function signUpError(code?: string): string {
 async function go(pathname: string, query?: Query): Promise<never> {
   const locale = await getLocale();
   return redirect({ href: { pathname, query }, locale });
-}
-
-async function siteOrigin(): Promise<string | null> {
-  const h = await headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host');
-  if (!host) return null;
-  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
-  return `${proto}://${host}`;
 }
 
 export async function signUp(formData: FormData) {

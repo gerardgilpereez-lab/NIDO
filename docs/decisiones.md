@@ -274,4 +274,12 @@ Correo propio con Zoho Mail (plan gratis, hasta 5 cuentas, 5 GB cada una): domin
 
 Supabase Auth ya no usa Brevo para los correos de la app (confirmación de registro, recuperación de contraseña): SMTP propio vía Zoho (`smtp.zoho.eu`, puerto 587, usuario `gerard@nidohub.app`), remitente `nidohub@nidohub.app`. Probado en producción por el usuario con «olvidé mi contraseña»: llega bien.
 
-Pendiente: completar la dirección de facturación en Vercel (aviso previo a la renovación de nov-2027) y el WHOIS de `nidohub.app`; decidir si se envía aviso a los usuarios existentes sobre el cambio de dominio.
+Aviso enviado a los usuarios existentes (correo desde `nidohub@nidohub.app`) explicando el cambio de dominio, que puede pedirles iniciar sesión de nuevo y que conviene rehacer el acceso directo del móvil.
+
+Pendiente: completar la dirección de facturación en Vercel (aviso previo a la renovación de nov-2027) y el WHOIS de `nidohub.app`.
+
+## Enlaces de la app con dominio fijo (17-11-2026)
+
+Los enlaces que la app genera y envía fuera de sí misma (correos de confirmación y de restablecer contraseña, invitaciones a un hogar, feed de calendario .ics/webcal) se construían a partir de la cabecera `Host` de la petición. Riesgo: si alguien accede por un dominio de vista previa de Vercel o el Host llega alterado, esos enlaces —algunos pensados para durar (una suscripción de calendario, un código de invitación)— saldrían con el dominio equivocado.
+
+Se añade `src/lib/site-url.ts` con `siteOrigin()`: usa `NEXT_PUBLIC_SITE_URL` si está definida y, si no, cae en la cabecera `Host` como antes. La variable se debe fijar en Vercel solo en el entorno de Producción (`https://nidohub.app`), nunca en Preview ni en local, para no romper las vistas previas. Pendiente: añadir `NEXT_PUBLIC_SITE_URL=https://nidohub.app` en Vercel → Settings → Environment Variables (solo Production).
