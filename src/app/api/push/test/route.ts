@@ -16,7 +16,7 @@ export async function POST() {
   const subs = ((data ?? []) as Array<{ endpoint: string; p256dh: string; auth: string }>).slice(0, 10);
   if (subs.length === 0) return Response.json({ sent: 0, failed: 0 });
 
-  setVapidDetails('mailto:nido@example.com', pub, priv);
+  setVapidDetails('mailto:soporte@nidohub.app', pub, priv);
   const payload = JSON.stringify({ title: 'Nido', body: 'Aviso de prueba: ¡las notificaciones funcionan!', url: '/es/panel', tag: `test:${randomUUID()}` });
   let sent = 0, failed = 0;
   await Promise.all(subs.map(async (s) => {

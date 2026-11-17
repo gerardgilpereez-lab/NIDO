@@ -46,7 +46,7 @@ const infoHtmlCsp = [
 
 const privacidadHtmlCsp = [
   "default-src 'self'",
-  "script-src 'self' 'sha256-HC3ZC5Bs/3tX+gIIjf1mCldjLR2m2/vXLCE6+FadkYE='",
+  "script-src 'self' 'sha256-+mwrlT5Q+MOP1H2aQ2eacHiYndTqIlnupxDWlvLXVf0='",
   "style-src 'self' 'sha256-N0qCKuyxyPKtiN9PRbE4/a47wLHhWecKpUJ4nZUY4CE='",
   "frame-ancestors 'none'",
   "form-action 'self'",

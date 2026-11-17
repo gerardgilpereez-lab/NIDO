@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     | null;
   if (!body?.subs?.length) return Response.json({ sent: 0 });
 
-  setVapidDetails('mailto:nido@example.com', pub, priv);
+  setVapidDetails('mailto:soporte@nidohub.app', pub, priv);
   const type = String(body.type ?? '');
   const title = typeof body.title === 'string' ? body.title.slice(0, 80) : '';
   const detail = typeof body.detail === 'string' ? body.detail.slice(0, 140) : '';
