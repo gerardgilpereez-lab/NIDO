@@ -293,3 +293,35 @@ Se eligió guardar el idioma por persona (no por hogar): cada miembro recibe sus
 Probado con `tsc` (sin errores nuevos) y una simulación en Node de los ~27 tipos de aviso en los tres idiomas contra los catálogos reales; todo consistente.
 
 Pendiente: aplicar `supabase/migrations/0040_push_locale.sql` en producción — el editor SQL de Supabase bloqueó la ejecución automática de este ALTER TABLE / CREATE OR REPLACE FUNCTION (son cambios de esquema en producción); hay que pulsar «Run» a mano desde el SQL Editor (ya está pegado y listo en la pestaña abierta). Sin aplicarla, el código sigue funcionando exactamente igual que antes —todo en español— sin romper nada.
+
+## Limpieza de `unsafe-inline` en la CSP (17-11-2026)
+
+La `Content-Security-Policy` llevaba `'unsafe-inline'` en `script-src` y `style-src` para toda
+la web. Se revisó caso por caso:
+
+- **`style-src`**: ya no hace falta `'unsafe-inline'`. Los únicos 4 sitios con `style={{...}}`
+  en la app eran anchos de campo fijos (pasados a clases `.w-narrow`/`.w-narrow-lg`/`.flex-fill`)
+  y la barra de gasto por categoría, cuyo ancho dinámico se discretiza ahora en pasos de 5 %
+  (`.meter > span.w5`...`.w100` en `globals.css`) en vez de un `style` calculado.
+- **`style-src` en `info.html`/`privacidad.html`**: su único `<style>` es fijo (HTML estático,
+  sin React), así que se fija por hash SHA-256 exacto en vez de `'unsafe-inline'`.
+- **`script-src` en `info.html`/`privacidad.html`**: mismo razonamiento, hash exacto del único
+  `<script>` de cada archivo.
+- **`script-src` del resto de la app**: se queda con `'unsafe-inline'`, a propósito. Next.js
+  (App Router, con Turbopack) inyecta en cada página varios `<script>` inline con los datos de
+  hidratación (`self.__next_f.push(...)`), que cambian en cada petición — no se pueden fijar por
+  hash. La forma correcta de quitarlo es un *nonce* por petición generado en el middleware
+  (`src/proxy.ts`) y propagado hasta `layout.tsx`; se probó una implementación pero se descartó
+  por ahora: `src/proxy.ts` usa `next-intl`'s `createMiddleware`, una caja negra cuya propagación
+  de cabeceras de petición modificadas no se puede verificar sin desplegar a un entorno de
+  pruebas real, y un fallo ahí rompería la detección de idioma o la hidratación en producción
+  para todo el mundo. Se deja como mejora aparte, con una prueba en un despliegue de Vercel
+  (rama/preview) antes de tocar producción.
+- Las rutas `/api/*` pasan a `default-src 'none'` (no sirven HTML, no necesitan nada de script
+  ni estilo).
+
+`next.config.ts` ahora define una CSP por tipo de ruta (general, `/api/*`, `info.html`,
+`privacidad.html`) en vez de una sola para toda la web. Comprobado con `tsc` y `eslint` sin
+errores nuevos; no se pudo hacer `next build` completo en este entorno (sin red para descargar
+el binario de swc), así que conviene vigilar el primer despliegue por si algo inesperado rompe
+estilos o scripts.

@@ -84,12 +84,18 @@ export default async function ExpensesPage({
         <section className="card">
           <h2>{t('exp.summary')}</h2>
           <ul className="list">
-            {byCat.map((x) => (
-              <li key={x.c}>
-                <div><strong>{t(`exp.cat.${x.c}`)}</strong> · {eur(x.total)} <small>({Math.round((x.total / monthTotal) * 100)} %)</small></div>
-                <div className="meter" role="img" aria-label={`${Math.round((x.total / monthTotal) * 100)} %`}><span style={{ width: `${Math.max(3, Math.round((x.total / monthTotal) * 100))}%` }} /></div>
-              </li>
-            ))}
+            {byCat.map((x) => {
+              const pct = Math.round((x.total / monthTotal) * 100);
+              // Pasos de 5 en 5 (clases CSS fijas): evita el style inline, que requeriría
+              // 'unsafe-inline' en la CSP para el estilo (ver globals.css, .meter > span.wN).
+              const step = Math.min(100, Math.max(5, Math.round(pct / 5) * 5));
+              return (
+                <li key={x.c}>
+                  <div><strong>{t(`exp.cat.${x.c}`)}</strong> · {eur(x.total)} <small>({pct} %)</small></div>
+                  <div className="meter" role="img" aria-label={`${pct} %`}><span className={`w${step}`} /></div>
+                </li>
+              );
+            })}
           </ul>
           <h3>{t('exp.paidBy')}</h3>
           <ul className="list">

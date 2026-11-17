@@ -190,7 +190,7 @@ export default async function HealthPage({
                     {i.status === 'active' && s.level >= 2 && (
                       <form action={setMedStock} className="inline">{h(i.id)}
                         {i.stock_units === null && <small>{t('health.stockHint')}</small>}
-                        <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} style={{ width: '5.5rem' }} /></label>
+                        <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
                         <button className="button small" type="submit">{t('health.stockSave')}</button>
                       </form>
                     )}

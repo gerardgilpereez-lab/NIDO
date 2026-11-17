@@ -85,6 +85,9 @@ form { display: grid; gap: 14px; margin: 14px 0; }
 label { display: grid; gap: 5px; font-weight: 700; }
 input, select, textarea { font: inherit; color: var(--ink); background: var(--raised); min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; width: 100%; }
 input[type='checkbox'] { min-height: 0; width: 24px; height: 24px; accent-color: var(--action); flex: none; }
+.w-narrow { width: 4.5rem; }
+.w-narrow-lg { width: 5.5rem; }
+.flex-fill { flex: 1; min-width: 0; }
 input[type='file'] { padding: 10px; }
 input:hover, select:hover { border-color: var(--action); }
 fieldset { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; margin: 0; }
@@ -229,6 +232,27 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 
 .meter { height: 8px; border-radius: 99px; background: var(--line, #dfe6e2); overflow: hidden; margin-top: 4px; }
 .meter > span { display: block; height: 100%; background: var(--action, #2c5282); border-radius: 99px; }
+/* Pasos discretos de ancho para la barra de gasto (evita style inline; ver CSP). */
+.meter > span.w5 { width: 5%; }
+.meter > span.w10 { width: 10%; }
+.meter > span.w15 { width: 15%; }
+.meter > span.w20 { width: 20%; }
+.meter > span.w25 { width: 25%; }
+.meter > span.w30 { width: 30%; }
+.meter > span.w35 { width: 35%; }
+.meter > span.w40 { width: 40%; }
+.meter > span.w45 { width: 45%; }
+.meter > span.w50 { width: 50%; }
+.meter > span.w55 { width: 55%; }
+.meter > span.w60 { width: 60%; }
+.meter > span.w65 { width: 65%; }
+.meter > span.w70 { width: 70%; }
+.meter > span.w75 { width: 75%; }
+.meter > span.w80 { width: 80%; }
+.meter > span.w85 { width: 85%; }
+.meter > span.w90 { width: 90%; }
+.meter > span.w95 { width: 95%; }
+.meter > span.w100 { width: 100%; }
 
 .fab { position: fixed; right: 18px; bottom: 22px; z-index: 20; }
 .fab summary { list-style: none; position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--action-strong, #2c5282); color: #fff; font-size: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }

@@ -367,7 +367,7 @@ export default async function CalendarPage({
                 {canCreate && (
                   <form action={respondLinkedEvent} className="inline">
                     {hidden(x.id)}
-                    <label>{t('links.guests')} <input type="number" name="guests" min={0} max={20} defaultValue={x.my_guests ?? 2} style={{ width: '4.5rem' }} /></label>
+                    <label>{t('links.guests')} <input type="number" name="guests" min={0} max={20} defaultValue={x.my_guests ?? 2} className="w-narrow" /></label>
                     <button className="button small" name="response" value="accepted" type="submit">{t('links.going')}</button>
                     <button className="button small danger" name="response" value="declined" type="submit">{t('links.notGoing')}</button>
                   </form>

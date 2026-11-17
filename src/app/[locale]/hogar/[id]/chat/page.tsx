@@ -59,7 +59,7 @@ export default async function ChatPage({
         {canSend ? (
           <form action={sendMessage} className="inline">
             <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" />
-            <input name="body" placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} required maxLength={2000} autoComplete="off" style={{ flex: 1, minWidth: 0 }} />
+            <input name="body" placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} required maxLength={2000} autoComplete="off" className="flex-fill" />
             <button className="button" type="submit">{t('chat.send')}</button>
           </form>
         ) : <p><small>{t('chat.readOnly')}</small></p>}
