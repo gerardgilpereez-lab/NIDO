@@ -325,3 +325,14 @@ la web. Se revisó caso por caso:
 errores nuevos; no se pudo hacer `next build` completo en este entorno (sin red para descargar
 el binario de swc), así que conviene vigilar el primer despliegue por si algo inesperado rompe
 estilos o scripts.
+
+## Se elimina la tabla `responsibilities`, sin uso (17-11-2026)
+
+Quedó marcada como «se conserva, sin uso» en `0029_routines_in_tasks.sql` al migrar las
+responsabilidades continuas a tareas-rutina. Confirmado que nada en `src/` la usa (ni la tabla,
+ni `create_responsibility`/`update_responsibility`/`set_responsibility_weekdays`/
+`remind_responsibilities`) y que su cron (`nido-responsibilities`) ya se desprogramó en esa
+misma migración. `supabase/migrations/0041_drop_responsibilities.sql` la quita del todo.
+
+Pendiente aplicarla en producción (igual que `0040`: el editor SQL de Supabase bloquea la
+ejecución automática de cambios de esquema destructivos; hay que pulsar «Run» a mano).
