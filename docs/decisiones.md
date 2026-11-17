@@ -379,3 +379,14 @@ Todo funciona como está pensado. Nota aparte, sin tocar hoy: el correo de confi
 Supabase llega en inglés («Confirm your email address») sin importar el idioma del registro;
 sus plantillas de email no están traducidas. No estaba en la lista de pendientes — se deja
 anotado por si en algún momento se quiere traducir.
+
+## Selector de hogar en la barra superior (18-11-2026)
+
+Si tenías más de un hogar, no había forma de saber en cuál estabas ni de cambiar sin volver
+al Panel. Se añade una franja fija encima de las pestañas, común a todas las páginas de un
+hogar (`src/app/[locale]/hogar/[id]/layout.tsx`): muestra el nombre si solo tienes un hogar,
+o un desplegable para cambiar si tienes varios. Al elegir otro te lleva a su página de «Hoy»
+(no a la misma pestaña, porque no todas existen o son visibles igual en todos los hogares
+según el rol). No hace ningún control de acceso nuevo: la consulta del nombre usa las mismas
+políticas de siempre (`households_select_member`), así que si no eres miembro simplemente no
+sale nada ahí y la página sigue comprobando el acceso como ya hacía.

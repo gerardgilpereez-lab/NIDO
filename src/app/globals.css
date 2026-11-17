@@ -72,6 +72,14 @@ small { color: var(--ink-soft); font-size: .92rem; }
 .bar .link:hover, .bar nav a:hover { text-decoration: underline; }
 .bar :focus-visible { outline-color: var(--accent); }
 
+/* Franja con el hogar activo, encima de las pestañas de cada hogar (ver layout de /hogar/[id]). */
+.household-bar { background: var(--action-wash); padding: 8px clamp(14px, 3vw, 28px); }
+.household-bar .household-name { color: var(--ink); }
+.household-bar .household-switch {
+  font: inherit; font-weight: 700; background: transparent; color: var(--ink);
+  border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; max-width: 100%;
+}
+
 main { max-width: 680px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 28px) 64px; }
 
 /* Superficies: el bloque principal de cada pantalla */
