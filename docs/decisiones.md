@@ -363,3 +363,19 @@ llega a quien puede registrar la toma, no a quien solo tiene permiso de ver).
 
 Con todo eso: 33 archivos, 288 tests, todos en verde (`npm test`). `tests/db` tarda ~1 minuto
 (levanta un Postgres embebido de verdad por archivo).
+
+## Probado en producción: correo sin verificar + reenvío (18-11-2026)
+
+Cuenta de prueba desechable (nido-test-unverified-17nov@mailinator.com, con permiso explícito
+del usuario para crearla y borrarla yo). Resultado, de principio a fin:
+- Registro → redirige a `/login?info=check_email` y llega el correo (comprobado en la bandeja
+  pública de Mailinator).
+- Entrar sin confirmar → `error=email_not_confirmed`, con el aviso y el botón de reenvío.
+- Primer reenvío inmediato → `error=email_rate_limit` (límite de Supabase, con su propio aviso
+  claro); repetido pasado un minuto → `info=check_email` y llega un segundo correo.
+- Cuenta borrada después desde el panel de Supabase (Authentication → Users).
+
+Todo funciona como está pensado. Nota aparte, sin tocar hoy: el correo de confirmación de
+Supabase llega en inglés («Confirm your email address») sin importar el idioma del registro;
+sus plantillas de email no están traducidas. No estaba en la lista de pendientes — se deja
+anotado por si en algún momento se quiere traducir.
