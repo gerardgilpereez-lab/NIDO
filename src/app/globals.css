@@ -659,3 +659,11 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .site-footer { max-width: 960px; margin: 40px auto 0; padding: 20px 4px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; color: var(--ink-soft); font-size: .95rem; }
 .site-footer nav { display: flex; gap: 20px; }
 .site-footer a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Hoy: los bloques sin nada que mostrar se agrupan en tarjetas compactas al final. */
+.quiet-group { display: grid; gap: 12px; margin-top: 18px; }
+.quiet-group > .card { margin: 0; padding: 14px 18px; }
+.quiet-group > .card h2 { font-size: 1.05rem; margin-bottom: .25rem; }
+.quiet-group > .card p { margin: .25rem 0; color: var(--ink-soft); }
+@media (min-width: 720px) { .quiet-group { grid-template-columns: 1fr 1fr; } }
+.today-date::first-letter { text-transform: uppercase; }

@@ -254,7 +254,13 @@ export default async function TodayPage({
           ) },
         ];
         const shown = blocks.filter((b) => b.show);
-        return [...shown.filter((b) => b.has), ...shown.filter((b) => !b.has)].map((b) => b.node);
+        const empty = shown.filter((b) => !b.has);
+        return (
+          <>
+            {shown.filter((b) => b.has).map((b) => b.node)}
+            {empty.length > 0 && <div className="quiet-group">{empty.map((b) => b.node)}</div>}
+          </>
+        );
       })()}
 
 
