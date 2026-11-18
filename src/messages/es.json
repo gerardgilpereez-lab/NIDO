@@ -580,6 +580,17 @@
     "kind": {
       "one_off": "Puntual",
       "fixed": "Fijo cada mes"
+    },
+    "fSplitMode": "Reparto",
+    "splitEqual": "A partes iguales",
+    "splitCustom": "Personalizado",
+    "splitCustomDetails": "Importes personalizados (opcional)",
+    "splitCustomHint": "Si rellenas aquí un importe para cada persona marcada arriba y eliges «Personalizado» en Reparto, se usan estos importes en vez de dividir a partes iguales. Deben sumar el total.",
+    "viewLabel": "Vista",
+    "view": {
+      "global": "Global",
+      "personal": "Personal",
+      "shared": "Hogar"
     }
   },
   "resumen": {

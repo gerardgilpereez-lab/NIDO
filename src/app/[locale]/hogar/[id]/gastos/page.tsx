@@ -30,7 +30,7 @@ type Inc = {
 
 export default async function ExpensesPage({
   params, searchParams,
-}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string }> }) {
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; view?: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -65,14 +65,19 @@ export default async function ExpensesPage({
   const bal = netBalances(expenses.map((e) => ({ paid_by: e.paid_by, amount_cents: e.amount_cents, shares: shares.filter((s) => s.expense_id === e.id) })), settlements);
   const transfers = suggestTransfers(bal);
   const today = dayKeyOf(new Date(), tz);
-  const monthTotal = expenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7)).reduce((a, e) => a + e.amount_cents, 0);
+  // Vistas de la Fase 3: personal (solo lo tuyo privado), hogar (solo lo compartido) o global
+  // (todo). Las deudas/saldos de abajo no dependen de la vista — son dinero real, siempre completo.
+  const view = sp.view === 'personal' || sp.view === 'shared' ? sp.view : 'global';
+  const visibleExpenses = view === 'global' ? expenses : expenses.filter((e) => e.scope === view);
+  const visibleIncomes = view === 'global' ? incomes : incomes.filter((i) => i.scope === view);
+  const monthTotal = visibleExpenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7)).reduce((a, e) => a + e.amount_cents, 0);
   const prevMonth = (() => { const [y, m] = today.slice(0, 7).split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; })();
-  const prevTotal = expenses.filter((e) => e.spent_on.slice(0, 7) === prevMonth).reduce((a, e) => a + e.amount_cents, 0);
-  const incomesThisMonth = incomes.filter((i) => i.expected_on.slice(0, 7) === today.slice(0, 7));
+  const prevTotal = visibleExpenses.filter((e) => e.spent_on.slice(0, 7) === prevMonth).reduce((a, e) => a + e.amount_cents, 0);
+  const incomesThisMonth = visibleIncomes.filter((i) => i.expected_on.slice(0, 7) === today.slice(0, 7));
   const incomeReal = incomesThisMonth.filter((i) => i.status === 'recibido').reduce((a, i) => a + i.amount_cents, 0);
   const incomeForecast = incomesThisMonth.filter((i) => i.status === 'previsto').reduce((a, i) => a + i.amount_cents, 0);
   const available = incomeReal + incomeForecast - monthTotal;
-  const monthExpenses = expenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7));
+  const monthExpenses = visibleExpenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7));
   const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, total: monthExpenses.filter((e) => e.category === c).reduce((a, e) => a + e.amount_cents, 0) }))
     .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
   const byPayer = adults.map((m) => ({ id: m.user_id, total: monthExpenses.filter((e) => e.paid_by === m.user_id).reduce((a, e) => a + e.amount_cents, 0) }))
@@ -98,6 +103,14 @@ export default async function ExpensesPage({
         <p><small>{t('exp.intro')}</small></p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
+        <nav className="view-switch" aria-label={t('exp.viewLabel')}>
+          {(['global', 'personal', 'shared'] as const).map((v) => (
+            <Link key={v} href={`/hogar/${id}/gastos${v === 'global' ? '' : `?view=${v}`}`}
+              className={`chip${view === v ? ' chip-active' : ''}`} aria-current={view === v ? 'page' : undefined}>
+              {t(`exp.view.${v}`)}
+            </Link>
+          ))}
+        </nav>
         <p>{t('exp.month', { amount: eur(monthTotal) })}</p>
         {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
       </section>
@@ -167,9 +180,9 @@ export default async function ExpensesPage({
 
       <section className="card">
         <h2>{t('exp.recent')}</h2>
-        {expenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
+        {visibleExpenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
-            {expenses.slice(0, 50).map((e) => (
+            {visibleExpenses.slice(0, 50).map((e) => (
               <li key={e.id}>
                 <div>
                   <strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span>
@@ -212,6 +225,24 @@ export default async function ExpensesPage({
                             </label>
                           ))}
                         </fieldset>
+                        <label>{t('exp.fSplitMode')}
+                          <select name="splitMode" defaultValue="equal">
+                            <option value="equal">{t('exp.splitEqual')}</option>
+                            <option value="custom">{t('exp.splitCustom')}</option>
+                          </select>
+                        </label>
+                        <details className="section"><summary>{t('exp.splitCustomDetails')}</summary>
+                          <p><small>{t('exp.splitCustomHint')}</small></p>
+                          {adults.map((m) => {
+                            const sh = shares.find((s) => s.expense_id === e.id && s.user_id === m.user_id);
+                            return (
+                              <label key={m.user_id}>{m.display_name}
+                                <input name={`share_${m.user_id}`} inputMode="decimal" maxLength={20}
+                                  defaultValue={sh ? (sh.share_cents / 100).toFixed(2).replace('.', ',') : ''} />
+                              </label>
+                            );
+                          })}
+                        </details>
                         <button className="button small" type="submit">{t('exp.save')}</button>
                       </form>
                     </details>
@@ -247,6 +278,18 @@ export default async function ExpensesPage({
               <p><small>{t('exp.fSplitHint')}</small></p>
               {adults.map((m) => <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} defaultChecked />{m.display_name}</label>)}
             </fieldset>
+            <label>{t('exp.fSplitMode')}
+              <select name="splitMode" defaultValue="equal">
+                <option value="equal">{t('exp.splitEqual')}</option>
+                <option value="custom">{t('exp.splitCustom')}</option>
+              </select>
+            </label>
+            <details className="section"><summary>{t('exp.splitCustomDetails')}</summary>
+              <p><small>{t('exp.splitCustomHint')}</small></p>
+              {adults.map((m) => (
+                <label key={m.user_id}>{m.display_name}<input name={`share_${m.user_id}`} inputMode="decimal" maxLength={20} /></label>
+              ))}
+            </details>
             <button className="button" type="submit">{t('exp.create')}</button>
           </form>
         </HashDetails>
@@ -257,11 +300,11 @@ export default async function ExpensesPage({
         <section className="card">
           <h2>{t('inc.title')}</h2>
           <p><small>{t('inc.intro')}</small></p>
-          {incomes.length === 0 ? (
+          {visibleIncomes.length === 0 ? (
             <EmptyState text={t('inc.none')}>{canCreateIncome && <a href="#nuevo-ingreso" className="button">+ {t('inc.firstCta')}</a>}</EmptyState>
           ) : (
             <ul className="list">
-              {incomes.map((i) => (
+              {visibleIncomes.map((i) => (
                 <li key={i.id}>
                   <div>
                     <strong>{i.name}</strong>{' '}

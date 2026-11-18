@@ -75,6 +75,12 @@ function eventTimes(v: { start: string; end?: string; allDay: boolean }, tz: str
 
 const ids = (fd: FormData, name: string) => fd.getAll(name).map(String).filter((s) => /^[0-9a-f-]{36}$/i.test(s));
 
+/** Lee los importes personalizados de reparto (campos `share_<userId>`) para los participantes dados. */
+function customShares(fd: FormData, users: string[]): number[] | null {
+  const cents = users.map((u) => parseEuros(String(fd.get(`share_${u}`) ?? '')));
+  return cents.every((c) => c !== null && c > 0) ? (cents as number[]) : null;
+}
+
 export async function createEvent(fd: FormData) {
   const users = ids(fd, 'participants'), managed = ids(fd, 'managed');
   const remind = fd.getAll('remind').map(Number).filter((n) => [10, 30, 60, 120, 1440, 2880].includes(n));
@@ -198,9 +204,11 @@ export async function createExpense(fd: FormData) {
   return run(fd, expenseSchema, 'expense_created', async (s, v) => {
     const cents = parseEuros(v.amount);
     if (cents === null) return { error: { message: 'invalid amount' } };
+    const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
     return s.rpc('create_expense', {
       p_household: v.household, p_description: v.description, p_amount_cents: cents, p_category: v.category,
       p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
+      p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
     });
   });
 }
@@ -209,9 +217,11 @@ export async function updateExpense(fd: FormData) {
   return run(fd, expenseUpdateSchema, 'expense_updated', async (s, v) => {
     const cents = parseEuros(v.amount);
     if (cents === null) return { error: { message: 'invalid amount' } };
+    const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
     return s.rpc('update_expense', {
       p_expense: v.id, p_description: v.description, p_amount_cents: cents, p_category: v.category,
       p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
+      p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
     });
   });
 }

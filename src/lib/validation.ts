@@ -131,10 +131,12 @@ export const EXPENSE_CATEGORIES = ['food', 'home', 'bills', 'rent', 'health', 'l
 export const EXPENSE_SCOPES = ['shared', 'personal'] as const;
 export const EXPENSE_KINDS = ['one_off', 'fixed'] as const;
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const EXPENSE_SPLIT_MODES = ['equal', 'custom'] as const;
 export const expenseSchema = z.object({
   household: uuid, description: z.string().trim().min(1).max(120), amount: z.string().max(20),
   category: z.enum(EXPENSE_CATEGORIES), date: isoDate, paidBy: uuid,
   scope: z.enum(EXPENSE_SCOPES).default('shared'), kind: z.enum(EXPENSE_KINDS).default('one_off'),
+  splitMode: z.enum(EXPENSE_SPLIT_MODES).default('equal'),
 });
 export const expenseUpdateSchema = expenseSchema.extend({ id: uuid });
 export const settlementSchema = z.object({ household: uuid, from: uuid, to: uuid, amount: z.string().max(20) });

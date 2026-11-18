@@ -41,6 +41,18 @@ describe('economía: gastos e ingresos', () => {
     expect(r.scope).toBe('shared');
     expect(r.kind).toBe('one_off');
   });
+  it('un gasto sin modo de reparto usa «equal» por defecto, y admite «custom»', () => {
+    const r = expenseSchema.parse({
+      household, description: 'Compra', amount: '12,50', category: 'food', date: '2026-11-01', paidBy: user,
+    });
+    expect(r.splitMode).toBe('equal');
+    expect(expenseSchema.parse({
+      household, description: 'Compra', amount: '12,50', category: 'food', date: '2026-11-01', paidBy: user, splitMode: 'custom',
+    }).splitMode).toBe('custom');
+    expect(expenseSchema.safeParse({
+      household, description: 'x', amount: '1,00', category: 'food', date: '2026-11-01', paidBy: user, splitMode: 'mitad',
+    }).success).toBe(false);
+  });
   it('un ingreso sin ámbito es personal por defecto', () => {
     const r = incomeSchema.parse({
       household, owner: user, name: 'Nómina', amount: '1.500,00', frequency: 'monthly', date: '2026-11-01',

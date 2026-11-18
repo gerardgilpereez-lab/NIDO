@@ -226,6 +226,9 @@ details[open] > summary { margin-bottom: 4px; }
 .chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
 .chip:hover { border-color: var(--action); }
 .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }
+.view-switch { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.view-switch .chip { text-decoration: none; display: inline-flex; align-items: center; }
+.chip-active { background: var(--accent); border-color: var(--accent); }
 .chip.clear { background: transparent; color: var(--ink-soft); }
 .dt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }
 

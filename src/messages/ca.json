@@ -580,6 +580,17 @@
     "kind": {
       "one_off": "Puntual",
       "fixed": "Fix cada mes"
+    },
+    "fSplitMode": "Repartiment",
+    "splitEqual": "A parts iguals",
+    "splitCustom": "Personalitzat",
+    "splitCustomDetails": "Imports personalitzats (opcional)",
+    "splitCustomHint": "Si omples aquí un import per a cada persona marcada a dalt i tries «Personalitzat» a Repartiment, s'utilitzen aquests imports en lloc de dividir a parts iguals. Han de sumar el total.",
+    "viewLabel": "Vista",
+    "view": {
+      "global": "Global",
+      "personal": "Personal",
+      "shared": "Llar"
     }
   },
   "resumen": {

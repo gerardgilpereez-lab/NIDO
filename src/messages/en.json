@@ -580,6 +580,17 @@
     "kind": {
       "one_off": "One-off",
       "fixed": "Fixed every month"
+    },
+    "fSplitMode": "Split",
+    "splitEqual": "Equally",
+    "splitCustom": "Custom",
+    "splitCustomDetails": "Custom amounts (optional)",
+    "splitCustomHint": "If you fill in an amount here for each person checked above and pick \"Custom\" under Split, these amounts are used instead of splitting equally. They must add up to the total.",
+    "viewLabel": "View",
+    "view": {
+      "global": "Global",
+      "personal": "Personal",
+      "shared": "Household"
     }
   },
   "resumen": {

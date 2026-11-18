@@ -509,3 +509,33 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Comprobado con `tsc`, `eslint` y `npm run build` sin errores. No se ha podido verificar
   visualmente con una captura real (sin navegador apuntando al servidor de desarrollo en esta
   sesión) — conviene que el usuario lo revise al desplegarlo.
+
+## Nido Economía — Fase 3: reparto personalizado y vistas personal/hogar/global (18-11-2026)
+
+- **Reparto personalizado**: `create_expense`/`update_expense` (migración `0044_economia_fase3.sql`)
+  aceptan ahora `p_split_mode` (`equal` por defecto, o `custom`) y `p_shares_cents` (array paralelo
+  a `p_participants`, mismo orden e índice). En modo `custom` se valida en SQL que el array tenga
+  la misma longitud que los participantes, que cada importe sea `> 0` y que la suma sea exactamente
+  igual al importe total del gasto; si algo no cuadra, se rechaza con el mismo error genérico
+  `invalid amount`/`invalid participants` que ya usan otras validaciones. El camino existente de
+  reparto igual (con el resto de céntimos repartido uno a uno) se deja intacto y sigue siendo el
+  predeterminado.
+- Importante: en modo `custom` la lista de participantes **no se reordena ni se deduplica por
+  conjunto** como en el reparto igual — se usa tal cual llega (en el mismo orden que los importes),
+  exigiendo solo que no haya duplicados. Reordenarla habría desincronizado qué importe correspondía
+  a qué persona.
+- En el formulario (`gastos/page.tsx`), cada gasto (crear/editar) tiene un selector "Reparto"
+  (Igual/Personalizado) y un bloque plegable con un importe opcional por cada adulto marcado como
+  participante (`share_<userId>`). Si se elige "Personalizado" y todos los importes son válidos,
+  el servidor los usa; si falta alguno o no es válido, cae automáticamente al reparto igual (no
+  hay doble validación en el cliente, así se evita duplicar la lógica de negocio en JS).
+- **Vistas Personal / Hogar / Global**: no se ha tocado la base de datos — es un filtro en la
+  propia pantalla de Economía sobre lo que ya se trae (`?view=personal|shared`, sin parámetro =
+  global). Filtra las listas de gastos e ingresos y recalcula el resumen del mes (total, previsión
+  de ingresos, disponible) según la vista. Los saldos entre miembros (quién debe a quién) **no**
+  se filtran por vista — son deuda real y deben verse siempre completos, independientemente de
+  qué vista esté activa.
+- Añadido test en `tests/validation.test.ts` para `splitMode`/`EXPENSE_SPLIT_MODES`. Textos i18n
+  nuevos en `es/ca/en.json` (reparto, vistas). Comprobado con `tsc`, `eslint`, `vitest` y
+  `npm run build` sin errores.
+- Pendiente: ejecutar la migración `0044_economia_fase3.sql` en Supabase (igual que las anteriores).
