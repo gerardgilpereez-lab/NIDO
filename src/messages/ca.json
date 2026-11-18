@@ -122,7 +122,10 @@
     "contract_created": "Contracte desat.",
     "contract_updated": "Contracte actualitzat.",
     "contract_cancelled": "Contracte cancel·lat.",
-    "contract_paid": "Pagament registrat."
+    "contract_paid": "Pagament registrat.",
+    "pot_saved": "Aportació desada.",
+    "pot_movement_added": "Moviment apuntat.",
+    "pot_movement_deleted": "Moviment esborrat."
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
@@ -285,7 +288,10 @@
       "permission_set": "Permís ajustat",
       "responsibility_weekdays": "Dies d’una rutina canviats",
       "routine_undone": "Rutina desmarcada",
-      "other": "Canvi a la llar"
+      "other": "Canvi a la llar",
+      "pot_plan_set": "Aportació fixa al compte comú canviada",
+      "pot_movement_added": "Moviment del compte comú",
+      "pot_movement_deleted": "Moviment del compte comú esborrat"
     }
   },
   "tabs": {
@@ -988,5 +994,28 @@
     "footerMade": "Feta per a famílies i pisos compartits",
     "footerNav": "Enllaços del peu de pàgina",
     "footerPrivacy": "Privacitat"
+  },
+  "pot": {
+    "title": "Compte comú",
+    "balance": "Saldo del compte comú",
+    "monthLine": "Aquest mes: entren {inAmount} · surten {outAmount}",
+    "empty": "Fixa el que aporta cadascú al mes i les despeses de la llar sortiran d’aquí, sense deutes entre vosaltres.",
+    "perMonth": "{amount}/mes",
+    "noPlan": "Sense aportació fixa",
+    "thisMonth": "Aquest mes: {amount}",
+    "missedBadge": "⚠ no ha aportat",
+    "setup": "Aportació fixa de cadascú",
+    "setupHint": "El que cada persona posa al compte comú cada mes. Deixa-ho buit o a 0 si no aporta.",
+    "addMove": "Apuntar aportació extra o una que ha faltat",
+    "fKind": "Tipus",
+    "fMember": "Qui",
+    "fNote": "Nota (opcional)",
+    "addMoveSave": "Apunta",
+    "moves": "Moviments ({n})",
+    "kind": {
+      "extra": "Aportació extra",
+      "missed": "Aportació que no s’ha fet"
+    },
+    "debtsHint": "Només el que algú ha avançat de la seva butxaca. El que es paga des del compte comú no genera deutes."
   }
 }

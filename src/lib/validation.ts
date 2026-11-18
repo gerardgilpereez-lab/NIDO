@@ -134,12 +134,21 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const EXPENSE_SPLIT_MODES = ['equal', 'custom'] as const;
 export const expenseSchema = z.object({
   household: uuid, description: z.string().trim().min(1).max(120), amount: z.string().max(20),
-  category: z.enum(EXPENSE_CATEGORIES), date: isoDate, paidBy: uuid,
+  // paidBy = 'pot' → pagado desde la cuenta común del hogar (no genera deudas entre miembros).
+  category: z.enum(EXPENSE_CATEGORIES), date: isoDate, paidBy: uuid.or(z.literal('pot')),
   scope: z.enum(EXPENSE_SCOPES).default('shared'), kind: z.enum(EXPENSE_KINDS).default('one_off'),
   splitMode: z.enum(EXPENSE_SPLIT_MODES).default('equal'),
 });
 export const expenseUpdateSchema = expenseSchema.extend({ id: uuid });
 export const settlementSchema = z.object({ household: uuid, from: uuid, to: uuid, amount: z.string().max(20) });
+
+// Economía · cuenta común: aportación fija mensual por miembro y movimientos (extra / no hecha).
+export const POT_MOVEMENT_KINDS = ['extra', 'missed'] as const;
+export const potPlanSchema = z.object({ household: uuid, member: uuid, amount: z.string().max(20), start: isoDate });
+export const potMovementSchema = z.object({
+  household: uuid, member: uuid, amount: z.string().max(20), kind: z.enum(POT_MOVEMENT_KINDS), date: isoDate,
+  note: z.string().trim().max(120).optional(),
+});
 
 // Economía · ingresos (Fase 1).
 export const INCOME_FREQUENCIES = ['one_off', 'weekly', 'biweekly', 'monthly', 'yearly'] as const;

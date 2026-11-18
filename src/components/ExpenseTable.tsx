@@ -36,7 +36,7 @@ type Labels = {
   fSplit: string; fSplitHint: string; fSplitMode: string; splitEqual: string; splitCustom: string;
   splitCustomDetails: string; splitCustomHint: string;
   save: string; cancel: string; edit: string; editTitle: string; confirmSure: string; confirmYes: string;
-  personalLabel: string; fixedLabel: string;
+  personalLabel: string; fixedLabel: string; potLabel: string;
 };
 
 export default function ExpenseTable({
@@ -133,7 +133,10 @@ export default function ExpenseTable({
               </label>
               <label>{labels.fDate}<input type="date" name="date" defaultValue={selected.spentOn} max={today} required /></label>
               <label>{labels.fPaidBy}
-                <select name="paidBy" defaultValue={selected.paidBy}>{adults.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
+                <select name="paidBy" defaultValue={selected.paidBy}>
+                  <option value="pot">{labels.potLabel}</option>
+                  {adults.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>
               </label>
               <fieldset><legend>{labels.fSplit}</legend>
                 <p><small>{labels.fSplitHint}</small></p>

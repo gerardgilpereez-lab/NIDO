@@ -724,3 +724,24 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   misma ruta de descarga y mismos permisos que antes).
 - Desaparece el desplegable para elegir un documento ya existente; al editar sin subir nada se
   conserva el adjunto que hubiera. La pestaña Documentos sigue oculta.
+
+## Cuenta común del hogar (18-11-2026)
+
+- Caso real del usuario: cada uno mete 700 € al mes en una cuenta común y el alquiler (1400 €) sale
+  de ahí. La app decía "Ainara te debe 700 €", lo cual era falso. Ahora los gastos del hogar se
+  pagan **por defecto desde la cuenta común** y **no generan deudas** entre miembros. Si alguien
+  adelanta un gasto de su bolsillo, se elige su nombre en "Pagó" y entonces sí cuenta como deuda.
+- Migración `0045_cuenta_comun.sql`: `expenses.paid_from` ('member' | 'pot'), `pot_plans`
+  (aportación fija mensual por persona desde un mes de inicio) y `pot_movements` (aportación extra
+  o mes no aportado), con RPC `set_expense_paid_from`, `set_pot_plan`, `add_pot_movement`,
+  `delete_pot_movement`, RLS de solo lectura por permiso de gastos y auditoría.
+- El saldo se calcula en `src/lib/pot.ts` (aportaciones fijas por mes transcurrido + extras −
+  no aportadas − gastos pagados desde la cuenta), con tests unitarios y de base de datos.
+- En Economía: tarjeta "🏦 Cuenta común" (saldo, entradas/salidas del mes, aportación de cada uno,
+  configurar aportación fija, apuntar extras o faltas, movimientos). "Quién debe a quién" solo
+  aparece cuando hay deudas reales.
+- Limpieza en la misma migración: se borran versiones antiguas duplicadas de
+  `create_expense`/`update_expense` (hacían ambiguas las llamadas y rompían 9 tests de base de
+  datos) y se restaura la auditoría `permission.changed` con detalles (regresión de 0043). Por
+  primera vez pasan los 304 tests (aplicación + base de datos).
+- Corregido de paso: la columna "Pagó" de la tabla de gastos mostraba "Pagado este mes por".

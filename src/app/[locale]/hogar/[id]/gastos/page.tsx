@@ -10,13 +10,14 @@ import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { netBalances, suggestTransfers } from '@/lib/balances';
+import { potSummary, type PotMovement, type PotPlan } from '@/lib/pot';
 import { loadHouseholdContext } from '@/lib/context';
 import { dayKeyOf } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import { EXPENSE_CATEGORIES, EXPENSE_KINDS, EXPENSE_SCOPES, INCOME_FREQUENCIES } from '@/lib/validation';
 import {
-  createExpense, createIncome, createSettlement, deleteExpense, deleteIncome, setIncomeStatus, updateExpense, updateIncome,
+  addPotMovement, createExpense, createIncome, createSettlement, deleteExpense, deleteIncome, deletePotMovement, setIncomeStatus, setPotPlan, updateExpense, updateIncome,
 } from '../../planner-actions';
 
 // Iconos y colores por categoría, solo para la presentación visual (sección 15 de la
@@ -32,7 +33,7 @@ const CAT_COLOR: Record<string, string> = {
 export const dynamic = 'force-dynamic';
 type Exp = {
   id: string; description: string; amount_cents: number; category: string; spent_on: string; paid_by: string; created_by: string | null;
-  scope: 'shared' | 'personal'; kind: 'one_off' | 'fixed';
+  scope: 'shared' | 'personal'; kind: 'one_off' | 'fixed'; paid_from: 'member' | 'pot';
 };
 type Share = { expense_id: string; user_id: string; share_cents: number };
 type Set = { from_user: string; to_user: string; amount_cents: number };
@@ -67,7 +68,7 @@ export default async function ExpensesPage({
     .eq('household_id', id).neq('status', 'cancelado').order('expected_on', { ascending: false }).limit(200) : { data: [] };
   const incomes = ((ir ?? []) as Inc[]).map((i) => ({ ...i, amount_cents: Number(i.amount_cents) }));
 
-  const { data: er } = canView ? await supabase.from('expenses').select('id, description, amount_cents, category, spent_on, paid_by, created_by, scope, kind')
+  const { data: er } = canView ? await supabase.from('expenses').select('id, description, amount_cents, category, spent_on, paid_by, created_by, scope, kind, paid_from')
     .eq('household_id', id).eq('status', 'active').order('spent_on', { ascending: false }).order('created_at', { ascending: false }).limit(500) : { data: [] };
   const expenses = ((er ?? []) as Exp[]).map((e) => ({ ...e, amount_cents: Number(e.amount_cents) }));
   const ids = expenses.map((e) => e.id);
@@ -76,7 +77,15 @@ export default async function ExpensesPage({
   const { data: setr } = canView ? await supabase.from('settlements').select('from_user, to_user, amount_cents').eq('household_id', id) : { data: [] };
   const settlements = ((setr ?? []) as Set[]).map((s) => ({ ...s, amount_cents: Number(s.amount_cents) }));
 
-  const bal = netBalances(expenses.map((e) => ({ paid_by: e.paid_by, amount_cents: e.amount_cents, shares: shares.filter((s) => s.expense_id === e.id) })), settlements);
+  // Lo pagado desde la cuenta común no genera deudas entre miembros: sale del fondo que todos aportan.
+  const { data: ppr } = canView ? await supabase.from('pot_plans').select('member_id, monthly_cents, starts_on').eq('household_id', id) : { data: [] };
+  const { data: pmr } = canView ? await supabase.from('pot_movements').select('id, member_id, amount_cents, kind, on_date, note, created_by')
+    .eq('household_id', id).order('on_date', { ascending: false }).limit(200) : { data: [] };
+  const potPlans = ((ppr ?? []) as PotPlan[]).map((p) => ({ ...p, monthly_cents: Number(p.monthly_cents) }));
+  const potMoves = ((pmr ?? []) as Array<PotMovement & { id: string; note: string | null; created_by: string | null }>).map((m) => ({ ...m, amount_cents: Number(m.amount_cents) }));
+  const potExpenses = expenses.filter((e) => e.paid_from === 'pot');
+  const pot = potSummary(potPlans, potMoves, potExpenses, dayKeyOf(new Date(), tz));
+  const bal = netBalances(expenses.filter((e) => e.paid_from !== 'pot').map((e) => ({ paid_by: e.paid_by, amount_cents: e.amount_cents, shares: shares.filter((s) => s.expense_id === e.id) })), settlements);
   const transfers = suggestTransfers(bal);
   const today = dayKeyOf(new Date(), tz);
   // Vistas de la Fase 3: personal (solo lo tuyo privado), hogar (solo lo compartido) o global
@@ -94,7 +103,7 @@ export default async function ExpensesPage({
   const monthExpenses = visibleExpenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7));
   const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, total: monthExpenses.filter((e) => e.category === c).reduce((a, e) => a + e.amount_cents, 0) }))
     .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
-  const byPayer = adults.map((m) => ({ id: m.user_id, total: monthExpenses.filter((e) => e.paid_by === m.user_id).reduce((a, e) => a + e.amount_cents, 0) }))
+  const byPayer = adults.map((m) => ({ id: m.user_id, total: monthExpenses.filter((e) => e.paid_from !== 'pot' && e.paid_by === m.user_id).reduce((a, e) => a + e.amount_cents, 0) }))
     .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
   const err = pick(ERROR_CODES, sp.error);
   const inf = pick(INFO_CODES, sp.info);
@@ -180,7 +189,10 @@ export default async function ExpensesPage({
             </label>
             <QuickDate name="date" direction="past" label={t('exp.fDate')} labels={ql} defaultValue={today} max={today} required />
             <label>{t('exp.fPaidBy')}
-              <select name="paidBy" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+              <select name="paidBy" defaultValue="pot">
+                <option value="pot">🏦 {t('pot.title')}</option>
+                {adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}
+              </select>
             </label>
             <fieldset><legend>{t('exp.fSplit')}</legend>
               <p><small>{t('exp.fSplitHint')}</small></p>
@@ -244,15 +256,106 @@ export default async function ExpensesPage({
         </section>
       )}
 
+      {view !== 'personal' && (
+        <section className="card pot-card" id="cuenta-comun">
+          <h2>🏦 {t('pot.title')}</h2>
+          <p className="pot-balance">
+            <span>{t('pot.balance')}</span>
+            <strong className={pot.balance < 0 ? 'money-out' : 'money-in'}>{eur(pot.balance)}</strong>
+          </p>
+          <p className="pot-month"><small>{t('pot.monthLine', { inAmount: eur(pot.monthContributed), outAmount: eur(pot.monthSpent) })}</small></p>
+          {potPlans.length === 0 ? <p><small>{t('pot.empty')}</small></p> : (
+            <ul className="list pot-members">
+              {adults.map((m) => {
+                const pm = pot.byMember.find((x) => x.member_id === m.user_id);
+                return (
+                  <li key={m.user_id}>
+                    <div className="pot-row">
+                      <strong>{m.display_name}</strong>
+                      <span>{pm && pm.monthly > 0 ? t('pot.perMonth', { amount: eur(pm.monthly) }) : t('pot.noPlan')}</span>
+                    </div>
+                    <small>{t('pot.thisMonth', { amount: eur(pm?.month ?? 0) })}{pm?.missedThisMonth ? ` · ${t('pot.missedBadge')}` : ''}</small>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {transfers.length === 0 && <p className="pot-settled">✓ {t('exp.settled')}</p>}
+          {canCreate && (
+            <details className="section compact">
+              <summary>{t('pot.setup')}</summary>
+              <p><small>{t('pot.setupHint')}</small></p>
+              {adults.filter((m) => m.user_id === me || canEdit).map((m) => {
+                const plan = potPlans.find((p) => p.member_id === m.user_id);
+                return (
+                  <form key={m.user_id} action={setPotPlan} className="pot-plan-form">{h()}
+                    <input type="hidden" name="member" value={m.user_id} />
+                    <input type="hidden" name="start" value={plan?.starts_on ?? `${today.slice(0, 7)}-01`} />
+                    <label>{m.display_name}
+                      <input name="amount" inputMode="decimal" maxLength={20} placeholder="700,00"
+                        defaultValue={plan ? (plan.monthly_cents / 100).toFixed(2).replace('.', ',') : ''} />
+                    </label>
+                    <button className="button small" type="submit">{t('exp.save')}</button>
+                  </form>
+                );
+              })}
+            </details>
+          )}
+          {canCreate && (
+            <details className="section compact">
+              <summary>{t('pot.addMove')}</summary>
+              <form action={addPotMovement}>{h()}
+                <label>{t('pot.fKind')}
+                  <select name="kind" defaultValue="extra">
+                    <option value="extra">{t('pot.kind.extra')}</option>
+                    <option value="missed">{t('pot.kind.missed')}</option>
+                  </select>
+                </label>
+                <label>{t('pot.fMember')}
+                  <select name="member" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+                </label>
+                <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="50,00" /></label>
+                <label>{t('exp.fDate')}<input type="date" name="date" defaultValue={today} required /></label>
+                <label>{t('pot.fNote')}<input name="note" maxLength={120} /></label>
+                <button className="button small" type="submit">{t('pot.addMoveSave')}</button>
+              </form>
+            </details>
+          )}
+          {potMoves.length > 0 && (
+            <details className="section compact">
+              <summary>{t('pot.moves', { n: potMoves.length })}</summary>
+              <ul className="list">
+                {potMoves.slice(0, 30).map((mv) => (
+                  <li key={mv.id}>
+                    <div className="pot-row">
+                      <span>{dfmt.format(new Date(`${mv.on_date}T12:00:00Z`))} · {name(mv.member_id)} · {t(`pot.kind.${mv.kind}`)}</span>
+                      <strong className={mv.kind === 'extra' ? 'money-in' : 'money-out'}>{mv.kind === 'extra' ? '+' : '−'}{eur(mv.amount_cents)}</strong>
+                    </div>
+                    {mv.note && <small>{mv.note}</small>}
+                    {(mv.created_by === me || canEdit) && (
+                      <form action={deletePotMovement}>{h(mv.id)}
+                        <button className="link" type="submit" data-confirm={t('confirm.sure')}>{t('exp.delete')}</button>
+                      </form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
+
+      {transfers.length > 0 && (
       <section className="card">
         <h2>🤝 {t('exp.balances')}</h2>
+        <p><small>{t('pot.debtsHint')}</small></p>
         <ul className="list">
           {adults.map((m) => {
             const b = bal.get(m.user_id) ?? 0;
             return <li key={m.user_id}><strong>{m.display_name}</strong> <span className={b < 0 ? 'warn' : 'badge'}>{b > 0 ? t('exp.owed', { amount: eur(b) }) : b < 0 ? t('exp.owe', { amount: eur(-b) }) : t('exp.even')}</span></li>;
           })}
         </ul>
-        {transfers.length === 0 ? <p>{t('exp.settled')}</p> : (
+        {(
           <ul className="list">
             {transfers.map((x) => (
               <li key={`${x.from}-${x.to}`}>
@@ -269,6 +372,7 @@ export default async function ExpensesPage({
           </ul>
         )}
       </section>
+      )}
 
       <section className="card">
         <h2>🧾 {t('exp.recent')}</h2>
@@ -311,9 +415,9 @@ export default async function ExpensesPage({
                     category: e.category,
                     scope: e.scope,
                     kind: e.kind,
-                    paidBy: e.paid_by,
-                    paidByLabel: e.scope === 'shared' ? t('exp.paidBy', { name: name(e.paid_by) }) : '—',
-                    splitLabel: e.scope === 'shared' ? t('exp.splitIn', { n: expShares.length }) : null,
+                    paidBy: e.paid_from === 'pot' ? 'pot' : e.paid_by,
+                    paidByLabel: e.paid_from === 'pot' ? `🏦 ${t('pot.title')}` : e.scope === 'shared' ? name(e.paid_by) : '—',
+                    splitLabel: e.scope === 'shared' && e.paid_from !== 'pot' ? t('exp.splitIn', { n: expShares.length }) : null,
                     participantIds: expShares.map((s) => s.user_id),
                     shareCents: Object.fromEntries(expShares.map((s) => [s.user_id, s.share_cents])),
                     canEdit: e.created_by === me || canEdit,
@@ -336,7 +440,7 @@ export default async function ExpensesPage({
               splitEqual: t('exp.splitEqual'), splitCustom: t('exp.splitCustom'), splitCustomDetails: t('exp.splitCustomDetails'), splitCustomHint: t('exp.splitCustomHint'),
               save: t('exp.save'), cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('exp.editTitle'),
               confirmSure: t('confirm.sure'), confirmYes: t('exp.confirmYes'),
-              personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'),
+              personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'), potLabel: `🏦 ${t('pot.title')}`,
             }}
             today={today}
             householdId={id}

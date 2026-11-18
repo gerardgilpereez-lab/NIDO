@@ -122,7 +122,10 @@
     "contract_created": "Contrato guardado.",
     "contract_updated": "Contrato actualizado.",
     "contract_cancelled": "Contrato cancelado.",
-    "contract_paid": "Pago registrado."
+    "contract_paid": "Pago registrado.",
+    "pot_saved": "Aportación guardada.",
+    "pot_movement_added": "Movimiento apuntado.",
+    "pot_movement_deleted": "Movimiento borrado."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -285,7 +288,10 @@
       "permission_set": "Permiso ajustado",
       "responsibility_weekdays": "Días de una rutina cambiados",
       "routine_undone": "Rutina desmarcada",
-      "other": "Cambio en el hogar"
+      "other": "Cambio en el hogar",
+      "pot_plan_set": "Aportación fija a la cuenta común cambiada",
+      "pot_movement_added": "Movimiento de la cuenta común",
+      "pot_movement_deleted": "Movimiento de la cuenta común borrado"
     }
   },
   "tabs": {
@@ -988,5 +994,28 @@
     "footerMade": "Hecha para familias y pisos compartidos",
     "footerNav": "Enlaces del pie de página",
     "footerPrivacy": "Privacidad"
+  },
+  "pot": {
+    "title": "Cuenta común",
+    "balance": "Saldo de la cuenta común",
+    "monthLine": "Este mes: entran {inAmount} · salen {outAmount}",
+    "empty": "Fija lo que aporta cada uno al mes y los gastos del hogar saldrán de aquí, sin deudas entre vosotros.",
+    "perMonth": "{amount}/mes",
+    "noPlan": "Sin aportación fija",
+    "thisMonth": "Este mes: {amount}",
+    "missedBadge": "⚠ no aportó",
+    "setup": "Aportación fija de cada uno",
+    "setupHint": "Lo que cada persona mete en la cuenta común cada mes. Deja vacío o en 0 si no aporta.",
+    "addMove": "Apuntar aportación extra o una que faltó",
+    "fKind": "Tipo",
+    "fMember": "Quién",
+    "fNote": "Nota (opcional)",
+    "addMoveSave": "Apuntar",
+    "moves": "Movimientos ({n})",
+    "kind": {
+      "extra": "Aportación extra",
+      "missed": "Aportación que no se hizo"
+    },
+    "debtsHint": "Solo lo que alguien adelantó de su bolsillo. Lo pagado desde la cuenta común no genera deudas."
   }
 }

@@ -14,7 +14,7 @@ import {
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
   eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema, stockSchema, personCardSchema, checkinSchema,
-  incomeSchema, incomeUpdateSchema, incomeStatusSchema,
+  incomeSchema, incomeUpdateSchema, incomeStatusSchema, potPlanSchema, potMovementSchema,
 } from '@/lib/validation';
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -199,17 +199,32 @@ export const deleteShoppingItem = async (fd: FormData) =>
 export const clearCheckedItems = async (fd: FormData) =>
   run(fd, shoppingListRefSchema, 'item_updated', (s, v) => s.rpc('clear_checked_items', { p_list: v.id }));
 
+/**
+ * «Pagado desde la cuenta común» (paidBy = 'pot') solo vale para gastos del hogar. La base de datos
+ * sigue guardando una persona en paid_by (quien lo apunta), pero el gasto queda marcado como de la
+ * cuenta común y no entra en las deudas entre miembros.
+ */
+async function paidFrom(s: Supabase, paidBy: string, scope: string): Promise<{ payer: string; from: 'pot' | 'member' }> {
+  if (paidBy !== 'pot') return { payer: paidBy, from: 'member' };
+  const { data } = await s.auth.getUser();
+  const me = data.user?.id ?? '';
+  return { payer: me, from: scope === 'shared' ? 'pot' : 'member' };
+}
+
 export async function createExpense(fd: FormData) {
   const users = ids(fd, 'participants');
   return run(fd, expenseSchema, 'expense_created', async (s, v) => {
     const cents = parseEuros(v.amount);
     if (cents === null) return { error: { message: 'invalid amount' } };
     const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
-    return s.rpc('create_expense', {
+    const pot = await paidFrom(s, v.paidBy, v.scope);
+    const r = await s.rpc('create_expense', {
       p_household: v.household, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
+      p_spent_on: v.date, p_paid_by: pot.payer, p_participants: users, p_scope: v.scope, p_kind: v.kind,
       p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
     });
+    if (r.error || pot.from === 'member') return r;
+    return s.rpc('set_expense_paid_from', { p_expense: r.data as string, p_from: 'pot' });
   });
 }
 export async function updateExpense(fd: FormData) {
@@ -218,11 +233,14 @@ export async function updateExpense(fd: FormData) {
     const cents = parseEuros(v.amount);
     if (cents === null) return { error: { message: 'invalid amount' } };
     const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
-    return s.rpc('update_expense', {
+    const pot = await paidFrom(s, v.paidBy, v.scope);
+    const r = await s.rpc('update_expense', {
       p_expense: v.id, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
+      p_spent_on: v.date, p_paid_by: pot.payer, p_participants: users, p_scope: v.scope, p_kind: v.kind,
       p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
     });
+    if (r.error) return r;
+    return s.rpc('set_expense_paid_from', { p_expense: v.id, p_from: pot.from });
   });
 }
 
@@ -324,3 +342,23 @@ export const createCalendarFeed = async (fd: FormData) =>
   run(fd, householdOnlySchema, 'feed_saved', (s, v) => s.rpc('create_calendar_feed', { p_household: v.household }));
 export const revokeCalendarFeed = async (fd: FormData) =>
   run(fd, householdOnlySchema, 'feed_removed', (s, v) => s.rpc('revoke_calendar_feed', { p_household: v.household }));
+
+// Cuenta común: aportación fija mensual por persona y movimientos sueltos.
+export async function setPotPlan(fd: FormData) {
+  return run(fd, potPlanSchema, 'pot_saved', async (s, v) => {
+    const cents = v.amount.trim() === '' ? 0 : parseEuros(v.amount);
+    if (cents === null) return { error: { message: 'invalid amount' } };
+    return s.rpc('set_pot_plan', { p_household: v.household, p_member: v.member, p_monthly_cents: cents, p_starts_on: v.start });
+  });
+}
+export async function addPotMovement(fd: FormData) {
+  return run(fd, potMovementSchema, 'pot_movement_added', async (s, v) => {
+    const cents = parseEuros(v.amount);
+    if (cents === null) return { error: { message: 'invalid amount' } };
+    return s.rpc('add_pot_movement', {
+      p_household: v.household, p_member: v.member, p_amount_cents: cents, p_kind: v.kind, p_on_date: v.date, p_note: v.note ?? null,
+    });
+  });
+}
+export const deletePotMovement = async (fd: FormData) =>
+  run(fd, idSchema, 'pot_movement_deleted', (s, v) => s.rpc('delete_pot_movement', { p_movement: v.id }));

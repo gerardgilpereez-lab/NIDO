@@ -122,7 +122,10 @@
     "contract_created": "Contract saved.",
     "contract_updated": "Contract updated.",
     "contract_cancelled": "Contract cancelled.",
-    "contract_paid": "Payment recorded."
+    "contract_paid": "Payment recorded.",
+    "pot_saved": "Contribution saved.",
+    "pot_movement_added": "Movement logged.",
+    "pot_movement_deleted": "Movement deleted."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -285,7 +288,10 @@
       "permission_set": "Permission set",
       "responsibility_weekdays": "Routine days changed",
       "routine_undone": "Routine unmarked",
-      "other": "Household change"
+      "other": "Household change",
+      "pot_plan_set": "Joint account contribution changed",
+      "pot_movement_added": "Joint account movement",
+      "pot_movement_deleted": "Joint account movement deleted"
     }
   },
   "tabs": {
@@ -988,5 +994,28 @@
     "footerMade": "Made for families and shared flats",
     "footerNav": "Footer links",
     "footerPrivacy": "Privacy"
+  },
+  "pot": {
+    "title": "Joint account",
+    "balance": "Joint account balance",
+    "monthLine": "This month: in {inAmount} · out {outAmount}",
+    "empty": "Set what each person puts in every month and household expenses will come out of here, with no debts between you.",
+    "perMonth": "{amount}/month",
+    "noPlan": "No fixed contribution",
+    "thisMonth": "This month: {amount}",
+    "missedBadge": "⚠ missed",
+    "setup": "Fixed monthly contribution",
+    "setupHint": "What each person puts into the joint account every month. Leave empty or 0 if they don’t.",
+    "addMove": "Log an extra or a missed contribution",
+    "fKind": "Type",
+    "fMember": "Who",
+    "fNote": "Note (optional)",
+    "addMoveSave": "Log it",
+    "moves": "Movements ({n})",
+    "kind": {
+      "extra": "Extra contribution",
+      "missed": "Missed contribution"
+    },
+    "debtsHint": "Only what someone paid out of their own pocket. Payments from the joint account don’t create debts."
   }
 }
