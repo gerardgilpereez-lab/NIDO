@@ -653,7 +653,9 @@
       "monthly": "Monthly",
       "yearly": "Yearly"
     },
-    "markReceivedFor": "Mark \"{name}\" as received"
+    "markReceivedFor": "Mark \"{name}\" as received",
+    "colStatus": "Status",
+    "editTitle": "Edit income"
   },
   "health": {
     "title": "Health",
@@ -716,7 +718,9 @@
     "stockSave": "Save",
     "stockLeft": "{n} left",
     "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})",
-    "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given»."
+    "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given».",
+    "stockSet": "Set how many are left",
+    "stockUpdate": "Update how many are left"
   },
   "docs": {
     "title": "Documents",
@@ -968,6 +972,9 @@
       "shopTitle": "Shopping",
       "shop1": "Milk and eggs",
       "shop2": "Bread"
-    }
+    },
+    "footerMade": "Made for families and shared flats",
+    "footerNav": "Footer links",
+    "footerPrivacy": "Privacy"
   }
 }

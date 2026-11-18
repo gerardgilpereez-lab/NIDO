@@ -3,6 +3,7 @@ import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import ExpenseTable from '@/components/ExpenseTable';
+import IncomeTable from '@/components/IncomeTable';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -351,47 +352,36 @@ export default async function ExpensesPage({
           {visibleIncomes.length === 0 ? (
             <EmptyState text={t('inc.none')}>{canCreateIncome && <a href="#nuevo-ingreso" className="button">+ {t('inc.firstCta')}</a>}</EmptyState>
           ) : (
-            <ul className="list">
-              {visibleIncomes.map((i) => (
-                <li key={i.id}>
-                  <div>
-                    <strong>{i.name}</strong>{' '}
-                    <span className="badge">{t(`inc.status.${i.status}`)}</span>{' '}
-                    <span className="badge">{t(`inc.freq.${i.frequency}`)}</span>
-                    {i.scope === 'shared' && <span className="badge">{t('exp.scope.shared')}</span>}
-                    {' · '}<span className="money-in">{eur(i.amount_cents)}</span>
-                  </div>
-                  <small>{dfmt.format(new Date(`${i.expected_on}T12:00:00Z`))}{i.scope === 'shared' ? <> · {name(i.owner_id)}</> : null}</small>
-                  {(i.created_by === me || i.owner_id === me || canEditIncome) && (
-                    <>
-                      {i.status !== 'recibido' && (
-                        <form action={setIncomeStatus} className="inline">{h()}
-                          <input type="hidden" name="id" value={i.id} /><input type="hidden" name="status" value="recibido" />
-                          <button className="button small" type="submit" aria-label={t('inc.markReceivedFor', { name: i.name })}>{t('inc.markReceived')}</button>
-                        </form>
-                      )}
-                      <details>
-                        <summary aria-label={t('exp.editFor', { name: i.name })}>{t('exp.edit')}</summary>
-                        <form action={updateIncome}>{h()}
-                          <input type="hidden" name="id" value={i.id} />
-                          <label>{t('inc.fName')}<input name="name" defaultValue={i.name} required maxLength={120} /></label>
-                          <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" defaultValue={(i.amount_cents / 100).toFixed(2).replace('.', ',')} required maxLength={20} /></label>
-                          <label>{t('exp.fScope')}
-                            <select name="scope" defaultValue={i.scope}>{EXPENSE_SCOPES.map((s) => <option key={s} value={s}>{t(`exp.scope.${s}`)}</option>)}</select>
-                          </label>
-                          <label>{t('inc.fFreq')}
-                            <select name="frequency" defaultValue={i.frequency}>{INCOME_FREQUENCIES.map((f) => <option key={f} value={f}>{t(`inc.freq.${f}`)}</option>)}</select>
-                          </label>
-                          <label>{t('inc.fDate')}<input type="date" name="date" defaultValue={i.expected_on} required /></label>
-                          <button className="button small" type="submit">{t('exp.save')}</button>
-                        </form>
-                      </details>
-                      <form action={deleteIncome} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit" aria-label={t('exp.deleteFor', { name: i.name })}>{t('exp.delete')}</button></form>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <IncomeTable
+              rows={visibleIncomes.map((i) => ({
+                id: i.id,
+                dateLabel: dfmt.format(new Date(`${i.expected_on}T12:00:00Z`)),
+                expectedOn: i.expected_on,
+                name: i.name,
+                amountLabel: eur(i.amount_cents),
+                amountCents: i.amount_cents,
+                scope: i.scope,
+                frequency: i.frequency,
+                status: i.status,
+                statusLabel: t(`inc.status.${i.status}`),
+                frequencyLabel: t(`inc.freq.${i.frequency}`),
+                ownerLabel: i.scope === 'shared' ? name(i.owner_id) : null,
+                canEdit: i.created_by === me || i.owner_id === me || canEditIncome,
+              }))}
+              scopes={EXPENSE_SCOPES.map((s) => ({ value: s, label: t(`exp.scope.${s}`) }))}
+              frequencies={INCOME_FREQUENCIES.map((f) => ({ value: f, label: t(`inc.freq.${f}`) }))}
+              labels={{
+                colDate: t('inc.fDate'), colName: t('inc.fName'), colAmount: t('exp.fAmount'), colStatus: t('inc.colStatus'),
+                shared: t('exp.scope.shared'), fName: t('inc.fName'), fAmount: t('exp.fAmount'), fScope: t('exp.fScope'),
+                fFreq: t('inc.fFreq'), fDate: t('inc.fDate'), markReceived: t('inc.markReceived'), save: t('exp.save'),
+                cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('inc.editTitle'), del: t('exp.delete'),
+                confirmSure: t('confirm.sure'), confirmYes: t('exp.confirmYes'),
+              }}
+              householdId={id}
+              updateAction={updateIncome}
+              deleteAction={deleteIncome}
+              statusAction={setIncomeStatus}
+            />
           )}
           {canCreateIncome && (
             <HashDetails id="nuevo-ingreso" className="section"><summary>{t('inc.new')}</summary>

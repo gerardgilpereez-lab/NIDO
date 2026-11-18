@@ -630,3 +630,32 @@ label.check { min-height: 48px; }
 .preview-check { flex: none; width: 22px; height: 22px; margin-top: 2px; border: 2px solid var(--action); border-radius: 6px; }
 .preview-check.done { background: var(--action); }
 @media (min-width: 640px) { .preview-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Compra: casillas reales (zona táctil de 44 px, estado en aria-checked) y fila ordenada. */
+.shop-row { display: flex; align-items: center; gap: 12px; }
+.shop-tick { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 12px; }
+.shop-tick:hover .shop-box { border-color: var(--action); }
+.shop-box { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--line-strong); border-radius: 8px; background: var(--raised); color: var(--on-accent); font-weight: 800; font-size: 1rem; line-height: 1; transition: background .15s, border-color .15s; }
+.done .shop-box { background: var(--accent); border-color: var(--accent); }
+.shop-name { flex: 1; min-width: 0; }
+.shop-qty { color: var(--ink-soft); }
+.shop-by { display: block; color: var(--ink-soft); }
+.shop-remove { font-size: .9rem; }
+.done .shop-name > .struck { color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .shop-box { transition: none; } }
+/* Desplegable secundario dentro de una fila (p. ej. existencias de un medicamento): más discreto. */
+details.section.compact { border-top: 0; }
+details.section.compact > summary { min-height: 44px; font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--link); justify-content: flex-start; gap: 10px; }
+.eco-sub { display: block; color: var(--ink-soft); }
+
+/* Portada: en escritorio, mensaje y vista previa lado a lado en una columna más ancha. */
+main:has(> .landing-top) { max-width: 1120px; }
+main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
+.landing-top { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 1000px) {
+  .landing-top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; margin-bottom: 32px; }
+  .landing-top .hero h1 { font-size: clamp(2.6rem, 4vw, 3.6rem); }
+}
+.site-footer { max-width: 960px; margin: 40px auto 0; padding: 20px 4px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; color: var(--ink-soft); font-size: .95rem; }
+.site-footer nav { display: flex; gap: 20px; }
+.site-footer a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }

@@ -653,7 +653,9 @@
       "monthly": "Mensual",
       "yearly": "Anual"
     },
-    "markReceivedFor": "Marcar «{name}» com a rebut"
+    "markReceivedFor": "Marcar «{name}» com a rebut",
+    "colStatus": "Estat",
+    "editTitle": "Edita l’ingrés"
   },
   "health": {
     "title": "Salut",
@@ -716,7 +718,9 @@
     "stockSave": "Desa",
     "stockLeft": "Queden {n}",
     "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})",
-    "stockHint": "Indica quantes pastilles tens i es restaran soles cada cop que marquis «Donada»."
+    "stockHint": "Indica quantes pastilles tens i es restaran soles cada cop que marquis «Donada».",
+    "stockSet": "Indica quantes en queden",
+    "stockUpdate": "Actualitza quantes en queden"
   },
   "docs": {
     "title": "Documents",
@@ -968,6 +972,9 @@
       "shopTitle": "Compra",
       "shop1": "Llet i ous",
       "shop2": "Pa"
-    }
+    },
+    "footerMade": "Feta per a famílies i pisos compartits",
+    "footerNav": "Enllaços del peu de pàgina",
+    "footerPrivacy": "Privacitat"
   }
 }

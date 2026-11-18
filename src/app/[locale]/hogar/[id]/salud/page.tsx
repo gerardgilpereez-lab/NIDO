@@ -185,11 +185,14 @@ export default async function HealthPage({
                       return <div><span className={`badge${days !== null && days <= 5 ? ' warn' : ''}`}>{days === null ? t('health.stockLeft', { n: i.stock_units }) : t('health.stockDays', { n: i.stock_units, days })}</span></div>;
                     })()}
                     {i.status === 'active' && s.level >= 2 && (
-                      <form action={setMedStock} className="inline">{h(i.id)}
-                        {i.stock_units === null && <small>{t('health.stockHint')}</small>}
-                        <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
-                        <button className="button small" type="submit">{t('health.stockSave')}</button>
-                      </form>
+                      <details className="section compact">
+                        <summary>{i.stock_units === null ? t('health.stockSet') : t('health.stockUpdate')}</summary>
+                        <form action={setMedStock} className="inline">{h(i.id)}
+                          {i.stock_units === null && <small>{t('health.stockHint')}</small>}
+                          <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
+                          <button className="button small" type="submit">{t('health.stockSave')}</button>
+                        </form>
+                      </details>
                     )}
                     {i.status === 'active' && slots.map((d) => (
                       <div className="inline" key={d.slot}>

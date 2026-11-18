@@ -653,7 +653,9 @@
       "monthly": "Mensual",
       "yearly": "Anual"
     },
-    "markReceivedFor": "Marcar «{name}» como recibido"
+    "markReceivedFor": "Marcar «{name}» como recibido",
+    "colStatus": "Estado",
+    "editTitle": "Editar ingreso"
   },
   "health": {
     "title": "Salud",
@@ -716,7 +718,9 @@
     "stockSave": "Guardar",
     "stockLeft": "Quedan {n}",
     "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})",
-    "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada»."
+    "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada».",
+    "stockSet": "Indicar cuántas quedan",
+    "stockUpdate": "Actualizar cuántas quedan"
   },
   "docs": {
     "title": "Documentos",
@@ -968,6 +972,9 @@
       "shopTitle": "Compra",
       "shop1": "Leche y huevos",
       "shop2": "Pan"
-    }
+    },
+    "footerMade": "Hecha para familias y pisos compartidos",
+    "footerNav": "Enlaces del pie de página",
+    "footerPrivacy": "Privacidad"
   }
 }

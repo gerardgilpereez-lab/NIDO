@@ -50,8 +50,11 @@ export default function OfflineShopping({ labels }: { labels: Labels }) {
       const id = String(fd.get('id') ?? ''); const checked = fd.get('checked') === 'yes';
       const q = read().filter((x) => x.id !== id); q.push({ id, checked }); write(q); setPending(q.length);
       const li = form.closest('li'); const btn = form.querySelector('button');
-      li?.classList.toggle('done', checked); li?.querySelector('.struck, span:last-of-type')?.classList.toggle('struck', checked);
-      if (btn) btn.textContent = checked ? '☑' : '☐';
+      li?.classList.toggle('done', checked);
+      li?.querySelector('.shop-name > span:first-child')?.classList.toggle('struck', checked);
+      btn?.setAttribute('aria-checked', String(checked));
+      const box = form.querySelector('.shop-box');
+      if (box) box.textContent = checked ? '✓' : '';
       const hidden = form.querySelector('input[name="checked"]') as HTMLInputElement | null;
       if (hidden) hidden.value = checked ? 'no' : 'yes';
     };

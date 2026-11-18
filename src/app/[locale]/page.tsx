@@ -29,6 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations();
   return (
     <>
+      <div className="landing-top">
       <section className="hero">
         <Logo />
         <h1>{t('app.tagline')}</h1>
@@ -42,6 +43,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
       <LandingPreview />
+      </div>
       <section className="card">
         <h2>{t('landing.featuresTitle')}</h2>
         <ul className="features">
@@ -57,6 +59,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <a href="/info.html" className="button ghost">{t('landing.more')}</a>
         </div>
       </section>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Nido · {t('landing.footerMade')}</span>
+        <nav aria-label={t('landing.footerNav')}>
+          <a href="/info.html">{t('landing.more')}</a>
+          <a href="/privacidad.html">{t('landing.footerPrivacy')}</a>
+        </nav>
+      </footer>
     </>
   );
 }

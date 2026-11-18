@@ -662,3 +662,16 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - **Cabeceras**: el nombre del hogar salía 3 veces por pantalla (franja superior, "← Mis hogares"
   y subtítulo). Ahora solo en la franja superior; en Hoy el subtítulo es la fecha de hoy.
 - `npm run lint` pasa limpio por primera vez (4 errores antiguos en tests de base de datos).
+
+## Pase de diseño: Compra, Salud, Ingresos y portada (18-11-2026)
+
+- **Compra**: las casillas eran botones azules con "☐/☑" dentro. Ahora son casillas reales
+  (zona táctil de 44 px, `role="checkbox"` + `aria-checked`), cantidad y "comprado por" en gris
+  bajo el nombre, y "Quitar" al final de la fila con el nombre del artículo en su etiqueta
+  accesible. El modo sin conexión (`OfflineShopping`) actualiza la nueva casilla.
+- **Salud**: el editor de "unidades que quedan" estaba siempre abierto en cada medicamento;
+  pasa a un desplegable discreto ("Actualizar cuántas quedan").
+- **Ingresos**: misma tabla compacta + panel de edición único que Gastos (`IncomeTable`), con
+  "Recibido" en la fila y borrado con confirmación en la propia fila.
+- **Portada**: en escritorio, mensaje y vista previa lado a lado en una columna más ancha, y
+  pie de página con información y privacidad.

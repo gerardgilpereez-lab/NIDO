@@ -59,18 +59,23 @@ export default async function ShoppingPage({
           <ul className="list">
             {[...open, ...done].map((i) => (
               <li key={i.id} className={i.checked ? 'done' : undefined}>
-                <div className="inline">
+                <div className="shop-row">
                   {canCheck ? (
-                    <form action={checkShoppingItem} className="inline" data-shop-check="">
+                    <form action={checkShoppingItem} data-shop-check="">
                       {h(i.id)}<input type="hidden" name="checked" value={i.checked ? 'no' : 'yes'} />
-                      <button className="button small" type="submit" aria-label={i.name}>{i.checked ? '☑' : '☐'}</button>
+                      <button className="shop-tick" type="submit" role="checkbox" aria-checked={i.checked} aria-label={i.name}>
+                        <span className="shop-box" aria-hidden="true">{i.checked ? '✓' : ''}</span>
+                      </button>
                     </form>
-                  ) : <span>{i.checked ? '☑' : '☐'}</span>}
-                  <span className={i.checked ? 'struck' : undefined}>{i.name}{i.quantity ? ` · ${i.quantity}` : ''}</span>
-                  {i.checked && i.checked_by && <small>{t('shop.boughtBy', { name: who(i.checked_by) })}</small>}
+                  ) : <span className="shop-tick" aria-hidden="true"><span className="shop-box">{i.checked ? '✓' : ''}</span></span>}
+                  <span className="shop-name">
+                    <span className={i.checked ? 'struck' : undefined}>{i.name}</span>
+                    {i.quantity && <span className="shop-qty"> · {i.quantity}</span>}
+                    {i.checked && i.checked_by && <small className="shop-by">{t('shop.boughtBy', { name: who(i.checked_by) })}</small>}
+                  </span>
                   {canEdit && (
-                    <form action={deleteShoppingItem} className="inline">{h(i.id)}
-                      <button className="link" type="submit">{t('shop.delete')}</button>
+                    <form action={deleteShoppingItem}>{h(i.id)}
+                      <button className="link shop-remove" type="submit" aria-label={`${t('shop.delete')}: ${i.name}`}>{t('shop.delete')}</button>
                     </form>
                   )}
                 </div>
@@ -129,7 +134,10 @@ export default async function ShoppingPage({
           <ul className="list">
             {linkedItems.filter((i) => i.list_id === ll.id).map((i) => (
               <li key={i.id} className={i.checked ? 'done' : undefined}>
-                <span>{i.checked ? '☑' : '☐'}</span> <span className={i.checked ? 'struck' : undefined}>{i.name}{i.quantity ? ` · ${i.quantity}` : ''}</span>
+                <div className="shop-row">
+                  <span className="shop-tick" aria-hidden="true"><span className="shop-box">{i.checked ? '✓' : ''}</span></span>
+                  <span className="shop-name"><span className={i.checked ? 'struck' : undefined}>{i.name}</span>{i.quantity && <span className="shop-qty"> · {i.quantity}</span>}</span>
+                </div>
               </li>
             ))}
           </ul>
