@@ -1016,6 +1016,7 @@
       "extra": "Aportación extra",
       "missed": "Aportación que no se hizo"
     },
-    "debtsHint": "Solo lo que alguien adelantó de su bolsillo. Lo pagado desde la cuenta común no genera deudas."
+    "debtsHint": "Solo lo que alguien adelantó de su bolsillo. Lo pagado desde la cuenta común no genera deudas.",
+    "save": "Guardar"
   }
 }

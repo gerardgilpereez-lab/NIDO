@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { errorCode } from '@/lib/errors';
@@ -10,6 +11,9 @@ import { documentSchema, idSchema } from '@/lib/validation';
 
 async function back(household: string, query: Record<string, string>): Promise<never> {
   const locale = await getLocale();
+  // Tras cualquier cambio, invalida la caché del navegador: si no, guardar dos veces seguidas
+  // algo que vuelve a la misma dirección mostraba la página anterior (datos sin actualizar).
+  revalidatePath('/', 'layout');
   return redirect({ href: { pathname: `/hogar/${household}/documentos`, query }, locale });
 }
 

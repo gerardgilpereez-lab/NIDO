@@ -745,3 +745,14 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   datos) y se restaura la auditoría `permission.changed` con detalles (regresión de 0043). Por
   primera vez pasan los 304 tests (aplicación + base de datos).
 - Corregido de paso: la columna "Pagó" de la tabla de gastos mostraba "Pagado este mes por".
+
+## Datos que no se refrescaban al guardar dos veces seguido (18-11-2026)
+
+- Probando la cuenta común en producción: al guardar la aportación de Ainara justo después de la de
+  Gerard, la pantalla seguía diciendo "Sin aportación fija", aunque en la base de datos estaba bien
+  guardada. Las dos acciones redirigían a la misma dirección (`?info=pot_saved`) y el navegador
+  reutilizaba la página anterior de su caché. Afecta a toda la app (cualquier acción repetida).
+- Arreglo: todas las funciones `back()` de las acciones de servidor llaman a
+  `revalidatePath('/', 'layout')` antes de redirigir, lo que invalida esa caché.
+- Además, en el formulario de aportación fija el campo de importe quedaba diminuto en el móvil y el
+  botón ocupaba casi todo el ancho; ahora el campo se estira y el botón dice solo "Guardar".

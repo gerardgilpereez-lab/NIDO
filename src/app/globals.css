@@ -743,4 +743,5 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .pot-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .pot-settled { margin: 10px 0 0; font-weight: 700; color: var(--money-in); }
 .pot-plan-form { display: flex; align-items: flex-end; gap: 10px; margin: 8px 0; }
-.pot-plan-form label { flex: 1; margin: 0; }
+.pot-plan-form label { flex: 1 1 auto; min-width: 0; margin: 0; }
+.pot-plan-form .button { flex: none; width: auto; }

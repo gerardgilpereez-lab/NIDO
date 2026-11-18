@@ -1,6 +1,7 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import type { ZodType } from 'zod';
 import { redirect } from '@/i18n/navigation';
@@ -17,6 +18,9 @@ const obj = (fd: FormData) => Object.fromEntries(fd.entries());
 
 async function go(pathname: string, query: Query): Promise<never> {
   const locale = await getLocale();
+  // Tras cualquier cambio, invalida la caché del navegador: si no, guardar dos veces seguidas
+  // algo que vuelve a la misma dirección mostraba la página anterior (datos sin actualizar).
+  revalidatePath('/', 'layout');
   return redirect({ href: { pathname, query }, locale });
 }
 const toHome = (household: string, query: Query) => go(`/hogar/${household}/miembros`, query);

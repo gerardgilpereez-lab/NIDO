@@ -1016,6 +1016,7 @@
       "extra": "Extra contribution",
       "missed": "Missed contribution"
     },
-    "debtsHint": "Only what someone paid out of their own pocket. Payments from the joint account don’t create debts."
+    "debtsHint": "Only what someone paid out of their own pocket. Payments from the joint account don’t create debts.",
+    "save": "Save"
   }
 }

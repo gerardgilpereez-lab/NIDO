@@ -1016,6 +1016,7 @@
       "extra": "Aportació extra",
       "missed": "Aportació que no s’ha fet"
     },
-    "debtsHint": "Només el que algú ha avançat de la seva butxaca. El que es paga des del compte comú no genera deutes."
+    "debtsHint": "Només el que algú ha avançat de la seva butxaca. El que es paga des del compte comú no genera deutes.",
+    "save": "Desa"
   }
 }

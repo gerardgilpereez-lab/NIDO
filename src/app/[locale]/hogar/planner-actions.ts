@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import type { ZodType } from 'zod';
 import { redirect } from '@/i18n/navigation';
@@ -30,6 +31,9 @@ async function back(fd: FormData, household: string, query: Record<string, strin
   const section = SECTIONS.find((s) => s === fd.get('section')) ?? 'hoy';
   const keep = String(fd.get('keep') ?? '');
   const extra = /^[a-z]+=[\w-]+(&[a-z]+=[\w-]+)*$/.test(keep) ? Object.fromEntries(new URLSearchParams(keep)) : {};
+  // Tras cualquier cambio, invalida la caché del navegador: si no, guardar dos veces seguidas
+  // algo que vuelve a la misma dirección mostraba la página anterior (datos sin actualizar).
+  revalidatePath('/', 'layout');
   return redirect({ href: { pathname: `/hogar/${household}${PATHS[section]}`, query: { ...extra, ...query } }, locale });
 }
 

@@ -295,7 +295,7 @@ export default async function ExpensesPage({
                       <input name="amount" inputMode="decimal" maxLength={20} placeholder="700,00"
                         defaultValue={plan ? (plan.monthly_cents / 100).toFixed(2).replace('.', ',') : ''} />
                     </label>
-                    <button className="button small" type="submit">{t('exp.save')}</button>
+                    <button className="button small" type="submit">{t('pot.save')}</button>
                   </form>
                 );
               })}
