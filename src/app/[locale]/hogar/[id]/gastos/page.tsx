@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import ExpenseTable from '@/components/ExpenseTable';
 import IncomeTable from '@/components/IncomeTable';
+import ContractsSection from '@/components/ContractsSection';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -48,7 +49,8 @@ export default async function ExpensesPage({
   const sp = await searchParams;
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
+  const ctx = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz } = ctx;
   const canView = can(myRole, 'expenses', 'view', overrides);
   const canCreate = can(myRole, 'expenses', 'create', overrides);
   const canEdit = can(myRole, 'expenses', 'edit', overrides);
@@ -344,6 +346,7 @@ export default async function ExpensesPage({
         )}
       </section>
 
+      <ContractsSection locale={locale} id={id} ctx={ctx} />
 
       {(canViewIncome || canCreateIncome) && (
         <section className="card">

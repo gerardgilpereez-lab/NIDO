@@ -9,7 +9,7 @@ import { contractSchema, contractUpdateSchema, idSchema, payContractSchema } fro
 
 async function back(household: string, query: Record<string, string>): Promise<never> {
   const locale = await getLocale();
-  return redirect({ href: { pathname: `/hogar/${household}/documentos`, query }, locale });
+  return redirect({ href: { pathname: `/hogar/${household}/gastos`, query }, locale });
 }
 
 export async function createContract(fd: FormData) {

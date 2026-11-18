@@ -704,3 +704,13 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - **Tareas/Hoy**: la etiqueta de prioridad solo aparece si no es "Normal".
 - **Entrar / Crear cuenta**: tarjeta centrada con logotipo y una línea de bienvenida. El logotipo
   usa `currentColor` en la rama exterior (antes casi invisible sobre fondo claro).
+
+## Contratos y seguros pasan a Economía (18-11-2026)
+
+- A petición del usuario, los contratos (alquiler, suministros, seguros, suscripciones…) se
+  muestran dentro de Economía, entre "Gastos recientes" e "Ingresos": son gastos fijos con
+  renovación y preaviso. Nuevo componente de servidor `ContractsSection` (mismo patrón que
+  `RoutinesSection`); las acciones de contratos vuelven a `/gastos` en vez de a `/documentos`.
+- El módulo Documentos (archivo de ficheros) sigue oculto; el campo "documento vinculado" de un
+  contrato solo aparece si ese módulo está activo y hay documentos, y al editar se conserva el
+  vínculo que ya tuviera.
