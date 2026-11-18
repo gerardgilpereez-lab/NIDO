@@ -714,3 +714,13 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - El módulo Documentos (archivo de ficheros) sigue oculto; el campo "documento vinculado" de un
   contrato solo aparece si ese módulo está activo y hay documentos, y al editar se conserva el
   vínculo que ya tuviera.
+
+## Adjuntar el documento dentro del contrato (18-11-2026)
+
+- El usuario prefiere no reactivar la pestaña Documentos ("para no crear tantos subforos"). Cada
+  contrato de Economía puede llevar ahora su archivo (PDF, foto o Word, máx. 10 MB) subido desde
+  el propio formulario de alta o edición; se guarda en el mismo almacén privado de documentos
+  (categoría `finance`, visible al hogar) y se abre con "📎 Ver el documento" (URL firmada de 60 s,
+  misma ruta de descarga y mismos permisos que antes).
+- Desaparece el desplegable para elegir un documento ya existente; al editar sin subir nada se
+  conserva el adjunto que hubiera. La pestaña Documentos sigue oculta.

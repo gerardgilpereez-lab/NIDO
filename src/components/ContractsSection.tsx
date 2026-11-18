@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import type { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf } from '@/lib/dates';
-import { FEATURES } from '@/lib/features';
 import { can } from '@/lib/permissions';
 import { CONTRACT_CATEGORIES, INCOME_FREQUENCIES } from '@/lib/validation';
 import { cancelContract, createContract, payContract, updateContract } from '@/app/[locale]/hogar/contracts-actions';
@@ -19,8 +18,8 @@ const CONTRACT_ICON: Record<string, string> = {
 
 /**
  * Contratos y seguros (alquiler, luz, seguros, suscripciones…) dentro de Economía: son gastos
- * fijos con fecha de renovación y preaviso. Antes vivían en Documentos, que está oculto.
- * El vínculo con un documento solo se ofrece si el módulo de documentos está activo.
+ * fijos con fecha de renovación y preaviso. Cada contrato puede llevar su archivo adjunto (póliza,
+ * contrato…), que se sube aquí mismo: no hace falta una pestaña de Documentos aparte.
  */
 export default async function ContractsSection({ locale, id, ctx }: { locale: string; id: string; ctx: Ctx }) {
   const t = await getTranslations();
@@ -34,10 +33,7 @@ export default async function ContractsSection({ locale, id, ctx }: { locale: st
     .select('id, name, category, provider, amount_cents, frequency, renews_on, notice_days, document_id, created_by')
     .eq('household_id', id).eq('status', 'active').order('renews_on', { ascending: true });
   const contracts = ((cr ?? []) as Contract[]).map((c) => ({ ...c, amount_cents: Number(c.amount_cents) }));
-  const { data: dr } = FEATURES.documents && can(myRole, 'documents', 'view', overrides)
-    ? await supabase.from('documents').select('id, title').eq('household_id', id).eq('status', 'active').order('created_at', { ascending: false })
-    : { data: [] };
-  const docs = (dr ?? []) as Array<{ id: string; title: string }>;
+  const accept = 'application/pdf,image/jpeg,image/png,.docx';
   const today = dayKeyOf(new Date(), tz);
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
   const eur = (c: number) => money.format(c / 100);
@@ -66,8 +62,10 @@ export default async function ContractsSection({ locale, id, ctx }: { locale: st
                     </div>
                     <small>
                       {ct.provider ? `${ct.provider} · ` : ''}{t('contracts.renewsOn', { date: dfmt.format(new Date(`${ct.renews_on}T12:00:00Z`)) })}
-                      {ct.document_id && ` · ${t('contracts.hasDocument')}`}
                     </small>
+                    {ct.document_id && (
+                      <a className="contract-file" href={`/${locale}/hogar/${id}/documentos/${ct.document_id}`}>📎 {t('contracts.openFile')}</a>
+                    )}
                     {ct.renews_on < today && <span className="warn">⚠ {t('contracts.due')}</span>}
                     {ct.renews_on >= today && noticeOn !== null && noticeOn <= today && (
                       <span className="warn">⚠ {t('contracts.noticeWindow')}</span>
@@ -93,14 +91,10 @@ export default async function ContractsSection({ locale, id, ctx }: { locale: st
                             </label>
                             <label>{t('contracts.fRenewsOn')}<input type="date" name="renewsOn" defaultValue={ct.renews_on} required /></label>
                             <label>{t('contracts.fNoticeDays')}<input type="number" name="noticeDays" min={0} max={365} defaultValue={ct.notice_days ?? ''} /></label>
-                            {docs.length > 0 ? (
-                              <label>{t('contracts.fDocument')}
-                                <select name="document" defaultValue={ct.document_id ?? ''}>
-                                  <option value="">{t('contracts.noDocument')}</option>
-                                  {docs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
-                                </select>
-                              </label>
-                            ) : <input type="hidden" name="document" value={ct.document_id ?? ''} />}
+                            <input type="hidden" name="document" value={ct.document_id ?? ''} />
+                            <label>{ct.document_id ? t('contracts.fFileReplace') : t('contracts.fFile')}
+                              <input type="file" name="file" accept={accept} />
+                            </label>
                             <button className="button small" type="submit">{t('exp.save')}</button>
                           </form>
                         </details>
@@ -128,14 +122,10 @@ export default async function ContractsSection({ locale, id, ctx }: { locale: st
                 </label>
                 <label>{t('contracts.fRenewsOn')}<input type="date" name="renewsOn" required /></label>
                 <label>{t('contracts.fNoticeDays')}<input type="number" name="noticeDays" min={0} max={365} placeholder="30" /></label>
-                {docs.length > 0 && (
-                  <label>{t('contracts.fDocument')}
-                    <select name="document" defaultValue="">
-                      <option value="">{t('contracts.noDocument')}</option>
-                      {docs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
-                    </select>
-                  </label>
-                )}
+                <label>{t('contracts.fFile')}
+                  <input type="file" name="file" accept={accept} />
+                  <small>{t('contracts.fFileHint')}</small>
+                </label>
                 <button className="button" type="submit">{t('contracts.create')}</button>
               </form>
             </HashDetails>

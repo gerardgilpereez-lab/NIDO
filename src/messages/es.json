@@ -775,10 +775,7 @@
     "fCategory": "Categoría",
     "fRenewsOn": "Próximo vencimiento",
     "fNoticeDays": "Días de preaviso",
-    "fDocument": "Documento vinculado (opcional)",
-    "noDocument": "— Sin documento —",
     "renewsOn": "Vence el {date}",
-    "hasDocument": "con documento adjunto",
     "due": "Vencido",
     "noticeWindow": "Dentro del plazo de preaviso para cancelar",
     "markPaid": "Marcar pagado",
@@ -790,7 +787,11 @@
       "utility": "Suministro",
       "subscription": "Suscripción",
       "other": "Otro"
-    }
+    },
+    "openFile": "Ver el documento",
+    "fFile": "Adjuntar documento (opcional)",
+    "fFileReplace": "Cambiar el documento adjunto",
+    "fFileHint": "PDF, foto o Word, hasta 10 MB: la póliza, el contrato…"
   },
   "chat": {
     "title": "Chat",

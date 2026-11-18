@@ -775,10 +775,7 @@
     "fCategory": "Category",
     "fRenewsOn": "Next renewal",
     "fNoticeDays": "Notice days",
-    "fDocument": "Linked document (optional)",
-    "noDocument": "— No document —",
     "renewsOn": "Renews on {date}",
-    "hasDocument": "with attached document",
     "due": "Due",
     "noticeWindow": "Within the cancellation notice window",
     "markPaid": "Mark as paid",
@@ -790,7 +787,11 @@
       "utility": "Utility",
       "subscription": "Subscription",
       "other": "Other"
-    }
+    },
+    "openFile": "Open the document",
+    "fFile": "Attach a document (optional)",
+    "fFileReplace": "Replace the attached document",
+    "fFileHint": "PDF, photo or Word, up to 10 MB: the policy, the contract…"
   },
   "chat": {
     "title": "Chat",

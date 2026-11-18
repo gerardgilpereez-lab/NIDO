@@ -775,10 +775,7 @@
     "fCategory": "Categoria",
     "fRenewsOn": "Pròxim venciment",
     "fNoticeDays": "Dies de preavís",
-    "fDocument": "Document vinculat (opcional)",
-    "noDocument": "— Sense document —",
     "renewsOn": "Venç el {date}",
-    "hasDocument": "amb document adjunt",
     "due": "Vençut",
     "noticeWindow": "Dins del termini de preavís per cancel·lar",
     "markPaid": "Marcar pagat",
@@ -790,7 +787,11 @@
       "utility": "Subministrament",
       "subscription": "Subscripció",
       "other": "Altres"
-    }
+    },
+    "openFile": "Veure el document",
+    "fFile": "Adjunta un document (opcional)",
+    "fFileReplace": "Canvia el document adjunt",
+    "fFileHint": "PDF, foto o Word, fins a 10 MB: la pòlissa, el contracte…"
   },
   "chat": {
     "title": "Xat",

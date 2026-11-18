@@ -732,3 +732,4 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .auth-card > svg { width: 52px; height: 52px; margin-bottom: 10px; }
 .auth-card > h1 { margin-bottom: .2rem; }
 .auth-card > .sub { color: var(--ink-soft); margin: 0 0 18px; }
+.contract-file { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
