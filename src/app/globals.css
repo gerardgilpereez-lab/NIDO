@@ -256,6 +256,31 @@ details[open] > summary { margin-bottom: 4px; }
 .eco-group-header:first-child { border-top: none; padding-top: 0; }
 
 .chip.clear { background: transparent; color: var(--ink-soft); }
+
+/* Tabla de gastos: filas compactas en vez de 50 formularios desplegados — editar abre un
+   único panel compartido debajo (ExpenseTable.tsx), no un subpanel por fila. */
+.eco-table-wrap { overflow-x: auto; margin: 4px 0; }
+.eco-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.eco-table th { text-align: left; font-size: .8rem; color: var(--ink-soft); font-weight: 700; padding: 6px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.eco-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.eco-table .eco-group-header { border-top: 1px solid var(--line); padding: 10px 6px 6px; }
+.eco-row-selected { background: var(--action-wash); }
+.eco-table-actions { white-space: nowrap; display: flex; gap: 10px; align-items: center; }
+.eco-table-actions form.inline { display: inline; }
+.eco-table-actions button.link[type="submit"] { color: var(--money-out); font-weight: 700; }
+.eco-edit-panel { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0; background: var(--raised); }
+.eco-edit-actions { display: flex; gap: 10px; margin-top: 8px; }
+.button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+
+@media (max-width: 640px) {
+  .eco-table thead { display: none; }
+  .eco-table, .eco-table tbody, .eco-table tr, .eco-table td { display: block; width: 100%; }
+  .eco-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .eco-table td { border-bottom: none; padding: 2px 0; }
+  .eco-table td[data-label]::before { content: attr(data-label) ": "; font-size: .78rem; color: var(--ink-soft); font-weight: 700; }
+  .eco-table .eco-group-header::before { content: none; }
+  .eco-table .eco-table-actions { margin-top: 4px; }
+}
 .dt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }
 
 /* Chat */

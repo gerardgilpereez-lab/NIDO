@@ -612,3 +612,19 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   desplegable `<details>` que ya usa el resto de la app (Rutinas, Calendario, Compra), solo en
   mejor posición.
 - Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
+
+## Nido Economía — tabla de gastos con panel de edición único (18-11-2026)
+
+- Antes, cada gasto reciente era un `<li>` con su propio `<details>`: pulsar "Editar" en
+  cualquier fila desplegaba un formulario completo (12+ campos) dentro de la propia lista,
+  dando sensación de que "todo aparecía desplegado". A petición del usuario, se cambia a una
+  tabla compacta (fecha · descripción · importe · pagado por) de una sola línea por gasto.
+- "Editar" ya no abre un formulario por fila: selecciona el gasto y abre un único panel de
+  edición compartido debajo de la tabla (`ExpenseTable.tsx`, componente cliente), que se
+  rellena con los datos de la fila elegida. Solo existe un formulario en la página en cada
+  momento, no 50.
+- La tabla se convierte en tarjetas apiladas en móvil (`@media max-width: 640px`) para no
+  perder legibilidad en pantallas estrechas.
+- La lista de ingresos no se ha tocado en este cambio (el usuario pidió específicamente "los
+  gastos"); queda pendiente si se quiere aplicar el mismo patrón ahí.
+- Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.

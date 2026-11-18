@@ -2,6 +2,7 @@ import Toast from '@/components/Toast';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
+import ExpenseTable from '@/components/ExpenseTable';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -271,8 +272,8 @@ export default async function ExpensesPage({
       <section className="card">
         <h2>🧾 {t('exp.recent')}</h2>
         {visibleExpenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
-          <ul className="list">
-            {(() => {
+          <ExpenseTable
+            items={(() => {
               // En la vista global, se agrupan primero los del hogar y luego los personales
               // (en vez de mezclados con solo una etiqueta), para llevar las dos cuentas por
               // separado de un vistazo; en las vistas filtradas (Personal/Hogar) no hace falta.
@@ -280,86 +281,66 @@ export default async function ExpensesPage({
                 ? [...visibleExpenses].sort((a, b) => (a.scope === b.scope ? 0 : a.scope === 'shared' ? -1 : 1))
                 : visibleExpenses;
               let lastScope: 'shared' | 'personal' | null = null;
-              return ordered.slice(0, 50).map((e) => {
-                const groupHeader = view === 'global' && e.scope !== lastScope ? (
-                  <li key={`g-${e.scope}`} className="eco-group-header">
-                    {e.scope === 'shared' ? `🏠 ${t('exp.scope.shared')}` : `🙋 ${t('exp.scope.personal')}`}
-                  </li>
-                ) : null;
+              const out: Array<
+                { kind: 'header'; key: string; label: string }
+                | { kind: 'row'; row: {
+                  id: string; dateLabel: string; spentOn: string; icon: string; description: string; categoryLabel: string;
+                  amountLabel: string; amountCents: number; category: string; scope: 'shared' | 'personal'; kind: 'one_off' | 'fixed';
+                  paidBy: string; paidByLabel: string; splitLabel: string | null; participantIds: string[]; shareCents: Record<string, number>;
+                  canEdit: boolean; deleteLabel: string; personalBadge: boolean; fixedBadge: boolean;
+                } }
+              > = [];
+              ordered.slice(0, 50).forEach((e) => {
+                if (view === 'global' && e.scope !== lastScope) {
+                  out.push({ kind: 'header', key: `g-${e.scope}`, label: e.scope === 'shared' ? `🏠 ${t('exp.scope.shared')}` : `🙋 ${t('exp.scope.personal')}` });
+                }
                 lastScope = e.scope;
-                return [
-                  groupHeader,
-                  <li key={e.id}>
-                <div>
-                  <span aria-hidden="true">{CAT_ICON[e.category]}</span> <strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span>
-                  {e.scope === 'personal' && <span className="badge">{t('exp.scope.personal')}</span>}
-                  {e.kind === 'fixed' && <span className="badge">{t('exp.kind.fixed')}</span>}
-                  {' · '}{eur(e.amount_cents)}
-                </div>
-                <small>
-                  {dfmt.format(new Date(`${e.spent_on}T12:00:00Z`))}
-                  {e.scope === 'shared'
-                    ? <> · {t('exp.paidBy', { name: name(e.paid_by) })} · {t('exp.splitIn', { n: shares.filter((s) => s.expense_id === e.id).length })}</>
-                    : null}
-                </small>
-                {(e.created_by === me || canEdit) && (
-                  <>
-                    <details>
-                      <summary aria-label={t('exp.editFor', { name: e.description })}>{t('exp.edit')}</summary>
-                      <form action={updateExpense}>{h(e.id)}
-                        <label>{t('exp.fDesc')}<input name="description" defaultValue={e.description} required maxLength={120} /></label>
-                        <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" defaultValue={(e.amount_cents / 100).toFixed(2).replace('.', ',')} required maxLength={20} /></label>
-                        <label>{t('exp.fCategory')}
-                          <select name="category" defaultValue={e.category}>{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
-                        </label>
-                        <label>{t('exp.fScope')}
-                          <select name="scope" defaultValue={e.scope}>{EXPENSE_SCOPES.map((s) => <option key={s} value={s}>{t(`exp.scope.${s}`)}</option>)}</select>
-                        </label>
-                        <label>{t('exp.fKind')}
-                          <select name="kind" defaultValue={e.kind}>{EXPENSE_KINDS.map((k) => <option key={k} value={k}>{t(`exp.kind.${k}`)}</option>)}</select>
-                        </label>
-                        <label>{t('exp.fDate')}<input type="date" name="date" defaultValue={e.spent_on} max={today} required /></label>
-                        <label>{t('exp.fPaidBy')}
-                          <select name="paidBy" defaultValue={e.paid_by}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-                        </label>
-                        <fieldset><legend>{t('exp.fSplit')}</legend>
-                          <p><small>{t('exp.fSplitHint')}</small></p>
-                          {adults.map((m) => (
-                            <label key={m.user_id} className="check">
-                              <input type="checkbox" name="participants" value={m.user_id}
-                                defaultChecked={shares.some((s) => s.expense_id === e.id && s.user_id === m.user_id)} />{m.display_name}
-                            </label>
-                          ))}
-                        </fieldset>
-                        <label>{t('exp.fSplitMode')}
-                          <select name="splitMode" defaultValue="equal">
-                            <option value="equal">{t('exp.splitEqual')}</option>
-                            <option value="custom">{t('exp.splitCustom')}</option>
-                          </select>
-                        </label>
-                        <details className="section"><summary>{t('exp.splitCustomDetails')}</summary>
-                          <p><small>{t('exp.splitCustomHint')}</small></p>
-                          {adults.map((m) => {
-                            const sh = shares.find((s) => s.expense_id === e.id && s.user_id === m.user_id);
-                            return (
-                              <label key={m.user_id}>{m.display_name}
-                                <input name={`share_${m.user_id}`} inputMode="decimal" maxLength={20}
-                                  defaultValue={sh ? (sh.share_cents / 100).toFixed(2).replace('.', ',') : ''} />
-                              </label>
-                            );
-                          })}
-                        </details>
-                        <button className="button small" type="submit">{t('exp.save')}</button>
-                      </form>
-                    </details>
-                    <form action={deleteExpense} className="inline">{h(e.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit" aria-label={t('exp.deleteFor', { name: e.description })}>{t('exp.delete')}</button></form>
-                  </>
-                )}
-                  </li>,
-                ];
+                const expShares = shares.filter((s) => s.expense_id === e.id);
+                out.push({
+                  kind: 'row',
+                  row: {
+                    id: e.id,
+                    dateLabel: dfmt.format(new Date(`${e.spent_on}T12:00:00Z`)),
+                    spentOn: e.spent_on,
+                    icon: CAT_ICON[e.category],
+                    description: e.description,
+                    categoryLabel: t(`exp.cat.${e.category}`),
+                    amountLabel: eur(e.amount_cents),
+                    amountCents: e.amount_cents,
+                    category: e.category,
+                    scope: e.scope,
+                    kind: e.kind,
+                    paidBy: e.paid_by,
+                    paidByLabel: e.scope === 'shared' ? t('exp.paidBy', { name: name(e.paid_by) }) : '—',
+                    splitLabel: e.scope === 'shared' ? t('exp.splitIn', { n: expShares.length }) : null,
+                    participantIds: expShares.map((s) => s.user_id),
+                    shareCents: Object.fromEntries(expShares.map((s) => [s.user_id, s.share_cents])),
+                    canEdit: e.created_by === me || canEdit,
+                    deleteLabel: t('exp.deleteFor', { name: e.description }),
+                    personalBadge: e.scope === 'personal',
+                    fixedBadge: e.kind === 'fixed',
+                  },
+                });
               });
+              return out;
             })()}
-          </ul>
+            adults={adults.map((m) => ({ id: m.user_id, name: m.display_name }))}
+            categories={EXPENSE_CATEGORIES.map((c) => ({ value: c, label: t(`exp.cat.${c}`) }))}
+            scopes={EXPENSE_SCOPES.map((s) => ({ value: s, label: t(`exp.scope.${s}`) }))}
+            kinds={EXPENSE_KINDS.map((k) => ({ value: k, label: t(`exp.kind.${k}`) }))}
+            labels={{
+              colDate: t('exp.fDate'), colDesc: t('exp.fDesc'), colAmount: t('exp.fAmount'), colPaidBy: t('exp.fPaidBy'),
+              fDesc: t('exp.fDesc'), fAmount: t('exp.fAmount'), fCategory: t('exp.fCategory'), fScope: t('exp.fScope'), fKind: t('exp.fKind'),
+              fDate: t('exp.fDate'), fPaidBy: t('exp.fPaidBy'), fSplit: t('exp.fSplit'), fSplitHint: t('exp.fSplitHint'), fSplitMode: t('exp.fSplitMode'),
+              splitEqual: t('exp.splitEqual'), splitCustom: t('exp.splitCustom'), splitCustomDetails: t('exp.splitCustomDetails'), splitCustomHint: t('exp.splitCustomHint'),
+              save: t('exp.save'), cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('exp.editTitle'), confirmSure: t('confirm.sure'),
+              personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'),
+            }}
+            today={today}
+            householdId={id}
+            updateAction={updateExpense}
+            deleteAction={deleteExpense}
+          />
         )}
       </section>
 

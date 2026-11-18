@@ -594,7 +594,9 @@
     },
     "editFor": "Editar {name}",
     "deleteFor": "Borrar {name}",
-    "markPaidFor": "Marcar como pagado: {from} debe {amount} a {to}"
+    "markPaidFor": "Marcar como pagado: {from} debe {amount} a {to}",
+    "cancel": "Cancelar",
+    "editTitle": "Editar gasto"
   },
   "resumen": {
     "title": "Resumen del mes",
