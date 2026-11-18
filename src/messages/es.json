@@ -194,6 +194,8 @@
       "tasks": "Tareas",
       "shopping": "Compras",
       "expenses": "Gastos",
+      "income": "Ingresos",
+      "contracts": "Contratos",
       "health": "Salud",
       "documents": "Documentos",
       "chat": "Chat",
@@ -706,6 +708,35 @@
       "other": "Otros"
     },
     "moreOptions": "Más opciones"
+  },
+  "contracts": {
+    "title": "Contratos y seguros",
+    "intro": "Pólizas, alquiler, suministros y suscripciones con su vencimiento. Al confirmar el pago, se apunta el gasto real una sola vez y se calcula el siguiente vencimiento.",
+    "none": "Aún no hay contratos registrados.",
+    "new": "Nuevo contrato",
+    "create": "Guardar contrato",
+    "fName": "Nombre",
+    "fNamePlaceholder": "Seguro del hogar",
+    "fProvider": "Aseguradora / proveedor",
+    "fCategory": "Categoría",
+    "fRenewsOn": "Próximo vencimiento",
+    "fNoticeDays": "Días de preaviso",
+    "fDocument": "Documento vinculado (opcional)",
+    "noDocument": "— Sin documento —",
+    "renewsOn": "Vence el {date}",
+    "hasDocument": "con documento adjunto",
+    "due": "Vencido",
+    "noticeWindow": "Dentro del plazo de preaviso para cancelar",
+    "markPaid": "Marcar pagado",
+    "cancel": "Cancelar contrato",
+    "cat": {
+      "insurance": "Seguro",
+      "rent": "Alquiler",
+      "mortgage": "Hipoteca",
+      "utility": "Suministro",
+      "subscription": "Suscripción",
+      "other": "Otro"
+    }
   },
   "chat": {
     "title": "Chat",

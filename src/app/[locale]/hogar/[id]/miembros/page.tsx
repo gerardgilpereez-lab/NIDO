@@ -159,7 +159,7 @@ export default async function HouseholdPage({
                     <form action={setOverride} className="inline">
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="user" value={m.user_id} />
                       <select name="module" aria-label={t('hogar.permissions.module')}>
-                        {MODULES.filter((x) => x !== 'settings' && (m.role !== 'caregiver_guest' || !['expenses', 'income', 'members'].includes(x)))
+                        {MODULES.filter((x) => x !== 'settings' && (m.role !== 'caregiver_guest' || !['expenses', 'income', 'contracts', 'members'].includes(x)))
                           .map((x) => <option key={x} value={x}>{t(`hogar.modules.${x}`)}</option>)}
                       </select>
                       <select name="action" aria-label={t('hogar.permissions.action')}>

@@ -194,6 +194,8 @@
       "tasks": "Tasks",
       "shopping": "Shopping",
       "expenses": "Expenses",
+      "income": "Income",
+      "contracts": "Contracts",
       "health": "Health",
       "documents": "Documents",
       "chat": "Chat",
@@ -706,6 +708,35 @@
       "other": "Other"
     },
     "moreOptions": "More options"
+  },
+  "contracts": {
+    "title": "Contracts and insurance",
+    "intro": "Policies, rent, utilities and subscriptions with their renewal date. Confirming payment logs the real expense once and works out the next renewal.",
+    "none": "No contracts yet.",
+    "new": "New contract",
+    "create": "Save contract",
+    "fName": "Name",
+    "fNamePlaceholder": "Home insurance",
+    "fProvider": "Insurer / provider",
+    "fCategory": "Category",
+    "fRenewsOn": "Next renewal",
+    "fNoticeDays": "Notice days",
+    "fDocument": "Linked document (optional)",
+    "noDocument": "— No document —",
+    "renewsOn": "Renews on {date}",
+    "hasDocument": "with attached document",
+    "due": "Due",
+    "noticeWindow": "Within the cancellation notice window",
+    "markPaid": "Mark as paid",
+    "cancel": "Cancel contract",
+    "cat": {
+      "insurance": "Insurance",
+      "rent": "Rent",
+      "mortgage": "Mortgage",
+      "utility": "Utility",
+      "subscription": "Subscription",
+      "other": "Other"
+    }
   },
   "chat": {
     "title": "Chat",

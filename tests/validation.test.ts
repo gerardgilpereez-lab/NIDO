@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  expenseSchema, householdSchema, incomeSchema, incomeStatusSchema, loginSchema, passwordsMatch, signUpSchema,
+  contractSchema, expenseSchema, householdSchema, incomeSchema, incomeStatusSchema, loginSchema, passwordsMatch, signUpSchema,
 } from '../src/lib/validation';
 import { getSupabaseEnv } from '../src/lib/env';
 import es from '../src/messages/es.json';
@@ -58,6 +58,17 @@ describe('economía: gastos e ingresos', () => {
   it('un cambio de estado de ingreso solo admite previsto/recibido/cancelado', () => {
     expect(incomeStatusSchema.safeParse({ household, id: user, status: 'recibido' }).success).toBe(true);
     expect(incomeStatusSchema.safeParse({ household, id: user, status: 'pagado' }).success).toBe(false);
+  });
+  it('un contrato sin frecuencia es mensual por defecto y acepta proveedor vacío', () => {
+    const r = contractSchema.parse({
+      household, name: 'Seguro hogar', category: 'insurance', provider: '', amount: '35,00', renewsOn: '2026-12-01',
+    });
+    expect(r.frequency).toBe('monthly');
+  });
+  it('rechaza una categoría de contrato que no existe', () => {
+    expect(contractSchema.safeParse({
+      household, name: 'x', category: 'yate', amount: '1,00', renewsOn: '2026-12-01',
+    }).success).toBe(false);
   });
 });
 

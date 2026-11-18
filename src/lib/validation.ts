@@ -42,7 +42,7 @@ const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const optionalDate = z.preprocess((v) => (v === '' || v == null ? undefined : v), dateOnly.optional());
 
 export const MODULE_VALUES = [
-  'calendar', 'tasks', 'shopping', 'expenses', 'income', 'health', 'documents', 'chat', 'members', 'settings',
+  'calendar', 'tasks', 'shopping', 'expenses', 'income', 'contracts', 'health', 'documents', 'chat', 'members', 'settings',
 ] as const;
 export const ACTION_VALUES = ['view', 'create', 'edit', 'confirm', 'share', 'download', 'admin'] as const;
 
@@ -184,6 +184,19 @@ export const documentSchema = z.object({
   household: uuid, title: z.string().trim().min(1).max(120), category: z.enum(DOC_CATEGORIES),
   visibility: z.enum(['household', 'private']).default('household'), expires: optionalDate,
 });
+
+// Economía · contratos y seguros (Fase 2). Vencimiento + preaviso + documento opcional vinculado;
+// reutiliza la frecuencia de ingresos (misma idea: periodicidad de un cargo).
+export const CONTRACT_CATEGORIES = ['insurance', 'rent', 'mortgage', 'utility', 'subscription', 'other'] as const;
+export const contractSchema = z.object({
+  household: uuid, name: z.string().trim().min(1).max(120), category: z.enum(CONTRACT_CATEGORIES),
+  provider: z.string().trim().max(120).optional().or(z.literal('')),
+  amount: z.string().max(20), frequency: z.enum(INCOME_FREQUENCIES).default('monthly'),
+  renewsOn: isoDate, noticeDays: z.coerce.number().int().min(0).max(365).optional(),
+  document: uuid.optional().or(z.literal('')),
+});
+export const contractUpdateSchema = contractSchema.extend({ id: uuid });
+export const payContractSchema = z.object({ household: uuid, id: uuid, recordExpense: z.enum(['yes', 'no']).default('yes') });
 
 export const chatSchema = z.object({ household: uuid, body: z.string().trim().min(1).max(2000) });
 

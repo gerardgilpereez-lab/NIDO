@@ -451,3 +451,38 @@ Implementación:
 
 Pendiente: ejecutar `supabase/migrations/0042_economia_fase1.sql` en el editor SQL de
 Supabase (igual que las anteriores, a mano) y publicar los commits.
+
+## Nido Economía — Fase 2: contratos y seguros (18-11-2026)
+
+Segunda fase de la especificación. Se añade dentro de la pestaña **Documentos** (ya existente)
+en vez de crear una pestaña nueva, porque el propio documento agrupa «Contratos y
+documentación» como un mismo bloque y así se reutiliza la lista de documentos para vincular
+la póliza sin tener que navegar a otro sitio.
+
+- **Permisos**: módulo `contracts` nuevo, con el mismo trato que `income` (dato financiero,
+  nunca para cuidadores invitados, privado por defecto salvo rol con acceso). Mismo patrón de
+  generación de seed que en la Fase 1 (`npm run gen:permissions` + pegar en la migración que
+  introduce el módulo).
+- **Ficha de contrato**: nombre, categoría (seguro/alquiler/hipoteca/suministro/
+  suscripción/otro), proveedor, importe, periodicidad (reutiliza la misma lista que
+  ingresos), próximo vencimiento, días de preaviso, y un documento ya subido opcional
+  (`document_id`, con comprobación de que pertenece al mismo hogar y sigue activo).
+- **Sin tabla de pagos programados separada**: en vez de generar filas futuras, el propio
+  `renews_on` del contrato *es* el próximo pago. Al confirmar el pago (`pay_contract`):
+  1. si se pide, anota el gasto real una única vez (categoría de gasto deducida de la
+     categoría del contrato: alquiler→`rent`, hipoteca→`home`, seguro/suministro→`bills`,
+     el resto→`other`; repartido a partes iguales entre los adultos del hogar, como ya hace
+     cualquier gasto compartido);
+  2. avanza `renews_on` al siguiente periodo (o, si es un cargo puntual, cancela el contrato
+     porque ya no vuelve a cobrarse).
+  Así se cumple el criterio de la especificación de no duplicar el gasto cuando llega el cargo
+  real, sin tener que construir un generador de ocurrencias futuras.
+- **Explícitamente fuera de esta fase**: calendario económico (avisos de vencimiento en el
+  calendario de eventos) y lectura automática de la póliza (OCR/IA, ya aparcada desde la
+  Fase 1). El aviso de preaviso se muestra solo dentro de la propia ficha del contrato
+  (`notice_days` antes del vencimiento), no todavía como recordatorio en el calendario.
+- Migración: `supabase/migrations/0043_contratos_fase2.sql`, ejecutada en Supabase.
+  Comprobado con `tsc`, `eslint`, `npm run build` y `vitest` (108 tests) sin errores.
+- **Corrección de paso**: la Fase 1 dejó sin traducir la etiqueta del módulo `income` en el
+  selector de permisos de Miembros (`hogar.modules.income`); se añadió junto con
+  `hogar.modules.contracts` en los tres idiomas.

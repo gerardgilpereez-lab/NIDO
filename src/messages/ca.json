@@ -194,6 +194,8 @@
       "tasks": "Tasques",
       "shopping": "Compres",
       "expenses": "Despeses",
+      "income": "Ingressos",
+      "contracts": "Contractes",
       "health": "Salut",
       "documents": "Documents",
       "chat": "Xat",
@@ -706,6 +708,35 @@
       "other": "Altres"
     },
     "moreOptions": "Més opcions"
+  },
+  "contracts": {
+    "title": "Contractes i assegurances",
+    "intro": "Pòlisses, lloguer, subministraments i subscripcions amb el seu venciment. En confirmar el pagament, s'apunta la despesa real una sola vegada i es calcula el següent venciment.",
+    "none": "Encara no hi ha contractes registrats.",
+    "new": "Nou contracte",
+    "create": "Desar contracte",
+    "fName": "Nom",
+    "fNamePlaceholder": "Assegurança de la llar",
+    "fProvider": "Asseguradora / proveïdor",
+    "fCategory": "Categoria",
+    "fRenewsOn": "Pròxim venciment",
+    "fNoticeDays": "Dies de preavís",
+    "fDocument": "Document vinculat (opcional)",
+    "noDocument": "— Sense document —",
+    "renewsOn": "Venç el {date}",
+    "hasDocument": "amb document adjunt",
+    "due": "Vençut",
+    "noticeWindow": "Dins del termini de preavís per cancel·lar",
+    "markPaid": "Marcar pagat",
+    "cancel": "Cancel·lar contracte",
+    "cat": {
+      "insurance": "Assegurança",
+      "rent": "Lloguer",
+      "mortgage": "Hipoteca",
+      "utility": "Subministrament",
+      "subscription": "Subscripció",
+      "other": "Altres"
+    }
   },
   "chat": {
     "title": "Xat",
