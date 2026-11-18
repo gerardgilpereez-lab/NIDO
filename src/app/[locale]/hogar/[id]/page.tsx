@@ -186,7 +186,7 @@ export default async function TodayPage({
               {myTasks.map((k) => (
                 <li key={k.id}>
                   <div>
-                    <strong>{k.title}</strong> <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>{' '}
+                    <strong>{k.title}</strong> {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}{' '}
                     {k.due_at && <small>{dateTime.format(new Date(k.due_at))}</small>}
                     {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn"> ⚠ {t('tasks.overdue')}</span>}
                   </div>

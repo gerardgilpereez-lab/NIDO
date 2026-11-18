@@ -3,7 +3,9 @@
     "name": "Nido",
     "tagline": "Tu hogar organizado en un solo lugar, en familia o compartiendo piso.",
     "skipLink": "Saltar al contenido",
-    "close": "Cerrar aviso"
+    "close": "Cerrar aviso",
+    "confirmOk": "Sí, continuar",
+    "confirmCancel": "Cancelar"
   },
   "nav": {
     "login": "Entrar",
@@ -38,7 +40,9 @@
     "showPassword": "Mostrar",
     "hidePassword": "Ocultar",
     "resendConfirm": "Reenviar correo de confirmación",
-    "spamNote": "Nido está en fase de pruebas: el correo de confirmación puede llegar a la carpeta de spam. Si no lo ves, búscalo ahí y márcalo como «no es spam»."
+    "spamNote": "Nido está en fase de pruebas: el correo de confirmación puede llegar a la carpeta de spam. Si no lo ves, búscalo ahí y márcalo como «no es spam».",
+    "loginSub": "Tu casa, organizada. Entra para ver lo de hoy.",
+    "registerSub": "Gratis y sin anuncios. Tardas un minuto."
   },
   "panel": {
     "title": "Mis hogares",
@@ -727,8 +731,7 @@
     "stockLeft": "Quedan {n}",
     "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})",
     "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada».",
-    "stockSet": "Indicar cuántas quedan",
-    "stockUpdate": "Actualizar cuántas quedan"
+    "whoSees": "¿Quién ve esta información?"
   },
   "docs": {
     "title": "Documentos",

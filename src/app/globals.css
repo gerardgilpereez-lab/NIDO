@@ -503,8 +503,6 @@ details.section[open] { background: transparent; padding: 0 0 14px; margin-top: 
 /* Bloques plegables: crear cosas y leyendas solo cuando hacen falta */
 .card > details.section:only-child { border-top: 0; }
 .card > details.section:only-child > summary { min-height: 48px; }
-.legend-fold { margin-top: 6px; }
-.legend-fold > summary { font-weight: 600; color: var(--ink-soft); min-height: 36px; }
 fieldset.plain legend { padding: 0; }
 
 /* Los desplegables se notan: caja con borde, flecha a la derecha y respuesta al tocar */
@@ -575,7 +573,6 @@ label.check { min-height: 48px; }
 .ficon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--action-wash); color: var(--link); }
 .ficon svg { width: 24px; height: 24px; }
 .card > .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.legend-card { padding: 0; background: transparent; border: 0; }
 @media (min-width: 640px) { .features { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) {
   .card > h1 { font-size: 1.6rem; }
@@ -669,3 +666,69 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .today-date::first-letter { text-transform: uppercase; }
 /* Texto solo para lectores de pantalla. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ===== Calendario en móvil (el uso principal de Nido es el teléfono) =====
+   Mes compacto tipo agenda de móvil: números centrados sin cajas, hoy en círculo, el día
+   elegido con anillo, y puntos de color por categoría. Así el mes y la agenda del día caben
+   en la primera pantalla sin hacer scroll. */
+@media (max-width: 640px) {
+  .cal-head { padding: 14px 14px 12px; }
+  .cal-head h1 { font-size: 1.6rem; margin-bottom: .4rem; }
+  .cal-head .seg .pill { min-height: 40px; font-size: .9rem; }
+  .cal-head .navrow { margin-top: 6px; }
+  .cal-head .navrow .pill { min-width: 44px; min-height: 44px; padding: 4px 10px; }
+  .month-card { padding: 10px 6px; }
+  .month { gap: 2px 0; }
+  .wdh { font-size: .72rem; text-transform: uppercase; letter-spacing: .02em; padding-bottom: 6px; }
+  .cell { min-height: 50px; padding: 4px 0 2px; border: 0; border-radius: 12px; background: transparent; justify-items: center; align-content: start; gap: 3px; font-size: 1rem; }
+  .cell:hover { background: var(--action-wash); }
+  .cell > b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; }
+  .cell.today { border: 0; background: transparent; }
+  .cell.today > b { background: var(--accent); color: var(--on-accent); }
+  .cell.sel { outline: 0; }
+  .cell.sel > b { box-shadow: 0 0 0 2px var(--link); }
+  .cell.out { color: var(--ink-soft); }
+  .cell.out > b { font-weight: 400; }
+  .chips { justify-content: center; gap: 3px; min-height: 7px; }
+  .mini { width: 7px; height: 7px; border-left: 0 !important; background: var(--link); }
+  .mini.cat-family { background: var(--cat-family); } .mini.cat-medical { background: var(--cat-medical); }
+  .mini.cat-school { background: var(--cat-school); } .mini.cat-party { background: var(--cat-party); }
+  .mini.cat-sport { background: var(--cat-sport); } .mini.cat-work { background: var(--cat-work); }
+  .mini.cat-c1 { background: var(--cat-c1); } .mini.cat-c2 { background: var(--cat-c2); } .mini.cat-c3 { background: var(--cat-c3); } .mini.cat-c4 { background: var(--cat-c4); }
+  .mini.cat-c5 { background: var(--cat-c5); } .mini.cat-c6 { background: var(--cat-c6); } .mini.cat-c7 { background: var(--cat-c7); } .mini.cat-c8 { background: var(--cat-c8); }
+  .more { font-size: .65rem; line-height: 7px; }
+  #dia h2 { font-size: 1.15rem; }
+  #dia h2::first-letter { text-transform: uppercase; }
+}
+/* Ajustes del calendario (tipos, colores, sincronizar): mismo aspecto discreto, tarjetas juntas. */
+.cal-settings { padding-block: 4px; }
+.cal-settings + .cal-settings { margin-top: 8px; }
+.cal-settings > details.section { border-top: 0; }
+.cal-settings > details.section > summary { font-size: 1.05rem; }
+/* Salud: "visto por última vez" como línea de estado, no como pastilla enorme en móvil. */
+.seen-line { display: inline-flex; align-items: baseline; gap: 6px; font-size: .92rem; color: var(--ink-soft); }
+.seen-line::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); transform: translateY(-1px); }
+.seen-line.ok { color: var(--ink); }
+.seen-line.ok::before { background: var(--money-in); }
+
+/* Diálogo de confirmación propio (sustituye a window.confirm). En móvil se apoya abajo. */
+.confirm-dialog { border: 1px solid var(--line-strong); border-radius: 20px; background: var(--raised); color: var(--ink); padding: 22px 20px 18px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.confirm-dialog::backdrop { background: rgba(8, 14, 24, .55); }
+.confirm-dialog p { margin: 0 0 18px; font-size: 1.05rem; }
+.confirm-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.confirm-actions .button { flex: 1 1 140px; }
+@media (max-width: 640px) {
+  .confirm-dialog { margin: auto auto 16px; }
+}
+/* Chat: burbujas compactas; borrar es una ✕ discreta en la línea de hora (con confirmación). */
+.chat li { padding: 8px 12px 10px; }
+.chat-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chat-meta small { color: var(--ink-soft); }
+.chat-del { flex: none; width: 44px; height: 44px; margin: -12px -14px -12px 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); font-size: 1.1rem; cursor: pointer; }
+.chat-del:hover, .chat-del:focus-visible { background: var(--line); color: var(--ink); }
+@media (max-width: 640px) { .chat { max-height: calc(100dvh - 330px); } .chat li { max-width: 92%; } }
+/* Entrar / crear cuenta: tarjeta centrada con marca, más acogedora en el móvil. */
+.auth-card { max-width: 460px; margin: clamp(8px, 4vh, 40px) auto 0; }
+.auth-card > svg { width: 52px; height: 52px; margin-bottom: 10px; }
+.auth-card > h1 { margin-bottom: .2rem; }
+.auth-card > .sub { color: var(--ink-soft); margin: 0 0 18px; }

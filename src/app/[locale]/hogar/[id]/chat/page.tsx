@@ -41,14 +41,16 @@ export default async function ChatPage({
           <ul className="chat" aria-live="polite">
             {msgs.map((m) => (
               <li key={m.id} className={m.sender_id === me ? 'mine' : undefined}>
-                <small>{m.sender_id === me ? t('chat.you') : name(m.sender_id)} · {fmt.format(new Date(m.created_at))}</small>
+                <div className="chat-meta">
+                  <small>{m.sender_id === me ? t('chat.you') : name(m.sender_id)} · {fmt.format(new Date(m.created_at))}</small>
+                  {!m.deleted_at && (m.sender_id === me || canModerate) && (
+                    <form action={deleteMessage}>
+                      <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" /><input type="hidden" name="id" value={m.id} />
+                      <button className="chat-del" type="submit" data-confirm={t('confirm.sure')} aria-label={t('chat.delete')} title={t('chat.delete')}>×</button>
+                    </form>
+                  )}
+                </div>
                 {m.deleted_at ? <em>{t('chat.deleted')}</em> : <p>{m.body}</p>}
-                {!m.deleted_at && (m.sender_id === me || canModerate) && (
-                  <form action={deleteMessage} className="inline">
-                    <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" /><input type="hidden" name="id" value={m.id} />
-                    <button className="link" type="submit">{t('chat.delete')}</button>
-                  </form>
-                )}
               </li>
             ))}
           </ul>

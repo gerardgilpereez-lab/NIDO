@@ -253,7 +253,7 @@ export default async function CalendarPage({
   return (
     <>
       <HouseholdTabs id={id} current="calendario" role={myRole} overrides={overrides} />
-      <section className="card">
+      <section className="card cal-head">
         <h1>{t('cal.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
@@ -266,7 +266,7 @@ export default async function CalendarPage({
 
       {!canView ? null : view === 'mes' ? (
         <>
-          <SwipeNav className="card" prev={nav(prev)} next={nav(next)}>
+          <SwipeNav className="card month-card" prev={nav(prev)} next={nav(next)}>
             <div className="month">
               {Array.from({ length: 7 }, (_, i) => (
                 <span key={`wd${i}`} className="wdh">{fmtWd.format(utcNoon(addDays(r.start, i)))}</span>
@@ -310,9 +310,9 @@ export default async function CalendarPage({
       )}
       
       {canEdit && (
-        <section className="card">
-          <details>
-            <summary><strong>{t('cal.catManage')}</strong></summary>
+        <section className="card cal-settings">
+          <details className="section">
+            <summary>{t('cal.catManage')}</summary>
             <p className="sub">{t('cal.catManageHelp')}</p>
             <form action={saveHiddenCategories}>
               {hidden()}
@@ -384,8 +384,8 @@ export default async function CalendarPage({
         </section>
       )}
 
-      <section className="card legend-card">
-        <details className="legend-fold">
+      <section className="card cal-settings">
+        <details className="section">
           <summary>{t('cal.legend')}</summary>
         <p className="legend" aria-label={t('cal.legend')}>
           {shownDefaults.map((c) => <span key={c} className="legend-item"><span className={`dot cat-${c}`} aria-hidden="true" />{t(`cal.cat.${c}`)}</span>)}
@@ -394,6 +394,7 @@ export default async function CalendarPage({
         </details>
       </section>
 
+      <section className="card cal-settings">
       <details className="section">
         <summary>{t('cal.feedTitle')}</summary>
         <p><small>{t('cal.feedHelp')}</small></p>
@@ -417,6 +418,7 @@ export default async function CalendarPage({
           </form>
         )}
       </details>
+      </section>
     </>
   );
 }

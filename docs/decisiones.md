@@ -686,3 +686,21 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Las pastillas de ingresado/gastado ya no muestran signo con importe cero ("-0,00 €") y llevan
   texto para lectores de pantalla ("Ingresado:", "Gastado:"). Nueva utilidad `.sr-only`.
 - Titular de la portada algo más pequeño en escritorio (ocupaba 6 líneas).
+
+## Pase móvil (Nido se usa sobre todo desde el teléfono) (18-11-2026)
+
+- **Calendario (≤ 640 px)**: mes compacto tipo agenda de móvil — números centrados sin cajas,
+  hoy en círculo de color, día elegido con anillo y puntos del color de su categoría — para que
+  el mes y la agenda del día quepan en la primera pantalla. Cabecera más compacta. Los ajustes del
+  final (tipos de evento, colores, sincronizar con Google/Apple) tienen ahora el mismo aspecto.
+- **Confirmaciones en toda la app**: `ConfirmGuard` usa un `<dialog>` propio en vez de
+  `window.confirm()`, que en el móvil del usuario no respondía y cancelaba en silencio (ya pasó
+  al borrar gastos). Afecta a retirar medicación, cancelar tareas, vaciar comprados, etc.
+- **Salud**: "¿Quién ve esta información?" plegado; "visto por última vez" como línea de estado;
+  en cada medicamento la toma (Dada/Omitida) va justo bajo el nombre y existencias, editar y
+  retirar pasan a "Más opciones".
+- **Chat**: burbujas compactas; borrar es una ✕ en la línea de hora (44 px de zona táctil) y ahora
+  pide confirmación. El historial aprovecha la altura del móvil.
+- **Tareas/Hoy**: la etiqueta de prioridad solo aparece si no es "Normal".
+- **Entrar / Crear cuenta**: tarjeta centrada con logotipo y una línea de bienvenida. El logotipo
+  usa `currentColor` en la rama exterior (antes casi invisible sobre fondo claro).

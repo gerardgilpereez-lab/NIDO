@@ -94,7 +94,10 @@ export default async function HealthPage({
       <HouseholdTabs id={id} current="salud" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('health.title')}</h1>
-        <p><small>{t('health.intro')}</small></p>
+        <details className="section compact">
+          <summary>{t('health.whoSees')}</summary>
+          <p><small>{t('health.intro')}</small></p>
+        </details>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {visible.length === 0 && <p>{t('health.noAccess')}</p>}
@@ -116,7 +119,7 @@ export default async function HealthPage({
                 <>
                   <p className="inline">
                     {seen && (
-                      <span className={`badge${seenToday ? '' : ' warn'}`}>
+                      <span className={`seen-line${seenToday ? ' ok' : ''}`}>
                         {seenToday
                           ? t('health.seenToday', { name: seen.checked_by ? uname(seen.checked_by) : '—', time: fmtSeen.format(new Date(seen.checked_at)) })
                           : t('health.seenLast', { name: seen.checked_by ? uname(seen.checked_by) : '—', when: fmtSeenDay.format(new Date(seen.checked_at)) })}
@@ -184,16 +187,6 @@ export default async function HealthPage({
                       const days = i.times.length ? Math.floor(i.stock_units / i.times.length) : null;
                       return <div><span className={`badge${days !== null && days <= 5 ? ' warn' : ''}`}>{days === null ? t('health.stockLeft', { n: i.stock_units }) : t('health.stockDays', { n: i.stock_units, days })}</span></div>;
                     })()}
-                    {i.status === 'active' && s.level >= 2 && (
-                      <details className="section compact">
-                        <summary>{i.stock_units === null ? t('health.stockSet') : t('health.stockUpdate')}</summary>
-                        <form action={setMedStock} className="inline">{h(i.id)}
-                          {i.stock_units === null && <small>{t('health.stockHint')}</small>}
-                          <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
-                          <button className="button small" type="submit">{t('health.stockSave')}</button>
-                        </form>
-                      </details>
-                    )}
                     {i.status === 'active' && slots.map((d) => (
                       <div className="inline" key={d.slot}>
                         <span>{d.slot}</span>
@@ -212,9 +205,19 @@ export default async function HealthPage({
                         <button className="button small" name="status" value="given" type="submit">{t('health.give')}</button>
                       </form>
                     )}
-                    {i.status === 'active' && s.level >= 3 && editForm(i)}
-                    {i.status === 'active' && s.level >= 3 && (
-                      <form action={stopHealthItem} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.stop')}</button></form>
+                    {i.status === 'active' && s.level >= 2 && (
+                      <details className="section compact">
+                        <summary>{t('health.moreOptions')}</summary>
+                        <form action={setMedStock} className="inline">{h(i.id)}
+                          {i.stock_units === null && <small>{t('health.stockHint')}</small>}
+                          <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
+                          <button className="button small" type="submit">{t('health.stockSave')}</button>
+                        </form>
+                        {s.level >= 3 && editForm(i)}
+                        {s.level >= 3 && (
+                          <form action={stopHealthItem} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.stop')}</button></form>
+                        )}
+                      </details>
                     )}
                   </li>
                 );

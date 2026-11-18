@@ -65,7 +65,7 @@ export default async function TasksPage({
               return (
                 <li key={k.id}>
                   <div>
-                    <strong>{k.title}</strong> <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>{' '}
+                    <strong>{k.title}</strong> {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}{' '}
                     <span className="badge">{t(`tasks.status.${k.status}`)}</span>
                     {k.recurrence ? <span className="badge">{t('cal.repeats')}</span> : null}
                   </div>

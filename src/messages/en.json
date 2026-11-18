@@ -3,7 +3,9 @@
     "name": "Nido",
     "tagline": "Your home organised in one place — family or flatshare.",
     "skipLink": "Skip to content",
-    "close": "Dismiss"
+    "close": "Dismiss",
+    "confirmOk": "Yes, continue",
+    "confirmCancel": "Cancel"
   },
   "nav": {
     "login": "Sign in",
@@ -38,7 +40,9 @@
     "showPassword": "Show",
     "hidePassword": "Hide",
     "resendConfirm": "Resend confirmation email",
-    "spamNote": "Nido is in testing: the confirmation email may land in your spam folder. If you don't see it, look there and mark it as «not spam»."
+    "spamNote": "Nido is in testing: the confirmation email may land in your spam folder. If you don't see it, look there and mark it as «not spam».",
+    "loginSub": "Your home, organised. Sign in to see today.",
+    "registerSub": "Free and ad-free. Takes a minute."
   },
   "panel": {
     "title": "My households",
@@ -727,8 +731,7 @@
     "stockLeft": "{n} left",
     "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})",
     "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given».",
-    "stockSet": "Set how many are left",
-    "stockUpdate": "Update how many are left"
+    "whoSees": "Who can see this?"
   },
   "docs": {
     "title": "Documents",

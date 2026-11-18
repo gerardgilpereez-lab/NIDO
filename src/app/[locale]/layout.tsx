@@ -59,7 +59,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider>
-          <ConfirmGuard />
+          <ConfirmGuard okLabel={ta('confirmOk')} cancelLabel={ta('confirmCancel')} />
           <a href="#main" className="skip">{ta('skipLink')}</a>
           <header className="bar">
             <Link href="/" className="brand"><Logo />Nido</Link>
