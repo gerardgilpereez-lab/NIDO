@@ -3,17 +3,17 @@ import { startDb, type Db } from './harness';
 
 let db: Db;
 let ownerA: string, ownerB: string, adultB: string, outsider: string;
-let ha: string, hb: string, hc: string, ev: string, evPriv: string, link: string;
+let ha: string, hb: string, ev: string, evPriv: string, link: string;
 
 const mk = (u: string, name: string) => db.asCommit(u, async (q) => (await q('select public.create_household($1) as id', [name])).rows[0].id);
-const events = (u: string) => db.as(u, async (q) => (await q('select id from public.events')).rows.map((r: any) => r.id));
+const events = (u: string) => db.as(u, async (q) => (await q('select id from public.events')).rows.map((r: { id: string }) => r.id));
 const create = (u: string, h: string, title: string, vis = 'household') => db.asCommit(u, async (q) =>
   (await q("select public.create_event($1,$2,null,null,now()+interval '1 day',now()+interval '2 day',false,$3,null,'{}'::uuid[],'{}'::uuid[]) as id", [h, title, vis])).rows[0].id);
 
 beforeAll(async () => {
   db = await startDb();
   [ownerA, ownerB, adultB, outsider] = await Promise.all(['a', 'b', 'c', 'o'].map((n) => db.newUser(`${n}@x.es`, n)));
-  ha = await mk(ownerA, 'A'); hb = await mk(ownerB, 'B'); hc = await mk(outsider, 'C');
+  ha = await mk(ownerA, 'A'); hb = await mk(ownerB, 'B'); await mk(outsider, 'C');
   const code = await db.asCommit(ownerB, async (q) => (await q('select public.create_invitation($1,$2::public.household_role,72,null) as c', [hb, 'adult'])).rows[0].c);
   await db.asCommit(adultB, (q) => q('select public.accept_invitation($1)', [code]));
   ev = await create(ownerA, ha, 'Cumple');

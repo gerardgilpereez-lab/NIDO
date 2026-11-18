@@ -25,7 +25,7 @@ export default async function TasksPage({
   const t = await getTranslations();
   const ql = quickLabels(t);
   const ctx = await loadHouseholdContext(locale, id);
-  const { supabase, me, members, myRole, overrides, tz, household } = ctx;
+  const { supabase, me, members, myRole, overrides, tz } = ctx;
   const canCreate = can(myRole, 'tasks', 'create', overrides);
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
   const canConfirm = can(myRole, 'tasks', 'confirm', overrides);
@@ -51,11 +51,9 @@ export default async function TasksPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="tareas" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('tasks.title')}</h1>
-        <p className="sub">{household.name}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>

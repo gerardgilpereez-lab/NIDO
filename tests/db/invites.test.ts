@@ -49,7 +49,7 @@ describe('invitar a hogares enlazados', () => {
   });
   it('el otro hogar ve el evento, responde y el anfitrión lo ve y recibe aviso', async () => {
     const list = await db.as(adultB, async (q) => (await q('select * from public.linked_events($1)', [hb])).rows);
-    expect(list.map((r: any) => r.title)).toEqual(['Cumple']);
+    expect(list.map((r: { title: string }) => r.title)).toEqual(['Cumple']);
     expect(list[0].host_name).toBe('Casa A');
     await db.asCommit(adultB, (q) => q('select public.respond_linked_event($1,$2,$3,3)', [ev, hb, 'accepted']));
     const resp = await db.as(ownerA, async (q) => (await q('select * from public.event_responses($1)', [ev])).rows);

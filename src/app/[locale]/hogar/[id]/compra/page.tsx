@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
-import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
@@ -23,7 +22,7 @@ export default async function ShoppingPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
-  const { supabase, members, myRole, overrides, household } = await loadHouseholdContext(locale, id);
+  const { supabase, members, myRole, overrides } = await loadHouseholdContext(locale, id);
   const canCreate = can(myRole, 'shopping', 'create', overrides);
   const canEdit = can(myRole, 'shopping', 'edit', overrides);
   const canCheck = can(myRole, 'shopping', 'confirm', overrides);
@@ -107,12 +106,10 @@ export default async function ShoppingPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="compra" role={myRole} overrides={overrides} />
       <OfflineShopping labels={{ offline: t.raw('shop.offlineBanner.offline') as string, pending: t.raw('shop.offlineBanner.pending') as string, syncing: t.raw('shop.offlineBanner.syncing') as string }} />
       <section className="card">
         <h1>{t('shop.title')}</h1>
-        <p className="sub">{household.name}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {lists.length === 0 && <EmptyState text={t('shop.none')}>{canCreate && <a href="#nueva-lista" className="button">+ {t('shop.firstCta')}</a>}</EmptyState>}

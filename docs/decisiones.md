@@ -642,3 +642,23 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   inline "¿Seguro? Esta acción no se puede deshacer. [Sí, borrar] [Cancelar]" — una confirmación
   propia de la página, sin diálogos del navegador que puedan fallar según el dispositivo.
 - Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
+
+## Revisión general: fallos, contraste AAA en toda la app y cabeceras limpias (18-11-2026)
+
+- **Actividad reciente** mostraba códigos en bruto (`income.status`…): faltaban 19 textos en los
+  3 idiomas. Añadidos, más un texto genérico de reserva para que nunca vuelva a verse un código, y
+  un test (`tests/i18n.test.ts`) que recorre las migraciones y falla si alguna acción de
+  auditoría no tiene traducción.
+- **Tareas**: el aviso de vacío decía "Aún no hay tareas" encima de una lista de rutinas; ahora
+  dice que no hay tareas puntuales y que las rutinas están más abajo. Las etiquetas de estado ya
+  no se estiran a todo el ancho de la fila (`.list li > .badge { justify-self: start }`).
+- **Contraste WCAG AAA (≥ 7:1) en toda la app**, no solo en Economía: se oscurecen ligeramente en
+  modo claro `--ink-soft`, `--action`/`--link`, `--danger`, `--money-in`/`--money-out`; en oscuro
+  se ajustan `--ink-soft`, `--action` (botones) y `--danger`. Nuevos tokens `--badge-ink` (texto de
+  etiquetas) y `--on-accent` (texto sobre fondos `--accent`, que en oscuro era casi ilegible en
+  pestañas y chips activos, p. ej. "Global" en Economía). La capa especial de `.eco` desaparece.
+- **Calendario**: el día de hoy ya no es marrón (usaba el amarillo de avisos); los días fuera del
+  mes no usan opacidad (que rompía el contraste).
+- **Cabeceras**: el nombre del hogar salía 3 veces por pantalla (franja superior, "← Mis hogares"
+  y subtítulo). Ahora solo en la franja superior; en Hoy el subtítulo es la fecha de hoy.
+- `npm run lint` pasa limpio por primera vez (4 errores antiguos en tests de base de datos).

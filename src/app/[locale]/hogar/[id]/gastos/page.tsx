@@ -47,7 +47,7 @@ export default async function ExpensesPage({
   const sp = await searchParams;
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   const canView = can(myRole, 'expenses', 'view', overrides);
   const canCreate = can(myRole, 'expenses', 'create', overrides);
   const canEdit = can(myRole, 'expenses', 'edit', overrides);
@@ -105,12 +105,10 @@ export default async function ExpensesPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
       <div className="eco">
       <section className="card">
         <h1>{t('exp.title')}</h1>
-        <p className="sub">{household.name}</p>
         <p><small>{t('exp.intro')}</small></p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}

@@ -253,7 +253,27 @@
       "expense_updated": "Gasto editado",
       "event_occurrence_cancelled": "Una repetición de evento cancelada",
       "event_occurrence_restored": "Repetición de evento restaurada",
-      "health_item_updated": "Dato de salud editado"
+      "health_item_updated": "Dato de salud editado",
+      "contract_created": "Contrato añadido",
+      "contract_updated": "Contrato editado",
+      "contract_paid": "Pago de contrato registrado",
+      "contract_cancelled": "Contrato cancelado",
+      "income_created": "Ingreso añadido",
+      "income_updated": "Ingreso editado",
+      "income_status": "Estado de un ingreso cambiado",
+      "event_invited": "Invitación a un evento",
+      "event_reminders": "Avisos de un evento cambiados",
+      "event_rsvp": "Respuesta a un evento",
+      "event_category_created": "Categoría de evento creada",
+      "event_category_deleted": "Categoría de evento borrada",
+      "health_card_saved": "Ficha de salud guardada",
+      "health_stock_set": "Existencias de medicación actualizadas",
+      "link_code_created": "Código de enlace creado",
+      "link_created": "Hogar enlazado",
+      "permission_set": "Permiso ajustado",
+      "responsibility_weekdays": "Días de una rutina cambiados",
+      "routine_undone": "Rutina desmarcada",
+      "other": "Cambio en el hogar"
     }
   },
   "tabs": {
@@ -432,7 +452,7 @@
   },
   "tasks": {
     "title": "Tareas",
-    "none": "Aún no hay tareas. Reparte lo de casa en un minuto.",
+    "none": "No hay tareas puntuales pendientes. Las rutinas de la casa están más abajo.",
     "showDone": "Ver también las terminadas",
     "hideDone": "Ocultar terminadas",
     "unassigned": "Sin asignar",

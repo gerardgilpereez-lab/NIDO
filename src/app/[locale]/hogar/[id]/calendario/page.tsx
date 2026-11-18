@@ -45,7 +45,7 @@ export default async function CalendarPage({
   const t = await getTranslations();
   const ql = quickLabels(t);
   const ctx = await loadHouseholdContext(locale, id);
-  const { supabase, me, members, myRole, overrides, tz, household } = ctx;
+  const { supabase, me, members, myRole, overrides, tz } = ctx;
   const view: View = (VIEWS as readonly string[]).includes(sp.vista ?? '') ? (sp.vista as View) : 'mes';
   const date = isDateKey(sp.fecha) ? sp.fecha : dayKeyOf(new Date(), tz);
   const r = range(view, date);
@@ -252,11 +252,9 @@ export default async function CalendarPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="calendario" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('cal.title')}</h1>
-        <p className="sub">{household.name}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p className="inline seg">

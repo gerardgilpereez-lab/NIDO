@@ -49,7 +49,7 @@ describe('qué avisos llegan al móvil', () => {
     expect(await wanted(b, 'event.rsvp')).toBe(false);
     expect(await wanted(b, 'health.dose_due')).toBe(true);
     const mine = await db.as(a, async (q) => (await q('select * from public.my_push_prefs()')).rows);
-    expect(mine.find((r: any) => r.grp === 'other').enabled).toBe(true);
+    expect(mine.find((r: { grp: string }) => r.grp === 'other').enabled).toBe(true);
     await expect(db.asCommit(a, (q) => q("select public.set_push_pref('nada', true)"))).rejects.toThrow(/invalid/);
   });
 });

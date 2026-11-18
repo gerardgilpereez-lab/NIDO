@@ -24,7 +24,7 @@ export default async function TodayPage({
   const { error, info } = await searchParams;
   const t = await getTranslations();
   const ctx = await loadHouseholdContext(locale, id);
-  const { supabase, me, household, myRole, overrides, tz, members } = ctx;
+  const { supabase, me, myRole, overrides, tz, members } = ctx;
   const name = (uid: string | null) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
   const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
   const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
@@ -87,11 +87,10 @@ export default async function TodayPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('today.title')}</h1>
-        <p className="sub">{household.name}</p>
+        <p className="sub today-date">{new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date())}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {(canNewEvent || canNewTask || canShop) && (

@@ -1,6 +1,9 @@
 /* Nido · sistema visual
    Bruma (fondo) · azul sereno (--action, acción) · azul claro (--accent, acento) · --warn-wash (amarillo, solo avisos).
-   Texto base 18 px, objetivos táctiles de 44 px o más, foco siempre visible. */
+   Texto base 18 px, objetivos táctiles de 44 px o más, foco siempre visible.
+   Contraste WCAG AAA: todo texto normal ≥ 7:1 sobre su fondo, en claro y en oscuro (comprobado
+   con la fórmula de luminancia relativa; ver docs/decisiones.md). --badge-ink es el texto de las
+   etiquetas sobre --action-wash; --on-accent el texto sobre fondos --accent. */
 @font-face { font-family: 'PublicSans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/public-sans-400.woff2') format('woff2'); }
 @font-face { font-family: 'PublicSans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/public-sans-700.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-style: normal; font-display: swap; src: url('/fonts/bricolage.woff2') format('woff2'); }
@@ -10,20 +13,22 @@
   --surface: #fbfcfe;
   --raised: #ffffff;
   --ink: #1b2a3d;
-  --ink-soft: #4d6079;
-  --action: #3f6fa6;
-  --link: #3f6fa6;
-  --action-strong: #2c5282;
+  --ink-soft: #3d4d63;
+  --action: #2b4c75;
+  --link: #2b4c75;
+  --action-strong: #1f3a5c;
   --action-wash: #dbe7f5;
   --accent: #7fb0e6;
   --warn-wash: #fdf1cf;
   --line: #d3deec;
   --line-strong: #9fb3cc;
-  --danger: #a32a2a;
+  --danger: #8a2020;
   --danger-wash: #fbe9e7;
   --ok-wash: #e0edf8;
-  --money-in: #2f7a4b;
-  --money-out: #9c4a1f;
+  --money-in: #215534;
+  --money-out: #733717;
+  --badge-ink: #274974;
+  --on-accent: #0f1722;
   --radius: 16px;
   --font-body: 'PublicSans', 'Segoe UI', system-ui, sans-serif;
   --font-head: 'Bricolage', 'PublicSans', 'Segoe UI', system-ui, sans-serif;
@@ -32,10 +37,10 @@
 /* Modo noche: sigue el sistema salvo que la persona elija uno con el botón. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #a3b3c6;
-  --action: #3f6fa6; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
-  --line: #2a3b52; --line-strong: #4a6080; --danger: #ff8a80; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
-  --money-in: #7ad19a; --money-out: #ffab91;
+  --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #b4c2d3;
+  --action: #2f5585; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
+  --line: #2a3b52; --line-strong: #4a6080; --danger: #ffa59c; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
+  --money-in: #7ad19a; --money-out: #ffab91; --badge-ink: #e6edf5;
   color-scheme: dark;
   }
 :root:not([data-theme="light"]) a:not(.button):not(.brand) { color: #8fbdf0; }
@@ -43,10 +48,10 @@
 :root:not([data-theme="light"]) .prio-high { background: #4a3a17; } :root:not([data-theme="light"]) .prio-urgent { background: #4d2622; } :root:not([data-theme="light"]) .prio-low { background: #223248; }
 }
 :root[data-theme="dark"] {
-  --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #a3b3c6;
-  --action: #3f6fa6; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
-  --line: #2a3b52; --line-strong: #4a6080; --danger: #ff8a80; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
-  --money-in: #7ad19a; --money-out: #ffab91;
+  --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #b4c2d3;
+  --action: #2f5585; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
+  --line: #2a3b52; --line-strong: #4a6080; --danger: #ffa59c; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
+  --money-in: #7ad19a; --money-out: #ffab91; --badge-ink: #e6edf5;
   color-scheme: dark;
 }
 :root[data-theme="dark"] a:not(.button):not(.brand) { color: #8fbdf0; }
@@ -88,32 +93,8 @@ small { color: var(--ink-soft); font-size: .92rem; }
 .money-in { color: var(--money-in); }
 .money-out { color: var(--money-out); }
 
-/* Nido Economía: ya no usa una paleta propia — hereda el azul del resto de la app
-   (--surface/--ink/--action/etc. del :root), solo con las esquinas algo más redondeadas
-   como único toque distintivo de la pantalla. El color que diferencia cosas aquí lo llevan
-   los propios datos: categorías del donut (CAT_COLOR en page.tsx), verde/terracota en
-   ingresos/gastos (--money-in/--money-out, ya definidos en :root). */
-/* Nido Economía: WCAG AAA (contraste de texto >= 7:1). El azul/verde/terracota de base
-   de la app pasa AA pero no AAA en modo claro (--action ~5:1, --money-in ~5:1, --money-out
-   ~6:1, --ink-soft ~6.3:1, y el texto de .badge sobre .action-wash ~6.4:1); aquí se oscurecen
-   un poco esos mismos tonos (siguen siendo azul/verde/terracota, no es una paleta nueva) hasta
-   pasar de 7.3:1 con margen, comprobado con la fórmula de luminancia relativa del WCAG contra
-   todos los fondos donde se usan (blanco, superficie, action-wash, ok-wash). En modo oscuro los
-   tonos del :root ya pasan AAA (7.4–8.9:1) y se dejan tal cual. El texto de las "badge" en modo
-   oscuro SÍ estaba roto de verdad (~1.1:1, casi invisible) y se corrige aquí para toda la
-   pantalla de Economía. */
-.eco { --radius: 20px; --action: #315580; --link: #315580; --ink-soft: #45556c; --money-in: #215534; --money-out: #733717; }
-.eco .badge { color: #274974; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .eco {
-    --action: #3f6fa6; --link: #8fbdf0; --ink-soft: #a3b3c6; --money-in: #7ad19a; --money-out: #ffab91;
-  }
-  :root:not([data-theme="light"]) .eco .badge { color: #e6edf5; }
-}
-:root[data-theme="dark"] .eco {
-  --action: #3f6fa6; --link: #8fbdf0; --ink-soft: #a3b3c6; --money-in: #7ad19a; --money-out: #ffab91;
-}
-:root[data-theme="dark"] .eco .badge { color: #e6edf5; }
+/* Nido Economía: hereda la paleta (y el contraste AAA) de toda la app; solo redondea algo más. */
+.eco { --radius: 20px; }
 
 main { max-width: 680px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 28px) 64px; }
 
@@ -153,11 +134,13 @@ label.check { display: flex; gap: 10px; align-items: center; font-weight: 400; m
 .error { color: #7e1d1d; background: var(--danger-wash); border-color: var(--danger); }
 .info { color: #1b3d63; background: var(--ok-wash); border-color: var(--action); }
 .warn { color: #6b4a00; background: var(--warn-wash); border-radius: 8px; padding: 2px 10px; font-size: .92rem; }
-.badge { display: inline-block; font-size: .85rem; font-weight: 700; background: var(--action-wash); color: var(--action-strong); border-radius: 99px; padding: 1px 11px; vertical-align: middle; }
+.badge { display: inline-block; font-size: .85rem; font-weight: 700; background: var(--action-wash); color: var(--badge-ink); border-radius: 99px; padding: 1px 11px; vertical-align: middle; }
 
 /* Listas: filas con separador, no cajas apiladas */
 .list { list-style: none; padding: 0; margin: 6px 0; display: grid; }
 .list li { padding: 14px 2px; display: grid; gap: 6px; border-top: 1px solid var(--line); }
+/* Las etiquetas sueltas dentro de una fila no se estiran a todo el ancho (son grid items). */
+.list li > .badge, .list li > .warn { justify-self: start; }
 .list li:first-child { border-top: 0; }
 .list li.done { color: var(--ink-soft); }
 .list li.conflict { background: var(--warn-wash); border-radius: 12px; padding-inline: 12px; border-top-color: transparent; }
@@ -180,7 +163,7 @@ details[open] > summary { margin-bottom: 4px; }
 .tabs { display: flex; gap: 8px; margin: 0 -14px 18px; padding: 4px 14px 10px; overflow-x: auto; scrollbar-width: thin; position: sticky; top: 0; z-index: 5; background: var(--shell); }
 .tabs a, .pill { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
 .tabs a:hover, .pill:hover { border-color: var(--action); }
-.tabs a[aria-current='page'], .pill[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.tabs a[aria-current='page'], .pill[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tabs svg { width: 20px; height: 20px; flex: none; }
 .tabs .badge { background: var(--action); color: #fff; padding: 0 8px; }
 .tabs a[aria-current='page'] .badge { background: var(--ink); }
@@ -199,15 +182,15 @@ details[open] > summary { margin-bottom: 4px; }
 .wdh { text-align: center; font-weight: 700; font-size: .8rem; color: var(--ink-soft); padding-bottom: 2px; }
 .cell { min-height: 104px; border: 1px solid var(--line); border-radius: 10px; padding: 5px 6px; display: grid; align-content: start; gap: 3px; text-decoration: none; color: var(--ink); font-size: .82rem; overflow: hidden; background: var(--raised); }
 .cell:hover { border-color: var(--action); }
-.cell.today { border: 2px solid var(--action); background: var(--warn-wash); }
+.cell.today { border: 2px solid var(--accent); background: var(--action-wash); }
 .cell.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
-.cell.out { opacity: .5; }
+.cell.out { background: transparent; color: var(--ink-soft); }
 .chips { display: grid; gap: 2px; min-width: 0; }
 .mini { background: var(--action-wash); border-radius: 5px; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mini i { font-style: normal; font-weight: 700; }
 .mini.priv { background: transparent; border: 1px dashed var(--line); }
 .mini.warnchip { background: var(--warn-wash); border: 1px solid var(--accent); }
-.more { font-weight: 700; font-size: .78rem; color: var(--action-strong); }
+.more { font-weight: 700; font-size: .78rem; color: var(--badge-ink); }
 .addday { margin-top: 12px; }
 .addday > summary { display: inline-block; cursor: pointer; list-style: none; }
 .addday[open] > summary { margin-bottom: 10px; }
@@ -227,10 +210,10 @@ details[open] > summary { margin-bottom: 4px; }
 .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
 .chip:hover { border-color: var(--action); }
-.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .view-switch { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .view-switch .chip { text-decoration: none; display: inline-flex; align-items: center; }
-.chip-active { background: var(--accent); border-color: var(--accent); }
+.chip-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* Nido Economia: hero del balance del mes (anillo + cifra + pastillas) y donut de
    categorias -- solo presentacion, ver page.tsx para los datos. */
@@ -353,13 +336,13 @@ form.inline input[name='name'] { flex: 2 1 170px; }
 .meter > span.w100 { width: 100%; }
 
 .fab { position: fixed; right: 18px; bottom: 22px; z-index: 20; }
-.fab summary { list-style: none; position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--action-strong, #2c5282); color: #fff; font-size: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }
+.fab summary { list-style: none; position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--action-strong); color: #fff; font-size: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); user-select: none; }
 .fab summary::before, .fab summary::after { content: ""; position: absolute; top: 50%; left: 50%; width: 22px; height: 3px; margin: -1.5px 0 0 -11px; border-radius: 2px; background: currentColor; transition: transform .15s; }
 .fab summary::after { transform: rotate(90deg); }
 .fab[open] summary::before { transform: rotate(45deg); }
 .fab[open] summary::after { transform: rotate(-45deg); }
 .fab summary::-webkit-details-marker { display: none; }
-.fab[open] summary { background: var(--accent, #f2c230); color: var(--ink, #111); }
+.fab[open] summary { background: var(--accent); color: var(--on-accent); }
 .fab ul { list-style: none; margin: 0 0 12px; padding: 8px; position: absolute; right: 0; bottom: 60px; min-width: 170px; background: var(--surface, #fff); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .fab li a { display: block; padding: 12px 14px; border-radius: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
 .fab li a:hover { background: var(--action-wash, #e8f1ed); }

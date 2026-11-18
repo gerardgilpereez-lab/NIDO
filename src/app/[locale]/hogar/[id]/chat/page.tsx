@@ -2,7 +2,6 @@ import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AutoRefresh from '@/components/AutoRefresh';
 import HouseholdTabs from '@/components/HouseholdTabs';
-import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
@@ -18,7 +17,7 @@ export default async function ChatPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
-  const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   const canView = can(myRole, 'chat', 'view', overrides);
   const canSend = can(myRole, 'chat', 'create', overrides);
   const canModerate = can(myRole, 'chat', 'edit', overrides);
@@ -33,12 +32,10 @@ export default async function ChatPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="chat" role={myRole} overrides={overrides} />
       {canView && <AutoRefresh seconds={8} />}
       <section className="card">
         <h1>{t('chat.title')}</h1>
-        <p className="sub">{household.name}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {msgs.length === 0 ? <p>{t('chat.none')}</p> : (
           <ul className="chat" aria-live="polite">

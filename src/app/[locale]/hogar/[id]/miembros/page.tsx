@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { siteOrigin } from '@/lib/site-url';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link, redirect } from '@/i18n/navigation';
+import { redirect } from '@/i18n/navigation';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
@@ -99,14 +99,14 @@ export default async function HouseholdPage({
   const canManage = (target: Member) =>
     isAdmin && target.user_id !== me && target.role !== 'owner' && !(myRole === 'administrator' && target.role === 'administrator');
   const assignable = ASSIGNABLE.filter((r) => r !== 'administrator' || myRole === 'owner');
-  const eventLabel = (a: string) => (t.has(`hogar.events.${a.replace('.', '_')}`) ? t(`hogar.events.${a.replace('.', '_')}`) : a);
+  // Una acción de auditoría nueva sin traducir nunca debe enseñarse en bruto (p. ej. «income.status»).
+  const eventLabel = (a: string) => (t.has(`hogar.events.${a.replace('.', '_')}`) ? t(`hogar.events.${a.replace('.', '_')}`) : t('hogar.events.other'));
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="miembros" role={myRole} />
       <section className="card">
-        <h1>{household.name}</h1>
+        <h1>{t('tabs.miembros')}</h1>
         {myRole && <p><span className="badge">{t(`panel.role.${myRole}`)}</span></p>}
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}

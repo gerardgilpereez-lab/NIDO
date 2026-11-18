@@ -31,3 +31,18 @@ describe('traducciones', () => {
     });
   }
 });
+
+describe('actividad reciente', () => {
+  it('cada acción de auditoría de las migraciones tiene su texto (no se enseña el código en bruto)', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const dir = new URL('../supabase/migrations/', import.meta.url);
+    const actions = new Set<string>();
+    for (const f of readdirSync(dir)) {
+      const sql = readFileSync(new URL(f, dir), 'utf8');
+      for (const m of sql.matchAll(/log_audit\([^,]+,\s*'([a-z_]+\.[a-z_]+)'/g)) actions.add(m[1]);
+    }
+    const events = (es as { hogar: { events: Record<string, string> } }).hogar.events;
+    const missing = [...actions].filter((a) => !(a.replace('.', '_') in events));
+    expect(missing).toEqual([]);
+  });
+});

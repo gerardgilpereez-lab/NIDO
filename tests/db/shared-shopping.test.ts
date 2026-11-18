@@ -3,7 +3,7 @@ import { startDb, type Db } from './harness';
 
 let db: Db;
 let a: string, b: string, c: string, ha: string, hb: string, list: string, link: string;
-const lists = (u: string) => db.as(u, async (q) => (await q('select id from public.shopping_lists')).rows.map((r: any) => r.id));
+const lists = (u: string) => db.as(u, async (q) => (await q('select id from public.shopping_lists')).rows.map((r: { id: string }) => r.id));
 const items = (u: string) => db.as(u, async (q) => (await q('select count(*)::int n from public.shopping_items')).rows[0].n);
 
 beforeAll(async () => {

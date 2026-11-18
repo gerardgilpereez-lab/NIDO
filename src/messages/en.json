@@ -253,7 +253,27 @@
       "expense_updated": "Expense edited",
       "event_occurrence_cancelled": "Event occurrence cancelled",
       "event_occurrence_restored": "Event occurrence restored",
-      "health_item_updated": "Health item edited"
+      "health_item_updated": "Health item edited",
+      "contract_created": "Contract added",
+      "contract_updated": "Contract edited",
+      "contract_paid": "Contract payment recorded",
+      "contract_cancelled": "Contract cancelled",
+      "income_created": "Income added",
+      "income_updated": "Income edited",
+      "income_status": "Income status changed",
+      "event_invited": "Event invitation sent",
+      "event_reminders": "Event reminders changed",
+      "event_rsvp": "Event response",
+      "event_category_created": "Event category created",
+      "event_category_deleted": "Event category deleted",
+      "health_card_saved": "Health card saved",
+      "health_stock_set": "Medication stock updated",
+      "link_code_created": "Link code created",
+      "link_created": "Household linked",
+      "permission_set": "Permission set",
+      "responsibility_weekdays": "Routine days changed",
+      "routine_undone": "Routine unmarked",
+      "other": "Household change"
     }
   },
   "tabs": {
@@ -432,7 +452,7 @@
   },
   "tasks": {
     "title": "Tasks",
-    "none": "No tasks yet. Share out the housework in a minute.",
+    "none": "No one-off tasks pending. Household routines are further down.",
     "showDone": "Also show finished",
     "hideDone": "Hide finished",
     "unassigned": "Unassigned",

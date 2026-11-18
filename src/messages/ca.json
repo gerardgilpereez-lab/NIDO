@@ -253,7 +253,27 @@
       "expense_updated": "Despesa editada",
       "event_occurrence_cancelled": "Una repetició d'esdeveniment cancel·lada",
       "event_occurrence_restored": "Repetició d'esdeveniment restaurada",
-      "health_item_updated": "Dada de salut editada"
+      "health_item_updated": "Dada de salut editada",
+      "contract_created": "Contracte afegit",
+      "contract_updated": "Contracte editat",
+      "contract_paid": "Pagament de contracte registrat",
+      "contract_cancelled": "Contracte cancel·lat",
+      "income_created": "Ingrés afegit",
+      "income_updated": "Ingrés editat",
+      "income_status": "Estat d’un ingrés canviat",
+      "event_invited": "Invitació a un esdeveniment",
+      "event_reminders": "Avisos d’un esdeveniment canviats",
+      "event_rsvp": "Resposta a un esdeveniment",
+      "event_category_created": "Categoria d’esdeveniment creada",
+      "event_category_deleted": "Categoria d’esdeveniment esborrada",
+      "health_card_saved": "Fitxa de salut desada",
+      "health_stock_set": "Existències de medicació actualitzades",
+      "link_code_created": "Codi d’enllaç creat",
+      "link_created": "Llar enllaçada",
+      "permission_set": "Permís ajustat",
+      "responsibility_weekdays": "Dies d’una rutina canviats",
+      "routine_undone": "Rutina desmarcada",
+      "other": "Canvi a la llar"
     }
   },
   "tabs": {
@@ -432,7 +452,7 @@
   },
   "tasks": {
     "title": "Tasques",
-    "none": "Encara no hi ha tasques. Reparteix les feines de casa en un minut.",
+    "none": "No hi ha tasques puntuals pendents. Les rutines de casa són més avall.",
     "showDone": "Veure també les acabades",
     "hideDone": "Amagar les acabades",
     "unassigned": "Sense assignar",

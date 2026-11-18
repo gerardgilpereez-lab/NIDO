@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import TimesPicker from '@/components/TimesPicker';
-import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { dayKeyOf } from '@/lib/dates';
 import { dosesForDay, type DoseLog, type Level } from '@/lib/health';
@@ -25,7 +24,7 @@ export default async function HealthPage({
   setRequestLocale(locale);
   const sp = await searchParams;
   const t = await getTranslations();
-  const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   const isAdmin = myRole === 'owner' || myRole === 'administrator';
   const { data: mr } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
   const managed = (mr ?? []) as Array<{ id: string; name: string }>;
@@ -92,11 +91,9 @@ export default async function HealthPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="salud" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('health.title')}</h1>
-        <p className="sub">{household.name}</p>
         <p><small>{t('health.intro')}</small></p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}

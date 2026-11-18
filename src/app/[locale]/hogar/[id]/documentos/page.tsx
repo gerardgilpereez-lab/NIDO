@@ -7,7 +7,6 @@ import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
-import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
 import { addDays, dayKeyOf } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
@@ -37,7 +36,7 @@ export default async function DocumentsPage({
   const sp = await searchParams;
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const { supabase, me, members, myRole, overrides, household, tz } = await loadHouseholdContext(locale, id);
+  const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   const canCreate = can(myRole, 'documents', 'create', overrides);
   const canEdit = can(myRole, 'documents', 'edit', overrides);
   const canDownload = can(myRole, 'documents', 'download', overrides);
@@ -69,11 +68,9 @@ export default async function DocumentsPage({
 
   return (
     <>
-      <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="documentos" role={myRole} overrides={overrides} />
       <section className="card">
         <h1>{t('docs.title')}</h1>
-        <p className="sub">{household.name}</p>
         <p><small>{t('docs.intro')}</small></p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
