@@ -596,7 +596,8 @@
     "deleteFor": "Borrar {name}",
     "markPaidFor": "Marcar como pagado: {from} debe {amount} a {to}",
     "cancel": "Cancelar",
-    "editTitle": "Editar gasto"
+    "editTitle": "Editar gasto",
+    "confirmYes": "Sí, borrar"
   },
   "resumen": {
     "title": "Resumen del mes",

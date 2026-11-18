@@ -35,7 +35,7 @@ type Labels = {
   fDesc: string; fAmount: string; fCategory: string; fScope: string; fKind: string; fDate: string; fPaidBy: string;
   fSplit: string; fSplitHint: string; fSplitMode: string; splitEqual: string; splitCustom: string;
   splitCustomDetails: string; splitCustomHint: string;
-  save: string; cancel: string; edit: string; editTitle: string; confirmSure: string;
+  save: string; cancel: string; edit: string; editTitle: string; confirmSure: string; confirmYes: string;
   personalLabel: string; fixedLabel: string;
 };
 
@@ -48,6 +48,7 @@ export default function ExpenseTable({
   updateAction: (formData: FormData) => void; deleteAction: (formData: FormData) => void;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const rows = items.filter((i): i is { kind: 'row'; row: Row } => i.kind === 'row').map((i) => i.row);
   const selected = rows.find((r) => r.id === selectedId) ?? null;
@@ -85,15 +86,23 @@ export default function ExpenseTable({
                   <td data-label={labels.colPaidBy}>{r.paidByLabel}{r.splitLabel ? ` · ${r.splitLabel}` : ''}</td>
                   <td className="eco-table-actions">
                     {r.canEdit && (
-                      <>
-                        <button type="button" className="link" onClick={() => select(r.id)} aria-label={`${labels.edit}: ${r.description}`}>{labels.edit}</button>
-                        <form action={deleteAction} className="inline">
-                          <input type="hidden" name="household" value={householdId} />
-                          <input type="hidden" name="section" value="gastos" />
-                          <input type="hidden" name="id" value={r.id} />
-                          <button data-confirm={labels.confirmSure} className="link" type="submit" aria-label={r.deleteLabel}>×</button>
-                        </form>
-                      </>
+                      confirmDeleteId === r.id ? (
+                        <span className="eco-confirm-delete">
+                          <small>{labels.confirmSure}</small>
+                          <form action={deleteAction} className="inline">
+                            <input type="hidden" name="household" value={householdId} />
+                            <input type="hidden" name="section" value="gastos" />
+                            <input type="hidden" name="id" value={r.id} />
+                            <button className="link eco-delete-yes" type="submit" aria-label={r.deleteLabel}>{labels.confirmYes}</button>
+                          </form>
+                          <button type="button" className="link" onClick={() => setConfirmDeleteId(null)}>{labels.cancel}</button>
+                        </span>
+                      ) : (
+                        <>
+                          <button type="button" className="link" onClick={() => select(r.id)} aria-label={`${labels.edit}: ${r.description}`}>{labels.edit}</button>
+                          <button type="button" className="link" onClick={() => setConfirmDeleteId(r.id)} aria-label={r.deleteLabel}>×</button>
+                        </>
+                      )
                     )}
                   </td>
                 </tr>

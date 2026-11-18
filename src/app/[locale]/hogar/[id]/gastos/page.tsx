@@ -333,7 +333,8 @@ export default async function ExpensesPage({
               fDesc: t('exp.fDesc'), fAmount: t('exp.fAmount'), fCategory: t('exp.fCategory'), fScope: t('exp.fScope'), fKind: t('exp.fKind'),
               fDate: t('exp.fDate'), fPaidBy: t('exp.fPaidBy'), fSplit: t('exp.fSplit'), fSplitHint: t('exp.fSplitHint'), fSplitMode: t('exp.fSplitMode'),
               splitEqual: t('exp.splitEqual'), splitCustom: t('exp.splitCustom'), splitCustomDetails: t('exp.splitCustomDetails'), splitCustomHint: t('exp.splitCustomHint'),
-              save: t('exp.save'), cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('exp.editTitle'), confirmSure: t('confirm.sure'),
+              save: t('exp.save'), cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('exp.editTitle'),
+              confirmSure: t('confirm.sure'), confirmYes: t('exp.confirmYes'),
               personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'),
             }}
             today={today}

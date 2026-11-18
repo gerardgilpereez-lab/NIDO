@@ -596,7 +596,8 @@
     "deleteFor": "Esborrar {name}",
     "markPaidFor": "Marcar com a pagat: {from} deu {amount} a {to}",
     "cancel": "Cancel·la",
-    "editTitle": "Edita la despesa"
+    "editTitle": "Edita la despesa",
+    "confirmYes": "Sí, esborra"
   },
   "resumen": {
     "title": "Resum del mes",

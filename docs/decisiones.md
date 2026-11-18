@@ -628,3 +628,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - La lista de ingresos no se ha tocado en este cambio (el usuario pidió específicamente "los
   gastos"); queda pendiente si se quiere aplicar el mismo patrón ahí.
 - Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
+
+## Nido Economía — corregido: el × de borrar gasto no borraba (18-11-2026)
+
+- El usuario reportó que el botón "×" de borrar en la tabla de gastos no eliminaba nada. Se
+  reprodujo el fallo: el diálogo nativo `window.confirm()` (usado en toda la app vía
+  `ConfirmGuard` para pedir "¿Seguro?" antes de borrar) no estaba devolviendo una respuesta
+  utilizable en su navegador, así que el guard cancelaba el envío del formulario sin que el
+  usuario pudiera confirmar nada — aunque todo lo demás (permisos, formulario, acción del
+  servidor) funcionaba bien.
+- Arreglo acotado a esta tabla (no se toca `ConfirmGuard`, que sigue usándose en el resto de la
+  app): el botón "×" ya no depende de `window.confirm()`. Al pulsarlo, la propia fila muestra
+  inline "¿Seguro? Esta acción no se puede deshacer. [Sí, borrar] [Cancelar]" — una confirmación
+  propia de la página, sin diálogos del navegador que puedan fallar según el dispositivo.
+- Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.

@@ -596,7 +596,8 @@
     "deleteFor": "Delete {name}",
     "markPaidFor": "Mark as paid: {from} owes {to} {amount}",
     "cancel": "Cancel",
-    "editTitle": "Edit expense"
+    "editTitle": "Edit expense",
+    "confirmYes": "Yes, delete"
   },
   "resumen": {
     "title": "This month's summary",
