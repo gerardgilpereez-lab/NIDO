@@ -675,3 +675,14 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   "Recibido" en la fila y borrado con confirmación en la propia fila.
 - **Portada**: en escritorio, mensaje y vista previa lado a lado en una columna más ancha, y
   pie de página con información y privacidad.
+
+## Revisión en producción: avisos sin traducir, chip activo y "-0,00 €" (18-11-2026)
+
+- Los avisos tras guardar ingresos o contratos mostraban la clave en bruto
+  (`messages.income_created`): faltaban 8 textos en los 3 idiomas. Añadidos, más un test que
+  exige texto para cada código de `INFO_CODES` y `ERROR_CODES`.
+- En modo oscuro, la regla general de color de enlaces se imponía a los chips activos ("Global"
+  en Economía): ahora excluye `.chip`, que usa `--on-accent` sobre `--accent` (≥ 7:1).
+- Las pastillas de ingresado/gastado ya no muestran signo con importe cero ("-0,00 €") y llevan
+  texto para lectores de pantalla ("Ingresado:", "Gastado:"). Nueva utilidad `.sr-only`.
+- Titular de la portada algo más pequeño en escritorio (ocupaba 6 líneas).

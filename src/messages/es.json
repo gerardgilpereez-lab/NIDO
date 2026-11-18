@@ -110,7 +110,15 @@
     "card_saved": "Ficha guardada",
     "checked_in": "Marcado como visto",
     "feed_saved": "Enlace del calendario creado",
-    "feed_removed": "Enlace del calendario desactivado"
+    "feed_removed": "Enlace del calendario desactivado",
+    "income_created": "Ingreso guardado.",
+    "income_updated": "Ingreso actualizado.",
+    "income_deleted": "Ingreso borrado.",
+    "income_status_set": "Ingreso marcado como recibido.",
+    "contract_created": "Contrato guardado.",
+    "contract_updated": "Contrato actualizado.",
+    "contract_cancelled": "Contrato cancelado.",
+    "contract_paid": "Pago registrado."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",

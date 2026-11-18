@@ -46,3 +46,12 @@ describe('actividad reciente', () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe('avisos tras una acción', () => {
+  it('cada código de INFO_CODES y ERROR_CODES tiene su texto (no se enseña «messages.x»)', async () => {
+    const { INFO_CODES, ERROR_CODES } = await import('../src/lib/messages');
+    const m = es as unknown as { messages: Record<string, string>; errors: Record<string, string> };
+    expect(INFO_CODES.filter((c) => !(c in m.messages))).toEqual([]);
+    expect(ERROR_CODES.filter((c) => !(c in m.errors))).toEqual([]);
+  });
+});

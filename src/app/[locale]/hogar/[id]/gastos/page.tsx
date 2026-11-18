@@ -138,8 +138,8 @@ export default async function ExpensesPage({
                 <p className="eco-hero-label">{t('resumen.availableLabel')}</p>
                 <p className="eco-hero-amount">{eur(available)}</p>
                 <div className="eco-hero-pills">
-                  <span className="eco-pill eco-pill-in">+{eur(incomeReal)}</span>
-                  <span className="eco-pill eco-pill-out">-{eur(monthTotal)}</span>
+                  <span className="eco-pill eco-pill-in"><span className="sr-only">{t('resumen.incomeReal', { amount: '' })}</span>{incomeReal > 0 ? '+' : ''}{eur(incomeReal)}</span>
+                  <span className="eco-pill eco-pill-out"><span className="sr-only">{t('resumen.expenseReal', { amount: '' })}</span>{monthTotal > 0 ? '−' : ''}{eur(monthTotal)}</span>
                 </div>
                 {view === 'global' && (() => {
                   // Las dos cuentas por separado: lo personal de cada uno y lo común del

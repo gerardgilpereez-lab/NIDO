@@ -110,7 +110,15 @@
     "card_saved": "Profile saved",
     "checked_in": "Marked as seen",
     "feed_saved": "Calendar link created",
-    "feed_removed": "Calendar link turned off"
+    "feed_removed": "Calendar link turned off",
+    "income_created": "Income saved.",
+    "income_updated": "Income updated.",
+    "income_deleted": "Income deleted.",
+    "income_status_set": "Income marked as received.",
+    "contract_created": "Contract saved.",
+    "contract_updated": "Contract updated.",
+    "contract_cancelled": "Contract cancelled.",
+    "contract_paid": "Payment recorded."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",

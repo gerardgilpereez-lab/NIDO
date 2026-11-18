@@ -110,7 +110,15 @@
     "card_saved": "Fitxa desada",
     "checked_in": "Marcat com a vist",
     "feed_saved": "Enllaç del calendari creat",
-    "feed_removed": "Enllaç del calendari desactivat"
+    "feed_removed": "Enllaç del calendari desactivat",
+    "income_created": "Ingrés desat.",
+    "income_updated": "Ingrés actualitzat.",
+    "income_deleted": "Ingrés esborrat.",
+    "income_status_set": "Ingrés marcat com a rebut.",
+    "contract_created": "Contracte desat.",
+    "contract_updated": "Contracte actualitzat.",
+    "contract_cancelled": "Contracte cancel·lat.",
+    "contract_paid": "Pagament registrat."
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",

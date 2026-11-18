@@ -43,7 +43,7 @@
   --money-in: #7ad19a; --money-out: #ffab91; --badge-ink: #e6edf5;
   color-scheme: dark;
   }
-:root:not([data-theme="light"]) a:not(.button):not(.brand) { color: #8fbdf0; }
+:root:not([data-theme="light"]) a:not(.button):not(.brand):not(.chip) { color: #8fbdf0; }
 :root:not([data-theme="light"]) .error { color: #ffb4ab; } :root:not([data-theme="light"]) .info { color: #b5d6f7; } :root:not([data-theme="light"]) .warn { color: #f3d58a; }
 :root:not([data-theme="light"]) .prio-high { background: #4a3a17; } :root:not([data-theme="light"]) .prio-urgent { background: #4d2622; } :root:not([data-theme="light"]) .prio-low { background: #223248; }
 }
@@ -54,7 +54,7 @@
   --money-in: #7ad19a; --money-out: #ffab91; --badge-ink: #e6edf5;
   color-scheme: dark;
 }
-:root[data-theme="dark"] a:not(.button):not(.brand) { color: #8fbdf0; }
+:root[data-theme="dark"] a:not(.button):not(.brand):not(.chip) { color: #8fbdf0; }
 :root[data-theme="dark"] .error { color: #ffb4ab; } :root[data-theme="dark"] .info { color: #b5d6f7; } :root[data-theme="dark"] .warn { color: #f3d58a; }
 :root[data-theme="dark"] .prio-high { background: #4a3a17; } :root[data-theme="dark"] .prio-urgent { background: #4d2622; } :root[data-theme="dark"] .prio-low { background: #223248; }
 .theme-toggle { background: transparent; border: 1.5px solid rgba(255,255,255,.7); color: #fff; border-radius: 10px; min-height: 36px; padding: 0 12px; font: inherit; cursor: pointer; }
@@ -654,7 +654,7 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .landing-top { display: grid; gap: 24px; align-items: center; }
 @media (min-width: 1000px) {
   .landing-top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; margin-bottom: 32px; }
-  .landing-top .hero h1 { font-size: clamp(2.6rem, 4vw, 3.6rem); }
+  .landing-top .hero h1 { font-size: clamp(2.3rem, 3.2vw, 3rem); }
 }
 .site-footer { max-width: 960px; margin: 40px auto 0; padding: 20px 4px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; color: var(--ink-soft); font-size: .95rem; }
 .site-footer nav { display: flex; gap: 20px; }
@@ -667,3 +667,5 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .quiet-group > .card p { margin: .25rem 0; color: var(--ink-soft); }
 @media (min-width: 720px) { .quiet-group { grid-template-columns: 1fr 1fr; } }
 .today-date::first-letter { text-transform: uppercase; }
+/* Texto solo para lectores de pantalla. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
