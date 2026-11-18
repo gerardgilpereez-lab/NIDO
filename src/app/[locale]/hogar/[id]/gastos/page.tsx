@@ -91,6 +91,7 @@ export default async function ExpensesPage({
     <>
       <p className="backlink"><Link href="/panel">← {t('hogar.back')}</Link></p>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
+      <div className="eco">
       <section className="card">
         <h1>{t('exp.title')}</h1>
         <p className="sub">{household.name}</p>
@@ -322,6 +323,7 @@ export default async function ExpensesPage({
           )}
         </section>
       )}
+      </div>
     </>
   );
 }

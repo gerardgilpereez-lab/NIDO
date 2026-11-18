@@ -486,3 +486,26 @@ la póliza sin tener que navegar a otro sitio.
 - **Corrección de paso**: la Fase 1 dejó sin traducir la etiqueta del módulo `income` en el
   selector de permisos de Miembros (`hogar.modules.income`); se añadió junto con
   `hogar.modules.contracts` en los tres idiomas.
+
+## Nido Economía — paleta propia del módulo (18-11-2026, sustituye la decisión anterior)
+
+Al ver la lámina de referencia del propio documento de especificación, el usuario pidió que
+la parte visual siguiera esa referencia en vez de mantener el azul de toda la app (decisión
+tomada al principio de la Fase 1). Se sustituye esa decisión:
+
+- Nueva clase `.eco` en `globals.css` que **redefine las mismas variables CSS** que ya usan
+  `.card`, `.button`, `.badge`, `.info`, etc. (`--surface`, `--action`, `--action-wash`,
+  `--line`, `--radius`...) con la paleta cálida que pide la sección 15 del documento: fondo
+  blanco cálido/crema, verde salvia como acento, tarjetas con más radio de borde. No se
+  duplica ningún componente — al cambiar las variables dentro del bloque envuelto en `.eco`,
+  todo lo que ya existía hereda el estilo automáticamente.
+- Se aplica **solo** a la pantalla de Economía (`gastos/page.tsx`) y al bloque de Contratos
+  dentro de Documentos — el resto de Nido (cabecera, resto de pestañas, resto de la página de
+  Documentos) sigue en azul. Las pestañas del hogar (`HouseholdTabs`) también quedan en azul,
+  porque es el mismo control de navegación que usan el resto de secciones.
+- `--money-in`/`--money-out` dentro de `.eco` pasan a un verde/terracota algo más cálidos que
+  el código de color genérico que ya existía fuera de este bloque (que se mantiene igual para
+  cuando esos valores se usaran en otra pantalla no reskineada).
+- Comprobado con `tsc`, `eslint` y `npm run build` sin errores. No se ha podido verificar
+  visualmente con una captura real (sin navegador apuntando al servidor de desarrollo en esta
+  sesión) — conviene que el usuario lo revise al desplegarlo.

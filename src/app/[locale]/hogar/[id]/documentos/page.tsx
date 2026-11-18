@@ -114,6 +114,7 @@ export default async function DocumentsPage({
       )}
 
       {canViewContracts && (
+        <div className="eco">
         <section className="card">
           <h2>{t('contracts.title')}</h2>
           <p><small>{t('contracts.intro')}</small></p>
@@ -203,6 +204,7 @@ export default async function DocumentsPage({
             </HashDetails>
           )}
         </section>
+        </div>
       )}
     </>
   );
