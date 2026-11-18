@@ -88,30 +88,12 @@ small { color: var(--ink-soft); font-size: .92rem; }
 .money-in { color: var(--money-in); }
 .money-out { color: var(--money-out); }
 
-/* Nido Economía: paleta cálida propia (salvia/crema/terracota), tal como pide la especificación
-   del módulo — se aplica solo dentro de la pantalla de Economía y del bloque de Contratos, el
-   resto de Nido conserva el azul. Al redefinir las mismas variables, .card/.button/.badge/
-   .info/etc. heredan el estilo sin duplicar reglas. */
-.eco {
-  --surface: #faf7f1; --raised: #ffffff; --ink: #332e22; --ink-soft: #6b6350;
-  --action: #6f8f66; --link: #4f6e49; --action-strong: #4f6e49; --action-wash: #e6efe1;
-  --accent: #a9c49e; --line: #e6ddc9; --line-strong: #cdbf9e; --ok-wash: #eaf1e4;
-  --money-in: #3f7a4a; --money-out: #c1714a; --radius: 20px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .eco {
-    --surface: #20261d; --raised: #28301f; --ink: #eef0e8; --ink-soft: #b7bba8;
-    --action: #8fb37d; --link: #b7d6a9; --action-strong: #5d7a52; --action-wash: #22301c;
-    --accent: #a9c49e; --line: #3a4330; --line-strong: #56604a; --ok-wash: #1f2c1b;
-    --money-in: #9ed6a8; --money-out: #f0a479;
-  }
-}
-:root[data-theme="dark"] .eco {
-  --surface: #20261d; --raised: #28301f; --ink: #eef0e8; --ink-soft: #b7bba8;
-  --action: #8fb37d; --link: #b7d6a9; --action-strong: #5d7a52; --action-wash: #22301c;
-  --accent: #a9c49e; --line: #3a4330; --line-strong: #56604a; --ok-wash: #1f2c1b;
-  --money-in: #9ed6a8; --money-out: #f0a479;
-}
+/* Nido Economía: ya no usa una paleta propia — hereda el azul del resto de la app
+   (--surface/--ink/--action/etc. del :root), solo con las esquinas algo más redondeadas
+   como único toque distintivo de la pantalla. El color que diferencia cosas aquí lo llevan
+   los propios datos: categorías del donut (CAT_COLOR en page.tsx), verde/terracota en
+   ingresos/gastos (--money-in/--money-out, ya definidos en :root). */
+.eco { --radius: 20px; }
 
 main { max-width: 680px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 28px) 64px; }
 
@@ -240,6 +222,7 @@ details[open] > summary { margin-bottom: 4px; }
 .eco-pill { border-radius: 99px; padding: 2px 10px; font-weight: 700; font-size: .85rem; }
 .eco-pill-in { background: var(--ok-wash); color: var(--money-in); }
 .eco-pill-out { background: var(--action-wash); color: var(--money-out); }
+.eco-hero-note { margin: 2px 0 0; }
 .eco-donut-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
 .eco-legend li { display: flex; align-items: center; gap: 6px; }
 .eco-dot { flex: none; }

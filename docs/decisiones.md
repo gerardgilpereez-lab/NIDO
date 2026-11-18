@@ -539,3 +539,21 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   nuevos en `es/ca/en.json` (reparto, vistas). Comprobado con `tsc`, `eslint`, `vitest` y
   `npm run build` sin errores.
 - Pendiente: ejecutar la migración `0044_economia_fase3.sql` en Supabase (igual que las anteriores).
+
+## Nido Economía — vuelta al azul del app y simplificación visual (18-11-2026)
+
+- **Color**: se retira la paleta cálida (salvia/crema/terracota) introducida antes — a
+  petición del usuario, la pantalla de Economía y el bloque de Contratos vuelven a usar el
+  azul del resto de Nido (hereda `:root` directamente; `.eco` ya no redefine color alguno,
+  solo mantiene el radio de esquina algo mayor). La diferenciación visual la siguen llevando
+  los propios datos: colores por categoría en el donut y verde/terracota en ingresos/gastos
+  (que ya existían en `:root` desde antes de todo esto).
+- **Organización más simple**: se elimina la tarjeta "Resumen del mes", que duplicaba la
+  información del anillo de cabecera (ingresado/gastado/disponible). Lo único que aportaba
+  y no estaba ya en el anillo — el previsto todavía por cobrar y la nota de la estimación —
+  pasa a vivir dentro de la propia tarjeta de cabecera. Con esto la pantalla pasa de 7 a 6
+  tarjetas sin perder información.
+- Se añaden iconos a las cabeceras de cada bloque (📊 distribución, 🤝 saldos, 🧾 gastos
+  recientes, 💶 ingresos, 👛 pagado por) para que el visitante reconozca cada sección de un
+  vistazo, en línea con el estilo de iconos ya usado en categorías y contratos.
+- Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.

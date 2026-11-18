@@ -141,29 +141,18 @@ export default async function ExpensesPage({
                   <span className="eco-pill eco-pill-in">+{eur(incomeReal)}</span>
                   <span className="eco-pill eco-pill-out">-{eur(monthTotal)}</span>
                 </div>
+                {incomeForecast > 0 && <p className="eco-hero-note"><small>{t('resumen.incomeForecast', { amount: eur(incomeForecast) })}</small></p>}
               </div>
             </div>
           );
         })()}
         {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
+        <p><small>{t('resumen.note')}</small></p>
       </section>
-
-      {(canViewIncome || canView) && (
-        <section className="card">
-          <h2>{t('resumen.title')}</h2>
-          <ul className="list">
-            <li><strong className="money-in">{t('resumen.incomeReal', { amount: eur(incomeReal) })}</strong></li>
-            {incomeForecast > 0 && <li><small>{t('resumen.incomeForecast', { amount: eur(incomeForecast) })}</small></li>}
-            <li><strong className="money-out">{t('resumen.expenseReal', { amount: eur(monthTotal) })}</strong></li>
-            <li><strong>{t('resumen.available', { amount: eur(available) })}</strong></li>
-          </ul>
-          <p><small>{t('resumen.note')}</small></p>
-        </section>
-      )}
 
       {monthTotal > 0 && (
         <section className="card">
-          <h2>{t('exp.summary')}</h2>
+          <h2>📊 {t('exp.summary')}</h2>
           <div className="eco-donut-row">
             <svg viewBox="0 0 100 100" width="132" height="132" aria-hidden="true" className="eco-donut">
               {(() => {
@@ -194,7 +183,7 @@ export default async function ExpensesPage({
               })}
             </ul>
           </div>
-          <h3>{t('exp.paidBy')}</h3>
+          <h3>👛 {t('exp.paidBy')}</h3>
           <ul className="list">
             {byPayer.map((x) => <li key={x.id}><strong>{name(x.id)}</strong> · {eur(x.total)}</li>)}
           </ul>
@@ -202,7 +191,7 @@ export default async function ExpensesPage({
       )}
 
       <section className="card">
-        <h2>{t('exp.balances')}</h2>
+        <h2>🤝 {t('exp.balances')}</h2>
         <ul className="list">
           {adults.map((m) => {
             const b = bal.get(m.user_id) ?? 0;
@@ -228,7 +217,7 @@ export default async function ExpensesPage({
       </section>
 
       <section className="card">
-        <h2>{t('exp.recent')}</h2>
+        <h2>🧾 {t('exp.recent')}</h2>
         {visibleExpenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
             {visibleExpenses.slice(0, 50).map((e) => (
@@ -347,7 +336,7 @@ export default async function ExpensesPage({
 
       {(canViewIncome || canCreateIncome) && (
         <section className="card">
-          <h2>{t('inc.title')}</h2>
+          <h2>💶 {t('inc.title')}</h2>
           <p><small>{t('inc.intro')}</small></p>
           {visibleIncomes.length === 0 ? (
             <EmptyState text={t('inc.none')}>{canCreateIncome && <a href="#nuevo-ingreso" className="button">+ {t('inc.firstCta')}</a>}</EmptyState>
