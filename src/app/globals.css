@@ -223,11 +223,17 @@ details[open] > summary { margin-bottom: 4px; }
 .eco-pill-in { background: var(--ok-wash); color: var(--money-in); }
 .eco-pill-out { background: var(--action-wash); color: var(--money-out); }
 .eco-hero-note { margin: 2px 0 0; }
+.eco-hero-split { margin: 4px 0 0; }
 .eco-donut-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
 .eco-legend li { display: flex; align-items: center; gap: 6px; }
 .eco-dot { flex: none; }
 .eco-contract { border-left: 4px solid var(--line-strong); padding-left: 10px; }
 .eco-contract-due { border-left-color: var(--money-out); }
+.eco-group-header {
+  list-style: none; font-weight: 700; color: var(--ink-soft); text-transform: uppercase;
+  font-size: .8rem; letter-spacing: .03em; padding-top: 10px; border-top: 1px solid var(--line);
+}
+.eco-group-header:first-child { border-top: none; padding-top: 0; }
 
 .chip.clear { background: transparent; color: var(--ink-soft); }
 .dt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5rem); gap: 8px; }

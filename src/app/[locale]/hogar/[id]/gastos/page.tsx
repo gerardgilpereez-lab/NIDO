@@ -141,6 +141,17 @@ export default async function ExpensesPage({
                   <span className="eco-pill eco-pill-in">+{eur(incomeReal)}</span>
                   <span className="eco-pill eco-pill-out">-{eur(monthTotal)}</span>
                 </div>
+                {view === 'global' && (() => {
+                  // Las dos cuentas por separado: lo personal de cada uno y lo común del
+                  // hogar, aunque el anillo de arriba siga sumando las dos para el disponible.
+                  const personal = monthExpenses.filter((e) => e.scope === 'personal').reduce((a, e) => a + e.amount_cents, 0);
+                  const shared = monthExpenses.filter((e) => e.scope === 'shared').reduce((a, e) => a + e.amount_cents, 0);
+                  return (
+                    <p className="eco-hero-split"><small>
+                      🙋 {t('exp.scope.personal')}: {eur(personal)} · 🏠 {t('exp.scope.shared')}: {eur(shared)}
+                    </small></p>
+                  );
+                })()}
                 {incomeForecast > 0 && <p className="eco-hero-note"><small>{t('resumen.incomeForecast', { amount: eur(incomeForecast) })}</small></p>}
               </div>
             </div>
@@ -220,8 +231,24 @@ export default async function ExpensesPage({
         <h2>🧾 {t('exp.recent')}</h2>
         {visibleExpenses.length === 0 ? <EmptyState text={t('exp.none')}>{canCreate && <a href="#nuevo" className="button">+ {t('exp.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
-            {visibleExpenses.slice(0, 50).map((e) => (
-              <li key={e.id}>
+            {(() => {
+              // En la vista global, se agrupan primero los del hogar y luego los personales
+              // (en vez de mezclados con solo una etiqueta), para llevar las dos cuentas por
+              // separado de un vistazo; en las vistas filtradas (Personal/Hogar) no hace falta.
+              const ordered = view === 'global'
+                ? [...visibleExpenses].sort((a, b) => (a.scope === b.scope ? 0 : a.scope === 'shared' ? -1 : 1))
+                : visibleExpenses;
+              let lastScope: 'shared' | 'personal' | null = null;
+              return ordered.slice(0, 50).map((e) => {
+                const groupHeader = view === 'global' && e.scope !== lastScope ? (
+                  <li key={`g-${e.scope}`} className="eco-group-header">
+                    {e.scope === 'shared' ? `🏠 ${t('exp.scope.shared')}` : `🙋 ${t('exp.scope.personal')}`}
+                  </li>
+                ) : null;
+                lastScope = e.scope;
+                return [
+                  groupHeader,
+                  <li key={e.id}>
                 <div>
                   <span aria-hidden="true">{CAT_ICON[e.category]}</span> <strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span>
                   {e.scope === 'personal' && <span className="badge">{t('exp.scope.personal')}</span>}
@@ -287,8 +314,10 @@ export default async function ExpensesPage({
                     <form action={deleteExpense} className="inline">{h(e.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('exp.delete')}</button></form>
                   </>
                 )}
-              </li>
-            ))}
+                  </li>,
+                ];
+              });
+            })()}
           </ul>
         )}
       </section>

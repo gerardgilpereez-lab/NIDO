@@ -557,3 +557,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   recientes, 💶 ingresos, 👛 pagado por) para que el visitante reconozca cada sección de un
   vistazo, en línea con el estilo de iconos ya usado en categorías y contratos.
 - Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
+
+## Nido Economía — separar cuentas personales y del hogar en la vista Global (18-11-2026)
+
+- Las pestañas Personal/Hogar/Global ya filtraban, pero en Global los gastos aparecían
+  mezclados en una sola lista (distinguidos solo por una etiqueta pequeña). A petición del
+  usuario, ahora en Global se agrupan con una cabecera de grupo (🏠 Hogar primero, 🙋 Personal
+  después) dentro de "Gastos recientes", en vez de una lista plana — las dos cuentas quedan
+  visualmente separadas sin tener que cambiar de pestaña.
+- En la cabecera (anillo del balance), cuando la vista es Global se añade una línea con el
+  desglose "🙋 Personal: X · 🏠 Hogar: Y" del gastado del mes, para ver de un vistazo cuánto es
+  de cada cuenta sin perder el total conjunto que sigue dando el anillo.
+- En las vistas Personal/Hogar (ya filtradas a una sola cuenta) no se muestra ni la cabecera
+  de grupo ni el desglose, porque no aportarían nada.
+- Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
