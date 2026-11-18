@@ -571,3 +571,30 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - En las vistas Personal/Hogar (ya filtradas a una sola cuenta) no se muestra ni la cabecera
   de grupo ni el desglose, porque no aportarían nada.
 - Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.
+
+## Nido Economía — accesibilidad AAA (contraste de color y etiquetas) (18-11-2026)
+
+- A petición del usuario ("que sea triple AAA"), auditoría real de contraste de color en toda
+  la pantalla de Economía contra el umbral AAA de WCAG (ratio ≥ 7:1 para texto normal),
+  calculando la luminancia relativa de cada combinación texto/fondo realmente usada en la
+  pantalla (no una estimación visual).
+- Resultado: en modo claro varios colores base de la app (azul de `--action`/`--link`, verde de
+  `--money-in`, terracota de `--money-out`, gris de `--ink-soft`, y el texto de los `.badge`)
+  pasaban AA pero no AAA (ratios entre 5:1 y 6.4:1). En modo oscuro esos mismos colores ya
+  pasaban AAA (7.4–8.9:1) salvo un fallo grave y previo a este cambio: el texto de `.badge` en
+  modo oscuro tenía un contraste de solo 1.09:1 (texto prácticamente invisible sobre su propio
+  fondo) — error ya existente en la app, no introducido ahora, descubierto durante esta
+  auditoría porque las insignias se usan mucho en Economía (categoría, cuenta, frecuencia...).
+- Corrección: se oscurecen ligeramente esos mismos tonos (siguen siendo azul/verde/terracota,
+  no es una paleta nueva) solo en modo claro y solo dentro de `.eco`, hasta pasar de 7.3:1 con
+  margen frente a todos los fondos donde aparecen (blanco, superficie, los dos fondos de
+  pastilla). En modo oscuro se restauran explícitamente los valores originales (que ya eran
+  AAA) para no tocar nada que ya funcionaba, y se corrige aparte el contraste roto de `.badge`
+  en modo oscuro.
+- Además, los controles repetidos de cada fila (Editar/Borrar en gastos e ingresos, Marcar
+  pagado en liquidaciones, Marcar recibido en ingresos) llevan ahora un `aria-label` con el
+  nombre del gasto/ingreso o las partes de la liquidación, para que un lector de pantalla no
+  anuncie "Editar", "Editar", "Editar..." sin saber de cuál fila se trata (criterio AAA 2.4.9,
+  propósito del enlace solo por su texto).
+- Comprobado con `tsc`, `eslint`, `vitest` (incluye el test que verifica que las claves de
+  idioma estén igual en es/ca/en) y `npm run build` sin errores.

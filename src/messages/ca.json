@@ -591,7 +591,10 @@
       "global": "Global",
       "personal": "Personal",
       "shared": "Llar"
-    }
+    },
+    "editFor": "Editar {name}",
+    "deleteFor": "Esborrar {name}",
+    "markPaidFor": "Marcar com a pagat: {from} deu {amount} a {to}"
   },
   "resumen": {
     "title": "Resum del mes",
@@ -626,7 +629,8 @@
       "biweekly": "Quinzenal",
       "monthly": "Mensual",
       "yearly": "Anual"
-    }
+    },
+    "markReceivedFor": "Marcar «{name}» com a rebut"
   },
   "health": {
     "title": "Salut",

@@ -591,7 +591,10 @@
       "global": "Global",
       "personal": "Personal",
       "shared": "Household"
-    }
+    },
+    "editFor": "Edit {name}",
+    "deleteFor": "Delete {name}",
+    "markPaidFor": "Mark as paid: {from} owes {to} {amount}"
   },
   "resumen": {
     "title": "This month's summary",
@@ -626,7 +629,8 @@
       "biweekly": "Biweekly",
       "monthly": "Monthly",
       "yearly": "Yearly"
-    }
+    },
+    "markReceivedFor": "Mark \"{name}\" as received"
   },
   "health": {
     "title": "Health",

@@ -591,7 +591,10 @@
       "global": "Global",
       "personal": "Personal",
       "shared": "Hogar"
-    }
+    },
+    "editFor": "Editar {name}",
+    "deleteFor": "Borrar {name}",
+    "markPaidFor": "Marcar como pagado: {from} debe {amount} a {to}"
   },
   "resumen": {
     "title": "Resumen del mes",
@@ -626,7 +629,8 @@
       "biweekly": "Quincenal",
       "monthly": "Mensual",
       "yearly": "Anual"
-    }
+    },
+    "markReceivedFor": "Marcar «{name}» como recibido"
   },
   "health": {
     "title": "Salud",

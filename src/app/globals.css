@@ -93,7 +93,27 @@ small { color: var(--ink-soft); font-size: .92rem; }
    como único toque distintivo de la pantalla. El color que diferencia cosas aquí lo llevan
    los propios datos: categorías del donut (CAT_COLOR en page.tsx), verde/terracota en
    ingresos/gastos (--money-in/--money-out, ya definidos en :root). */
-.eco { --radius: 20px; }
+/* Nido Economía: WCAG AAA (contraste de texto >= 7:1). El azul/verde/terracota de base
+   de la app pasa AA pero no AAA en modo claro (--action ~5:1, --money-in ~5:1, --money-out
+   ~6:1, --ink-soft ~6.3:1, y el texto de .badge sobre .action-wash ~6.4:1); aquí se oscurecen
+   un poco esos mismos tonos (siguen siendo azul/verde/terracota, no es una paleta nueva) hasta
+   pasar de 7.3:1 con margen, comprobado con la fórmula de luminancia relativa del WCAG contra
+   todos los fondos donde se usan (blanco, superficie, action-wash, ok-wash). En modo oscuro los
+   tonos del :root ya pasan AAA (7.4–8.9:1) y se dejan tal cual. El texto de las "badge" en modo
+   oscuro SÍ estaba roto de verdad (~1.1:1, casi invisible) y se corrige aquí para toda la
+   pantalla de Economía. */
+.eco { --radius: 20px; --action: #315580; --link: #315580; --ink-soft: #45556c; --money-in: #215534; --money-out: #733717; }
+.eco .badge { color: #274974; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .eco {
+    --action: #3f6fa6; --link: #8fbdf0; --ink-soft: #a3b3c6; --money-in: #7ad19a; --money-out: #ffab91;
+  }
+  :root:not([data-theme="light"]) .eco .badge { color: #e6edf5; }
+}
+:root[data-theme="dark"] .eco {
+  --action: #3f6fa6; --link: #8fbdf0; --ink-soft: #a3b3c6; --money-in: #7ad19a; --money-out: #ffab91;
+}
+:root[data-theme="dark"] .eco .badge { color: #e6edf5; }
 
 main { max-width: 680px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 28px) 64px; }
 

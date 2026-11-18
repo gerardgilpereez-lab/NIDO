@@ -218,7 +218,7 @@ export default async function ExpensesPage({
                   <form action={createSettlement} className="inline">{h()}
                     <input type="hidden" name="from" value={x.from} /><input type="hidden" name="to" value={x.to} />
                     <input type="hidden" name="amount" value={(x.cents / 100).toFixed(2).replace('.', ',')} />
-                    <button className="button small" type="submit">{t('exp.markPaid')}</button>
+                    <button className="button small" type="submit" aria-label={t('exp.markPaidFor', { from: name(x.from), to: name(x.to), amount: eur(x.cents) })}>{t('exp.markPaid')}</button>
                   </form>
                 )}
               </li>
@@ -264,7 +264,7 @@ export default async function ExpensesPage({
                 {(e.created_by === me || canEdit) && (
                   <>
                     <details>
-                      <summary>{t('exp.edit')}</summary>
+                      <summary aria-label={t('exp.editFor', { name: e.description })}>{t('exp.edit')}</summary>
                       <form action={updateExpense}>{h(e.id)}
                         <label>{t('exp.fDesc')}<input name="description" defaultValue={e.description} required maxLength={120} /></label>
                         <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" defaultValue={(e.amount_cents / 100).toFixed(2).replace('.', ',')} required maxLength={20} /></label>
@@ -311,7 +311,7 @@ export default async function ExpensesPage({
                         <button className="button small" type="submit">{t('exp.save')}</button>
                       </form>
                     </details>
-                    <form action={deleteExpense} className="inline">{h(e.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('exp.delete')}</button></form>
+                    <form action={deleteExpense} className="inline">{h(e.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit" aria-label={t('exp.deleteFor', { name: e.description })}>{t('exp.delete')}</button></form>
                   </>
                 )}
                   </li>,
@@ -386,11 +386,11 @@ export default async function ExpensesPage({
                       {i.status !== 'recibido' && (
                         <form action={setIncomeStatus} className="inline">{h()}
                           <input type="hidden" name="id" value={i.id} /><input type="hidden" name="status" value="recibido" />
-                          <button className="button small" type="submit">{t('inc.markReceived')}</button>
+                          <button className="button small" type="submit" aria-label={t('inc.markReceivedFor', { name: i.name })}>{t('inc.markReceived')}</button>
                         </form>
                       )}
                       <details>
-                        <summary>{t('exp.edit')}</summary>
+                        <summary aria-label={t('exp.editFor', { name: i.name })}>{t('exp.edit')}</summary>
                         <form action={updateIncome}>{h()}
                           <input type="hidden" name="id" value={i.id} />
                           <label>{t('inc.fName')}<input name="name" defaultValue={i.name} required maxLength={120} /></label>
@@ -405,7 +405,7 @@ export default async function ExpensesPage({
                           <button className="button small" type="submit">{t('exp.save')}</button>
                         </form>
                       </details>
-                      <form action={deleteIncome} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('exp.delete')}</button></form>
+                      <form action={deleteIncome} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit" aria-label={t('exp.deleteFor', { name: i.name })}>{t('exp.delete')}</button></form>
                     </>
                   )}
                 </li>
