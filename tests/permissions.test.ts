@@ -1,12 +1,27 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ACTIONS, CAREGIVER_HARD_DENY, MODULES, can, matrixRows } from '../src/lib/permissions';
 
+// El seed de `role_permissions` se reparte entre la migración base (0002) y, al añadir un
+// módulo nuevo (p. ej. `income` en la Fase 1 de Economía), la migración que lo introduce —
+// las migraciones ya aplicadas no se editan. Cada bloque va marcado con
+// `-- BEGIN ... role_permissions seed` / `-- END ... role_permissions seed`.
+function seedRowsFromMigrations(): string[] {
+  const files = readdirSync('supabase/migrations').filter((f) => f.endsWith('.sql')).sort();
+  const rows: string[] = [];
+  for (const file of files) {
+    const sql = readFileSync(`supabase/migrations/${file}`, 'utf8');
+    const blocks = [...sql.matchAll(/-- BEGIN .*role_permissions seed([\s\S]*?)-- END .*role_permissions seed/g)];
+    for (const block of blocks) {
+      rows.push(...[...block[1].matchAll(/\('(\w+)', '(\w+)', '(\w+)'\)/g)].map((m) => m.slice(1, 4).join('|')));
+    }
+  }
+  return rows.sort();
+}
+
 describe('matriz de permisos', () => {
   it('el seed SQL coincide exactamente con la matriz de TypeScript', () => {
-    const sql = readFileSync('supabase/migrations/0002_permissions_invitations.sql', 'utf8');
-    const block = sql.split('-- BEGIN role_permissions seed')[1].split('-- END role_permissions seed')[0];
-    const fromSql = [...block.matchAll(/\('(\w+)', '(\w+)', '(\w+)'\)/g)].map((m) => m.slice(1, 4).join('|')).sort();
+    const fromSql = seedRowsFromMigrations();
     const fromTs = matrixRows().map((r) => r.join('|')).sort();
     expect(fromSql).toEqual(fromTs);
   });

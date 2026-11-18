@@ -406,3 +406,48 @@ de la web). Se sustituyó en `src/app/globals.css` (`@font-face` y `--font-body`
 precarga de `src/app/[locale]/layout.tsx`. Se retiraron `atkinson-400.woff2`,
 `atkinson-700.woff2` y su licencia, ya sin uso. La fuente de los títulos (Bricolage) no
 cambia. Comprobado con `tsc`, `eslint` y `npm run build` sin errores.
+
+## Nido Economía — Fase 1: ingresos y ampliación de Gastos (18-11-2026)
+
+Primera fase de la especificación de «Nido Economía» (documento del usuario). Decisiones
+tomadas junto al usuario antes de implementar:
+
+1. **Se amplía el módulo «Gastos» en el mismo sitio** (pasa a llamarse «Economía» en las
+   pestañas) en vez de crear una sección nueva — menos navegación, reutiliza todo lo que ya
+   funciona (reparto, saldos, categorías).
+2. **Paleta visual**: se mantiene el azul del resto de la app (coherencia visual) y se añade
+   verde (ingresos) / terracota (gastos) solo como código de color semántico en las cifras
+   (`--money-in` / `--money-out` en `globals.css`), no como un rediseño de la sección.
+3. **Alcance de la Fase 1**: ingresos (nóminas y otros) + marcar un gasto como «fijo» o
+   «puntual» + resumen del mes (real vs. previsto). Sin lectura automática de documentos (se
+   deja para más adelante) y sin tocar la conexión bancaria (fases siguientes, solo cuando la
+   Fase 1-3 estén asentadas).
+
+Implementación:
+
+- **Permisos**: módulo nuevo `income`, con el mismo trato que `expenses` (nunca para
+  cuidadores invitados, privado por defecto: adolescentes/invitados no lo ven a menos que se
+  les dé permiso explícito). `src/lib/permissions.ts` es la fuente de verdad; el SQL se genera
+  con `npm run gen:permissions` y se pega a mano en la migración que introduce el módulo — las
+  migraciones ya aplicadas no se tocan. El test `tests/permissions.test.ts` ya no mira solo
+  `0002`: recorre todas las migraciones buscando bloques `-- BEGIN/END ... role_permissions
+  seed`, para que este patrón valga también en las fases siguientes.
+- **Privacidad por defecto**: se añade `scope` (`shared`/`personal`) a `expenses` y a la nueva
+  tabla `incomes`. Un ingreso o gasto «personal» solo lo ve quien lo creó o es su titular —
+  esto se hace cumplir en la política RLS de `select`, no solo en la pantalla, y las funciones
+  `create_expense`/`update_expense`/`create_income` **fuerzan** el titular al usuario que llama
+  cuando el ámbito es personal, aunque el formulario mandase otra cosa — así no hace falta
+  ninguna comprobación en el cliente para que la privacidad sea real.
+- **Modelo de datos**: `expenses` gana `scope` y `kind` (`one_off`/`fixed`, solo para
+  clasificar — la Fase 1 no genera gastos futuros automáticamente a partir de un gasto fijo).
+  Tabla nueva `incomes` con su propio ciclo de estado `previsto` → `recibido` / `cancelado`
+  (cancelado hace de borrado blando; no hay columna `active`/`deleted` como en gastos, porque
+  aquí el estado en sí ya cuenta la historia). Migración:
+  `supabase/migrations/0042_economia_fase1.sql` (pendiente de ejecutar en Supabase).
+- **Resumen del mes**: en la página de Economía, a partir de lo registrado aquí (ingresado +
+  previsto por cobrar − gastado), sin saldo bancario real todavía — se avisa de que es una
+  estimación.
+- Comprobado con `tsc`, `eslint`, `npm run build` y `vitest` (106 tests) sin errores.
+
+Pendiente: ejecutar `supabase/migrations/0042_economia_fase1.sql` en el editor SQL de
+Supabase (igual que las anteriores, a mano) y publicar los commits.

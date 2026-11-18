@@ -262,7 +262,7 @@
     "responsabilidades": "Responsibilities",
     "miembros": "Members",
     "compra": "Shopping",
-    "gastos": "Expenses",
+    "gastos": "Finances",
     "salud": "Health",
     "documentos": "Documents",
     "chat": "Chat",
@@ -567,7 +567,52 @@
     "save": "Save changes",
     "summary": "This month",
     "prevMonth": "Previous month: {amount}",
-    "firstCta": "Add the first expense"
+    "firstCta": "Add the first expense",
+    "fScope": "Scope",
+    "fKind": "Type",
+    "fSplitHint": "If the expense is personal, the split is ignored: it stays only yours.",
+    "scope": {
+      "shared": "Shared",
+      "personal": "Personal"
+    },
+    "kind": {
+      "one_off": "One-off",
+      "fixed": "Fixed every month"
+    }
+  },
+  "resumen": {
+    "title": "This month's summary",
+    "incomeReal": "Received: {amount}",
+    "incomeForecast": "Still expected: {amount}",
+    "expenseReal": "Spent: {amount}",
+    "available": "Estimated available: {amount}",
+    "note": "Estimated from what's recorded here; it doesn't include your actual account balances."
+  },
+  "inc": {
+    "title": "Income",
+    "intro": "Paychecks and other income. Private unless you choose to share them with the household.",
+    "none": "No income recorded yet.",
+    "firstCta": "Add the first income",
+    "new": "New income",
+    "create": "Save income",
+    "fName": "Name",
+    "fNamePlaceholder": "Main paycheck",
+    "fOwner": "Owner",
+    "fFreq": "Frequency",
+    "fDate": "Expected date",
+    "markReceived": "Mark as received",
+    "status": {
+      "previsto": "Expected",
+      "recibido": "Received",
+      "cancelado": "Cancelled"
+    },
+    "freq": {
+      "one_off": "One-off",
+      "weekly": "Weekly",
+      "biweekly": "Biweekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    }
   },
   "health": {
     "title": "Health",

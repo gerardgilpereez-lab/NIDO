@@ -262,7 +262,7 @@
     "responsabilidades": "Responsabilitats",
     "miembros": "Membres",
     "compra": "Compra",
-    "gastos": "Despeses",
+    "gastos": "Economia",
     "salud": "Salut",
     "documentos": "Documents",
     "chat": "Xat",
@@ -567,7 +567,52 @@
     "save": "Desar els canvis",
     "summary": "Aquest mes",
     "prevMonth": "Mes anterior: {amount}",
-    "firstCta": "Apunta la primera despesa"
+    "firstCta": "Apunta la primera despesa",
+    "fScope": "Àmbit",
+    "fKind": "Tipus",
+    "fSplitHint": "Si la despesa és personal, el repartiment s'ignora: queda només teva.",
+    "scope": {
+      "shared": "Compartit",
+      "personal": "Personal"
+    },
+    "kind": {
+      "one_off": "Puntual",
+      "fixed": "Fix cada mes"
+    }
+  },
+  "resumen": {
+    "title": "Resum del mes",
+    "incomeReal": "Ingressat: {amount}",
+    "incomeForecast": "Previst encara per cobrar: {amount}",
+    "expenseReal": "Gastat: {amount}",
+    "available": "Disponible estimat: {amount}",
+    "note": "Estimació a partir del que hi ha registrat aquí; no inclou el saldo real dels teus comptes."
+  },
+  "inc": {
+    "title": "Ingressos",
+    "intro": "Nòmines i altres ingressos. Són privats llevat que els comparteixis amb la llar.",
+    "none": "Encara no hi ha ingressos apuntats.",
+    "firstCta": "Apuntar el primer ingrés",
+    "new": "Nou ingrés",
+    "create": "Desar ingrés",
+    "fName": "Nom",
+    "fNamePlaceholder": "Nòmina principal",
+    "fOwner": "Titular",
+    "fFreq": "Freqüència",
+    "fDate": "Data prevista",
+    "markReceived": "Marcar com a rebut",
+    "status": {
+      "previsto": "Previst",
+      "recibido": "Rebut",
+      "cancelado": "Cancel·lat"
+    },
+    "freq": {
+      "one_off": "Puntual",
+      "weekly": "Setmanal",
+      "biweekly": "Quinzenal",
+      "monthly": "Mensual",
+      "yearly": "Anual"
+    }
   },
   "health": {
     "title": "Salut",

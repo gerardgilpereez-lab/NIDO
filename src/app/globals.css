@@ -22,6 +22,8 @@
   --danger: #a32a2a;
   --danger-wash: #fbe9e7;
   --ok-wash: #e0edf8;
+  --money-in: #2f7a4b;
+  --money-out: #9c4a1f;
   --radius: 16px;
   --font-body: 'PublicSans', 'Segoe UI', system-ui, sans-serif;
   --font-head: 'Bricolage', 'PublicSans', 'Segoe UI', system-ui, sans-serif;
@@ -33,6 +35,7 @@
   --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #a3b3c6;
   --action: #3f6fa6; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
   --line: #2a3b52; --line-strong: #4a6080; --danger: #ff8a80; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
+  --money-in: #7ad19a; --money-out: #ffab91;
   color-scheme: dark;
   }
 :root:not([data-theme="light"]) a:not(.button):not(.brand) { color: #8fbdf0; }
@@ -43,6 +46,7 @@
   --shell: #0f1722; --surface: #152031; --raised: #1a2a3f; --ink: #e6edf5; --ink-soft: #a3b3c6;
   --action: #3f6fa6; --action-strong: #1b2c45; --action-wash: #1e3250; --accent: #7fb0e6; --warn-wash: #3a3014; --link: #8fbdf0;
   --line: #2a3b52; --line-strong: #4a6080; --danger: #ff8a80; --danger-wash: #3a1d1b; --ok-wash: #1a3040;
+  --money-in: #7ad19a; --money-out: #ffab91;
   color-scheme: dark;
 }
 :root[data-theme="dark"] a:not(.button):not(.brand) { color: #8fbdf0; }
@@ -79,6 +83,10 @@ small { color: var(--ink-soft); font-size: .92rem; }
   font: inherit; font-weight: 700; background: transparent; color: var(--ink);
   border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; max-width: 100%;
 }
+
+/* Economía: código de color en cifras (verde ingresos, terracota gastos), sin reskinear la sección. */
+.money-in { color: var(--money-in); }
+.money-out { color: var(--money-out); }
 
 main { max-width: 680px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 28px) 64px; }
 

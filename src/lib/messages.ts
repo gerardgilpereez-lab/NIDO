@@ -9,6 +9,7 @@ export const INFO_CODES = [
   'task_cancelled', 'responsibility_saved',
   'list_created', 'list_updated', 'item_added', 'item_updated',
   'expense_created', 'expense_deleted', 'settlement_created',
+  'income_created', 'income_updated', 'income_deleted', 'income_status_set',
   'health_saved', 'dose_logged', 'stock_saved', 'card_saved', 'checked_in', 'feed_saved', 'feed_removed',
   'document_saved', 'document_deleted', 'sent',
 ] as const;

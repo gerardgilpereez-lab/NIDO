@@ -8,7 +8,7 @@ export const ROLES = ['owner', 'administrator', 'adult', 'teen', 'viewer', 'care
 export type Role = (typeof ROLES)[number];
 
 export const MODULES = [
-  'calendar', 'tasks', 'shopping', 'expenses', 'health', 'documents', 'chat', 'members', 'settings',
+  'calendar', 'tasks', 'shopping', 'expenses', 'income', 'health', 'documents', 'chat', 'members', 'settings',
 ] as const;
 export type Module = (typeof MODULES)[number];
 
@@ -16,7 +16,7 @@ export const ACTIONS = ['view', 'create', 'edit', 'confirm', 'share', 'download'
 export type Action = (typeof ACTIONS)[number];
 
 /** Módulos que un cuidador invitado nunca puede ver ni recibir por permiso extra. */
-export const CAREGIVER_HARD_DENY: readonly Module[] = ['expenses', 'members', 'settings'];
+export const CAREGIVER_HARD_DENY: readonly Module[] = ['expenses', 'income', 'members', 'settings'];
 
 /** Permisos de administración que no se pueden delegar a nadie que no sea owner/administrator. */
 export const NON_DELEGABLE: ReadonlyArray<readonly [Module, Action]> = [
@@ -34,7 +34,7 @@ export const ROLE_DEFAULTS: Record<Role, Defaults> = {
   owner: ALL,
   administrator: ALL,
   adult: {
-    calendar: NO_ADMIN, tasks: NO_ADMIN, shopping: NO_ADMIN, expenses: NO_ADMIN,
+    calendar: NO_ADMIN, tasks: NO_ADMIN, shopping: NO_ADMIN, expenses: NO_ADMIN, income: NO_ADMIN,
     documents: NO_ADMIN, chat: NO_ADMIN,
     members: ['view', 'create', 'edit'],
     // health: sin permiso por defecto (dato sensible, se concede de forma explícita).

@@ -262,7 +262,7 @@
     "responsabilidades": "Responsabilidades",
     "miembros": "Miembros",
     "compra": "Compra",
-    "gastos": "Gastos",
+    "gastos": "Economía",
     "salud": "Salud",
     "documentos": "Documentos",
     "chat": "Chat",
@@ -567,7 +567,52 @@
     "save": "Guardar cambios",
     "summary": "Este mes",
     "prevMonth": "Mes anterior: {amount}",
-    "firstCta": "Apuntar el primer gasto"
+    "firstCta": "Apuntar el primer gasto",
+    "fScope": "Ámbito",
+    "fKind": "Tipo",
+    "fSplitHint": "Si el gasto es personal, se ignora el reparto: queda solo tuyo.",
+    "scope": {
+      "shared": "Compartido",
+      "personal": "Personal"
+    },
+    "kind": {
+      "one_off": "Puntual",
+      "fixed": "Fijo cada mes"
+    }
+  },
+  "resumen": {
+    "title": "Resumen del mes",
+    "incomeReal": "Ingresado: {amount}",
+    "incomeForecast": "Previsto todavía por cobrar: {amount}",
+    "expenseReal": "Gastado: {amount}",
+    "available": "Disponible estimado: {amount}",
+    "note": "Estimación a partir de lo registrado aquí; no incluye el saldo real de tus cuentas."
+  },
+  "inc": {
+    "title": "Ingresos",
+    "intro": "Nóminas y otros ingresos. Son privados salvo que elijas compartirlos con el hogar.",
+    "none": "Aún no hay ingresos apuntados.",
+    "firstCta": "Apuntar el primer ingreso",
+    "new": "Nuevo ingreso",
+    "create": "Guardar ingreso",
+    "fName": "Nombre",
+    "fNamePlaceholder": "Nómina principal",
+    "fOwner": "Titular",
+    "fFreq": "Frecuencia",
+    "fDate": "Fecha prevista",
+    "markReceived": "Marcar como recibido",
+    "status": {
+      "previsto": "Previsto",
+      "recibido": "Recibido",
+      "cancelado": "Cancelado"
+    },
+    "freq": {
+      "one_off": "Puntual",
+      "weekly": "Semanal",
+      "biweekly": "Quincenal",
+      "monthly": "Mensual",
+      "yearly": "Anual"
+    }
   },
   "health": {
     "title": "Salud",

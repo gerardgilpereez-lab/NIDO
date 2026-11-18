@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { householdSchema, loginSchema, passwordsMatch, signUpSchema } from '../src/lib/validation';
+import {
+  expenseSchema, householdSchema, incomeSchema, incomeStatusSchema, loginSchema, passwordsMatch, signUpSchema,
+} from '../src/lib/validation';
 import { getSupabaseEnv } from '../src/lib/env';
 import es from '../src/messages/es.json';
 import en from '../src/messages/en.json';
@@ -26,6 +28,36 @@ describe('validación', () => {
     expect(householdSchema.safeParse({ name: '   ' }).success).toBe(false);
     expect(householdSchema.safeParse({ name: 'x'.repeat(81) }).success).toBe(false);
     expect(householdSchema.safeParse({ name: 'Casa' }).success).toBe(true);
+  });
+});
+
+describe('economía: gastos e ingresos', () => {
+  const household = '11111111-1111-4111-8111-111111111111';
+  const user = '22222222-2222-4222-8222-222222222222';
+  it('un gasto sin ámbito/tipo usa los valores por defecto (compartido, puntual)', () => {
+    const r = expenseSchema.parse({
+      household, description: 'Compra', amount: '12,50', category: 'food', date: '2026-11-01', paidBy: user,
+    });
+    expect(r.scope).toBe('shared');
+    expect(r.kind).toBe('one_off');
+  });
+  it('un ingreso sin ámbito es personal por defecto', () => {
+    const r = incomeSchema.parse({
+      household, owner: user, name: 'Nómina', amount: '1.500,00', frequency: 'monthly', date: '2026-11-01',
+    });
+    expect(r.scope).toBe('personal');
+  });
+  it('rechaza un ámbito o frecuencia que no existen', () => {
+    expect(expenseSchema.safeParse({
+      household, description: 'x', amount: '1,00', category: 'food', date: '2026-11-01', paidBy: user, scope: 'secreto',
+    }).success).toBe(false);
+    expect(incomeSchema.safeParse({
+      household, owner: user, name: 'x', amount: '1,00', frequency: 'nunca', date: '2026-11-01',
+    }).success).toBe(false);
+  });
+  it('un cambio de estado de ingreso solo admite previsto/recibido/cancelado', () => {
+    expect(incomeStatusSchema.safeParse({ household, id: user, status: 'recibido' }).success).toBe(true);
+    expect(incomeStatusSchema.safeParse({ household, id: user, status: 'pagado' }).success).toBe(false);
   });
 });
 

@@ -42,7 +42,7 @@ const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const optionalDate = z.preprocess((v) => (v === '' || v == null ? undefined : v), dateOnly.optional());
 
 export const MODULE_VALUES = [
-  'calendar', 'tasks', 'shopping', 'expenses', 'health', 'documents', 'chat', 'members', 'settings',
+  'calendar', 'tasks', 'shopping', 'expenses', 'income', 'health', 'documents', 'chat', 'members', 'settings',
 ] as const;
 export const ACTION_VALUES = ['view', 'create', 'edit', 'confirm', 'share', 'download', 'admin'] as const;
 
@@ -128,13 +128,27 @@ export const shoppingListArchiveSchema = z.object({ household: uuid, id: uuid, a
 export const shoppingListRefSchema = z.object({ household: uuid, id: uuid });
 
 export const EXPENSE_CATEGORIES = ['food', 'home', 'bills', 'rent', 'health', 'leisure', 'transport', 'kids', 'other'] as const;
+export const EXPENSE_SCOPES = ['shared', 'personal'] as const;
+export const EXPENSE_KINDS = ['one_off', 'fixed'] as const;
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const expenseSchema = z.object({
   household: uuid, description: z.string().trim().min(1).max(120), amount: z.string().max(20),
   category: z.enum(EXPENSE_CATEGORIES), date: isoDate, paidBy: uuid,
+  scope: z.enum(EXPENSE_SCOPES).default('shared'), kind: z.enum(EXPENSE_KINDS).default('one_off'),
 });
 export const expenseUpdateSchema = expenseSchema.extend({ id: uuid });
 export const settlementSchema = z.object({ household: uuid, from: uuid, to: uuid, amount: z.string().max(20) });
+
+// Economía · ingresos (Fase 1).
+export const INCOME_FREQUENCIES = ['one_off', 'weekly', 'biweekly', 'monthly', 'yearly'] as const;
+export const INCOME_STATUSES = ['previsto', 'recibido', 'cancelado'] as const;
+export const incomeSchema = z.object({
+  household: uuid, name: z.string().trim().min(1).max(120), amount: z.string().max(20),
+  owner: uuid, scope: z.enum(EXPENSE_SCOPES).default('personal'),
+  frequency: z.enum(INCOME_FREQUENCIES).default('monthly'), date: isoDate,
+});
+export const incomeUpdateSchema = incomeSchema.extend({ id: uuid });
+export const incomeStatusSchema = z.object({ household: uuid, id: uuid, status: z.enum(INCOME_STATUSES) });
 
 const subject = z.string().regex(/^[um]:[0-9a-f-]{36}$/i);
 const hhmm = /^([01]\d|2[0-3]):[0-5]\d$/;

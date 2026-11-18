@@ -14,6 +14,7 @@ import {
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
   shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
   eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema, stockSchema, personCardSchema, checkinSchema,
+  incomeSchema, incomeUpdateSchema, incomeStatusSchema,
 } from '@/lib/validation';
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -199,7 +200,7 @@ export async function createExpense(fd: FormData) {
     if (cents === null) return { error: { message: 'invalid amount' } };
     return s.rpc('create_expense', {
       p_household: v.household, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users,
+      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
     });
   });
 }
@@ -210,10 +211,34 @@ export async function updateExpense(fd: FormData) {
     if (cents === null) return { error: { message: 'invalid amount' } };
     return s.rpc('update_expense', {
       p_expense: v.id, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users,
+      p_spent_on: v.date, p_paid_by: v.paidBy, p_participants: users, p_scope: v.scope, p_kind: v.kind,
     });
   });
 }
+
+export async function createIncome(fd: FormData) {
+  return run(fd, incomeSchema, 'income_created', async (s, v) => {
+    const cents = parseEuros(v.amount);
+    if (cents === null) return { error: { message: 'invalid amount' } };
+    return s.rpc('create_income', {
+      p_household: v.household, p_owner: v.owner, p_name: v.name, p_amount_cents: cents,
+      p_scope: v.scope, p_frequency: v.frequency, p_expected_on: v.date,
+    });
+  });
+}
+export async function updateIncome(fd: FormData) {
+  return run(fd, incomeUpdateSchema, 'income_updated', async (s, v) => {
+    const cents = parseEuros(v.amount);
+    if (cents === null) return { error: { message: 'invalid amount' } };
+    return s.rpc('update_income', {
+      p_income: v.id, p_name: v.name, p_amount_cents: cents, p_scope: v.scope, p_frequency: v.frequency, p_expected_on: v.date,
+    });
+  });
+}
+export const setIncomeStatus = async (fd: FormData) =>
+  run(fd, incomeStatusSchema, 'income_status_set', (s, v) => s.rpc('set_income_status', { p_income: v.id, p_status: v.status }));
+export const deleteIncome = async (fd: FormData) =>
+  run(fd, idSchema, 'income_deleted', (s, v) => s.rpc('set_income_status', { p_income: v.id, p_status: 'cancelado' }));
 export const deleteExpense = async (fd: FormData) =>
   run(fd, shoppingListRefSchema, 'expense_deleted', (s, v) => s.rpc('delete_expense', { p_expense: v.id }));
 export async function createSettlement(fd: FormData) {
