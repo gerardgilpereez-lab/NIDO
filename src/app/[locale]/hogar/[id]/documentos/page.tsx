@@ -16,6 +16,11 @@ import { CONTRACT_CATEGORIES, DOC_CATEGORIES, INCOME_FREQUENCIES } from '@/lib/v
 import { deleteDocument, uploadDocument } from '../../documents-actions';
 import { cancelContract, createContract, payContract, updateContract } from '../../contracts-actions';
 
+// Icono por categoría de contrato, solo presentación (sección 15 de la especificación).
+const CONTRACT_ICON: Record<string, string> = {
+  insurance: '🛡️', rent: '🔑', mortgage: '🏠', utility: '💡', subscription: '🔁', other: '📄',
+};
+
 export const dynamic = 'force-dynamic';
 type Doc = { id: string; title: string; category: string; visibility: string; expires_on: string | null; uploaded_by: string | null; size_bytes: number };
 type Contract = {
@@ -124,9 +129,11 @@ export default async function DocumentsPage({
             <ul className="list">
               {contracts.map((ct) => {
                 const noticeOn = noticeFrom(ct.renews_on, ct.notice_days);
+                const overdue = ct.renews_on < today;
                 return (
-                  <li key={ct.id}>
+                  <li key={ct.id} className={`eco-contract${overdue ? ' eco-contract-due' : ''}`}>
                     <div>
+                      <span aria-hidden="true">{CONTRACT_ICON[ct.category]}</span>{' '}
                       <strong>{ct.name}</strong> <span className="badge">{t(`contracts.cat.${ct.category}`)}</span>{' '}
                       <span className="badge">{t(`inc.freq.${ct.frequency}`)}</span>{' · '}
                       <span className="money-out">{eur(ct.amount_cents)}</span>

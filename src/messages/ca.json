@@ -599,7 +599,8 @@
     "incomeForecast": "Previst encara per cobrar: {amount}",
     "expenseReal": "Gastat: {amount}",
     "available": "Disponible estimat: {amount}",
-    "note": "Estimació a partir del que hi ha registrat aquí; no inclou el saldo real dels teus comptes."
+    "note": "Estimació a partir del que hi ha registrat aquí; no inclou el saldo real dels teus comptes.",
+    "availableLabel": "Disponible estimat"
   },
   "inc": {
     "title": "Ingressos",

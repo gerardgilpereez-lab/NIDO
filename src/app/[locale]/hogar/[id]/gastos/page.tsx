@@ -16,6 +16,16 @@ import {
   createExpense, createIncome, createSettlement, deleteExpense, deleteIncome, setIncomeStatus, updateExpense, updateIncome,
 } from '../../planner-actions';
 
+// Iconos y colores por categoría, solo para la presentación visual (sección 15 de la
+// especificación): ningún valor viaja a la base de datos, es puramente de pintado.
+const CAT_ICON: Record<string, string> = {
+  food: '🍽️', home: '🏠', bills: '💡', rent: '🔑', health: '💊', leisure: '🎉', transport: '🚗', kids: '🧸', other: '📦',
+};
+const CAT_COLOR: Record<string, string> = {
+  food: '#6f8f66', home: '#a9c49e', bills: '#d8b355', rent: '#8a6d3b', health: '#c1714a',
+  leisure: '#7a93c4', transport: '#b06ab3', kids: '#e08e45', other: '#9a958a',
+};
+
 export const dynamic = 'force-dynamic';
 type Exp = {
   id: string; description: string; amount_cents: number; category: string; spent_on: string; paid_by: string; created_by: string | null;
@@ -111,7 +121,30 @@ export default async function ExpensesPage({
             </Link>
           ))}
         </nav>
-        <p>{t('exp.month', { amount: eur(monthTotal) })}</p>
+        {(() => {
+          // Anillo del balance del mes: % de disponible sobre lo ingresado (si hay ingresos),
+          // meramente decorativo — los números reales están en las pastillas de abajo.
+          const incomeTotal = incomeReal + incomeForecast;
+          const ringPct = incomeTotal > 0 ? Math.max(0, Math.min(100, Math.round((available / incomeTotal) * 100))) : 0;
+          const r = 40; const circ = 2 * Math.PI * r; const dash = (circ * ringPct) / 100;
+          return (
+            <div className="eco-hero">
+              <svg viewBox="0 0 100 100" width="104" height="104" aria-hidden="true">
+                <circle cx="50" cy="50" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
+                <circle cx="50" cy="50" r={r} fill="none" stroke="var(--action)" strokeWidth="12" strokeLinecap="round"
+                  strokeDasharray={`${dash} ${circ - dash}`} transform="rotate(-90 50 50)" />
+              </svg>
+              <div className="eco-hero-figures">
+                <p className="eco-hero-label">{t('resumen.availableLabel')}</p>
+                <p className="eco-hero-amount">{eur(available)}</p>
+                <div className="eco-hero-pills">
+                  <span className="eco-pill eco-pill-in">+{eur(incomeReal)}</span>
+                  <span className="eco-pill eco-pill-out">-{eur(monthTotal)}</span>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
         {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
       </section>
 
@@ -131,20 +164,36 @@ export default async function ExpensesPage({
       {monthTotal > 0 && (
         <section className="card">
           <h2>{t('exp.summary')}</h2>
-          <ul className="list">
-            {byCat.map((x) => {
-              const pct = Math.round((x.total / monthTotal) * 100);
-              // Pasos de 5 en 5 (clases CSS fijas): evita el style inline, que requeriría
-              // 'unsafe-inline' en la CSP para el estilo (ver globals.css, .meter > span.wN).
-              const step = Math.min(100, Math.max(5, Math.round(pct / 5) * 5));
-              return (
-                <li key={x.c}>
-                  <div><strong>{t(`exp.cat.${x.c}`)}</strong> · {eur(x.total)} <small>({pct} %)</small></div>
-                  <div className="meter" role="img" aria-label={`${pct} %`}><span className={`w${step}`} /></div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="eco-donut-row">
+            <svg viewBox="0 0 100 100" width="132" height="132" aria-hidden="true" className="eco-donut">
+              {(() => {
+                const r = 42; const circ = 2 * Math.PI * r; let acc = 0;
+                return byCat.filter((x) => x.total > 0).map((x) => {
+                  const pct = x.total / monthTotal;
+                  const len = circ * pct;
+                  const offset = -acc;
+                  acc += len;
+                  return (
+                    <circle key={x.c} cx="50" cy="50" r={r} fill="none" stroke={CAT_COLOR[x.c]} strokeWidth="16"
+                      strokeDasharray={`${len} ${circ - len}`} strokeDashoffset={offset} transform="rotate(-90 50 50)" />
+                  );
+                });
+              })()}
+            </svg>
+            <ul className="list eco-legend">
+              {byCat.filter((x) => x.total > 0).map((x) => {
+                const pct = Math.round((x.total / monthTotal) * 100);
+                return (
+                  <li key={x.c}>
+                    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className="eco-dot">
+                      <circle cx="5" cy="5" r="5" fill={CAT_COLOR[x.c]} />
+                    </svg>
+                    {' '}{CAT_ICON[x.c]} <strong>{t(`exp.cat.${x.c}`)}</strong> · {eur(x.total)} <small>({pct} %)</small>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <h3>{t('exp.paidBy')}</h3>
           <ul className="list">
             {byPayer.map((x) => <li key={x.id}><strong>{name(x.id)}</strong> · {eur(x.total)}</li>)}
@@ -185,7 +234,7 @@ export default async function ExpensesPage({
             {visibleExpenses.slice(0, 50).map((e) => (
               <li key={e.id}>
                 <div>
-                  <strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span>
+                  <span aria-hidden="true">{CAT_ICON[e.category]}</span> <strong>{e.description}</strong> <span className="badge">{t(`exp.cat.${e.category}`)}</span>
                   {e.scope === 'personal' && <span className="badge">{t('exp.scope.personal')}</span>}
                   {e.kind === 'fixed' && <span className="badge">{t('exp.kind.fixed')}</span>}
                   {' · '}{eur(e.amount_cents)}

@@ -599,7 +599,8 @@
     "incomeForecast": "Still expected: {amount}",
     "expenseReal": "Spent: {amount}",
     "available": "Estimated available: {amount}",
-    "note": "Estimated from what's recorded here; it doesn't include your actual account balances."
+    "note": "Estimated from what's recorded here; it doesn't include your actual account balances.",
+    "availableLabel": "Estimated available"
   },
   "inc": {
     "title": "Income",

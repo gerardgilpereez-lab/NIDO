@@ -599,7 +599,8 @@
     "incomeForecast": "Previsto todavía por cobrar: {amount}",
     "expenseReal": "Gastado: {amount}",
     "available": "Disponible estimado: {amount}",
-    "note": "Estimación a partir de lo registrado aquí; no incluye el saldo real de tus cuentas."
+    "note": "Estimación a partir de lo registrado aquí; no incluye el saldo real de tus cuentas.",
+    "availableLabel": "Disponible estimado"
   },
   "inc": {
     "title": "Ingresos",
