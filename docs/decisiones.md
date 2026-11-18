@@ -390,3 +390,19 @@ o un desplegable para cambiar si tienes varios. Al elegir otro te lleva a su pá
 según el rol). No hace ningún control de acceso nuevo: la consulta del nombre usa las mismas
 políticas de siempre (`households_select_member`), así que si no eres miembro simplemente no
 sale nada ahí y la página sigue comprobando el acceso como ya hacía.
+
+## Cambio de fuente: Atkinson → Public Sans (18-11-2026)
+
+La fuente Atkinson Hyperlegible dibuja el «0» con un punto en medio (para no confundirlo con
+la «O»), lo cual es una ayuda de accesibilidad para baja visión pero hace que fechas y horas
+se vean raras a simple vista («2O26», «2O:OO»). Se preguntó y se decidió cambiar toda la
+fuente de texto, en vez de corregir solo ese carácter o dejarlo así, aceptando perder ese
+extra de legibilidad de Atkinson a cambio de que los números se lean con normalidad.
+
+Nueva fuente: **Public Sans** (la usa el gobierno de EE. UU. en su sistema de diseño USWDS),
+con la misma licencia abierta (SIL OFL 1.1) que las fuentes que ya usaba el proyecto, alojada
+en `public/fonts/` sin depender de internet (compatible con la política de seguridad actual
+de la web). Se sustituyó en `src/app/globals.css` (`@font-face` y `--font-body`) y en la
+precarga de `src/app/[locale]/layout.tsx`. Se retiraron `atkinson-400.woff2`,
+`atkinson-700.woff2` y su licencia, ya sin uso. La fuente de los títulos (Bricolage) no
+cambia. Comprobado con `tsc`, `eslint` y `npm run build` sin errores.

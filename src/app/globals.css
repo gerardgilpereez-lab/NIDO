@@ -1,8 +1,8 @@
 /* Nido · sistema visual
    Bruma (fondo) · azul sereno (--action, acción) · azul claro (--accent, acento) · --warn-wash (amarillo, solo avisos).
    Texto base 18 px, objetivos táctiles de 44 px o más, foco siempre visible. */
-@font-face { font-family: 'Atkinson'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/atkinson-400.woff2') format('woff2'); }
-@font-face { font-family: 'Atkinson'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/atkinson-700.woff2') format('woff2'); }
+@font-face { font-family: 'PublicSans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/public-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'PublicSans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/public-sans-700.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-style: normal; font-display: swap; src: url('/fonts/bricolage.woff2') format('woff2'); }
 
 :root {
@@ -23,8 +23,8 @@
   --danger-wash: #fbe9e7;
   --ok-wash: #e0edf8;
   --radius: 16px;
-  --font-body: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
-  --font-head: 'Bricolage', 'Atkinson', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'PublicSans', 'Segoe UI', system-ui, sans-serif;
+  --font-head: 'Bricolage', 'PublicSans', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* Modo noche: sigue el sistema salvo que la persona elija uno con el botón. */
