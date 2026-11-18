@@ -598,3 +598,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   propósito del enlace solo por su texto).
 - Comprobado con `tsc`, `eslint`, `vitest` (incluye el test que verifica que las claves de
   idioma estén igual en es/ca/en) y `npm run build` sin errores.
+
+## Nido Economía — "Añadir gasto" sube justo bajo el balance (18-11-2026)
+
+- Dentro de "simplificar y organizar mejor" se valoraron tres maquetas: dejar el orden tal
+  cual, subir "Añadir gasto" justo debajo del balance, o plegar las secciones secundarias
+  (Este mes, Saldos, Gastos recientes) detrás de un desplegable.
+- Se descarta plegar todo por accesibilidad: con AAA como objetivo, esconder contenido detrás
+  de una interacción extra penaliza a quien usa teclado, lector de pantalla o tiene
+  dificultades motoras/cognitivas — todo debe poder leerse sin pasos previos.
+- Se elige subir "Añadir gasto" (la acción que más se usa) justo después del balance, antes de
+  "Este mes"/Saldos/Gastos recientes, sin esconder nada nuevo: sigue siendo el mismo
+  desplegable `<details>` que ya usa el resto de la app (Rutinas, Calendario, Compra), solo en
+  mejor posición.
+- Comprobado con `tsc`, `eslint`, `vitest` y `npm run build` sin errores.

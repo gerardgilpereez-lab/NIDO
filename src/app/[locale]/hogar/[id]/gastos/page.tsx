@@ -161,6 +161,47 @@ export default async function ExpensesPage({
         <p><small>{t('resumen.note')}</small></p>
       </section>
 
+      {canCreate && (
+        <section className="card">
+          <HashDetails id="nuevo" className="section"><summary>{t('exp.new')}</summary>
+          <form action={createExpense}>{h()}
+            <label>{t('exp.fDesc')}<input name="description" required maxLength={120} /></label>
+            <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="12,50" /></label>
+            <label>{t('exp.fCategory')}
+              <select name="category" defaultValue="food">{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
+            </label>
+            <label>{t('exp.fScope')}
+              <select name="scope" defaultValue="shared">{EXPENSE_SCOPES.map((s) => <option key={s} value={s}>{t(`exp.scope.${s}`)}</option>)}</select>
+            </label>
+            <label>{t('exp.fKind')}
+              <select name="kind" defaultValue="one_off">{EXPENSE_KINDS.map((k) => <option key={k} value={k}>{t(`exp.kind.${k}`)}</option>)}</select>
+            </label>
+            <QuickDate name="date" direction="past" label={t('exp.fDate')} labels={ql} defaultValue={today} max={today} required />
+            <label>{t('exp.fPaidBy')}
+              <select name="paidBy" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
+            </label>
+            <fieldset><legend>{t('exp.fSplit')}</legend>
+              <p><small>{t('exp.fSplitHint')}</small></p>
+              {adults.map((m) => <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} defaultChecked />{m.display_name}</label>)}
+            </fieldset>
+            <label>{t('exp.fSplitMode')}
+              <select name="splitMode" defaultValue="equal">
+                <option value="equal">{t('exp.splitEqual')}</option>
+                <option value="custom">{t('exp.splitCustom')}</option>
+              </select>
+            </label>
+            <details className="section"><summary>{t('exp.splitCustomDetails')}</summary>
+              <p><small>{t('exp.splitCustomHint')}</small></p>
+              {adults.map((m) => (
+                <label key={m.user_id}>{m.display_name}<input name={`share_${m.user_id}`} inputMode="decimal" maxLength={20} /></label>
+              ))}
+            </details>
+            <button className="button" type="submit">{t('exp.create')}</button>
+          </form>
+        </HashDetails>
+        </section>
+      )}
+
       {monthTotal > 0 && (
         <section className="card">
           <h2>📊 {t('exp.summary')}</h2>
@@ -322,46 +363,6 @@ export default async function ExpensesPage({
         )}
       </section>
 
-      {canCreate && (
-        <section className="card">
-          <HashDetails id="nuevo" className="section"><summary>{t('exp.new')}</summary>
-          <form action={createExpense}>{h()}
-            <label>{t('exp.fDesc')}<input name="description" required maxLength={120} /></label>
-            <label>{t('exp.fAmount')}<input name="amount" inputMode="decimal" required maxLength={20} placeholder="12,50" /></label>
-            <label>{t('exp.fCategory')}
-              <select name="category" defaultValue="food">{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{t(`exp.cat.${c}`)}</option>)}</select>
-            </label>
-            <label>{t('exp.fScope')}
-              <select name="scope" defaultValue="shared">{EXPENSE_SCOPES.map((s) => <option key={s} value={s}>{t(`exp.scope.${s}`)}</option>)}</select>
-            </label>
-            <label>{t('exp.fKind')}
-              <select name="kind" defaultValue="one_off">{EXPENSE_KINDS.map((k) => <option key={k} value={k}>{t(`exp.kind.${k}`)}</option>)}</select>
-            </label>
-            <QuickDate name="date" direction="past" label={t('exp.fDate')} labels={ql} defaultValue={today} max={today} required />
-            <label>{t('exp.fPaidBy')}
-              <select name="paidBy" defaultValue={me}>{adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}</select>
-            </label>
-            <fieldset><legend>{t('exp.fSplit')}</legend>
-              <p><small>{t('exp.fSplitHint')}</small></p>
-              {adults.map((m) => <label key={m.user_id} className="check"><input type="checkbox" name="participants" value={m.user_id} defaultChecked />{m.display_name}</label>)}
-            </fieldset>
-            <label>{t('exp.fSplitMode')}
-              <select name="splitMode" defaultValue="equal">
-                <option value="equal">{t('exp.splitEqual')}</option>
-                <option value="custom">{t('exp.splitCustom')}</option>
-              </select>
-            </label>
-            <details className="section"><summary>{t('exp.splitCustomDetails')}</summary>
-              <p><small>{t('exp.splitCustomHint')}</small></p>
-              {adults.map((m) => (
-                <label key={m.user_id}>{m.display_name}<input name={`share_${m.user_id}`} inputMode="decimal" maxLength={20} /></label>
-              ))}
-            </details>
-            <button className="button" type="submit">{t('exp.create')}</button>
-          </form>
-        </HashDetails>
-        </section>
-      )}
 
       {(canViewIncome || canCreateIncome) && (
         <section className="card">
