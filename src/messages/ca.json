@@ -1017,6 +1017,9 @@
       "missed": "Aportació que no s’ha fet"
     },
     "debtsHint": "Només el que algú ha avançat de la seva butxaca. El que es paga des del compte comú no genera deutes.",
-    "save": "Desa"
+    "save": "Desa",
+    "optional": "Si teniu un compte comú (cadascú hi posa una quantitat fixa al mes), configura’l i les despeses de la llar en sortiran sense deutes. Si no (per exemple, companys de pis), no cal: cadascú apunta el que paga i l’app calcula qui deu a qui.",
+    "enable": "Tenim compte comú: configurar-lo",
+    "debtsHintNoPot": "Cadascú apunta el que paga; la despesa es reparteix i aquí veus qui deu a qui per deixar-ho a zero."
   }
 }

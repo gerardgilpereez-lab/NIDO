@@ -1017,6 +1017,9 @@
       "missed": "Missed contribution"
     },
     "debtsHint": "Only what someone paid out of their own pocket. Payments from the joint account don’t create debts.",
-    "save": "Save"
+    "save": "Save",
+    "optional": "If you share a joint account (everyone puts in a fixed amount each month), set it up and household expenses will come out of it with no debts. If not (for example, flatmates), there’s no need: everyone logs what they pay and the app works out who owes whom.",
+    "enable": "We have a joint account: set it up",
+    "debtsHintNoPot": "Everyone logs what they pay; the cost is split and here you see who owes whom so you can settle up."
   }
 }

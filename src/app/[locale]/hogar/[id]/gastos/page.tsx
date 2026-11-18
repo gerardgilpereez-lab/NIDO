@@ -85,6 +85,10 @@ export default async function ExpensesPage({
   const potMoves = ((pmr ?? []) as Array<PotMovement & { id: string; note: string | null; created_by: string | null }>).map((m) => ({ ...m, amount_cents: Number(m.amount_cents) }));
   const potExpenses = expenses.filter((e) => e.paid_from === 'pot');
   const pot = potSummary(potPlans, potMoves, potExpenses, dayKeyOf(new Date(), tz));
+  // No todos los hogares tienen cuenta común (p. ej. compañeros de piso: cada uno paga y luego se
+  // ajusta). Se considera que la usan en cuanto hay una aportación fija, un movimiento o un gasto
+  // pagado desde ella; si no, la app funciona como reparto de gastos entre personas.
+  const usesPot = potPlans.some((p) => p.monthly_cents > 0) || potMoves.length > 0 || potExpenses.length > 0;
   const bal = netBalances(expenses.filter((e) => e.paid_from !== 'pot').map((e) => ({ paid_by: e.paid_by, amount_cents: e.amount_cents, shares: shares.filter((s) => s.expense_id === e.id) })), settlements);
   const transfers = suggestTransfers(bal);
   const today = dayKeyOf(new Date(), tz);
@@ -189,8 +193,8 @@ export default async function ExpensesPage({
             </label>
             <QuickDate name="date" direction="past" label={t('exp.fDate')} labels={ql} defaultValue={today} max={today} required />
             <label>{t('exp.fPaidBy')}
-              <select name="paidBy" defaultValue="pot">
-                <option value="pot">🏦 {t('pot.title')}</option>
+              <select name="paidBy" defaultValue={usesPot ? 'pot' : me}>
+                {usesPot && <option value="pot">🏦 {t('pot.title')}</option>}
                 {adults.map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name}</option>)}
               </select>
             </label>
@@ -259,6 +263,8 @@ export default async function ExpensesPage({
       {view !== 'personal' && (
         <section className="card pot-card" id="cuenta-comun">
           <h2>🏦 {t('pot.title')}</h2>
+          {usesPot ? (
+            <>
           <p className="pot-balance">
             <span>{t('pot.balance')}</span>
             <strong className={pot.balance < 0 ? 'money-out' : 'money-in'}>{eur(pot.balance)}</strong>
@@ -281,9 +287,11 @@ export default async function ExpensesPage({
             </ul>
           )}
           {transfers.length === 0 && <p className="pot-settled">✓ {t('exp.settled')}</p>}
+            </>
+          ) : <p><small>{t('pot.optional')}</small></p>}
           {canCreate && (
             <details className="section compact">
-              <summary>{t('pot.setup')}</summary>
+              <summary>{usesPot ? t('pot.setup') : t('pot.enable')}</summary>
               <p><small>{t('pot.setupHint')}</small></p>
               {adults.filter((m) => m.user_id === me || canEdit).map((m) => {
                 const plan = potPlans.find((p) => p.member_id === m.user_id);
@@ -301,7 +309,7 @@ export default async function ExpensesPage({
               })}
             </details>
           )}
-          {canCreate && (
+          {canCreate && usesPot && (
             <details className="section compact">
               <summary>{t('pot.addMove')}</summary>
               <form action={addPotMovement}>{h()}
@@ -345,17 +353,17 @@ export default async function ExpensesPage({
         </section>
       )}
 
-      {transfers.length > 0 && (
+      {(transfers.length > 0 || !usesPot) && (
       <section className="card">
         <h2>🤝 {t('exp.balances')}</h2>
-        <p><small>{t('pot.debtsHint')}</small></p>
+        <p><small>{usesPot ? t('pot.debtsHint') : t('pot.debtsHintNoPot')}</small></p>
         <ul className="list">
           {adults.map((m) => {
             const b = bal.get(m.user_id) ?? 0;
             return <li key={m.user_id}><strong>{m.display_name}</strong> <span className={b < 0 ? 'warn' : 'badge'}>{b > 0 ? t('exp.owed', { amount: eur(b) }) : b < 0 ? t('exp.owe', { amount: eur(-b) }) : t('exp.even')}</span></li>;
           })}
         </ul>
-        {(
+        {transfers.length === 0 ? <p>{t('exp.settled')}</p> : (
           <ul className="list">
             {transfers.map((x) => (
               <li key={`${x.from}-${x.to}`}>
@@ -440,7 +448,7 @@ export default async function ExpensesPage({
               splitEqual: t('exp.splitEqual'), splitCustom: t('exp.splitCustom'), splitCustomDetails: t('exp.splitCustomDetails'), splitCustomHint: t('exp.splitCustomHint'),
               save: t('exp.save'), cancel: t('exp.cancel'), edit: t('exp.edit'), editTitle: t('exp.editTitle'),
               confirmSure: t('confirm.sure'), confirmYes: t('exp.confirmYes'),
-              personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'), potLabel: `🏦 ${t('pot.title')}`,
+              personalLabel: t('exp.scope.personal'), fixedLabel: t('exp.kind.fixed'), potLabel: usesPot ? `🏦 ${t('pot.title')}` : '',
             }}
             today={today}
             householdId={id}

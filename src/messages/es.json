@@ -1017,6 +1017,9 @@
       "missed": "Aportación que no se hizo"
     },
     "debtsHint": "Solo lo que alguien adelantó de su bolsillo. Lo pagado desde la cuenta común no genera deudas.",
-    "save": "Guardar"
+    "save": "Guardar",
+    "optional": "Si tenéis una cuenta común (cada uno mete una cantidad fija al mes), configúrala y los gastos del hogar saldrán de ahí sin deudas. Si no (por ejemplo, compañeros de piso), no hace falta: cada uno apunta lo que paga y la app calcula quién debe a quién.",
+    "enable": "Tenemos cuenta común: configurarla",
+    "debtsHintNoPot": "Cada uno apunta lo que paga; el gasto se reparte y aquí ves quién debe a quién para dejarlo a cero."
   }
 }

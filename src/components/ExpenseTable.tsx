@@ -134,7 +134,7 @@ export default function ExpenseTable({
               <label>{labels.fDate}<input type="date" name="date" defaultValue={selected.spentOn} max={today} required /></label>
               <label>{labels.fPaidBy}
                 <select name="paidBy" defaultValue={selected.paidBy}>
-                  <option value="pot">{labels.potLabel}</option>
+                  {(labels.potLabel || selected.paidBy === 'pot') && <option value="pot">{labels.potLabel || '🏦'}</option>}
                   {adults.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select>
               </label>

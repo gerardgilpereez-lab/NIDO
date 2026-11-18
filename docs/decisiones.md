@@ -756,3 +756,14 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   `revalidatePath('/', 'layout')` antes de redirigir, lo que invalida esa caché.
 - Además, en el formulario de aportación fija el campo de importe quedaba diminuto en el móvil y el
   botón ocupaba casi todo el ancho; ahora el campo se estira y el botón dice solo "Guardar".
+
+## Cuenta común opcional: pisos compartidos sin cuenta común (18-11-2026)
+
+- No todos los hogares tienen cuenta común (p. ej. compañeros de piso: cada uno paga y luego se
+  ajusta). Sin migración: se considera que un hogar usa la cuenta común en cuanto existe una
+  aportación fija > 0, un movimiento o un gasto pagado desde ella.
+- Sin cuenta común: "Pagó" viene marcado con quien lo apunta y no ofrece la cuenta común, la tarjeta
+  de cuenta común se reduce a una explicación con "Tenemos cuenta común: configurarla", y "Quién debe
+  a quién" se muestra siempre (con "Todo saldado" cuando no hay deudas).
+- Con cuenta común: todo igual que antes (por defecto se paga desde la cuenta, deudas solo por lo
+  adelantado de un bolsillo).
