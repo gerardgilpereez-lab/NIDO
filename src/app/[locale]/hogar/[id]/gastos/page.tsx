@@ -178,8 +178,6 @@ export default async function ExpensesPage({
         <p><small>{t('resumen.note')}</small></p>
       </section>
 
-      <InsightsSection locale={locale} id={id} ctx={ctx} today={today} view={view} expenses={visibleExpenses} incomes={visibleIncomes.filter((i) => i.status !== 'cancelado')} />
-
       {canCreate && (
         <section className="card">
           <HashDetails id="nuevo" className="section"><summary>{t('exp.new')}</summary>
@@ -385,6 +383,8 @@ export default async function ExpensesPage({
         )}
       </section>
       )}
+
+      <InsightsSection locale={locale} id={id} ctx={ctx} today={today} view={view} expenses={visibleExpenses} incomes={visibleIncomes.filter((i) => i.status !== 'cancelado')} />
 
       <section className="card">
         <h2>🧾 {t('exp.recent')}</h2>
