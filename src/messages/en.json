@@ -653,7 +653,9 @@
     "expenseReal": "Spent: {amount}",
     "available": "Estimated available: {amount}",
     "note": "Estimated from what's recorded here; it doesn't include your actual account balances.",
-    "availableLabel": "Estimated available"
+    "availableLabel": "Estimated available",
+    "potLabel": "Shared account this month",
+    "potBalance": "Shared account running balance: {amount}"
   },
   "inc": {
     "title": "Income",
@@ -1139,6 +1141,8 @@
       },
       "open": "Printable report / PDF"
     },
-    "emptyMonth": "There are no entries this month yet, so there's no forecast. Add an expense or income and it will appear here."
+    "emptyMonth": "There are no entries this month yet, so there's no forecast. Add an expense or income and it will appear here.",
+    "potIncomeIn": "This month's contributions to the shared account",
+    "potIntro": "Shared account forecast: what comes in from contributions versus what goes out. What was spent is real; the rest is forecast."
   }
 }

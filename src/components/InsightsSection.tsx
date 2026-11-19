@@ -12,8 +12,8 @@ type Ctx = Awaited<ReturnType<typeof loadHouseholdContext>>;
  * mes anterior, evolución de seis meses, consejos con las cifras que los justifican y exportación a CSV.
  * Solo usa lo que la persona ya puede ver en la pantalla.
  */
-export default async function InsightsSection({ locale, id, ctx, today, view, expenses, incomes }: {
-  locale: string; id: string; ctx: Ctx; today: string; view: string; expenses: InsExpense[]; incomes: InsIncome[];
+export default async function InsightsSection({ locale, id, ctx, today, view, expenses, incomes, potMode = false }: {
+  potMode?: boolean; locale: string; id: string; ctx: Ctx; today: string; view: string; expenses: InsExpense[]; incomes: InsIncome[];
 }) {
   const t = await getTranslations();
   const { supabase, myRole, overrides } = ctx;
@@ -61,14 +61,14 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
         <>
           {!monthHasData && <p>{t('insights.emptyMonth')}</p>}
           {monthHasData && <>
-          <p><small>{t('insights.intro')}</small></p>
+          <p><small>{potMode ? t('insights.potIntro') : t('insights.intro')}</small></p>
           <p className="eco-hero-label">{t('insights.endLabel')} <span className="badge">{t(`insights.confidence.${f.confidence}`)}</span></p>
           <p className="eco-hero-amount">{eur(f.projectedBalance)}</p>
           <ul className="list">
             <li>{t('insights.spentSoFar')}: <strong>{eur(f.spent)}</strong> <small>({t('insights.real')})</small></li>
             <li>{t('insights.contractsLeft')}: <strong>{eur(f.contractsPending)}</strong> <small>({t('insights.forecast')})</small></li>
             <li>{t('insights.variableLeft')}: <strong>{eur(f.variableRemaining)}</strong> <small>({t('insights.forecast')})</small></li>
-            <li>{t('insights.incomeIn')}: <strong>{eur(f.incomeReceived + f.incomePlanned)}</strong> <small>({t('insights.incomeSplit', { real: eur(f.incomeReceived), planned: eur(f.incomePlanned) })})</small></li>
+            <li>{potMode ? t('insights.potIncomeIn') : t('insights.incomeIn')}: <strong>{eur(f.incomeReceived + f.incomePlanned)}</strong> <small>({t('insights.incomeSplit', { real: eur(f.incomeReceived), planned: eur(f.incomePlanned) })})</small></li>
           </ul>
           <details>
             <summary>{t('insights.howTitle')}</summary>

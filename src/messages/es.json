@@ -653,7 +653,9 @@
     "expenseReal": "Gastado: {amount}",
     "available": "Disponible estimado: {amount}",
     "note": "Estimación a partir de lo registrado aquí; no incluye el saldo real de tus cuentas.",
-    "availableLabel": "Disponible estimado"
+    "availableLabel": "Disponible estimado",
+    "potLabel": "Cuenta común este mes",
+    "potBalance": "Saldo acumulado de la cuenta común: {amount}"
   },
   "inc": {
     "title": "Ingresos",
@@ -1139,6 +1141,8 @@
       },
       "open": "Informe para imprimir / PDF"
     },
-    "emptyMonth": "Este mes aún no hay movimientos, así que todavía no hay previsión. Apunta un gasto o un ingreso y aparecerá aquí."
+    "emptyMonth": "Este mes aún no hay movimientos, así que todavía no hay previsión. Apunta un gasto o un ingreso y aparecerá aquí.",
+    "potIncomeIn": "Aportaciones del mes a la cuenta común",
+    "potIntro": "Previsión de la cuenta común: lo que entra con las aportaciones frente a lo que sale. Lo gastado es real; el resto son previsiones."
   }
 }

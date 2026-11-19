@@ -107,6 +107,17 @@ export default async function ExpensesPage({
   const incomeForecast = incomesThisMonth.filter((i) => i.status === 'previsto').reduce((a, i) => a + i.amount_cents, 0);
   const available = incomeReal + incomeForecast - monthTotal;
   const monthExpenses = visibleExpenses.filter((e) => e.spent_on.slice(0, 7) === today.slice(0, 7));
+  // Con cuenta común, la vista del hogar (y la global) mide el mes con lo que entra y sale de ella,
+  // no con las nóminas, que son personales y no pagan los gastos del hogar directamente.
+  const potMode = usesPot && view !== 'personal';
+  const potMonthLeft = pot.monthContributed - pot.monthSpent;
+  // Las aportaciones fijas de cada mes, vistas como «entradas» de la cuenta común para la previsión.
+  const potAsIncomes = Array.from({ length: 6 }, (_, i) => {
+    const [yy, mm] = today.slice(0, 7).split('-').map(Number);
+    const d = new Date(Date.UTC(yy, mm - 1 - (5 - i), 1));
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    return { amount_cents: potPlans.filter((pl) => pl.starts_on.slice(0, 7) <= key).reduce((a, pl) => a + pl.monthly_cents, 0), expected_on: `${key}-01`, status: 'recibido' };
+  });
   const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, total: monthExpenses.filter((e) => e.category === c).reduce((a, e) => a + e.amount_cents, 0) }))
     .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
   const byPayer = adults.map((m) => ({ id: m.user_id, total: monthExpenses.filter((e) => e.paid_from !== 'pot' && e.paid_by === m.user_id).reduce((a, e) => a + e.amount_cents, 0) }))
@@ -142,7 +153,8 @@ export default async function ExpensesPage({
           // Anillo del balance del mes: % de disponible sobre lo ingresado (si hay ingresos),
           // meramente decorativo — los números reales están en las pastillas de abajo.
           const incomeTotal = incomeReal + incomeForecast;
-          const ringPct = incomeTotal > 0 ? Math.max(0, Math.min(100, Math.round((available / incomeTotal) * 100))) : 0;
+          const ringPct = potMode ? (pot.monthContributed > 0 ? Math.max(0, Math.min(100, Math.round((potMonthLeft / pot.monthContributed) * 100))) : 0)
+            : incomeTotal > 0 ? Math.max(0, Math.min(100, Math.round((available / incomeTotal) * 100))) : 0;
           const r = 40; const circ = 2 * Math.PI * r; const dash = (circ * ringPct) / 100;
           return (
             <div className="eco-hero">
@@ -152,13 +164,14 @@ export default async function ExpensesPage({
                   strokeDasharray={`${dash} ${circ - dash}`} transform="rotate(-90 50 50)" />
               </svg>
               <div className="eco-hero-figures">
-                <p className="eco-hero-label">{t('resumen.availableLabel')}</p>
-                <p className="eco-hero-amount">{eur(available)}</p>
+                <p className="eco-hero-label">{potMode ? t('resumen.potLabel') : t('resumen.availableLabel')}</p>
+                <p className="eco-hero-amount">{eur(potMode ? potMonthLeft : available)}</p>
                 <div className="eco-hero-pills">
-                  <span className="eco-pill eco-pill-in"><span className="sr-only">{t('resumen.incomeReal', { amount: '' })}</span>{incomeReal > 0 ? '+' : ''}{eur(incomeReal)}</span>
-                  <span className="eco-pill eco-pill-out"><span className="sr-only">{t('resumen.expenseReal', { amount: '' })}</span>{monthTotal > 0 ? '−' : ''}{eur(monthTotal)}</span>
+                  <span className="eco-pill eco-pill-in"><span className="sr-only">{t('resumen.incomeReal', { amount: '' })}</span>{potMode ? (pot.monthContributed > 0 ? '+' : '') + eur(pot.monthContributed) : (incomeReal > 0 ? '+' : '') + eur(incomeReal)}</span>
+                  <span className="eco-pill eco-pill-out"><span className="sr-only">{t('resumen.expenseReal', { amount: '' })}</span>{potMode ? (pot.monthSpent > 0 ? '−' : '') + eur(pot.monthSpent) : (monthTotal > 0 ? '−' : '') + eur(monthTotal)}</span>
                 </div>
-                {view === 'global' && (() => {
+                {potMode && <p className="eco-hero-note"><small>{t('resumen.potBalance', { amount: eur(pot.balance) })}</small></p>}
+                {view === 'global' && !potMode && (() => {
                   // Las dos cuentas por separado: lo personal de cada uno y lo común del
                   // hogar, aunque el anillo de arriba siga sumando las dos para el disponible.
                   const personal = monthExpenses.filter((e) => e.scope === 'personal').reduce((a, e) => a + e.amount_cents, 0);
@@ -384,7 +397,10 @@ export default async function ExpensesPage({
       </section>
       )}
 
-      <InsightsSection locale={locale} id={id} ctx={ctx} today={today} view={view} expenses={visibleExpenses} incomes={visibleIncomes.filter((i) => i.status !== 'cancelado')} />
+      <InsightsSection locale={locale} id={id} ctx={ctx} today={today} view={view}
+        potMode={potMode}
+        expenses={potMode ? visibleExpenses.filter((e) => e.paid_from === 'pot') : visibleExpenses}
+        incomes={potMode ? potAsIncomes : visibleIncomes.filter((i) => i.status !== 'cancelado')} />
 
       <section className="card">
         <h2>🧾 {t('exp.recent')}</h2>

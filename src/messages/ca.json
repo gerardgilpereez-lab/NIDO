@@ -653,7 +653,9 @@
     "expenseReal": "Gastat: {amount}",
     "available": "Disponible estimat: {amount}",
     "note": "Estimació a partir del que hi ha registrat aquí; no inclou el saldo real dels teus comptes.",
-    "availableLabel": "Disponible estimat"
+    "availableLabel": "Disponible estimat",
+    "potLabel": "Compte comú aquest mes",
+    "potBalance": "Saldo acumulat del compte comú: {amount}"
   },
   "inc": {
     "title": "Ingressos",
@@ -1139,6 +1141,8 @@
       },
       "open": "Informe per imprimir / PDF"
     },
-    "emptyMonth": "Aquest mes encara no hi ha moviments, així que encara no hi ha previsió. Apunta una despesa o un ingrés i apareixerà aquí."
+    "emptyMonth": "Aquest mes encara no hi ha moviments, així que encara no hi ha previsió. Apunta una despesa o un ingrés i apareixerà aquí.",
+    "potIncomeIn": "Aportacions del mes al compte comú",
+    "potIntro": "Previsió del compte comú: el que entra amb les aportacions davant del que surt. El que s'ha gastat és real; la resta són previsions."
   }
 }
