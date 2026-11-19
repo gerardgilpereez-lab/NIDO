@@ -1113,6 +1113,31 @@
     "activeAlerts": "Avisos",
     "budgetOver": "Ja has gastat {amount} més que el teu pressupost mensual.",
     "budgetNear": "La despesa prevista del mes arriba al {pct}% del teu pressupost de {budget}.",
-    "noAlerts": "Sense avisos per ara."
+    "noAlerts": "Sense avisos per ara.",
+    "report": {
+      "title": "Informe de {month}",
+      "back": "Tornar a Economia",
+      "print": "Imprimeix / desa com a PDF",
+      "noAccess": "No tens accés a aquest informe.",
+      "generated": "generat el {date}",
+      "summary": "Resum",
+      "incomeReceived": "Ingressos rebuts",
+      "incomePlanned": "Ingressos previstos",
+      "spent": "Gastat",
+      "balanceReal": "Saldo real (rebut − gastat)",
+      "forecast": "Previsió de tancament",
+      "forecastNote": "Estimació basada en el teu ritme de despesa; no inclou els contractes pendents.",
+      "byCategory": "Despesa per categoria",
+      "none": "Sense despeses aquest mes.",
+      "expenses": "Despeses",
+      "incomes": "Ingressos",
+      "status": "Estat",
+      "view": {
+        "global": "Vista global",
+        "shared": "Vista de la llar",
+        "personal": "Vista personal"
+      },
+      "open": "Informe per imprimir / PDF"
+    }
   }
 }

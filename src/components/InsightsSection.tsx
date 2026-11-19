@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import type { loadHouseholdContext } from '@/lib/context';
 import { saveAlertSettings } from '@/app/[locale]/hogar/alerts-actions';
 import { advise, categoryChanges, DEFAULT_ALERTS, type AlertSettings, forecastMonth, monthlyTrend, type InsContract, type InsExpense, type InsIncome } from '@/lib/insights';
@@ -127,6 +128,7 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
       <p>
         <a className="button small" href={`/api/economia/export?household=${id}&period=month&locale=${locale}&view=${view}`}>{t('insights.exportMonth')}</a>{' '}
         <a className="button small" href={`/api/economia/export?household=${id}&period=year&locale=${locale}&view=${view}`}>{t('insights.exportYear')}</a>
+        {' '}<Link className="button small" href={{ pathname: `/hogar/${id}/gastos/informe`, query: view === 'global' ? {} : { view } }}>{t('insights.report.open')}</Link>
       </p>
       <p><small>{t('insights.exportNote')}</small></p>
     </section>

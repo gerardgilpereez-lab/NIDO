@@ -1113,6 +1113,31 @@
     "activeAlerts": "Avisos",
     "budgetOver": "Ya has gastado {amount} más que tu presupuesto mensual.",
     "budgetNear": "El gasto previsto del mes llega al {pct}% de tu presupuesto de {budget}.",
-    "noAlerts": "Sin avisos por ahora."
+    "noAlerts": "Sin avisos por ahora.",
+    "report": {
+      "title": "Informe de {month}",
+      "back": "Volver a Economía",
+      "print": "Imprimir / guardar como PDF",
+      "noAccess": "No tienes acceso a este informe.",
+      "generated": "generado el {date}",
+      "summary": "Resumen",
+      "incomeReceived": "Ingresos recibidos",
+      "incomePlanned": "Ingresos previstos",
+      "spent": "Gastado",
+      "balanceReal": "Saldo real (recibido − gastado)",
+      "forecast": "Previsión de cierre",
+      "forecastNote": "Estimación basada en tu ritmo de gasto; no incluye los contratos pendientes.",
+      "byCategory": "Gasto por categoría",
+      "none": "Sin gastos este mes.",
+      "expenses": "Gastos",
+      "incomes": "Ingresos",
+      "status": "Estado",
+      "view": {
+        "global": "Vista global",
+        "shared": "Vista del hogar",
+        "personal": "Vista personal"
+      },
+      "open": "Informe para imprimir / PDF"
+    }
   }
 }

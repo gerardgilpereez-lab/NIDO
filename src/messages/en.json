@@ -1113,6 +1113,31 @@
     "activeAlerts": "Alerts",
     "budgetOver": "You've already spent {amount} more than your monthly budget.",
     "budgetNear": "Forecast spending reaches {pct}% of your {budget} budget.",
-    "noAlerts": "No alerts right now."
+    "noAlerts": "No alerts right now.",
+    "report": {
+      "title": "Report for {month}",
+      "back": "Back to Finance",
+      "print": "Print / save as PDF",
+      "noAccess": "You don't have access to this report.",
+      "generated": "generated on {date}",
+      "summary": "Summary",
+      "incomeReceived": "Income received",
+      "incomePlanned": "Expected income",
+      "spent": "Spent",
+      "balanceReal": "Actual balance (received − spent)",
+      "forecast": "Month-end forecast",
+      "forecastNote": "Estimate based on your spending pace; it doesn't include pending contracts.",
+      "byCategory": "Spending by category",
+      "none": "No expenses this month.",
+      "expenses": "Expenses",
+      "incomes": "Income",
+      "status": "Status",
+      "view": {
+        "global": "Global view",
+        "shared": "Household view",
+        "personal": "Personal view"
+      },
+      "open": "Printable report / PDF"
+    }
   }
 }

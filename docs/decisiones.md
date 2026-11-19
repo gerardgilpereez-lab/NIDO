@@ -780,3 +780,5 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Exportación CSV (`/api/economia/export`): usa la sesión de la persona, así que RLS limita las filas a
   lo que ya ve; separador «;», coma decimal, BOM UTF-8 y celdas neutralizadas contra fórmulas de Excel.
 - Banca (fase 4) sigue oculta con `FEATURES.banking = false` hasta tener aplicación de producción.
+
+- Informe mensual imprimible (`/hogar/[id]/gastos/informe`): se guarda como PDF desde el navegador (sin librerías), con resumen, previsión, gasto por categoría y listados; solo muestra lo que la persona ya ve.
