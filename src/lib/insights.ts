@@ -121,22 +121,30 @@ export function monthlyTrend(expenses: InsExpense[], incomes: InsIncome[], month
   }));
 }
 
+export type AlertSettings = { budgetCents: number | null; alertDeficit: boolean; categoryPct: number | null; budgetPct: number | null };
+export const DEFAULT_ALERTS: AlertSettings = { budgetCents: null, alertDeficit: true, categoryPct: 30, budgetPct: 80 };
+
 export type Advice =
+  | { code: 'budgetOver'; amount: number }
+  | { code: 'budgetNear'; pct: number; budget: number }
   | { code: 'deficit'; amount: number }
   | { code: 'categoryUp'; category: string; pct: number; delta: number }
   | { code: 'lowSavings'; pct: number }
   | { code: 'fixedHeavy'; pct: number };
 
-const CATEGORY_UP_MIN_PCT = 30;
 const CATEGORY_UP_MIN_CENTS = 5000;
 const LOW_SAVINGS_PCT = 10;
 const FIXED_HEAVY_PCT = 60;
 
 /** Consejos basados solo en datos reales, cada uno con las cifras que lo justifican (máximo 3). */
-export function advise(f: MonthForecast, changes: CategoryChange[]): Advice[] {
+export function advise(f: MonthForecast, changes: CategoryChange[], a: AlertSettings = DEFAULT_ALERTS): Advice[] {
   const out: Advice[] = [];
-  if (f.projectedBalance < 0 && (f.incomeReceived + f.incomePlanned > 0 || f.spent > 0)) out.push({ code: 'deficit', amount: -f.projectedBalance });
-  const up = changes.find((c) => c.pct !== null && c.pct >= CATEGORY_UP_MIN_PCT && c.delta >= CATEGORY_UP_MIN_CENTS);
+  if (a.budgetCents && a.budgetPct !== null) {
+    if (f.spent > a.budgetCents) out.push({ code: 'budgetOver', amount: f.spent - a.budgetCents });
+    else if (f.projectedSpend >= (a.budgetCents * a.budgetPct) / 100) out.push({ code: 'budgetNear', pct: Math.round((f.projectedSpend / a.budgetCents) * 100), budget: a.budgetCents });
+  }
+  if (a.alertDeficit && f.projectedBalance < 0 && (f.incomeReceived + f.incomePlanned > 0 || f.spent > 0)) out.push({ code: 'deficit', amount: -f.projectedBalance });
+  const up = a.categoryPct === null ? undefined : changes.find((c) => c.pct !== null && c.pct >= (a.categoryPct as number) && c.delta >= CATEGORY_UP_MIN_CENTS);
   if (up) out.push({ code: 'categoryUp', category: up.category, pct: up.pct as number, delta: up.delta });
   const income = f.incomeReceived + f.incomePlanned;
   if (income > 0 && f.projectedBalance >= 0) {
@@ -146,7 +154,7 @@ export function advise(f: MonthForecast, changes: CategoryChange[]): Advice[] {
   if (f.spent > 0 && Math.round((f.spentFixed / f.spent) * 100) > FIXED_HEAVY_PCT && f.daysElapsed >= 15) {
     out.push({ code: 'fixedHeavy', pct: Math.round((f.spentFixed / f.spent) * 100) });
   }
-  return out.slice(0, 3);
+  return out.slice(0, 4);
 }
 
 /** Celda de CSV segura: comillas dobles escapadas y sin que Excel interprete fórmulas (=, +, -, @). */

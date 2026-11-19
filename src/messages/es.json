@@ -128,7 +128,8 @@
     "pot_movement_deleted": "Movimiento borrado.",
     "bank_linked": "Banco conectado.",
     "bank_synced": "Datos del banco actualizados.",
-    "bank_disconnected": "Banco desconectado."
+    "bank_disconnected": "Banco desconectado.",
+    "alerts_saved": "Avisos guardados."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -298,7 +299,8 @@
       "pot_movement_deleted": "Movimiento de la cuenta común borrado",
       "bank_connect_started": "Conexión bancaria iniciada",
       "bank_linked": "Banco conectado",
-      "bank_disconnected": "Banco desconectado"
+      "bank_disconnected": "Banco desconectado",
+      "expenses_alert_settings": "Avisos de economía actualizados"
     }
   },
   "tabs": {
@@ -1086,7 +1088,9 @@
       "deficit": "Con este ritmo, el mes cerraría en negativo ({amount}). Revisa gastos variables o ingresos pendientes.",
       "categoryUp": "{category} ha subido un {pct}% frente al mes pasado ({amount} más).",
       "lowSavings": "Al ritmo actual solo ahorrarías un {pct}% de lo que ingresas.",
-      "fixedHeavy": "Los gastos fijos son el {pct}% de lo gastado: revisa contratos y suscripciones."
+      "fixedHeavy": "Los gastos fijos son el {pct}% de lo gastado: revisa contratos y suscripciones.",
+      "budgetOver": "Ya has gastado {amount} más que tu presupuesto mensual.",
+      "budgetNear": "El gasto previsto del mes llega al {pct}% de tu presupuesto de {budget}."
     },
     "csv": {
       "type": "Tipo",
@@ -1098,6 +1102,17 @@
       "amount": "Importe (€)",
       "expense": "Gasto",
       "income": "Ingreso"
-    }
+    },
+    "alertsTitle": "Presupuesto y avisos",
+    "budget": "Presupuesto mensual (€)",
+    "budgetHint": "Opcional. Avisa cuando el gasto previsto se acerque.",
+    "budgetPct": "Avisar al llegar al (%)",
+    "alertDeficit": "Avisar si el mes cerraría en negativo",
+    "alertCategory": "Avisar si una categoría sube más de (%)",
+    "save": "Guardar avisos",
+    "activeAlerts": "Avisos",
+    "budgetOver": "Ya has gastado {amount} más que tu presupuesto mensual.",
+    "budgetNear": "El gasto previsto del mes llega al {pct}% de tu presupuesto de {budget}.",
+    "noAlerts": "Sin avisos por ahora."
   }
 }

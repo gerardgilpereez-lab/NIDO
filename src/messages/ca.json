@@ -128,7 +128,8 @@
     "pot_movement_deleted": "Moviment esborrat.",
     "bank_linked": "Banc connectat.",
     "bank_synced": "Dades del banc actualitzades.",
-    "bank_disconnected": "Banc desconnectat."
+    "bank_disconnected": "Banc desconnectat.",
+    "alerts_saved": "Avisos desats."
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
@@ -298,7 +299,8 @@
       "pot_movement_deleted": "Moviment del compte comú esborrat",
       "bank_connect_started": "Connexió bancària iniciada",
       "bank_linked": "Banc connectat",
-      "bank_disconnected": "Banc desconnectat"
+      "bank_disconnected": "Banc desconnectat",
+      "expenses_alert_settings": "Avisos d'economia actualitzats"
     }
   },
   "tabs": {
@@ -1086,7 +1088,9 @@
       "deficit": "Amb aquest ritme, el mes tancaria en negatiu ({amount}). Revisa despeses variables o ingressos pendents.",
       "categoryUp": "{category} ha pujat un {pct}% respecte al mes passat ({amount} més).",
       "lowSavings": "Al ritme actual només estalviaries un {pct}% del que ingresses.",
-      "fixedHeavy": "Les despeses fixes són el {pct}% del que s'ha gastat: revisa contractes i subscripcions."
+      "fixedHeavy": "Les despeses fixes són el {pct}% del que s'ha gastat: revisa contractes i subscripcions.",
+      "budgetOver": "Ja has gastat {amount} més que el teu pressupost mensual.",
+      "budgetNear": "La despesa prevista del mes arriba al {pct}% del teu pressupost de {budget}."
     },
     "csv": {
       "type": "Tipus",
@@ -1098,6 +1102,17 @@
       "amount": "Import (€)",
       "expense": "Despesa",
       "income": "Ingrés"
-    }
+    },
+    "alertsTitle": "Pressupost i avisos",
+    "budget": "Pressupost mensual (€)",
+    "budgetHint": "Opcional. Avisa quan la despesa prevista s'hi acosti.",
+    "budgetPct": "Avisar en arribar al (%)",
+    "alertDeficit": "Avisar si el mes tancaria en negatiu",
+    "alertCategory": "Avisar si una categoria puja més de (%)",
+    "save": "Desa els avisos",
+    "activeAlerts": "Avisos",
+    "budgetOver": "Ja has gastat {amount} més que el teu pressupost mensual.",
+    "budgetNear": "La despesa prevista del mes arriba al {pct}% del teu pressupost de {budget}.",
+    "noAlerts": "Sense avisos per ara."
   }
 }

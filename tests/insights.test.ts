@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advise, categoryChanges, csvCell, daysInMonth, eurosCsv, forecastMonth, monthlyTrend, previousMonth } from '../src/lib/insights';
+import { DEFAULT_ALERTS, advise, categoryChanges, csvCell, daysInMonth, eurosCsv, forecastMonth, monthlyTrend, previousMonth } from '../src/lib/insights';
 
 const ex = (spent_on: string, amount_cents: number, category = 'food', kind = 'one_off') => ({ spent_on, amount_cents, category, kind });
 
@@ -55,6 +55,22 @@ describe('comparativas, tendencia y consejos', () => {
     expect(a[0].code).toBe('deficit');
     expect(a.some((x) => x.code === 'categoryUp')).toBe(true);
     expect(a.length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('alertas configurables', () => {
+  const f = forecastMonth({ today: '2026-11-20', expenses: [ex('2026-11-05', 90000)], incomes: [{ amount_cents: 500000, expected_on: '2026-11-01', status: 'recibido' }], contracts: [] });
+  it('avisa al acercarse al presupuesto y al superarlo', () => {
+    expect(advise(f, [], { ...DEFAULT_ALERTS, budgetCents: 100000, budgetPct: 80 })[0]).toMatchObject({ code: 'budgetNear' });
+    expect(advise(f, [], { ...DEFAULT_ALERTS, budgetCents: 50000, budgetPct: 80 })[0]).toMatchObject({ code: 'budgetOver', amount: 40000 });
+    expect(advise(f, [], { ...DEFAULT_ALERTS, budgetCents: 1000000, budgetPct: 80 }).some((a) => a.code.startsWith('budget'))).toBe(false);
+  });
+  it('respeta desactivar el déficit y la categoría', () => {
+    const neg = forecastMonth({ today: '2026-11-20', expenses: [ex('2026-11-05', 300000)], incomes: [{ amount_cents: 100000, expected_on: '2026-11-01', status: 'recibido' }], contracts: [] });
+    const ch = categoryChanges([ex('2026-10-05', 10000, 'food'), ex('2026-11-05', 300000, 'food')], '2026-11');
+    const off = advise(neg, ch, { ...DEFAULT_ALERTS, alertDeficit: false, categoryPct: null });
+    expect(off.some((a) => a.code === 'deficit' || a.code === 'categoryUp')).toBe(false);
+    expect(advise(neg, ch, { ...DEFAULT_ALERTS, categoryPct: 5000 }).some((a) => a.code === 'categoryUp')).toBe(false);
   });
 });
 

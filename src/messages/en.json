@@ -128,7 +128,8 @@
     "pot_movement_deleted": "Movement deleted.",
     "bank_linked": "Bank connected.",
     "bank_synced": "Bank data refreshed.",
-    "bank_disconnected": "Bank disconnected."
+    "bank_disconnected": "Bank disconnected.",
+    "alerts_saved": "Alerts saved."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -298,7 +299,8 @@
       "pot_movement_deleted": "Joint account movement deleted",
       "bank_connect_started": "Bank connection started",
       "bank_linked": "Bank connected",
-      "bank_disconnected": "Bank disconnected"
+      "bank_disconnected": "Bank disconnected",
+      "expenses_alert_settings": "Spending alerts updated"
     }
   },
   "tabs": {
@@ -1086,7 +1088,9 @@
       "deficit": "At this pace the month would close negative ({amount}). Review variable spending or pending income.",
       "categoryUp": "{category} is up {pct}% versus last month ({amount} more).",
       "lowSavings": "At the current pace you would save only {pct}% of what you earn.",
-      "fixedHeavy": "Fixed costs are {pct}% of spending: review contracts and subscriptions."
+      "fixedHeavy": "Fixed costs are {pct}% of spending: review contracts and subscriptions.",
+      "budgetOver": "You've already spent {amount} more than your monthly budget.",
+      "budgetNear": "Forecast spending reaches {pct}% of your {budget} budget."
     },
     "csv": {
       "type": "Type",
@@ -1098,6 +1102,17 @@
       "amount": "Amount (€)",
       "expense": "Expense",
       "income": "Income"
-    }
+    },
+    "alertsTitle": "Budget and alerts",
+    "budget": "Monthly budget (€)",
+    "budgetHint": "Optional. Warns you when forecast spending gets close.",
+    "budgetPct": "Warn me at (%)",
+    "alertDeficit": "Warn if the month would close negative",
+    "alertCategory": "Warn if a category rises more than (%)",
+    "save": "Save alerts",
+    "activeAlerts": "Alerts",
+    "budgetOver": "You've already spent {amount} more than your monthly budget.",
+    "budgetNear": "Forecast spending reaches {pct}% of your {budget} budget.",
+    "noAlerts": "No alerts right now."
   }
 }
