@@ -1156,7 +1156,8 @@
     "viewLabel": "Plan",
     "view": {
       "personal": "Mi plan",
-      "hogar": "Hogar"
+      "hogar": "Hogar",
+      "docs": "Seguros y papeles"
     },
     "noAccess": "No tienes acceso a la economía de este hogar.",
     "incomeTitle": "Tu sueldo",
@@ -1240,6 +1241,16 @@
       "savings": "Ahorro %",
       "cushion": "Colchón %"
     },
-    "kpiSaved": "Ahorro total"
+    "kpiSaved": "Ahorro total",
+    "docs": {
+      "insurance": "Seguros",
+      "papers": "Papeles",
+      "kpiDue": "Por renovar",
+      "emptyInsurance": "Aún no hay seguros. Sube la póliza para no olvidar la renovación.",
+      "emptyPapers": "Aún no hay papeles (contratos, facturas, impuestos…).",
+      "add": "Añadir seguro o documento",
+      "fRenews": "Renovación o caducidad (opcional)",
+      "renews": "Renueva {date}"
+    }
   }
 }

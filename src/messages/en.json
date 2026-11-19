@@ -1156,7 +1156,8 @@
     "viewLabel": "Plan",
     "view": {
       "personal": "My plan",
-      "hogar": "Household"
+      "hogar": "Household",
+      "docs": "Insurance & papers"
     },
     "noAccess": "You don't have access to this household's finances.",
     "incomeTitle": "Your salary",
@@ -1240,6 +1241,16 @@
       "savings": "Savings %",
       "cushion": "Cushion %"
     },
-    "kpiSaved": "Total saved"
+    "kpiSaved": "Total saved",
+    "docs": {
+      "insurance": "Insurance",
+      "papers": "Papers",
+      "kpiDue": "Due soon",
+      "emptyInsurance": "No insurance yet. Upload the policy so you never miss a renewal.",
+      "emptyPapers": "No papers yet (contracts, bills, taxes…).",
+      "add": "Add insurance or document",
+      "fRenews": "Renewal or expiry (optional)",
+      "renews": "Renews {date}"
+    }
   }
 }

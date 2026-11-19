@@ -191,6 +191,7 @@ export const healthDoseSchema = z.object({
 });
 
 export const DOC_CATEGORIES = ['identity', 'medical', 'school', 'insurance', 'home', 'finance', 'other'] as const;
+export const ECON_DOC_CATEGORIES = ['insurance', 'finance', 'home'] as const;
 export const documentSchema = z.object({
   household: uuid, title: z.string().trim().min(1).max(120), category: z.enum(DOC_CATEGORIES),
   visibility: z.enum(['household', 'private']).default('household'), expires: optionalDate,

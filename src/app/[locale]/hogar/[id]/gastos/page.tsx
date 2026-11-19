@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import EconomyDocs from '@/components/EconomyDocs';
 import EmptyState from '@/components/EmptyState';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -28,13 +29,16 @@ export default async function EconomyPage({ params, searchParams }: {
   const err = pick(ERROR_CODES, sp.error); const inf = pick(INFO_CODES, sp.info);
   const canPersonal = can(myRole, 'income', 'view', overrides);
   const canHome = can(myRole, 'expenses', 'view', overrides);
+  const canDocs = can(myRole, 'documents', 'view', overrides);
+  const wantsDocs = sp.plan === 'docs' && canDocs;
   const wantsHome = sp.plan === 'hogar';
   const scope: 'personal' | 'household' = (wantsHome && canHome) || !canPersonal ? 'household' : 'personal';
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
   const eur = (c: number) => money.format(c / 100);
   const name = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
   const adults = members.filter((m) => ['owner', 'administrator', 'adult'].includes(m.role));
-  const planKey = scope === 'household' ? 'hogar' : 'personal';
+  const planKey = wantsDocs ? 'docs' : scope === 'household' ? 'hogar' : 'personal';
+  const views = ([canPersonal && 'personal', canHome && 'hogar', canDocs && 'docs'].filter(Boolean)) as ('personal' | 'hogar' | 'docs')[];
 
   const head = (
     <>
@@ -43,10 +47,10 @@ export default async function EconomyPage({ params, searchParams }: {
         <h1 style={{ margin: 0 }}>{t('plan.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
-        {canPersonal && canHome && (
+        {views.length > 1 && (
           <nav className="view-switch" style={{ margin: 0 }} aria-label={t('plan.viewLabel')}>
-            {(['personal', 'hogar'] as const).map((v) => (
-              <Link key={v} href={`/hogar/${id}/gastos${v === 'personal' ? '' : '?plan=hogar'}`}
+            {views.map((v) => (
+              <Link key={v} href={`/hogar/${id}/gastos${v === 'personal' ? '' : `?plan=${v}`}`}
                 className={`chip${planKey === v ? ' chip-active' : ''}`} aria-current={planKey === v ? 'page' : undefined}>{t(`plan.view.${v}`)}</Link>
             ))}
           </nav>
@@ -54,7 +58,16 @@ export default async function EconomyPage({ params, searchParams }: {
       </section>
     </>
   );
-  if (!canPersonal && !canHome) return <>{head}<EmptyState text={t('plan.noAccess')} /></>;
+  if (!canPersonal && !canHome && !canDocs) return <>{head}<EmptyState text={t('plan.noAccess')} /></>;
+  if (wantsDocs || (!canPersonal && !canHome)) {
+    return (
+      <>
+        {head}
+        <EconomyDocs supabase={supabase} id={id} me={me} locale={locale} tz={ctx.tz} t={t as never} members={members}
+          canCreate={can(myRole, 'documents', 'create', overrides)} canEdit={can(myRole, 'documents', 'edit', overrides)} canDownload={can(myRole, 'documents', 'download', overrides)} />
+      </>
+    );
+  }
 
   const [{ data: ir }, { data: pr }] = await Promise.all([
     supabase.from('budget_items').select('id, scope, kind, owner_id, name, amount_cents').eq('household_id', id).order('created_at'),

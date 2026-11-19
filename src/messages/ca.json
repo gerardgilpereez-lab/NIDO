@@ -1156,7 +1156,8 @@
     "viewLabel": "Pla",
     "view": {
       "personal": "El meu pla",
-      "hogar": "Llar"
+      "hogar": "Llar",
+      "docs": "Assegurances i papers"
     },
     "noAccess": "No tens accés a l'economia d'aquesta llar.",
     "incomeTitle": "El teu sou",
@@ -1240,6 +1241,16 @@
       "savings": "Estalvi %",
       "cushion": "Matalàs %"
     },
-    "kpiSaved": "Estalvi total"
+    "kpiSaved": "Estalvi total",
+    "docs": {
+      "insurance": "Assegurances",
+      "papers": "Papers",
+      "kpiDue": "Per renovar",
+      "emptyInsurance": "Encara no hi ha assegurances. Puja la pòlissa per no oblidar la renovació.",
+      "emptyPapers": "Encara no hi ha papers (contractes, factures, impostos…).",
+      "add": "Afegir assegurança o document",
+      "fRenews": "Renovació o caducitat (opcional)",
+      "renews": "Renova {date}"
+    }
   }
 }
