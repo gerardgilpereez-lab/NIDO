@@ -718,7 +718,7 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .plan-cushion { display: flex; align-items: center; gap: 14px; }
 .plan-cushion h2 { margin: 0 0 2px; font-size: 1.05rem; }
 .plan-cushion p { margin: 2px 0; }
-.plan-cols { display: grid; gap: 0; }
+.plan-cols { display: grid; gap: 0; align-items: start; }
 .plan-sum { color: var(--ink-soft); font-weight: 400; margin-left: 6px; }
 .plan-list { list-style: none; margin: 4px 0; padding: 0; }
 .plan-item-li { border-bottom: 1px solid var(--line); }
@@ -728,7 +728,7 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .plan-item > summary { color: var(--ink); font-weight: 400; margin: 0; }
 .plan-item > summary::-webkit-details-marker { display: none; }
 .plan-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.plan-pencil { color: var(--ink-soft); font-size: .95rem; width: 24px; text-align: center; }
+.plan-pencil { display: none; }
 .plan-edit { background: var(--shell); border-radius: 12px; padding: 4px 12px 10px; margin-bottom: 8px; }
 .plan-delete { background: none; border: 0; color: var(--danger); min-height: 44px; cursor: pointer; font-weight: 700; padding: 0; }
 details.plan-add { border: 1.5px dashed var(--line-strong); border-radius: 12px; margin-top: 8px; }
@@ -736,6 +736,6 @@ details.plan-add > summary { justify-content: center; min-height: 44px; list-sty
 details.plan-add > summary::-webkit-details-marker { display: none; }
 @media (min-width: 560px) {
   .plan-hero-grid { grid-template-columns: auto minmax(0, 1fr); gap: 24px; }
-  .plan-cols { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .plan-cols { grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
   .plan-cols > .card { margin: 0; }
 }
