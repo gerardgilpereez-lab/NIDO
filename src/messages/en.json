@@ -1138,6 +1138,7 @@
         "personal": "Personal view"
       },
       "open": "Printable report / PDF"
-    }
+    },
+    "emptyMonth": "There are no entries this month yet, so there's no forecast. Add an expense or income and it will appear here."
   }
 }

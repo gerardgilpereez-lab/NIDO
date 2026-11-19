@@ -81,5 +81,7 @@ describe('CSV', () => {
     expect(csvCell('=SUMA(A1)')).toBe("'=SUMA(A1)");
     expect(csvCell(-5)).toBe('-5');
     expect(eurosCsv(-1234)).toBe('-12,34');
+    expect(csvCell('-12,34')).toBe('-12,34'); // un importe negativo no es una fórmula
+    expect(csvCell('-1+2')).toBe("'-1+2");
   });
 });

@@ -1138,6 +1138,7 @@
         "personal": "Vista personal"
       },
       "open": "Informe para imprimir / PDF"
-    }
+    },
+    "emptyMonth": "Este mes aún no hay movimientos, así que todavía no hay previsión. Apunta un gasto o un ingreso y aparecerá aquí."
   }
 }

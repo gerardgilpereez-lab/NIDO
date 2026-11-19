@@ -160,7 +160,8 @@ export function advise(f: MonthForecast, changes: CategoryChange[], a: AlertSett
 /** Celda de CSV segura: comillas dobles escapadas y sin que Excel interprete fórmulas (=, +, -, @). */
 export function csvCell(value: string | number | null | undefined): string {
   let s = value == null ? '' : String(value);
-  if (/^[=+\-@\t\r]/.test(s) && typeof value !== 'number') s = `'${s}`;
+  const isNumeric = typeof value === 'number' || /^-?\d+([.,]\d+)?$/.test(s);
+  if (!isNumeric && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

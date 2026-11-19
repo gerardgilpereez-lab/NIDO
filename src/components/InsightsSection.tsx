@@ -31,7 +31,7 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
   const canEdit = can(myRole, 'expenses', 'create', overrides);
   const f = forecastMonth({ today, expenses, incomes, contracts });
   const allChanges = categoryChanges(expenses, f.month);
-  const changes = allChanges.filter((c) => c.delta !== 0).slice(0, 4);
+  const changes = f.spent > 0 ? allChanges.filter((c) => c.delta !== 0).slice(0, 4) : [];
   const trend = monthlyTrend(expenses, incomes, f.month, 6);
   const tips = advise(f, allChanges, view === 'personal' ? { ...alerts, budgetCents: null } : alerts);
   const max = Math.max(1, ...trend.map((p) => Math.max(p.spent, p.income)));
@@ -39,7 +39,8 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
   const eur = (c: number) => money.format(c / 100);
   const mfmt = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
   const monthLabel = (m: string) => mfmt.format(new Date(`${m}-01T00:00:00Z`));
-  const hasData = f.spent > 0 || f.incomeReceived + f.incomePlanned > 0 || trend.some((p) => p.spent > 0);
+  const monthHasData = f.spent > 0 || f.incomeReceived + f.incomePlanned > 0;
+  const hasData = monthHasData || trend.some((p) => p.spent > 0);
 
   const assumption = (a: (typeof f.assumptions)[number]) => t(`insights.assume.${a.code}`, { amount: eur(a.amount ?? 0), days: a.days ?? 0 });
   const tip = (a: (typeof tips)[number]) => {
@@ -58,6 +59,8 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
       <h2>🔮 {t('insights.title')}</h2>
       {!hasData ? <p>{t('insights.empty')}</p> : (
         <>
+          {!monthHasData && <p>{t('insights.emptyMonth')}</p>}
+          {monthHasData && <>
           <p><small>{t('insights.intro')}</small></p>
           <p className="eco-hero-label">{t('insights.endLabel')} <span className="badge">{t(`insights.confidence.${f.confidence}`)}</span></p>
           <p className="eco-hero-amount">{eur(f.projectedBalance)}</p>
@@ -72,6 +75,7 @@ export default async function InsightsSection({ locale, id, ctx, today, view, ex
             <ul className="list">{f.assumptions.map((a) => <li key={a.code}><small>{assumption(a)}</small></li>)}</ul>
             <p><small>{t('insights.howNote')}</small></p>
           </details>
+          </>}
           {changes.length > 0 && (
             <>
               <h3>{t('insights.vsPrev')}</h3>
