@@ -1239,6 +1239,7 @@
       "wants": "Ocio y caprichos %",
       "savings": "Ahorro %",
       "cushion": "Colchón %"
-    }
+    },
+    "kpiSaved": "Ahorro total"
   }
 }

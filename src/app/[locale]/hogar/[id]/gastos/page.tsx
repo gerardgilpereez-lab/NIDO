@@ -39,13 +39,12 @@ export default async function EconomyPage({ params, searchParams }: {
   const head = (
     <>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
-      <section className="card">
-        <h1>{t('plan.title')}</h1>
-        <p><small>{t('plan.intro')}</small></p>
+      <section className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+        <h1 style={{ margin: 0 }}>{t('plan.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {canPersonal && canHome && (
-          <nav className="view-switch" aria-label={t('plan.viewLabel')}>
+          <nav className="view-switch" style={{ margin: 0 }} aria-label={t('plan.viewLabel')}>
             {(['personal', 'hogar'] as const).map((v) => (
               <Link key={v} href={`/hogar/${id}/gastos${v === 'personal' ? '' : '?plan=hogar'}`}
                 className={`chip${planKey === v ? ' chip-active' : ''}`} aria-current={planKey === v ? 'page' : undefined}>{t(`plan.view.${v}`)}</Link>
@@ -77,12 +76,15 @@ export default async function EconomyPage({ params, searchParams }: {
   const cushionPct = plan.cushionTarget > 0 ? Math.min(100, Math.round((input.cushionSaved / plan.cushionTarget) * 100)) : 0;
 
   const itemRow = (i: Item) => (
-    <li key={i.id} className="plan-row">
-      <span>{i.name}{scope === 'household' && i.kind === 'income' ? ` · ${name(i.owner_id)}` : ''}</span>
-      <strong>{eur(i.amount_cents)}</strong>
-      {canEdit && (
-        <>
-          <HashDetails id={`e-${i.id}`} className="inline-edit"><summary>{t('plan.edit')}</summary>
+    <li key={i.id} className="plan-item-li">
+      <HashDetails id={`e-${i.id}`} className="plan-item">
+        <summary className="plan-line" aria-label={`${t('plan.edit')}: ${i.name}`}>
+          <span className="plan-name">{i.name}{scope === 'household' && i.kind === 'income' ? <small> · {name(i.owner_id)}</small> : null}</span>
+          <strong>{eur(i.amount_cents)}</strong>
+          {canEdit && <span className="plan-pencil" aria-hidden="true">✎</span>}
+        </summary>
+        {canEdit && (
+          <div className="plan-edit">
             <form action={saveBudgetItem} className="form">
               <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} />
               <input type="hidden" name="kind" value={i.kind} /><input type="hidden" name="id" value={i.id} />
@@ -91,18 +93,18 @@ export default async function EconomyPage({ params, searchParams }: {
               <label>{t('plan.fAmount')}<input name="amount" inputMode="decimal" defaultValue={String(i.amount_cents / 100).replace('.', ',')} required /></label>
               <SubmitButton>{t('plan.save')}</SubmitButton>
             </form>
-          </HashDetails>
-          <form action={deleteBudgetItem}>
-            <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} /><input type="hidden" name="id" value={i.id} />
-            <button className="link-danger" type="submit" data-confirm={t('plan.confirmDelete', { name: i.name })} aria-label={t('plan.delete')}>×</button>
-          </form>
-        </>
-      )}
+            <form action={deleteBudgetItem}>
+              <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} /><input type="hidden" name="id" value={i.id} />
+              <button className="plan-delete" type="submit" data-confirm={t('plan.confirmDelete', { name: i.name })}>🗑 {t('plan.delete')}</button>
+            </form>
+          </div>
+        )}
+      </HashDetails>
     </li>
   );
 
   const addForm = (kind: 'income' | 'fixed') => canEdit && (
-    <HashDetails id={kind === 'income' ? 'nuevo-sueldo' : 'nuevo'} className="section"><summary>{t(kind === 'income' ? (scope === 'personal' ? 'plan.addIncome' : 'plan.addContribution') : 'plan.addFixed')}</summary>
+    <HashDetails id={kind === 'income' ? 'nuevo-sueldo' : 'nuevo'} className="plan-add"><summary>＋ {t(kind === 'income' ? (scope === 'personal' ? 'plan.addIncome' : 'plan.addContribution') : 'plan.addFixed')}</summary>
       <form action={saveBudgetItem} className="form">
         <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} /><input type="hidden" name="kind" value={kind} />
         {scope === 'household' && kind === 'income' && (
@@ -117,61 +119,94 @@ export default async function EconomyPage({ params, searchParams }: {
     </HashDetails>
   );
 
+  const donut = (segs: { color: string; pct: number }[], size: number, stroke: number) => {
+    let acc = 0;
+    return (
+      <svg viewBox="0 0 42 42" width={size} height={size} aria-hidden="true" className="plan-svg">
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--line)" strokeWidth={stroke} />
+        {segs.filter((s) => s.pct > 0).map((s, n) => {
+          const el = <circle key={n} cx="21" cy="21" r="15.9155" fill="none" stroke={s.color} strokeWidth={stroke}
+            strokeDasharray={`${s.pct} ${100 - s.pct}`} strokeDashoffset={25 - acc} />;
+          acc += s.pct;
+          return el;
+        })}
+      </svg>
+    );
+  };
+  const free = plan.savings + plan.cushion;
+
   return (
     <>
       {head}
-      <section className="card">
-        <h2>{t(scope === 'personal' ? 'plan.incomeTitle' : 'plan.contribTitle')}</h2>
-        <p><small>{t(scope === 'personal' ? 'plan.incomeHint' : 'plan.contribHint')}</small></p>
-        {incomes.length === 0 ? <p>{t(scope === 'personal' ? 'plan.incomeEmpty' : 'plan.contribEmpty')}</p> : <ul className="list">{incomes.map(itemRow)}</ul>}
-        {incomes.length > 0 && <p><strong>{t('plan.total')}: {eur(income)}</strong> <small>{t('plan.perMonth')}</small></p>}
-        {addForm('income')}
-      </section>
+      {income > 0 ? (
+        <>
+          <section className="plan-kpis" aria-label={t('plan.splitTitle')}>
+            <div className="plan-kpi"><small>{t(scope === 'personal' ? 'plan.incomeTitle' : 'plan.contribTitle')}</small><strong>{eur(income)}</strong><small>{t('plan.perMonth')}</small></div>
+            <div className="plan-kpi"><small>{t('plan.bucket.fixed')}</small><strong>{eur(fixed)}</strong><small>{plan.pctOfIncome.fixed}%</small></div>
+            <div className="plan-kpi plan-kpi-good"><small>{t('plan.kpiSaved')}</small><strong>{eur(free)}</strong><small>{plan.pctOfIncome.savings + plan.pctOfIncome.cushion}%</small></div>
+          </section>
 
-      <section className="card">
-        <h2>{t('plan.fixedTitle')}</h2>
-        <p><small>{t('plan.fixedHint')}</small></p>
-        <ul className="list">
-          {homeShare > 0 && <li className="plan-row"><span>🏠 {t('plan.homeShare')}</span><strong>{eur(homeShare)}</strong></li>}
-          {fixeds.map(itemRow)}
-        </ul>
-        {fixed === 0 && <p>{t('plan.fixedEmpty')}</p>}
-        {fixed > 0 && <p><strong>{t('plan.total')}: {eur(fixed)}</strong> <small>{t('plan.perMonth')}{income > 0 ? ` · ${t('plan.ofIncome', { pct: plan.pctOfIncome.fixed })}` : ''}</small></p>}
-        {addForm('fixed')}
-      </section>
-
-      <section className="card" id="reparto">
-        <h2>{t('plan.splitTitle')}</h2>
-        {income <= 0 ? <p>{t('plan.needIncome')}</p> : (
-          <>
+          <section className="card plan-hero" id="reparto">
             {plan.warnings.map((w) => <p key={w} className="notice">⚠️ {t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
-            <div role="img" aria-label={t('plan.barAria')} style={{ display: 'flex', height: 18, borderRadius: 9, overflow: 'hidden', background: 'var(--line)' }}>
-              {buckets.filter((b) => b.cents > 0).map((b) => <span key={b.k} style={{ width: `${(b.cents / income) * 100}%`, background: BUCKET_COLOR[b.k] }} />)}
+            <div className="plan-hero-grid">
+              <div className="plan-donut" role="img" aria-label={t('plan.barAria')}>
+                {donut(buckets.map((b) => ({ color: BUCKET_COLOR[b.k], pct: (b.cents / income) * 100 })), 168, 5.5)}
+                <div className="plan-donut-center"><strong>{eur(income)}</strong><small>{t('plan.perMonth')}</small></div>
+              </div>
+              <ul className="plan-legend">
+                {buckets.map((b) => (
+                  <li key={b.k} title={t(`plan.bucketHint.${b.k}`)}>
+                    <span className="plan-dot" aria-hidden="true" style={{ background: BUCKET_COLOR[b.k] }} />
+                    <span className="plan-lname">{t(`plan.bucket.${b.k}`)}</span>
+                    <strong>{eur(b.cents)}</strong>
+                    <small>{b.pct}%</small>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="list">
-              {buckets.map((b) => (
-                <li key={b.k} className="plan-row">
-                  <span><span aria-hidden="true" style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 5, background: BUCKET_COLOR[b.k], marginRight: 6 }} />{t(`plan.bucket.${b.k}`)}<br /><small>{t(`plan.bucketHint.${b.k}`)}</small></span>
-                  <strong>{eur(b.cents)} <small>({b.pct}%)</small></strong>
-                </li>
-              ))}
-            </ul>
-            <p><small>{t('plan.perMonthNote')}</small></p>
+          </section>
 
-            <h3>{t('plan.cushionTitle')}</h3>
-            <p>{t('plan.cushionLine', { saved: eur(input.cushionSaved), target: eur(plan.cushionTarget), months: input.cushionMonths })}</p>
-            <div role="img" aria-label={t('plan.cushionAria', { pct: cushionPct })} style={{ height: 10, borderRadius: 5, background: 'var(--line)' }}>
-              <div style={{ width: `${cushionPct}%`, height: '100%', borderRadius: 5, background: BUCKET_COLOR.cushion }} />
+          <section className="card plan-cushion">
+            <div className="plan-ring">
+              {donut([{ color: BUCKET_COLOR.cushion, pct: cushionPct }], 76, 6)}
+              <div className="plan-donut-center"><strong>{cushionPct}%</strong></div>
             </div>
-            <p><small>
-              {plan.cushionMissing === 0 ? t('plan.cushionDone')
-                : plan.cushionMonthsToTarget === null ? t('plan.cushionStalled', { missing: eur(plan.cushionMissing) })
-                : t('plan.cushionEta', { missing: eur(plan.cushionMissing), months: plan.cushionMonthsToTarget })}
-            </small></p>
-          </>
-        )}
-        {canEdit && (
-          <HashDetails id="ajustes" className="section"><summary>{t('plan.settings')}</summary>
+            <div>
+              <h2>{t('plan.cushionTitle')}</h2>
+              <p>{t('plan.cushionLine', { saved: eur(input.cushionSaved), target: eur(plan.cushionTarget), months: input.cushionMonths })}</p>
+              <p><small>
+                {plan.cushionMissing === 0 ? t('plan.cushionDone')
+                  : plan.cushionMonthsToTarget === null ? t('plan.cushionStalled', { missing: eur(plan.cushionMissing) })
+                  : t('plan.cushionEta', { missing: eur(plan.cushionMissing), months: plan.cushionMonthsToTarget })}
+              </small></p>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="card"><p>{t('plan.needIncome')}</p></section>
+      )}
+
+      <div className="plan-cols">
+        <section className="card">
+          <h2>{t(scope === 'personal' ? 'plan.incomeTitle' : 'plan.contribTitle')}</h2>
+          {incomes.length === 0 ? <p><small>{t(scope === 'personal' ? 'plan.incomeEmpty' : 'plan.contribEmpty')}</small></p> : <ul className="plan-list">{incomes.map(itemRow)}</ul>}
+          {addForm('income')}
+        </section>
+
+        <section className="card">
+          <h2>{t('plan.fixedTitle')}{fixed > 0 && <small className="plan-sum"> {eur(fixed)} {t('plan.perMonth')}</small>}</h2>
+          <ul className="plan-list">
+            {homeShare > 0 && <li className="plan-item-li"><div className="plan-line"><span className="plan-name">🏠 {t('plan.homeShare')}</span><strong>{eur(homeShare)}</strong></div></li>}
+            {fixeds.map(itemRow)}
+          </ul>
+          {fixed === 0 && <p><small>{t('plan.fixedEmpty')}</small></p>}
+          {addForm('fixed')}
+        </section>
+      </div>
+
+      {canEdit && (
+        <section className="card">
+          <HashDetails id="ajustes" className="section"><summary>⚙ {t('plan.settings')}</summary>
             <form action={saveBudgetPlan} className="form">
               <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} />
               <fieldset>
@@ -197,8 +232,8 @@ export default async function EconomyPage({ params, searchParams }: {
               <SubmitButton>{t('plan.save')}</SubmitButton>
             </form>
           </HashDetails>
-        )}
-      </section>
+        </section>
+      )}
     </>
   );
 }

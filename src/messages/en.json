@@ -1239,6 +1239,7 @@
       "wants": "Fun money %",
       "savings": "Savings %",
       "cushion": "Cushion %"
-    }
+    },
+    "kpiSaved": "Total saved"
   }
 }

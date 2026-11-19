@@ -1239,6 +1239,7 @@
       "wants": "Oci i caprichos %",
       "savings": "Estalvi %",
       "cushion": "Matalàs %"
-    }
+    },
+    "kpiSaved": "Estalvi total"
   }
 }
