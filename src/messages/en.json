@@ -1044,5 +1044,60 @@
     "consent": "You'll be sent to your bank's website to authorise read access. Nido never sees your credentials.",
     "go": "Go to my bank",
     "unavailable": "Bank connection is not available right now."
+  },
+  "insights": {
+    "title": "Forecast and trends",
+    "empty": "Once there are some expenses or income, you'll see the month's forecast here.",
+    "intro": "An estimate of how the month will close. What was spent is real; the rest is forecast.",
+    "endLabel": "Estimated balance at month end",
+    "spentSoFar": "Spent so far",
+    "contractsLeft": "Contracts still renewing this month",
+    "variableLeft": "Estimated variable spending until month end",
+    "incomeIn": "Income this month",
+    "real": "actual",
+    "forecast": "forecast",
+    "incomeSplit": "{real} received, {planned} expected",
+    "howTitle": "How was this calculated?",
+    "howNote": "It's an estimate: it changes if you log more expenses or change contract dates. It doesn't include unexpected costs.",
+    "vsPrev": "Versus last month",
+    "was": "was {amount}",
+    "trend": "Last 6 months",
+    "trendAria": "Chart of income and spending for the last six months",
+    "trendTable": "Show figures",
+    "legendIncome": "Income",
+    "legendSpent": "Spending",
+    "tipsTitle": "Things you could review",
+    "exportMonth": "Download this month (CSV)",
+    "exportYear": "Download this year (CSV)",
+    "exportNote": "The CSV opens in Excel and includes only what you can see here.",
+    "confidence": {
+      "low": "low reliability",
+      "medium": "medium reliability",
+      "high": "high reliability"
+    },
+    "assume": {
+      "variableRunRate": "Variable spending is estimated from this month's pace: {amount} a day over {days} days.",
+      "variablePrevMonth": "With few days of data, variable spending uses last month's pace: {amount} a day.",
+      "noVariableData": "There is no earlier variable spending, so none more is estimated.",
+      "contractsPending": "{amount} of contracts renewing before month end are added.",
+      "incomePlanned": "{amount} of expected income not yet received is counted."
+    },
+    "tip": {
+      "deficit": "At this pace the month would close negative ({amount}). Review variable spending or pending income.",
+      "categoryUp": "{category} is up {pct}% versus last month ({amount} more).",
+      "lowSavings": "At the current pace you would save only {pct}% of what you earn.",
+      "fixedHeavy": "Fixed costs are {pct}% of spending: review contracts and subscriptions."
+    },
+    "csv": {
+      "type": "Type",
+      "date": "Date",
+      "concept": "Description",
+      "category": "Category",
+      "scope": "Scope",
+      "detail": "Detail",
+      "amount": "Amount (€)",
+      "expense": "Expense",
+      "income": "Income"
+    }
   }
 }

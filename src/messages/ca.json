@@ -1044,5 +1044,60 @@
     "consent": "T'enviarem a la web del teu banc per autoritzar la lectura. Nido no veu les teves claus.",
     "go": "Vés al meu banc",
     "unavailable": "La connexió bancària no està disponible ara mateix."
+  },
+  "insights": {
+    "title": "Previsió i tendències",
+    "empty": "Quan hi hagi algunes despeses o ingressos, aquí veuràs la previsió del mes.",
+    "intro": "Estimació de com tancarà el mes. El que s'ha gastat és real; la resta són previsions.",
+    "endLabel": "Saldo estimat a final de mes",
+    "spentSoFar": "Gastat fins avui",
+    "contractsLeft": "Contractes que encara es renoven aquest mes",
+    "variableLeft": "Despesa variable estimada fins a final de mes",
+    "incomeIn": "Ingressos del mes",
+    "real": "real",
+    "forecast": "previst",
+    "incomeSplit": "{real} rebuts, {planned} previstos",
+    "howTitle": "Com s'ha calculat?",
+    "howNote": "És una estimació: canvia si apuntes més despeses o canvies les dates dels contractes. No inclou despeses imprevistes.",
+    "vsPrev": "Davant del mes anterior",
+    "was": "abans {amount}",
+    "trend": "Últims 6 mesos",
+    "trendAria": "Gràfic d'ingressos i despeses dels últims sis mesos",
+    "trendTable": "Veure xifres",
+    "legendIncome": "Ingressos",
+    "legendSpent": "Despeses",
+    "tipsTitle": "Què podries revisar",
+    "exportMonth": "Descarrega aquest mes (CSV)",
+    "exportYear": "Descarrega aquest any (CSV)",
+    "exportNote": "El CSV s'obre a Excel i inclou només el que tu pots veure aquí.",
+    "confidence": {
+      "low": "fiabilitat baixa",
+      "medium": "fiabilitat mitjana",
+      "high": "fiabilitat alta"
+    },
+    "assume": {
+      "variableRunRate": "La despesa variable s'estima amb el teu ritme d'aquest mes: {amount} al dia durant {days} dies.",
+      "variablePrevMonth": "Amb pocs dies de dades, la despesa variable usa el ritme del mes passat: {amount} al dia.",
+      "noVariableData": "No hi ha despeses variables anteriors, així que no s'estima cap més.",
+      "contractsPending": "S'hi sumen {amount} de contractes que es renoven abans de final de mes.",
+      "incomePlanned": "Es compten {amount} d'ingressos previstos encara no rebuts."
+    },
+    "tip": {
+      "deficit": "Amb aquest ritme, el mes tancaria en negatiu ({amount}). Revisa despeses variables o ingressos pendents.",
+      "categoryUp": "{category} ha pujat un {pct}% respecte al mes passat ({amount} més).",
+      "lowSavings": "Al ritme actual només estalviaries un {pct}% del que ingresses.",
+      "fixedHeavy": "Les despeses fixes són el {pct}% del que s'ha gastat: revisa contractes i subscripcions."
+    },
+    "csv": {
+      "type": "Tipus",
+      "date": "Data",
+      "concept": "Concepte",
+      "category": "Categoria",
+      "scope": "Àmbit",
+      "detail": "Detall",
+      "amount": "Import (€)",
+      "expense": "Despesa",
+      "income": "Ingrés"
+    }
   }
 }

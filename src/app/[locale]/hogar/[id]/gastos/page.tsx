@@ -6,6 +6,7 @@ import ExpenseTable from '@/components/ExpenseTable';
 import IncomeTable from '@/components/IncomeTable';
 import ContractsSection from '@/components/ContractsSection';
 import BankSection from '@/components/BankSection';
+import InsightsSection from '@/components/InsightsSection';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -176,6 +177,8 @@ export default async function ExpensesPage({
         {prevTotal > 0 && <p><small>{t('exp.prevMonth', { amount: eur(prevTotal) })}</small></p>}
         <p><small>{t('resumen.note')}</small></p>
       </section>
+
+      <InsightsSection locale={locale} id={id} ctx={ctx} today={today} view={view} expenses={visibleExpenses} incomes={visibleIncomes.filter((i) => i.status !== 'cancelado')} />
 
       {canCreate && (
         <section className="card">

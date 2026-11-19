@@ -1044,5 +1044,60 @@
     "consent": "Se te enviará a la web de tu banco para autorizar la lectura. Nido no ve tus claves.",
     "go": "Ir a mi banco",
     "unavailable": "La conexión bancaria no está disponible ahora mismo."
+  },
+  "insights": {
+    "title": "Previsión y tendencias",
+    "empty": "Cuando haya algunos gastos o ingresos, aquí verás la previsión del mes.",
+    "intro": "Estimación de cómo cerrará el mes. Lo gastado es real; el resto son previsiones.",
+    "endLabel": "Saldo estimado a fin de mes",
+    "spentSoFar": "Gastado hasta hoy",
+    "contractsLeft": "Contratos que aún se renuevan este mes",
+    "variableLeft": "Gasto variable estimado hasta fin de mes",
+    "incomeIn": "Ingresos del mes",
+    "real": "real",
+    "forecast": "previsto",
+    "incomeSplit": "{real} recibidos, {planned} previstos",
+    "howTitle": "¿Cómo se ha calculado?",
+    "howNote": "Es una estimación: cambia si apuntas más gastos o cambias las fechas de los contratos. No incluye gastos imprevistos.",
+    "vsPrev": "Frente al mes anterior",
+    "was": "antes {amount}",
+    "trend": "Últimos 6 meses",
+    "trendAria": "Gráfico de ingresos y gastos de los últimos seis meses",
+    "trendTable": "Ver cifras",
+    "legendIncome": "Ingresos",
+    "legendSpent": "Gastos",
+    "tipsTitle": "Qué podrías revisar",
+    "exportMonth": "Descargar este mes (CSV)",
+    "exportYear": "Descargar este año (CSV)",
+    "exportNote": "El CSV se abre en Excel e incluye solo lo que tú puedes ver aquí.",
+    "confidence": {
+      "low": "fiabilidad baja",
+      "medium": "fiabilidad media",
+      "high": "fiabilidad alta"
+    },
+    "assume": {
+      "variableRunRate": "El gasto variable se estima con tu ritmo de este mes: {amount} al día durante {days} días.",
+      "variablePrevMonth": "Con pocos días de datos, el gasto variable usa el ritmo del mes pasado: {amount} al día.",
+      "noVariableData": "No hay gastos variables anteriores, así que no se estima ninguno más.",
+      "contractsPending": "Se suman {amount} de contratos que se renuevan antes de fin de mes.",
+      "incomePlanned": "Se cuentan {amount} de ingresos previstos aún no recibidos."
+    },
+    "tip": {
+      "deficit": "Con este ritmo, el mes cerraría en negativo ({amount}). Revisa gastos variables o ingresos pendientes.",
+      "categoryUp": "{category} ha subido un {pct}% frente al mes pasado ({amount} más).",
+      "lowSavings": "Al ritmo actual solo ahorrarías un {pct}% de lo que ingresas.",
+      "fixedHeavy": "Los gastos fijos son el {pct}% de lo gastado: revisa contratos y suscripciones."
+    },
+    "csv": {
+      "type": "Tipo",
+      "date": "Fecha",
+      "concept": "Concepto",
+      "category": "Categoría",
+      "scope": "Ámbito",
+      "detail": "Detalle",
+      "amount": "Importe (€)",
+      "expense": "Gasto",
+      "income": "Ingreso"
+    }
   }
 }
