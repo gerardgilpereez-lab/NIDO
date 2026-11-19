@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createSession, getBankingEnv } from '@/lib/banking/enable-banking';
 import { syncConnection } from '@/lib/banking/sync';
+import { FEATURES } from '@/lib/features';
 import { siteOrigin } from '@/lib/site-url';
 import { createClient } from '@/lib/supabase/server';
 
@@ -14,6 +15,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * con sesión); «code» se cambia por la sesión con las cuentas. Si algo falla, se descarta la conexión.
  */
 export async function GET(req: Request) {
+  if (!FEATURES.banking) return new Response('not found', { status: 404 });
   const origin = (await siteOrigin()) ?? new URL(req.url).origin;
   const params = new URL(req.url).searchParams;
   const code = params.get('code');

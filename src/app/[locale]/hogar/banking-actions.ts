@@ -5,6 +5,7 @@ import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
 import { getBankingEnv, listBanks, startAuth } from '@/lib/banking/enable-banking';
 import { syncConnection } from '@/lib/banking/sync';
+import { FEATURES } from '@/lib/features';
 import { errorCode } from '@/lib/errors';
 import { siteOrigin } from '@/lib/site-url';
 import { createClient } from '@/lib/supabase/server';
@@ -23,6 +24,7 @@ async function back(household: string, query: Record<string, string>): Promise<n
 
 /** Empieza la vinculación: crea la conexión pendiente y envía a la persona al banco. */
 export async function connectBank(fd: FormData) {
+  if (!FEATURES.banking) return back(String(fd.get('household') ?? ''), { error: 'forbidden' });
   const household = String(fd.get('household') ?? '');
   const bank = String(fd.get('bank') ?? '').trim();
   if (!isUuid(household) || !bank) return back(household, { error: 'invalid' });
@@ -57,6 +59,7 @@ export async function connectBank(fd: FormData) {
 
 /** Vuelve a descargar saldo y movimientos de una conexión. */
 export async function syncBank(fd: FormData) {
+  if (!FEATURES.banking) return back(String(fd.get('household') ?? ''), { error: 'forbidden' });
   const household = String(fd.get('household') ?? '');
   const connection = String(fd.get('connection') ?? '');
   if (!isUuid(household) || !isUuid(connection)) return back(household, { error: 'invalid' });
@@ -70,6 +73,7 @@ export async function syncBank(fd: FormData) {
 }
 
 export async function disconnectBank(fd: FormData) {
+  if (!FEATURES.banking) return back(String(fd.get('household') ?? ''), { error: 'forbidden' });
   const household = String(fd.get('household') ?? '');
   const connection = String(fd.get('connection') ?? '');
   if (!isUuid(household) || !isUuid(connection)) return back(household, { error: 'invalid' });

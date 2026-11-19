@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { loadHouseholdContext } from '@/lib/context';
 import { getBankingEnv, listBanks } from '@/lib/banking/enable-banking';
+import { FEATURES } from '@/lib/features';
 import { can } from '@/lib/permissions';
 import { connectBank, disconnectBank, syncBank } from '@/app/[locale]/hogar/banking-actions';
 
@@ -15,6 +16,7 @@ type Tx = { id: string; account_id: string; booked_on: string; amount_cents: num
  * La lista de bancos solo se pide a Enable Banking cuando se abre «Conectar un banco».
  */
 export default async function BankSection({ locale, id, ctx, connect }: { locale: string; id: string; ctx: Ctx; connect: boolean }) {
+  if (!FEATURES.banking) return null;
   const t = await getTranslations();
   const { supabase, myRole, overrides } = ctx;
   if (!can(myRole, 'expenses', 'view', overrides)) return null;
