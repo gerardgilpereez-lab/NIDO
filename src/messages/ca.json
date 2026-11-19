@@ -125,7 +125,10 @@
     "contract_paid": "Pagament registrat.",
     "pot_saved": "Aportació desada.",
     "pot_movement_added": "Moviment apuntat.",
-    "pot_movement_deleted": "Moviment esborrat."
+    "pot_movement_deleted": "Moviment esborrat.",
+    "bank_linked": "Banc connectat.",
+    "bank_synced": "Dades del banc actualitzades.",
+    "bank_disconnected": "Banc desconnectat."
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
@@ -152,7 +155,8 @@
     "quota": "Aquesta llar ha arribat al límit de documents (40 arxius o 100 MB). Esborra'n algun per pujar-ne més.",
     "email_not_confirmed": "Encara no has confirmat el teu correu. Obre el missatge que t'hem enviat (mira també el correu brossa) i prem l'enllaç.",
     "duplicate_category": "Ja existeix un tipus amb aquest nom.",
-    "not_due": "Encara és aviat per marcar aquesta rutina: podràs fer-ho uns dies abans de la seva data."
+    "not_due": "Encara és aviat per marcar aquesta rutina: podràs fer-ho uns dies abans de la seva data.",
+    "bank_failed": "No s'ha pogut connectar amb el banc. Torna-ho a provar."
   },
   "join": {
     "title": "Unir-me amb un codi",
@@ -291,7 +295,10 @@
       "other": "Canvi a la llar",
       "pot_plan_set": "Aportació fixa al compte comú canviada",
       "pot_movement_added": "Moviment del compte comú",
-      "pot_movement_deleted": "Moviment del compte comú esborrat"
+      "pot_movement_deleted": "Moviment del compte comú esborrat",
+      "bank_connect_started": "Connexió bancària iniciada",
+      "bank_linked": "Banc connectat",
+      "bank_disconnected": "Banc desconnectat"
     }
   },
   "tabs": {
@@ -1021,5 +1028,21 @@
     "optional": "Si teniu un compte comú (cadascú hi posa una quantitat fixa al mes), configura’l i les despeses de la llar en sortiran sense deutes. Si no (per exemple, companys de pis), no cal: cadascú apunta el que paga i l’app calcula qui deu a qui.",
     "enable": "Tenim compte comú: configurar-lo",
     "debtsHintNoPot": "Cadascú apunta el que paga; la despesa es reparteix i aquí veus qui deu a qui per deixar-ho a zero."
+  },
+  "bank": {
+    "title": "Comptes bancaris",
+    "intro": "Connecta el teu banc per veure saldo i moviments. Nido només llegeix: mai mou diners. La connexió dura uns 90 dies i es renova amb el banc.",
+    "none": "Encara no hi ha cap banc connectat.",
+    "validUntil": "Accés fins al {date}",
+    "account": "Compte",
+    "sync": "Actualitza",
+    "disconnect": "Desconnecta",
+    "recent": "Últims moviments",
+    "movement": "Moviment",
+    "connect": "Connecta un banc",
+    "chooseBank": "Banc",
+    "consent": "T'enviarem a la web del teu banc per autoritzar la lectura. Nido no veu les teves claus.",
+    "go": "Vés al meu banc",
+    "unavailable": "La connexió bancària no està disponible ara mateix."
   }
 }

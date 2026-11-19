@@ -5,6 +5,7 @@ import HashDetails from '@/components/HashDetails';
 import ExpenseTable from '@/components/ExpenseTable';
 import IncomeTable from '@/components/IncomeTable';
 import ContractsSection from '@/components/ContractsSection';
+import BankSection from '@/components/BankSection';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
@@ -44,7 +45,7 @@ type Inc = {
 
 export default async function ExpensesPage({
   params, searchParams,
-}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; view?: string }> }) {
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; view?: string; conectar?: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -459,6 +460,8 @@ export default async function ExpensesPage({
       </section>
 
       <ContractsSection locale={locale} id={id} ctx={ctx} />
+
+      <BankSection locale={locale} id={id} ctx={ctx} connect={sp.conectar === '1'} />
 
       {(canViewIncome || canCreateIncome) && (
         <section className="card">

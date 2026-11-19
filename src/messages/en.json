@@ -125,7 +125,10 @@
     "contract_paid": "Payment recorded.",
     "pot_saved": "Contribution saved.",
     "pot_movement_added": "Movement logged.",
-    "pot_movement_deleted": "Movement deleted."
+    "pot_movement_deleted": "Movement deleted.",
+    "bank_linked": "Bank connected.",
+    "bank_synced": "Bank data refreshed.",
+    "bank_disconnected": "Bank disconnected."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -152,7 +155,8 @@
     "quota": "This household reached the document limit (40 files or 100 MB). Delete some to upload more.",
     "email_not_confirmed": "You haven't confirmed your email yet. Open the message we sent (check spam too) and click the link.",
     "duplicate_category": "A type with that name already exists.",
-    "not_due": "It is too early to mark this routine: you can do it a few days before its date."
+    "not_due": "It is too early to mark this routine: you can do it a few days before its date.",
+    "bank_failed": "Couldn't connect to the bank. Please try again."
   },
   "join": {
     "title": "Join with a code",
@@ -291,7 +295,10 @@
       "other": "Household change",
       "pot_plan_set": "Joint account contribution changed",
       "pot_movement_added": "Joint account movement",
-      "pot_movement_deleted": "Joint account movement deleted"
+      "pot_movement_deleted": "Joint account movement deleted",
+      "bank_connect_started": "Bank connection started",
+      "bank_linked": "Bank connected",
+      "bank_disconnected": "Bank disconnected"
     }
   },
   "tabs": {
@@ -1021,5 +1028,21 @@
     "optional": "If you share a joint account (everyone puts in a fixed amount each month), set it up and household expenses will come out of it with no debts. If not (for example, flatmates), there’s no need: everyone logs what they pay and the app works out who owes whom.",
     "enable": "We have a joint account: set it up",
     "debtsHintNoPot": "Everyone logs what they pay; the cost is split and here you see who owes whom so you can settle up."
+  },
+  "bank": {
+    "title": "Bank accounts",
+    "intro": "Connect your bank to see balance and transactions. Nido only reads: it never moves money. The connection lasts about 90 days and is renewed with your bank.",
+    "none": "No bank connected yet.",
+    "validUntil": "Access until {date}",
+    "account": "Account",
+    "sync": "Refresh",
+    "disconnect": "Disconnect",
+    "recent": "Latest transactions",
+    "movement": "Transaction",
+    "connect": "Connect a bank",
+    "chooseBank": "Bank",
+    "consent": "You'll be sent to your bank's website to authorise read access. Nido never sees your credentials.",
+    "go": "Go to my bank",
+    "unavailable": "Bank connection is not available right now."
   }
 }

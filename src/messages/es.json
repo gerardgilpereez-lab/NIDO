@@ -125,7 +125,10 @@
     "contract_paid": "Pago registrado.",
     "pot_saved": "Aportación guardada.",
     "pot_movement_added": "Movimiento apuntado.",
-    "pot_movement_deleted": "Movimiento borrado."
+    "pot_movement_deleted": "Movimiento borrado.",
+    "bank_linked": "Banco conectado.",
+    "bank_synced": "Datos del banco actualizados.",
+    "bank_disconnected": "Banco desconectado."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -152,7 +155,8 @@
     "quota": "Este hogar ha llegado al límite de documentos (40 archivos o 100 MB). Borra alguno para subir más.",
     "email_not_confirmed": "Aún no has confirmado tu correo. Abre el mensaje que te enviamos (mira también el spam) y pulsa el enlace.",
     "duplicate_category": "Ya existe un tipo con ese nombre.",
-    "not_due": "Aún es pronto para marcar esta rutina: podrás hacerlo unos días antes de su fecha."
+    "not_due": "Aún es pronto para marcar esta rutina: podrás hacerlo unos días antes de su fecha.",
+    "bank_failed": "No se ha podido conectar con el banco. Inténtalo de nuevo."
   },
   "join": {
     "title": "Unirme con un código",
@@ -291,7 +295,10 @@
       "other": "Cambio en el hogar",
       "pot_plan_set": "Aportación fija a la cuenta común cambiada",
       "pot_movement_added": "Movimiento de la cuenta común",
-      "pot_movement_deleted": "Movimiento de la cuenta común borrado"
+      "pot_movement_deleted": "Movimiento de la cuenta común borrado",
+      "bank_connect_started": "Conexión bancaria iniciada",
+      "bank_linked": "Banco conectado",
+      "bank_disconnected": "Banco desconectado"
     }
   },
   "tabs": {
@@ -1021,5 +1028,21 @@
     "optional": "Si tenéis una cuenta común (cada uno mete una cantidad fija al mes), configúrala y los gastos del hogar saldrán de ahí sin deudas. Si no (por ejemplo, compañeros de piso), no hace falta: cada uno apunta lo que paga y la app calcula quién debe a quién.",
     "enable": "Tenemos cuenta común: configurarla",
     "debtsHintNoPot": "Cada uno apunta lo que paga; el gasto se reparte y aquí ves quién debe a quién para dejarlo a cero."
+  },
+  "bank": {
+    "title": "Cuentas bancarias",
+    "intro": "Conecta tu banco para ver saldo y movimientos. Nido solo lee: nunca mueve dinero. La conexión dura unos 90 días y se renueva con el banco.",
+    "none": "Aún no hay ningún banco conectado.",
+    "validUntil": "Acceso hasta {date}",
+    "account": "Cuenta",
+    "sync": "Actualizar",
+    "disconnect": "Desconectar",
+    "recent": "Últimos movimientos",
+    "movement": "Movimiento",
+    "connect": "Conectar un banco",
+    "chooseBank": "Banco",
+    "consent": "Se te enviará a la web de tu banco para autorizar la lectura. Nido no ve tus claves.",
+    "go": "Ir a mi banco",
+    "unavailable": "La conexión bancaria no está disponible ahora mismo."
   }
 }
