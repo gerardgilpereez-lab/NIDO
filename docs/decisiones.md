@@ -767,3 +767,16 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   a quién" se muestra siempre (con "Todo saldado" cuando no hay deudas).
 - Con cuenta común: todo igual que antes (por defecto se paga desde la cuenta, deudas solo por lo
   adelantado de un bolsillo).
+
+## Economía · Fase 5: previsión, tendencias, avisos y exportación (19-11-2026)
+
+- La previsión de cierre de mes es una función pura (`src/lib/insights.ts`): gastado real + contratos
+  que se renuevan antes de fin de mes + gasto variable al ritmo diario del mes (en los primeros 7 días,
+  al ritmo del mes anterior). Devuelve siempre sus suposiciones, que la pantalla muestra en
+  «¿Cómo se ha calculado?». Lo real y lo previsto van etiquetados por separado.
+- Presupuesto mensual y avisos configurables por hogar: tabla `expense_alert_settings` (migración 0048),
+  lectura con permiso de gastos y escritura solo con `set_alert_settings` (permiso `create`). El
+  presupuesto no se aplica en la vista «personal».
+- Exportación CSV (`/api/economia/export`): usa la sesión de la persona, así que RLS limita las filas a
+  lo que ya ve; separador «;», coma decimal, BOM UTF-8 y celdas neutralizadas contra fórmulas de Excel.
+- Banca (fase 4) sigue oculta con `FEATURES.banking = false` hasta tener aplicación de producción.
