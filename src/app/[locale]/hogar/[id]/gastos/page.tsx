@@ -55,7 +55,7 @@ export default async function EconomyPage({ params, searchParams }: {
       </section>
     </>
   );
-  if (!canPersonal && !canHome) return <div className="eco">{head}<EmptyState text={t('plan.noAccess')} /></div>;
+  if (!canPersonal && !canHome) return <>{head}<EmptyState text={t('plan.noAccess')} /></>;
 
   const [{ data: ir }, { data: pr }] = await Promise.all([
     supabase.from('budget_items').select('id, scope, kind, owner_id, name, amount_cents').eq('household_id', id).order('created_at'),
@@ -118,7 +118,7 @@ export default async function EconomyPage({ params, searchParams }: {
   );
 
   return (
-    <div className="eco">
+    <>
       {head}
       <section className="card">
         <h2>{t(scope === 'personal' ? 'plan.incomeTitle' : 'plan.contribTitle')}</h2>
@@ -199,6 +199,6 @@ export default async function EconomyPage({ params, searchParams }: {
           </HashDetails>
         )}
       </section>
-    </div>
+    </>
   );
 }
