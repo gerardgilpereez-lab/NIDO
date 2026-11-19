@@ -736,8 +736,11 @@ details.plan-add > summary { justify-content: center; min-height: 44px; list-sty
 details.plan-add > summary::-webkit-details-marker { display: none; }
 @media (min-width: 560px) {
   .plan-hero-grid { grid-template-columns: auto minmax(0, 1fr); gap: 24px; }
-  .plan-cols { grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .plan-cols { grid-template-columns: 1fr 1fr; grid-template-areas: 'inc fix' 'cush fix'; gap: 12px; align-items: stretch; }
   .plan-cols > .card { margin: 0; }
+  .plan-area-inc { grid-area: inc; }
+  .plan-area-cush { grid-area: cush; }
+  .plan-area-fix { grid-area: fix; }
 }
 .plan-due { font-size: .85rem; color: var(--ink-soft); white-space: nowrap; }
 .plan-due-soon { color: var(--warn, #d8b355); font-weight: 700; }

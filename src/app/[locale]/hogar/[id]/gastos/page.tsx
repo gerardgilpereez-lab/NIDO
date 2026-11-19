@@ -160,7 +160,7 @@ export default async function EconomyPage({ params, searchParams }: {
           </section>
 
           <section className="card plan-hero" id="reparto">
-            {plan.warnings.map((w) => <p key={w} className="notice">⚠️ {t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
+            {plan.warnings.filter((w) => !(w === 'fixedHeavy' && plan.warnings.includes('fixedOverNeeds'))).map((w) => <p key={w} className="notice">⚠️ {t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
             <div className="plan-hero-grid">
               <div className="plan-donut" role="img" aria-label={t('plan.barAria')}>
                 {donut(buckets.map((b) => ({ color: BUCKET_COLOR[b.k], pct: (b.cents / income) * 100 })), 168, 5.5)}
@@ -178,35 +178,36 @@ export default async function EconomyPage({ params, searchParams }: {
               </ul>
             </div>
           </section>
-
-          <section className="card plan-cushion">
-            <div className="plan-ring">
-              {donut([{ color: BUCKET_COLOR.cushion, pct: cushionPct }], 76, 6)}
-              <div className="plan-donut-center"><strong>{cushionPct}%</strong></div>
-            </div>
-            <div>
-              <h2>{t('plan.cushionTitle')}</h2>
-              <p>{t('plan.cushionLine', { saved: eur(input.cushionSaved), target: eur(plan.cushionTarget), months: input.cushionMonths })}</p>
-              <p><small>
-                {plan.cushionMissing === 0 ? t('plan.cushionDone')
-                  : plan.cushionMonthsToTarget === null ? t('plan.cushionStalled', { missing: eur(plan.cushionMissing) })
-                  : t('plan.cushionEta', { missing: eur(plan.cushionMissing), months: plan.cushionMonthsToTarget })}
-              </small></p>
-            </div>
-          </section>
         </>
       ) : (
         <section className="card"><p>{t('plan.needIncome')}</p></section>
       )}
 
       <div className="plan-cols">
-        <section className="card">
+        {income > 0 && (
+        <section className="card plan-cushion plan-area-cush">
+          <div className="plan-ring">
+            {donut([{ color: BUCKET_COLOR.cushion, pct: cushionPct }], 76, 6)}
+            <div className="plan-donut-center"><strong>{cushionPct}%</strong></div>
+          </div>
+          <div>
+            <h2>{t('plan.cushionTitle')}</h2>
+            <p>{t('plan.cushionLine', { saved: eur(input.cushionSaved), target: eur(plan.cushionTarget), months: input.cushionMonths })}</p>
+            <p><small>
+              {plan.cushionMissing === 0 ? t('plan.cushionDone')
+                : plan.cushionMonthsToTarget === null ? t('plan.cushionStalled', { missing: eur(plan.cushionMissing) })
+                : t('plan.cushionEta', { missing: eur(plan.cushionMissing), months: plan.cushionMonthsToTarget })}
+            </small></p>
+          </div>
+        </section>
+        )}
+        <section className="card plan-area-inc">
           <h2>{t(scope === 'personal' ? 'plan.incomeTitle' : 'plan.contribTitle')}</h2>
           {incomes.length === 0 ? <p><small>{t(scope === 'personal' ? 'plan.incomeEmpty' : 'plan.contribEmpty')}</small></p> : <ul className="plan-list">{incomes.map(itemRow)}</ul>}
           {addForm('income')}
         </section>
 
-        <section className="card">
+        <section className="card plan-area-fix">
           <h2>{t('plan.fixedTitle')}{fixed > 0 && <small className="plan-sum"> {eur(fixed)} {t('plan.perMonth')}</small>}</h2>
           <ul className="plan-list">
             {homeShare > 0 && <li className="plan-item-li"><div className="plan-line"><span className="plan-name">🏠 {t('plan.homeShare')}</span><strong>{eur(homeShare)}</strong></div></li>}
