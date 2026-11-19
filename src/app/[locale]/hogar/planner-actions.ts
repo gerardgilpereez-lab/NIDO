@@ -5,7 +5,6 @@ import { getLocale } from 'next-intl/server';
 import type { ZodType } from 'zod';
 import { redirect } from '@/i18n/navigation';
 import { endOfDayInTimezone, localInputToUtcISO, startOfDayInTimezone } from '@/lib/dates';
-import { parseEuros } from '@/lib/balances';
 import { parseSubject } from '@/lib/health';
 import { errorCode } from '@/lib/errors';
 import { createClient } from '@/lib/supabase/server';
@@ -13,9 +12,8 @@ import {
   eventRespondSchema, eventShareSchema, eventInviteSchema, linkedRsvpSchema, listShareSchema, eventSchema, eventUpdateSchema, idSchema, responsibilitySchema,
   responsibilityUpdateSchema, SECTIONS, taskReassignSchema, taskRespondSchema, taskSchema,
   taskStatusSchema, taskUpdateSchema, shoppingCheckSchema, shoppingItemSchema, shoppingListArchiveSchema,
-  shoppingListRefSchema, shoppingListSchema, expenseSchema, expenseUpdateSchema, occurrenceSchema, settlementSchema,
+  shoppingListRefSchema, shoppingListSchema, occurrenceSchema,
   eventCategorySchema, eventCategoryDeleteSchema, householdOnlySchema, healthDoseSchema, healthGrantSchema, healthItemSchema, healthItemUpdateSchema, chatSchema, stockSchema, personCardSchema, checkinSchema,
-  incomeSchema, incomeUpdateSchema, incomeStatusSchema, potPlanSchema, potMovementSchema,
 } from '@/lib/validation';
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -79,11 +77,6 @@ function eventTimes(v: { start: string; end?: string; allDay: boolean }, tz: str
 
 const ids = (fd: FormData, name: string) => fd.getAll(name).map(String).filter((s) => /^[0-9a-f-]{36}$/i.test(s));
 
-/** Lee los importes personalizados de reparto (campos `share_<userId>`) para los participantes dados. */
-function customShares(fd: FormData, users: string[]): number[] | null {
-  const cents = users.map((u) => parseEuros(String(fd.get(`share_${u}`) ?? '')));
-  return cents.every((c) => c !== null && c > 0) ? (cents as number[]) : null;
-}
 
 export async function createEvent(fd: FormData) {
   const users = ids(fd, 'participants'), managed = ids(fd, 'managed');
@@ -203,84 +196,6 @@ export const deleteShoppingItem = async (fd: FormData) =>
 export const clearCheckedItems = async (fd: FormData) =>
   run(fd, shoppingListRefSchema, 'item_updated', (s, v) => s.rpc('clear_checked_items', { p_list: v.id }));
 
-/**
- * «Pagado desde la cuenta común» (paidBy = 'pot') solo vale para gastos del hogar. La base de datos
- * sigue guardando una persona en paid_by (quien lo apunta), pero el gasto queda marcado como de la
- * cuenta común y no entra en las deudas entre miembros.
- */
-async function paidFrom(s: Supabase, paidBy: string, scope: string): Promise<{ payer: string; from: 'pot' | 'member' }> {
-  if (paidBy !== 'pot') return { payer: paidBy, from: 'member' };
-  const { data } = await s.auth.getUser();
-  const me = data.user?.id ?? '';
-  return { payer: me, from: scope === 'shared' ? 'pot' : 'member' };
-}
-
-export async function createExpense(fd: FormData) {
-  const users = ids(fd, 'participants');
-  return run(fd, expenseSchema, 'expense_created', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
-    const pot = await paidFrom(s, v.paidBy, v.scope);
-    const r = await s.rpc('create_expense', {
-      p_household: v.household, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: pot.payer, p_participants: users, p_scope: v.scope, p_kind: v.kind,
-      p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
-    });
-    if (r.error || pot.from === 'member') return r;
-    return s.rpc('set_expense_paid_from', { p_expense: r.data as string, p_from: 'pot' });
-  });
-}
-export async function updateExpense(fd: FormData) {
-  const users = ids(fd, 'participants');
-  return run(fd, expenseUpdateSchema, 'expense_updated', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    const shares = v.splitMode === 'custom' ? customShares(fd, users) : null;
-    const pot = await paidFrom(s, v.paidBy, v.scope);
-    const r = await s.rpc('update_expense', {
-      p_expense: v.id, p_description: v.description, p_amount_cents: cents, p_category: v.category,
-      p_spent_on: v.date, p_paid_by: pot.payer, p_participants: users, p_scope: v.scope, p_kind: v.kind,
-      p_split_mode: shares ? 'custom' : 'equal', p_shares_cents: shares,
-    });
-    if (r.error) return r;
-    return s.rpc('set_expense_paid_from', { p_expense: v.id, p_from: pot.from });
-  });
-}
-
-export async function createIncome(fd: FormData) {
-  return run(fd, incomeSchema, 'income_created', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    return s.rpc('create_income', {
-      p_household: v.household, p_owner: v.owner, p_name: v.name, p_amount_cents: cents,
-      p_scope: v.scope, p_frequency: v.frequency, p_expected_on: v.date,
-    });
-  });
-}
-export async function updateIncome(fd: FormData) {
-  return run(fd, incomeUpdateSchema, 'income_updated', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    return s.rpc('update_income', {
-      p_income: v.id, p_name: v.name, p_amount_cents: cents, p_scope: v.scope, p_frequency: v.frequency, p_expected_on: v.date,
-    });
-  });
-}
-export const setIncomeStatus = async (fd: FormData) =>
-  run(fd, incomeStatusSchema, 'income_status_set', (s, v) => s.rpc('set_income_status', { p_income: v.id, p_status: v.status }));
-export const deleteIncome = async (fd: FormData) =>
-  run(fd, idSchema, 'income_deleted', (s, v) => s.rpc('set_income_status', { p_income: v.id, p_status: 'cancelado' }));
-export const deleteExpense = async (fd: FormData) =>
-  run(fd, shoppingListRefSchema, 'expense_deleted', (s, v) => s.rpc('delete_expense', { p_expense: v.id }));
-export async function createSettlement(fd: FormData) {
-  return run(fd, settlementSchema, 'settlement_created', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    return s.rpc('create_settlement', { p_household: v.household, p_from: v.from, p_to: v.to, p_amount_cents: cents });
-  });
-}
-
 export const updateHealthItem = async (fd: FormData) =>
   run(fd, healthItemUpdateSchema, 'health_saved', (s, v) =>
     s.rpc('update_health_item', {
@@ -346,23 +261,3 @@ export const createCalendarFeed = async (fd: FormData) =>
   run(fd, householdOnlySchema, 'feed_saved', (s, v) => s.rpc('create_calendar_feed', { p_household: v.household }));
 export const revokeCalendarFeed = async (fd: FormData) =>
   run(fd, householdOnlySchema, 'feed_removed', (s, v) => s.rpc('revoke_calendar_feed', { p_household: v.household }));
-
-// Cuenta común: aportación fija mensual por persona y movimientos sueltos.
-export async function setPotPlan(fd: FormData) {
-  return run(fd, potPlanSchema, 'pot_saved', async (s, v) => {
-    const cents = v.amount.trim() === '' ? 0 : parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    return s.rpc('set_pot_plan', { p_household: v.household, p_member: v.member, p_monthly_cents: cents, p_starts_on: v.start });
-  });
-}
-export async function addPotMovement(fd: FormData) {
-  return run(fd, potMovementSchema, 'pot_movement_added', async (s, v) => {
-    const cents = parseEuros(v.amount);
-    if (cents === null) return { error: { message: 'invalid amount' } };
-    return s.rpc('add_pot_movement', {
-      p_household: v.household, p_member: v.member, p_amount_cents: cents, p_kind: v.kind, p_on_date: v.date, p_note: v.note ?? null,
-    });
-  });
-}
-export const deletePotMovement = async (fd: FormData) =>
-  run(fd, idSchema, 'pot_movement_deleted', (s, v) => s.rpc('delete_pot_movement', { p_movement: v.id }));

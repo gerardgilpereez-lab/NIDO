@@ -129,7 +129,9 @@
     "bank_linked": "Banco conectado.",
     "bank_synced": "Datos del banco actualizados.",
     "bank_disconnected": "Banco desconectado.",
-    "alerts_saved": "Avisos guardados."
+    "alerts_saved": "Avisos guardados.",
+    "budget_saved": "Guardado.",
+    "budget_deleted": "Borrado."
   },
   "errors": {
     "invalid": "Revisa los datos: alguno no es válido.",
@@ -300,7 +302,10 @@
       "bank_connect_started": "Conexión bancaria iniciada",
       "bank_linked": "Banco conectado",
       "bank_disconnected": "Banco desconectado",
-      "expenses_alert_settings": "Avisos de economía actualizados"
+      "expenses_alert_settings": "Avisos de economía actualizados",
+      "budget_plan_saved": "Plan económico actualizado",
+      "budget_item_saved": "Partida del plan económico guardada",
+      "budget_item_deleted": "Partida del plan económico borrada"
     }
   },
   "tabs": {
@@ -1144,5 +1149,96 @@
     "emptyMonth": "Este mes aún no hay movimientos, así que todavía no hay previsión. Apunta un gasto o un ingreso y aparecerá aquí.",
     "potIncomeIn": "Aportaciones del mes a la cuenta común",
     "potIntro": "Previsión de la cuenta común: lo que entra con las aportaciones frente a lo que sale. Lo gastado es real; el resto son previsiones."
+  },
+  "plan": {
+    "title": "Economía",
+    "intro": "Apunta tu sueldo y tus gastos fijos y te recomiendo cuánto destinar a ahorro, ocio y colchón.",
+    "viewLabel": "Plan",
+    "view": {
+      "personal": "Mi plan",
+      "hogar": "Hogar"
+    },
+    "noAccess": "No tienes acceso a la economía de este hogar.",
+    "incomeTitle": "Tu sueldo",
+    "incomeHint": "Lo que cobras al mes, ya con descuentos. Solo lo ves tú.",
+    "incomeEmpty": "Aún no has apuntado tu sueldo.",
+    "addIncome": "Añadir sueldo o ingreso",
+    "phIncome": "Nómina",
+    "contribTitle": "Aportaciones al hogar",
+    "contribHint": "Lo que pone cada persona de la casa cada mes.",
+    "contribEmpty": "Aún no hay aportaciones.",
+    "addContribution": "Añadir aportación",
+    "phContribution": "Aportación mensual",
+    "fixedTitle": "Gastos fijos",
+    "fixedHint": "Lo que pagas todos los meses sí o sí: alquiler, facturas, suscripciones, transporte…",
+    "fixedEmpty": "Aún no hay gastos fijos.",
+    "addFixed": "Añadir gasto fijo",
+    "phFixed": "Alquiler",
+    "homeShare": "Aportación al hogar (ya contada)",
+    "fName": "Nombre",
+    "fAmount": "Importe al mes (€)",
+    "fWho": "Quién aporta",
+    "add": "Añadir",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "confirmDelete": "¿Borrar «{name}»?",
+    "total": "Total",
+    "perMonth": "al mes",
+    "ofIncome": "{pct}% de tu sueldo",
+    "splitTitle": "Reparto recomendado",
+    "needIncome": "Añade primero un sueldo (o las aportaciones) para calcular el reparto.",
+    "perMonthNote": "Cantidades al mes. Sumadas, dan exactamente tu sueldo.",
+    "barAria": "Reparto del sueldo entre fijos, día a día, ocio, ahorro y colchón",
+    "bucket": {
+      "fixed": "Gastos fijos",
+      "daily": "Día a día",
+      "wants": "Ocio y caprichos",
+      "savings": "Ahorro",
+      "cushion": "Colchón"
+    },
+    "bucketHint": {
+      "fixed": "Lo que ya tienes comprometido.",
+      "daily": "Comida, transporte y gastos corrientes.",
+      "wants": "Salir, aficiones, compras sin necesidad.",
+      "savings": "Metas: viajes, entrada, inversión…",
+      "cushion": "Dinero que no se toca, solo para imprevistos."
+    },
+    "warn": {
+      "noIncome": "Falta el sueldo.",
+      "deficit": "Tus fijos ({fixed}) no caben en tu sueldo ({income}). Antes de repartir, revisa qué puedes recortar.",
+      "fixedOverNeeds": "Tus fijos ({fixed}) pasan del 50% de tu sueldo, el tope de la regla clásica. No queda margen para el día a día, y el resto se reparte entre ocio y ahorro.",
+      "fixedHeavy": "Tus fijos ({fixed}) son más del 60% de tu sueldo ({income}): tienes poco margen. Revisa suscripciones y contratos."
+    },
+    "cushionTitle": "Colchón de ahorros",
+    "cushionLine": "Llevas {saved} de {target} ({months} meses de gastos fijos).",
+    "cushionAria": "Colchón completado al {pct}%",
+    "cushionDone": "Colchón completo. Lo que se destinaba a él pasa a ahorro libre.",
+    "cushionEta": "Te faltan {missing}. Al ritmo recomendado lo completarás en {months} meses.",
+    "cushionStalled": "Te faltan {missing}, pero con este reparto no se destina nada al colchón.",
+    "settings": "Ajustar el reparto",
+    "methodTitle": "Cómo repartir",
+    "method": {
+      "classic": "Regla clásica 50/30/20",
+      "custom": "A medida",
+      "manual": "Personalizado"
+    },
+    "methodHint": {
+      "classic": "50% necesidades (fijos + día a día), 30% ocio, 20% ahorro. Mientras el colchón esté incompleto, un 60% del ahorro va al colchón.",
+      "custom": "Primero tus fijos y tu día a día; lo que sobra se reparte según el colchón: incompleto 50% colchón, 20% ahorro y 30% ocio; completo 60% ahorro y 40% ocio.",
+      "manual": "Tú eliges los porcentajes de tu sueldo (deben sumar 100)."
+    },
+    "fDaily": "Día a día estimado al mes (€)",
+    "fDailyHint": "Para «A medida»: lo que gastas en comida, transporte y gastos corrientes.",
+    "fSaved": "Colchón ahorrado hasta hoy (€)",
+    "fMonths": "Meses de gastos fijos que quieres en el colchón",
+    "pctTitle": "Porcentajes (solo para «Personalizado»)",
+    "pctHint": "Deben sumar 100.",
+    "pct": {
+      "needs": "Necesidades (fijos + día a día) %",
+      "wants": "Ocio y caprichos %",
+      "savings": "Ahorro %",
+      "cushion": "Colchón %"
+    }
   }
 }

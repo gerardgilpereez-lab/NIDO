@@ -782,3 +782,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Banca (fase 4) sigue oculta con `FEATURES.banking = false` hasta tener aplicación de producción.
 
 - Informe mensual imprimible (`/hogar/[id]/gastos/informe`): se guarda como PDF desde el navegador (sin librerías), con resumen, previsión, gasto por categoría y listados; solo muestra lo que la persona ya ve.
+
+## Economía simple: sueldo, gastos fijos y reparto recomendado (19-11-2026)
+
+- Cambio de rumbo pedido por el usuario: la pantalla de Economía pasa a ser solo sueldo + gastos fijos +
+  recomendación de ahorro, ocio y colchón. Todo lo anterior (gastos con reparto, cuenta común, contratos,
+  banca, previsión, avisos, informe y CSV) se apartó del código; está en la etiqueta git `economia-v1`.
+  Las tablas antiguas siguen en la base de datos sin tocar.
+- Dos planes: «Mi plan» (privado de cada persona) y «Hogar» (aportación de cada miembro + gastos fijos de la casa).
+  Lo que cada uno aporta al hogar cuenta como un gasto fijo en su plan personal, sin apuntarlo dos veces.
+- Tres métodos de reparto a elegir (`src/lib/budget.ts`): clásica 50/30/20, a medida (fijos + día a día y
+  el resto según el colchón) y personalizada (porcentajes propios que suman 100). Colchón = 3 meses de
+  gastos fijos por defecto (editable). Los cinco destinos suman siempre exactamente el sueldo.
+- Migración `0049_economia_simple.sql`: `budget_items` y `budget_plans` con RLS (lo personal solo lo lee su
+  dueño) y escritura solo por funciones (`save_budget_item`, `delete_budget_item`, `save_budget_plan`).

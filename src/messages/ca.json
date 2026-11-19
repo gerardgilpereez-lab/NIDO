@@ -129,7 +129,9 @@
     "bank_linked": "Banc connectat.",
     "bank_synced": "Dades del banc actualitzades.",
     "bank_disconnected": "Banc desconnectat.",
-    "alerts_saved": "Avisos desats."
+    "alerts_saved": "Avisos desats.",
+    "budget_saved": "Desat.",
+    "budget_deleted": "Esborrat."
   },
   "errors": {
     "invalid": "Revisa les dades: alguna no és vàlida.",
@@ -300,7 +302,10 @@
       "bank_connect_started": "Connexió bancària iniciada",
       "bank_linked": "Banc connectat",
       "bank_disconnected": "Banc desconnectat",
-      "expenses_alert_settings": "Avisos d'economia actualitzats"
+      "expenses_alert_settings": "Avisos d'economia actualitzats",
+      "budget_plan_saved": "Pla econòmic actualitzat",
+      "budget_item_saved": "Partida del pla econòmic desada",
+      "budget_item_deleted": "Partida del pla econòmic esborrada"
     }
   },
   "tabs": {
@@ -1144,5 +1149,96 @@
     "emptyMonth": "Aquest mes encara no hi ha moviments, així que encara no hi ha previsió. Apunta una despesa o un ingrés i apareixerà aquí.",
     "potIncomeIn": "Aportacions del mes al compte comú",
     "potIntro": "Previsió del compte comú: el que entra amb les aportacions davant del que surt. El que s'ha gastat és real; la resta són previsions."
+  },
+  "plan": {
+    "title": "Economia",
+    "intro": "Apunta el teu sou i les teves despeses fixes i et recomano quant destinar a estalvi, oci i matalàs.",
+    "viewLabel": "Pla",
+    "view": {
+      "personal": "El meu pla",
+      "hogar": "Llar"
+    },
+    "noAccess": "No tens accés a l'economia d'aquesta llar.",
+    "incomeTitle": "El teu sou",
+    "incomeHint": "El que cobres al mes, ja amb descomptes. Només el veus tu.",
+    "incomeEmpty": "Encara no has apuntat el teu sou.",
+    "addIncome": "Afegeix sou o ingrés",
+    "phIncome": "Nòmina",
+    "contribTitle": "Aportacions a la llar",
+    "contribHint": "El que posa cada persona de la casa cada mes.",
+    "contribEmpty": "Encara no hi ha aportacions.",
+    "addContribution": "Afegeix aportació",
+    "phContribution": "Aportació mensual",
+    "fixedTitle": "Despeses fixes",
+    "fixedHint": "El que pagues cada mes sí o sí: lloguer, factures, subscripcions, transport…",
+    "fixedEmpty": "Encara no hi ha despeses fixes.",
+    "addFixed": "Afegeix despesa fixa",
+    "phFixed": "Lloguer",
+    "homeShare": "Aportació a la llar (ja comptada)",
+    "fName": "Nom",
+    "fAmount": "Import al mes (€)",
+    "fWho": "Qui aporta",
+    "add": "Afegeix",
+    "save": "Desa",
+    "edit": "Edita",
+    "delete": "Esborra",
+    "confirmDelete": "Vols esborrar «{name}»?",
+    "total": "Total",
+    "perMonth": "al mes",
+    "ofIncome": "{pct}% del teu sou",
+    "splitTitle": "Repartiment recomanat",
+    "needIncome": "Afegeix primer un sou (o les aportacions) per calcular el repartiment.",
+    "perMonthNote": "Quantitats al mes. Sumades, donen exactament el teu sou.",
+    "barAria": "Repartiment del sou entre fixos, dia a dia, oci, estalvi i matalàs",
+    "bucket": {
+      "fixed": "Despeses fixes",
+      "daily": "Dia a dia",
+      "wants": "Oci i caprichos",
+      "savings": "Estalvi",
+      "cushion": "Matalàs"
+    },
+    "bucketHint": {
+      "fixed": "El que ja tens compromès.",
+      "daily": "Menjar, transport i despeses corrents.",
+      "wants": "Sortir, aficions, compres sense necessitat.",
+      "savings": "Metes: viatges, entrada, inversió…",
+      "cushion": "Diners que no es toquen, només per a imprevistos."
+    },
+    "warn": {
+      "noIncome": "Falta el sou.",
+      "deficit": "Els teus fixos ({fixed}) no caben al teu sou ({income}). Abans de repartir, revisa què pots retallar.",
+      "fixedOverNeeds": "Els teus fixos ({fixed}) passen del 50% del teu sou, el topall de la regla clàssica. No queda marge per al dia a dia, i la resta es reparteix entre oci i estalvi.",
+      "fixedHeavy": "Els teus fixos ({fixed}) són més del 60% del teu sou ({income}): tens poc marge. Revisa subscripcions i contractes."
+    },
+    "cushionTitle": "Matalàs d'estalvis",
+    "cushionLine": "Portes {saved} de {target} ({months} mesos de despeses fixes).",
+    "cushionAria": "Matalàs completat al {pct}%",
+    "cushionDone": "Matalàs complet. El que s'hi destinava passa a estalvi lliure.",
+    "cushionEta": "Et falten {missing}. Al ritme recomanat el completaràs en {months} mesos.",
+    "cushionStalled": "Et falten {missing}, però amb aquest repartiment no es destina res al matalàs.",
+    "settings": "Ajusta el repartiment",
+    "methodTitle": "Com repartir",
+    "method": {
+      "classic": "Regla clàssica 50/30/20",
+      "custom": "A mida",
+      "manual": "Personalitzat"
+    },
+    "methodHint": {
+      "classic": "50% necessitats (fixos + dia a dia), 30% oci, 20% estalvi. Mentre el matalàs estigui incomplet, un 60% de l'estalvi hi va.",
+      "custom": "Primer els teus fixos i el teu dia a dia; el que sobra es reparteix segons el matalàs: incomplet 50% matalàs, 20% estalvi i 30% oci; complet 60% estalvi i 40% oci.",
+      "manual": "Tu tries els percentatges del teu sou (han de sumar 100)."
+    },
+    "fDaily": "Dia a dia estimat al mes (€)",
+    "fDailyHint": "Per a «A mida»: el que gastes en menjar, transport i despeses corrents.",
+    "fSaved": "Matalàs estalviat fins avui (€)",
+    "fMonths": "Mesos de despeses fixes que vols al matalàs",
+    "pctTitle": "Percentatges (només per a «Personalitzat»)",
+    "pctHint": "Han de sumar 100.",
+    "pct": {
+      "needs": "Necessitats (fixos + dia a dia) %",
+      "wants": "Oci i caprichos %",
+      "savings": "Estalvi %",
+      "cushion": "Matalàs %"
+    }
   }
 }

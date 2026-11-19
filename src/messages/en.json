@@ -129,7 +129,9 @@
     "bank_linked": "Bank connected.",
     "bank_synced": "Bank data refreshed.",
     "bank_disconnected": "Bank disconnected.",
-    "alerts_saved": "Alerts saved."
+    "alerts_saved": "Alerts saved.",
+    "budget_saved": "Saved.",
+    "budget_deleted": "Deleted."
   },
   "errors": {
     "invalid": "Please check your details: something is not valid.",
@@ -300,7 +302,10 @@
       "bank_connect_started": "Bank connection started",
       "bank_linked": "Bank connected",
       "bank_disconnected": "Bank disconnected",
-      "expenses_alert_settings": "Spending alerts updated"
+      "expenses_alert_settings": "Spending alerts updated",
+      "budget_plan_saved": "Financial plan updated",
+      "budget_item_saved": "Plan entry saved",
+      "budget_item_deleted": "Plan entry deleted"
     }
   },
   "tabs": {
@@ -1144,5 +1149,96 @@
     "emptyMonth": "There are no entries this month yet, so there's no forecast. Add an expense or income and it will appear here.",
     "potIncomeIn": "This month's contributions to the shared account",
     "potIntro": "Shared account forecast: what comes in from contributions versus what goes out. What was spent is real; the rest is forecast."
+  },
+  "plan": {
+    "title": "Finances",
+    "intro": "Add your salary and fixed costs and I'll recommend how much to put into savings, fun money and a safety cushion.",
+    "viewLabel": "Plan",
+    "view": {
+      "personal": "My plan",
+      "hogar": "Household"
+    },
+    "noAccess": "You don't have access to this household's finances.",
+    "incomeTitle": "Your salary",
+    "incomeHint": "What you take home each month. Only you can see it.",
+    "incomeEmpty": "You haven't added your salary yet.",
+    "addIncome": "Add salary or income",
+    "phIncome": "Salary",
+    "contribTitle": "Household contributions",
+    "contribHint": "What each person in the home puts in every month.",
+    "contribEmpty": "No contributions yet.",
+    "addContribution": "Add contribution",
+    "phContribution": "Monthly contribution",
+    "fixedTitle": "Fixed costs",
+    "fixedHint": "What you pay every month no matter what: rent, bills, subscriptions, transport…",
+    "fixedEmpty": "No fixed costs yet.",
+    "addFixed": "Add fixed cost",
+    "phFixed": "Rent",
+    "homeShare": "Household contribution (already counted)",
+    "fName": "Name",
+    "fAmount": "Amount per month (€)",
+    "fWho": "Who contributes",
+    "add": "Add",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}”?",
+    "total": "Total",
+    "perMonth": "per month",
+    "ofIncome": "{pct}% of your salary",
+    "splitTitle": "Recommended split",
+    "needIncome": "Add a salary (or contributions) first to calculate the split.",
+    "perMonthNote": "Monthly amounts. Together they add up exactly to your salary.",
+    "barAria": "Salary split between fixed costs, day-to-day, fun money, savings and cushion",
+    "bucket": {
+      "fixed": "Fixed costs",
+      "daily": "Day to day",
+      "wants": "Fun money",
+      "savings": "Savings",
+      "cushion": "Cushion"
+    },
+    "bucketHint": {
+      "fixed": "What you've already committed to.",
+      "daily": "Food, transport and everyday costs.",
+      "wants": "Going out, hobbies, non-essential buys.",
+      "savings": "Goals: trips, deposit, investing…",
+      "cushion": "Money you don't touch, only for emergencies."
+    },
+    "warn": {
+      "noIncome": "Salary is missing.",
+      "deficit": "Your fixed costs ({fixed}) don't fit in your salary ({income}). Before splitting, review what you can cut.",
+      "fixedOverNeeds": "Your fixed costs ({fixed}) go over 50% of your salary, the classic rule's limit. There's no room for day-to-day, and the rest is split between fun money and savings.",
+      "fixedHeavy": "Your fixed costs ({fixed}) are over 60% of your salary ({income}): you have little room. Review subscriptions and contracts."
+    },
+    "cushionTitle": "Savings cushion",
+    "cushionLine": "You have {saved} of {target} ({months} months of fixed costs).",
+    "cushionAria": "Cushion {pct}% complete",
+    "cushionDone": "Cushion complete. What went into it now goes to free savings.",
+    "cushionEta": "You are {missing} short. At the recommended pace you will complete it in {months} months.",
+    "cushionStalled": "You are {missing} short, but this split puts nothing into the cushion.",
+    "settings": "Adjust the split",
+    "methodTitle": "How to split",
+    "method": {
+      "classic": "Classic 50/30/20 rule",
+      "custom": "Tailored",
+      "manual": "Custom percentages"
+    },
+    "methodHint": {
+      "classic": "50% needs (fixed + day to day), 30% fun, 20% savings. While the cushion is incomplete, 60% of savings goes to it.",
+      "custom": "Fixed costs and your day-to-day first; what is left is split by cushion status: incomplete 50% cushion, 20% savings, 30% fun; complete 60% savings and 40% fun.",
+      "manual": "You choose the percentages of your salary (they must add up to 100)."
+    },
+    "fDaily": "Estimated day-to-day per month (€)",
+    "fDailyHint": "For “Tailored”: what you spend on food, transport and everyday costs.",
+    "fSaved": "Cushion saved so far (€)",
+    "fMonths": "Months of fixed costs you want in the cushion",
+    "pctTitle": "Percentages (only for “Custom percentages”)",
+    "pctHint": "They must add up to 100.",
+    "pct": {
+      "needs": "Needs (fixed + day to day) %",
+      "wants": "Fun money %",
+      "savings": "Savings %",
+      "cushion": "Cushion %"
+    }
   }
 }
