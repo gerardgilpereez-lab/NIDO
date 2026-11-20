@@ -5,7 +5,7 @@
    con la fórmula de luminancia relativa; ver docs/decisiones.md). --badge-ink es el texto de las
    etiquetas sobre --action-wash; --on-accent el texto sobre fondos --accent. */
 @font-face { font-family: 'PublicSans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/public-sans-400.woff2') format('woff2'); }
-@font-face { font-family: 'PublicSans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/public-sans-700.woff2') format('woff2'); }
+@font-face { font-family: 'PublicSans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/public-sans-700-v2.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage'; font-weight: 200 800; font-style: normal; font-display: swap; src: url('/fonts/bricolage.woff2') format('woff2'); }
 
 :root {

@@ -823,7 +823,9 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 
 - `public/fonts/public-sans-700.woff2` estaba corrupto (mismo tamaño que el original de Google Fonts,
   pero Chrome lo rechazaba con «OTS parsing error»). Se sustituyó por el Latin 700 oficial de Public Sans
-  v21; `FontFace.load()` lo carga en Chrome y la negrita ya no cae a la fuente de respaldo.
+  v21, servido como `public-sans-700-v2.woff2`: al tener caché `immutable` de un año, reutilizar la URL
+  habría seguido entregando la copia rota desde el CDN. `FontFace.load()` carga la nueva y la negrita ya
+  no cae a la fuente de respaldo. El cambio de URL obligó a recalcular el hash del `<style>` de `info.html`.
 - El error de hidratación de `/salud` (React #418) venía de un `<form>` dentro de un `<p className="inline">`.
   El navegador cierra el párrafo al encontrar el formulario, el árbol cambia y React regenera la página.
   Ese bloque pasa a `<div className="inline">`; `tests/launch.test.ts` vigila que no vuelva.
