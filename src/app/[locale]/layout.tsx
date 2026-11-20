@@ -11,6 +11,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import Logo from '@/components/Logo';
 import MenuDetails from '@/components/MenuDetails';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
+import RegisterServiceWorker from '@/components/RegisterServiceWorker';
 import { signOut } from './actions';
 import '../globals.css';
 
@@ -59,6 +60,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
       </head>
       <body>
+        <RegisterServiceWorker />
         <NextIntlClientProvider>
           <ConfirmGuard okLabel={ta('confirmOk')} cancelLabel={ta('confirmCancel')} />
           <a href="#main" className="skip">{ta('skipLink')}</a>

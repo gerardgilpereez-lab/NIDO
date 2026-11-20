@@ -19,7 +19,8 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
     (async () => {
       if (!('serviceWorker' in navigator) || !('PushManager' in window) || !publicKey) return setState('unsupported');
       if (Notification.permission === 'denied') return setState('denied');
-      const reg = await navigator.serviceWorker.register('/sw.js');
+      // El registro lo hace RegisterServiceWorker en toda la app; aquí solo esperamos a que esté listo.
+      const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.getSubscription();
       setState(sub ? 'on' : 'off');
       // Reenvía la suscripción en silencio: si el servidor la perdió o caducó, así se repara sola.
@@ -30,7 +31,7 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
   async function enable() {
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') return setState(perm === 'denied' ? 'denied' : 'off');
-    const reg = await navigator.serviceWorker.register('/sw.js');
+    const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(publicKey) });
     const res = await fetch('/api/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) });
     if (res.ok) setState('on'); else { await sub.unsubscribe(); setState('off'); }

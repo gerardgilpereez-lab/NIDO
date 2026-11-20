@@ -292,7 +292,7 @@ Se eligió guardar el idioma por persona (no por hogar): cada miembro recibe sus
 
 Probado con `tsc` (sin errores nuevos) y una simulación en Node de los ~27 tipos de aviso en los tres idiomas contra los catálogos reales; todo consistente.
 
-Pendiente: aplicar `supabase/migrations/0040_push_locale.sql` en producción — el editor SQL de Supabase bloqueó la ejecución automática de este ALTER TABLE / CREATE OR REPLACE FUNCTION (son cambios de esquema en producción); hay que pulsar «Run» a mano desde el SQL Editor (ya está pegado y listo en la pestaña abierta). Sin aplicarla, el código sigue funcionando exactamente igual que antes —todo en español— sin romper nada.
+Aplicada en producción el 20-11-2026 desde el SQL Editor de Supabase, junto con `0050_set_my_locale.sql` (el editor bloqueaba la ejecución automática de estos cambios de esquema). Verificado: `profiles_locale_check` admite `es/ca/en` y `dispatch_push()` envía `lang`.
 
 ## Limpieza de `unsafe-inline` en la CSP (17-11-2026)
 
@@ -805,5 +805,16 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Migración `0050_set_my_locale.sql`: función `public.set_my_locale(text)` `SECURITY DEFINER` que valida
   `auth.uid()`, admite solo `es`/`ca`/`en` y actualiza únicamente la fila propia; no se reabre ningún
   `UPDATE` directo a `profiles`. La app llama a la RPC en cada visita.
-- Pendiente en producción: aplicar `0040_push_locale.sql` (si no está ya) y `0050_set_my_locale.sql` desde el
-  SQL Editor de Supabase. Sin esas migraciones el código sigue funcionando, pero los push no cambian de idioma.
+- Ambas migraciones (`0040` y `0050`) están ya aplicadas y verificadas en producción desde el SQL Editor de Supabase.
+
+## Portada, service worker y caché al salir (20-11-2026)
+
+- `public/info.html` dejó de cargar `atkinson-400/700.woff2` (fuentes retiradas del repo) y usa los
+  `public-sans-*` existentes con la familia `PublicSans`, igual que la app. El texto de «Economía» y sus
+  versiones catalana e inglesa describen ahora el reparto simple de sueldo, fijos, ahorro, ocio y colchón.
+  Recalculados los hashes de `<style>` y `<script>` en `next.config.ts`; `tests/csp.test.ts` los vigila.
+- `RegisterServiceWorker.tsx` registra `/sw.js` en todo el layout. Antes solo se registraba dentro de
+  `PushToggle`, que se monta en el panel y depende de la clave VAPID, así que sin activar push no había
+  compra sin conexión. `PushToggle` ahora solo espera a `navigator.serviceWorker.ready`.
+- `ClearOfflineQueue.tsx` borra también las claves `nido-offline-*` de Cache Storage antes de cerrar sesión
+  o borrar la cuenta, no solo la cola de `localStorage`, para que otro usuario no vea la compra anterior.
