@@ -19,7 +19,18 @@ export const viewport: Viewport = { themeColor: '#2c5282' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
-  return { title: { default: t('name'), template: `%s · ${t('name')}` }, description: t('tagline'), icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' }, robots: { index: false, follow: false } };
+  return {
+    title: { default: t('name'), template: `%s · ${t('name')}` },
+    description: t('tagline'),
+    icons: {
+      icon: [
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.ico', sizes: '192x192', type: 'image/x-icon' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function LocaleLayout({

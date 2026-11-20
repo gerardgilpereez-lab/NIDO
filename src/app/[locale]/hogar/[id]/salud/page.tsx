@@ -117,7 +117,7 @@ export default async function HealthPage({
               const has = card && (card.contacts || card.doctor || card.insurance || card.emergency);
               return (
                 <>
-                  <p className="inline">
+                  <div className="inline">
                     {seen && (
                       <span className={`seen-line${seenToday ? ' ok' : ''}`}>
                         {seenToday
@@ -132,7 +132,7 @@ export default async function HealthPage({
                         <button className="button small" type="submit">{t('health.checkin')}</button>
                       </form>
                     )}
-                  </p>
+                  </div>
                   {(has || s.level >= 3) && (
                     <details>
                       <summary>{t('health.card')}</summary>

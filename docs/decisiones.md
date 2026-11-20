@@ -818,3 +818,18 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   compra sin conexión. `PushToggle` ahora solo espera a `navigator.serviceWorker.ready`.
 - `ClearOfflineQueue.tsx` borra también las claves `nido-offline-*` de Cache Storage antes de cerrar sesión
   o borrar la cuenta, no solo la cola de `localStorage`, para que otro usuario no vea la compra anterior.
+
+## Pulido de lanzamiento: fuente, hidratación, SEO y CI (20-11-2026)
+
+- `public/fonts/public-sans-700.woff2` estaba corrupto (mismo tamaño que el original de Google Fonts,
+  pero Chrome lo rechazaba con «OTS parsing error»). Se sustituyó por el Latin 700 oficial de Public Sans
+  v21; `FontFace.load()` lo carga en Chrome y la negrita ya no cae a la fuente de respaldo.
+- El error de hidratación de `/salud` (React #418) venía de un `<form>` dentro de un `<p className="inline">`.
+  El navegador cierra el párrafo al encontrar el formulario, el árbol cambia y React regenera la página.
+  Ese bloque pasa a `<div className="inline">`; `tests/launch.test.ts` vigila que no vuelva.
+- SEO mínimo: `src/app/robots.ts` y `src/app/sitemap.ts` (solo portada y privacidad son públicas; la app
+  va con `noindex`), más `public/favicon.ico` generado a partir del icono de 192 px y declarado en el
+  layout junto al SVG y el icono de Apple.
+- CI en `.github/workflows/ci.yml`: en cada push/PR a `main` corre tipos, lint, unitarias y build, y en
+  un trabajo aparte las pruebas contra PostgreSQL real. El trabajo de base de datos corre en Linux, donde
+  sí se instala el binario nativo de `embedded-postgres` que falla en este Windows.

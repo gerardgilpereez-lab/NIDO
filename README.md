@@ -39,7 +39,7 @@ antigua, archivada).
 | `npm run build` | Compilación de producción |
 | `npm run lint` | Revisión de estilo |
 | `npm run typecheck` | Revisión de tipos |
-| `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, etc.); **127 pasan** |
+| `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, SEO, etc.); **130 pasan** |
 | `npm run test:db` | Pruebas de autorización contra PostgreSQL real |
 | `npm test` | Unitarias + de base de datos |
 | `npm run gen:permissions` | Regenera el SQL de la matriz de permisos desde `src/lib/permissions.ts` |
@@ -47,6 +47,10 @@ antigua, archivada).
 Nota: en este Windows `npm test` no puede iniciar la base embebida porque falta el paquete
 nativo `@embedded-postgres/windows-x64` (las 197 pruebas de base de datos quedan sin ejecutar
 aquí). Las unitarias y la compilación sí pasan.
+
+CI: `.github/workflows/ci.yml` ejecuta en cada push/PR a `main` tipos, lint, unitarias y build,
+y en un trabajo aparte las pruebas de base de datos en Linux (donde sí se instala el binario
+nativo de PostgreSQL embebido).
 
 ## Estructura
 
@@ -119,13 +123,10 @@ El proyecto de Vercel (`nido-6dbf/nido`) está conectado a
 en Vercel; la copia local vive fuera del repositorio. Para publicar, haz el push y confirma en
 Deployments que el despliegue esté en **Ready** antes de comprobar la web.
 
-## Incidencias conocidas (revisión de producción del 20-11-2026)
+## Pendientes conocidos (revisión del 20-11-2026)
 
-- `/salud` muestra un error de hidratación de React (#418) en consola: el HTML server-side mete un
-  `<form>` dentro de un `<p>` (HTML inválido), el navegador reordena el árbol y React lo regenera.
-  La página funciona, pero conviene cambiar ese `<p className="inline">` por un `<div>`.
-- `public/fonts/public-sans-700.woff2` no se decodifica en Chrome («OTS parsing error»), aunque
-  el archivo servido es idéntico al local; la negrita cae a la fuente de respaldo.
-- En producción no hay `favicon.ico`, `robots.txt` ni `sitemap.xml` (404 menores).
-- Los cambios pendientes de despliegue se subieron en `dc15ae5`: portada con fuentes ya existentes,
-  service worker global y limpieza de caché al salir.
+- No hay todavía pruebas E2E de los flujos completos (registro, invitación, compra, salud, push).
+- No hay monitorización de errores ni analítica; un fallo en producción se detecta por aviso de
+  una persona, no por una alerta.
+- En este Windows `npm test` no puede levantar PostgreSQL embebido; el CI en Linux sí lo hace.
+- Queda revisar si proceden las migraciones antiguas `0041`, `0042` y `0044`.
