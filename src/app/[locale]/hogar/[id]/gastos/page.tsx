@@ -15,7 +15,6 @@ import { deleteBudgetItem, saveBudgetItem, saveBudgetPlan } from '../../budget-a
 export const dynamic = 'force-dynamic';
 
 type Item = { id: string; scope: 'personal' | 'household'; kind: 'income' | 'fixed'; owner_id: string | null; name: string; amount_cents: number };
-const BUCKET_COLOR = { fixed: '#8a6d3b', daily: '#d8b355', wants: '#7a93c4', savings: '#6f8f66', cushion: '#c1714a' } as const;
 
 export default async function EconomyPage({ params, searchParams }: {
   params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; plan?: string }>;
@@ -43,12 +42,12 @@ export default async function EconomyPage({ params, searchParams }: {
   const head = (
     <>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
-      <section className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <h1 style={{ margin: 0 }}>{t('plan.title')}</h1>
+      <section className="card plan-head">
+        <h1 className="plan-title">{t('plan.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         {views.length > 1 && (
-          <nav className="view-switch" style={{ margin: 0 }} aria-label={t('plan.viewLabel')}>
+          <nav className="view-switch plan-views" aria-label={t('plan.viewLabel')}>
             {views.map((v) => (
               <Link key={v} href={`/hogar/${id}/gastos${v === 'personal' ? '' : `?plan=${v}`}`}
                 className={`chip${planKey === v ? ' chip-active' : ''}`} aria-current={planKey === v ? 'page' : undefined}>{t(`plan.view.${v}`)}</Link>
@@ -132,13 +131,13 @@ export default async function EconomyPage({ params, searchParams }: {
     </HashDetails>
   );
 
-  const donut = (segs: { color: string; pct: number }[], size: number, stroke: number) => {
+  const donut = (segs: { key: string; pct: number }[], size: number, stroke: number) => {
     let acc = 0;
     return (
       <svg viewBox="0 0 42 42" width={size} height={size} aria-hidden="true" className="plan-svg">
         <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--line)" strokeWidth={stroke} />
         {segs.filter((s) => s.pct > 0).map((s, n) => {
-          const el = <circle key={n} cx="21" cy="21" r="15.9155" fill="none" stroke={s.color} strokeWidth={stroke}
+          const el = <circle key={n} className={`plan-seg plan-seg-${s.key}`} cx="21" cy="21" r="15.9155" fill="none" strokeWidth={stroke}
             strokeDasharray={`${s.pct} ${100 - s.pct}`} strokeDashoffset={25 - acc} />;
           acc += s.pct;
           return el;
@@ -163,13 +162,13 @@ export default async function EconomyPage({ params, searchParams }: {
             {plan.warnings.filter((w) => !(w === 'fixedHeavy' && plan.warnings.includes('fixedOverNeeds'))).map((w) => <p key={w} className="notice">⚠️ {t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
             <div className="plan-hero-grid">
               <div className="plan-donut" role="img" aria-label={t('plan.barAria')}>
-                {donut(buckets.map((b) => ({ color: BUCKET_COLOR[b.k], pct: (b.cents / income) * 100 })), 168, 5.5)}
+                {donut(buckets.map((b) => ({ key: b.k, pct: (b.cents / income) * 100 })), 168, 5.5)}
                 <div className="plan-donut-center"><strong>{eur(income)}</strong><small>{t('plan.perMonth')}</small></div>
               </div>
               <ul className="plan-legend">
                 {buckets.map((b) => (
                   <li key={b.k} title={t(`plan.bucketHint.${b.k}`)}>
-                    <span className="plan-dot" aria-hidden="true" style={{ background: BUCKET_COLOR[b.k] }} />
+                    <span className={`plan-dot plan-dot-${b.k}`} aria-hidden="true" />
                     <span className="plan-lname">{t(`plan.bucket.${b.k}`)}</span>
                     <strong>{eur(b.cents)}</strong>
                     <small>{b.pct}%</small>
@@ -187,7 +186,7 @@ export default async function EconomyPage({ params, searchParams }: {
         {income > 0 && (
         <section className="card plan-cushion plan-area-cush">
           <div className="plan-ring">
-            {donut([{ color: BUCKET_COLOR.cushion, pct: cushionPct }], 76, 6)}
+            {donut([{ key: 'cushion', pct: cushionPct }], 76, 6)}
             <div className="plan-donut-center"><strong>{cushionPct}%</strong></div>
           </div>
           <div>

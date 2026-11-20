@@ -43,8 +43,9 @@ export default async function LocaleLayout({
     signedIn = !!userId;
     if (userId) {
       // Recuerda el idioma con el que navega cada persona para que los avisos
-      // push le lleguen en el mismo (ver supabase/migrations/0040_push_locale.sql).
-      await supabase.from('profiles').update({ locale }).eq('id', userId).neq('locale', locale);
+      // push le lleguen en el mismo (0040_push_locale.sql). Se hace por RPC: desde
+      // 0033_hardening.sql no hay política de UPDATE directo a profiles (0050_set_my_locale.sql).
+      await supabase.rpc('set_my_locale', { p_locale: locale });
     }
   } catch {
     // Supabase sin configurar: la app se muestra igualmente (ver README).

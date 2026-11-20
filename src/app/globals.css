@@ -706,6 +706,17 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .plan-hero-grid { display: grid; gap: 12px; align-items: center; justify-items: center; }
 .plan-donut, .plan-ring { position: relative; line-height: 0; flex: none; }
 .plan-svg { transform: rotate(0deg); }
+/* Los cinco destinos comparten color entre el donut y la leyenda. Se usan clases en vez de
+   estilos inline: style-src solo admite 'self' y el CSP bloquearía cualquier style="". */
+.plan-seg { stroke: var(--bucket); }
+.plan-seg-fixed, .plan-dot-fixed { --bucket: #8a6d3b; }
+.plan-seg-daily, .plan-dot-daily { --bucket: #d8b355; }
+.plan-seg-wants, .plan-dot-wants { --bucket: #7a93c4; }
+.plan-seg-savings, .plan-dot-savings { --bucket: #6f8f66; }
+.plan-seg-cushion, .plan-dot-cushion { --bucket: #c1714a; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.plan-title { margin: 0; }
+.plan-views { margin: 0; }
 .plan-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; text-align: center; }
 .plan-donut-center strong { font-family: var(--font-head); font-size: 1.15rem; }
 .plan-ring .plan-donut-center strong { font-size: .95rem; }
@@ -714,7 +725,7 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .plan-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 3.2rem; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid var(--line); }
 .plan-legend li:last-child { border-bottom: 0; }
 .plan-legend small { color: var(--ink-soft); text-align: right; }
-.plan-dot { width: 12px; height: 12px; border-radius: 50%; }
+.plan-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bucket); }
 .plan-cushion { display: flex; align-items: center; gap: 14px; }
 .plan-cushion h2 { margin: 0 0 2px; font-size: 1.05rem; }
 .plan-cushion p { margin: 2px 0; }

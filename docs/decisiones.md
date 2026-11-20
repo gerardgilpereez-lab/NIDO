@@ -796,3 +796,14 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   gastos fijos por defecto (editable). Los cinco destinos suman siempre exactamente el sueldo.
 - Migración `0049_economia_simple.sql`: `budget_items` y `budget_plans` con RLS (lo personal solo lo lee su
   dueño) y escritura solo por funciones (`save_budget_item`, `delete_budget_item`, `save_budget_plan`).
+
+## Guardado del idioma para push: corrección (20-11-2026)
+
+- `0033_hardening.sql` retiró `profiles_update_own`, así que el `UPDATE` que `src/app/[locale]/layout.tsx`
+  hacía a `profiles.locale` era rechazado por RLS sin aviso. Como los push leen ese campo
+  (`0040_push_locale.sql`), seguían saliendo siempre en español aunque la persona navegara en catalán o inglés.
+- Migración `0050_set_my_locale.sql`: función `public.set_my_locale(text)` `SECURITY DEFINER` que valida
+  `auth.uid()`, admite solo `es`/`ca`/`en` y actualiza únicamente la fila propia; no se reabre ningún
+  `UPDATE` directo a `profiles`. La app llama a la RPC en cada visita.
+- Pendiente en producción: aplicar `0040_push_locale.sql` (si no está ya) y `0050_set_my_locale.sql` desde el
+  SQL Editor de Supabase. Sin esas migraciones el código sigue funcionando, pero los push no cambian de idioma.
