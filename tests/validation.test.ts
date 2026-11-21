@@ -112,7 +112,7 @@ describe('recuperar contraseña', () => {
     expect(resetRequestSchema.parse({ email: '  Ana@Casa.ES ' }).email).toBe('ana@casa.es');
     expect(resetRequestSchema.safeParse({ email: 'no-es-correo' }).success).toBe(false);
   });
-  it('exige contraseña nueva de 10 a 72 caracteres', async () => {
+  it('exige contraseña nueva de 8 a 72 caracteres', async () => {
     const { newPasswordSchema } = await import('../src/lib/validation');
     expect(newPasswordSchema.safeParse({ password: 'corta' }).success).toBe(false);
     expect(newPasswordSchema.safeParse({ password: 'a'.repeat(73) }).success).toBe(false);
