@@ -859,3 +859,8 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   en Chromium y contra un Supabase de relleno (no toca datos reales).
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
+
+
+## Despliegue en Vercel (21-11-2026)
+
+- El commit `2cffe2b` quedó bloqueado por Vercel porque el correo del autor no coincidía con la cuenta de GitHub. Se corrige con un commit posterior firmado por la cuenta de GitHub; el contenido de `2cffe2b` se despliega con él.
