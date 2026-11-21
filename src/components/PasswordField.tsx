@@ -11,7 +11,7 @@ export default function PasswordField({ label, show, hide, mirror = false }: { l
     <div className="pwfield">
       <label htmlFor="pw-main">{label}</label>
       <div className="pwrow">
-        <input id="pw-main" name="password" type={visible ? 'text' : 'password'} autoComplete="new-password" required minLength={10} maxLength={72} value={value} onChange={(e) => setValue(e.target.value)} aria-describedby="pw-hint" />
+        <input id="pw-main" name="password" type={visible ? 'text' : 'password'} autoComplete="new-password" required minLength={8} maxLength={72} value={value} onChange={(e) => setValue(e.target.value)} aria-describedby="pw-hint" />
         <button type="button" className="pwtoggle" aria-pressed={visible} onClick={() => setVisible((v) => !v)}>{visible ? hide : show}</button>
       </div>
       {mirror && <input type="hidden" name="password2" value={value} />}
