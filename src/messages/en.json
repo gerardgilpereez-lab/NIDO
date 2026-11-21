@@ -4,6 +4,7 @@
     "tagline": "Your home organised in one place — family or flatshare.",
     "skipLink": "Skip to content",
     "close": "Dismiss",
+    "offlineBanner": "You're offline. You can keep reading what's already loaded; shopping will be sent when you're back.",
     "confirmOk": "Confirm",
     "confirmCancel": "Cancel"
   },
@@ -49,6 +50,9 @@
     "hello": "Hi, {name}",
     "households": "Your households",
     "empty": "You don't have a household yet. Create the first one.",
+    "welcome": "Your household, up and running in a minute",
+    "welcomeHelp": "Create a household if you're starting fresh, or join your family's with the code they've shared.",
+    "welcomeNote": "You can then invite the people you live with and turn on phone notifications.",
     "newHousehold": "New household",
     "householdName": "Household name",
     "create": "Create household",

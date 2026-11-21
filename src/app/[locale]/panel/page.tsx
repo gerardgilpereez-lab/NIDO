@@ -51,33 +51,56 @@ export default async function PanelPage({
       {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
 
       {memberships.length === 0 ? (
-        <p>{t('panel.empty')}</p>
+        <div className="onboarding">
+          <h2>{t('panel.welcome')}</h2>
+          <p>{t('panel.welcomeHelp')}</p>
+          <div className="onboarding-options">
+            <section>
+              <h3>{t('panel.newHousehold')}</h3>
+              <form action={createHousehold}>
+                <label>{t('panel.householdName')}<input name="name" required maxLength={80} autoFocus /></label>
+                <button type="submit" className="button">{t('panel.create')}</button>
+              </form>
+            </section>
+            <section>
+              <h3>{t('join.title')}</h3>
+              <p><small>{t('join.help')}</small></p>
+              <form action={joinHousehold}>
+                <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
+                <button type="submit" className="button ghost">{t('join.submit')}</button>
+              </form>
+            </section>
+          </div>
+          <p><small>{t('panel.welcomeNote')}</small></p>
+        </div>
       ) : (
-        <ul className="households">
-          {memberships.map((m) => (
-            <li key={m.households!.id}>
-              <Link href={`/hogar/${m.households!.id}`}><strong>{m.households!.name}</strong></Link>{' '}
-              <span className="badge">
-                {HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+        <>
+          <ul className="households">
+            {memberships.map((m) => (
+              <li key={m.households!.id}>
+                <Link href={`/hogar/${m.households!.id}`}><strong>{m.households!.name}</strong></Link>{' '}
+                <span className="badge">
+                  {HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-      <details className="section" open={memberships.length === 0}>
-        <summary>{t('panel.addHousehold')}</summary>
-        <h3>{t('panel.newHousehold')}</h3>
-        <form action={createHousehold}>
-          <label>{t('panel.householdName')}<input name="name" required maxLength={80} /></label>
-          <button type="submit" className="button">{t('panel.create')}</button>
-        </form>
-        <h3>{t('join.title')}</h3>
-        <form action={joinHousehold}>
-          <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
-          <button type="submit" className="button">{t('join.submit')}</button>
-        </form>
-      </details>
+          <details className="section">
+            <summary>{t('panel.addHousehold')}</summary>
+            <h3>{t('panel.newHousehold')}</h3>
+            <form action={createHousehold}>
+              <label>{t('panel.householdName')}<input name="name" required maxLength={80} /></label>
+              <button type="submit" className="button">{t('panel.create')}</button>
+            </form>
+            <h3>{t('join.title')}</h3>
+            <form action={joinHousehold}>
+              <label>{t('join.code')}<input name="code" autoComplete="off" required maxLength={30} placeholder="XXXX-XXXX-XXXX" /></label>
+              <button type="submit" className="button">{t('join.submit')}</button>
+            </form>
+          </details>
+        </>
+      )}
 
       <details className="section">
         <summary>{t('push.title')}</summary>

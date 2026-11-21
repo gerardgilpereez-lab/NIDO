@@ -23,7 +23,7 @@ jobs:
       # Valores de relleno: el build solo comprueba que compila. Las páginas son
       # dinámicas y no se conectan a Supabase durante la compilación.
       NEXT_PUBLIC_SUPABASE_URL: https://ci.invalid.supabase.co
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-key-0000000000
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -35,6 +35,25 @@ jobs:
       - run: npm run lint
       - run: npm run test:unit
       - run: npm run build
+
+  e2e:
+    name: E2E de humo (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Las pruebas de humo no usan un Supabase real: solo tocan páginas públicas y el login.
+      NEXT_PUBLIC_SUPABASE_URL: https://ci.invalid.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-key-0000000000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
 
   database:
     name: Pruebas de base de datos (PostgreSQL real)

@@ -39,18 +39,20 @@ antigua, archivada).
 | `npm run build` | Compilación de producción |
 | `npm run lint` | Revisión de estilo |
 | `npm run typecheck` | Revisión de tipos |
-| `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, SEO, etc.); **130 pasan** |
+| `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, SEO, etc.); **135 pasan** |
 | `npm run test:db` | Pruebas de autorización contra PostgreSQL real |
 | `npm test` | Unitarias + de base de datos |
+| `npm run test:e2e` | E2E de humo con Playwright (compila en modo producción) |
 | `npm run gen:permissions` | Regenera el SQL de la matriz de permisos desde `src/lib/permissions.ts` |
 
 Nota: en este Windows `npm test` no puede iniciar la base embebida porque falta el paquete
 nativo `@embedded-postgres/windows-x64` (las 197 pruebas de base de datos quedan sin ejecutar
 aquí). Las unitarias y la compilación sí pasan.
 
-CI: `.github/workflows/ci.yml` ejecuta en cada push/PR a `main` tipos, lint, unitarias y build,
-y en un trabajo aparte las pruebas de base de datos en Linux (donde sí se instala el binario
-nativo de PostgreSQL embebido).
+CI: `.github/workflows/ci.yml` ejecuta en cada push/PR a `main` tres trabajos: tipos, lint,
+unitarias y build; pruebas de base de datos en Linux (donde sí se instala el binario nativo de
+PostgreSQL embebido); y E2E de humo con Playwright en Chromium. La primera vez que se ejecutan
+las E2E en local hace falta `npx playwright install chromium`.
 
 ## Estructura
 
@@ -59,15 +61,16 @@ nativo de PostgreSQL embebido).
   salud, chat, miembros; documentos y farmacias conservan rutas de redirección/compatibilidad.
 - `src/components/` — componentes compartidos. Los relevantes para la PWA son
   `RegisterServiceWorker.tsx` (registra `/sw.js` en toda la app), `PushToggle.tsx` (suscripción
-  a push) y `ClearOfflineQueue.tsx` (borra cola y caché al cerrar sesión o borrar cuenta).
+  a push), `ConnectionNotice.tsx` (aviso al perder conexión) y `ClearOfflineQueue.tsx` (borra
+  cola y caché al cerrar sesión o borrar cuenta).
 - `src/i18n/` y `src/messages/` — español, catalán e inglés.
 - `src/lib/permissions.ts` — matriz de permisos (fuente de verdad; el SQL se genera y se comprueba).
 - `src/lib/budget.ts` — reparto recomendado de la Economía simple.
 - `src/proxy.ts` — rutas por idioma y refresco de sesión.
 - `public/info.html` y `public/privacidad.html` — portada y privacidad, con CSP por hash.
-- `public/manifest.webmanifest`, `public/sw.js` — PWA y compra sin conexión.
+- `public/offline.html`, `public/sw.js`, `src/app/manifest.ts` — PWA, página sin conexión y compra offline.
 - `supabase/migrations/` — esquema, RLS y funciones (`0001`–`0050`).
-- `tests/`, `tests/db/` — pruebas unitarias y de base de datos.
+- `tests/`, `tests/db/`, `tests/e2e/` — pruebas unitarias, de base de datos y E2E de humo.
 - `docs/decisiones.md` — decisiones de producto, limitaciones e historial de fases.
 
 ## Seguridad
@@ -94,7 +97,9 @@ nativo de PostgreSQL embebido).
 | Cuidador invitado | Nada por defecto; se le concede lo necesario. Nunca Economía, miembros ni ajustes. Exige fecha de fin. |
 
 Invitaciones: código de un solo uso (`XXXX-XXXX-XXXX`), con caducidad, anulable y guardado solo
-como hash. Retirar a alguien o caducar su acceso le quita el acceso al instante.
+como hash. Se comparte con un enlace (`/unirse?codigo=…`) que pasa por login o registro y conserva
+el código aunque la cuenta se confirme por correo desde otro dispositivo. Retirar a alguien o
+caducar su acceso le quita el acceso al instante.
 
 ## Funcionalidad por fases
 
@@ -110,7 +115,7 @@ como hash. Retirar a alguien o caducar su acceso le quita el acceso al instante.
 | 8 — IA | No empezada |
 | Economía v1 (fases 1–5: reparto, contratos, banca, previsión, CSV) | Archivada en la etiqueta `economia-v1`; tablas antiguas intactas |
 | Economía simple | Sueldo, fijos y reparto recomendado; planes «Mi plan» y «Hogar»; migración `0049` |
-| Consolidación actual | PWA global, push localizado, CSP, accesibilidad y arreglos de producción (20-11-2026) |
+| Consolidación actual | Primer uso guiado, PWA con página sin conexión, push localizado, CSP, E2E de humo y arreglos de producción (20-11-2026) |
 
 Farmacias de guardia está desactivado y su URL lleva a Hoy; Responsabilidades redirige a
 `/tareas#rutinas`. Banca sigue oculta (`FEATURES.banking = false`).
@@ -125,8 +130,9 @@ Deployments que el despliegue esté en **Ready** antes de comprobar la web.
 
 ## Pendientes conocidos (revisión del 20-11-2026)
 
-- No hay todavía pruebas E2E de los flujos completos (registro, invitación, compra, salud, push).
+- Las E2E cubren las páginas públicas, el login y la página sin conexión; faltan los flujos
+  autenticados completos (registro, invitación, compra, salud, push), que necesitan datos de prueba.
 - No hay monitorización de errores ni analítica; un fallo en producción se detecta por aviso de
-  una persona, no por una alerta.
+  una persona, no por una alerta. Sentry y el uptime quedan pendientes de cuenta externa.
 - En este Windows `npm test` no puede levantar PostgreSQL embebido; el CI en Linux sí lo hace.
 - Queda revisar si proceden las migraciones antiguas `0041`, `0042` y `0044`.

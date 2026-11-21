@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import manifest from '@/app/manifest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 
@@ -28,5 +29,28 @@ describe('pulido de lanzamiento', () => {
     const salud = readFileSync(new URL('src/app/[locale]/hogar/[id]/salud/page.tsx', root), 'utf8');
     expect(salud).not.toContain('<p className="inline">');
     expect(salud).toContain('<div className="inline">');
+  });
+
+  it('el manifest identifica la PWA y declara su ámbito', () => {
+    const m = manifest();
+    expect(m.id).toBe('/');
+    expect(m.scope).toBe('/');
+    expect(m.display).toBe('standalone');
+    expect(m.icons?.some((i) => i.purpose === 'maskable')).toBe(true);
+  });
+
+  it('el primer uso ofrece crear o unirse, y crear lleva al hogar', () => {
+    const panel = readFileSync(new URL('src/app/[locale]/panel/page.tsx', root), 'utf8');
+    expect(panel).toContain("t('panel.welcome')");
+    expect(panel).toContain('onboarding-options');
+    const actions = readFileSync(new URL('src/app/[locale]/actions.ts', root), 'utf8');
+    expect(actions).toContain('`/hogar/${data}`');
+  });
+
+  it('el código de invitación sobrevive a la confirmación del correo', () => {
+    const actions = readFileSync(new URL('src/app/[locale]/actions.ts', root), 'utf8');
+    expect(actions).toContain('&codigo=${encodeURIComponent(codigo)}');
+    const callback = readFileSync(new URL('src/app/[locale]/auth/callback/route.ts', root), 'utf8');
+    expect(callback).toContain('/unirse${inviteQuery}');
   });
 });

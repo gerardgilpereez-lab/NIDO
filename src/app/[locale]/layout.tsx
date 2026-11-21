@@ -11,6 +11,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import Logo from '@/components/Logo';
 import MenuDetails from '@/components/MenuDetails';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
+import ConnectionNotice from '@/components/ConnectionNotice';
 import RegisterServiceWorker from '@/components/RegisterServiceWorker';
 import { signOut } from './actions';
 import '../globals.css';
@@ -22,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t('name'), template: `%s · ${t('name')}` },
     description: t('tagline'),
+    applicationName: 'Nido',
+    appleWebApp: { capable: true, title: 'Nido', statusBarStyle: 'default' },
     icons: {
       icon: [
         { url: '/icon.svg', type: 'image/svg+xml' },
@@ -74,6 +77,7 @@ export default async function LocaleLayout({
       <body>
         <RegisterServiceWorker />
         <NextIntlClientProvider>
+          <ConnectionNotice />
           <ConfirmGuard okLabel={ta('confirmOk')} cancelLabel={ta('confirmCancel')} />
           <a href="#main" className="skip">{ta('skipLink')}</a>
           <header className="bar">

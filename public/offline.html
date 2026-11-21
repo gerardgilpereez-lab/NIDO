@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2c5282">
+  <title>Sin conexión · Nido</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/offline.css">
+</head>
+<body>
+  <main class="card" data-lang="es">
+    <img src="/icon.svg" alt="" width="64" height="64">
+    <h1>Sin conexión</h1>
+    <p>Ahora mismo no hay internet. Lo que ya tenías abierto sigue disponible y la lista de la compra se guardará para enviarla al volver.</p>
+    <button type="button" class="button retry">Reintentar</button>
+    <small>Nido volverá solo cuando recuperes la conexión.</small>
+  </main>
+  <main class="card" data-lang="ca" hidden>
+    <img src="/icon.svg" alt="" width="64" height="64">
+    <h1>Sense connexió</h1>
+    <p>Ara mateix no hi ha internet. El que ja tenies obert continua disponible i la llista de la compra es desarà per enviar-la en tornar.</p>
+    <button type="button" class="button retry">Torna-ho a provar</button>
+    <small>Nido tornarà sol quan recuperis la connexió.</small>
+  </main>
+  <main class="card" data-lang="en" hidden>
+    <img src="/icon.svg" alt="" width="64" height="64">
+    <h1>You're offline</h1>
+    <p>There's no internet right now. What you already had open is still available, and your shopping list will be saved and sent when you're back.</p>
+    <button type="button" class="button retry">Try again</button>
+    <small>Nido will come back on its own when you're online.</small>
+  </main>
+  <script src="/offline.js"></script>
+</body>
+</html>

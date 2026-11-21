@@ -23,4 +23,18 @@ describe('service worker y compra sin conexión', () => {
     expect(clear).toContain("key.startsWith('nido-offline-')");
     expect(clear).toContain('caches.delete(key)');
   });
+
+  it('la página sin conexión se precarga y se sirve al fallar una navegación', () => {
+    const sw = read('public/sw.js');
+    expect(sw).toContain("const OFFLINE = '/offline.html'");
+    expect(sw).toContain('c.add(u).catch(() => undefined)');
+    expect(sw).toContain('fetch(req).catch(() => offline())');
+    expect(read('public/offline.html')).toContain('data-lang="es"');
+    expect(read('public/offline.js')).toContain("window.addEventListener('online'");
+  });
+
+  it('avisa en toda la app cuando no hay conexión', () => {
+    expect(read('src/app/[locale]/layout.tsx')).toContain('ConnectionNotice');
+    expect(read('src/components/ConnectionNotice.tsx')).toContain("window.addEventListener('offline'");
+  });
 });

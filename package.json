@@ -11,7 +11,8 @@
     "test": "vitest run",
     "gen:permissions": "node scripts/gen-role-permissions.mjs",
     "test:db": "vitest run tests/db",
-    "test:unit": "vitest run --exclude tests/db"
+    "test:unit": "vitest run --exclude tests/db",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -24,6 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",

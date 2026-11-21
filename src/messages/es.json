@@ -4,6 +4,7 @@
     "tagline": "Tu hogar organizado en un solo lugar, en familia o compartiendo piso.",
     "skipLink": "Saltar al contenido",
     "close": "Cerrar aviso",
+    "offlineBanner": "Sin conexión. Puedes seguir consultando lo que ya está cargado; la compra se enviará al volver.",
     "confirmOk": "Confirmar",
     "confirmCancel": "Cancelar"
   },
@@ -49,6 +50,9 @@
     "hello": "Hola, {name}",
     "households": "Tus hogares",
     "empty": "Todavía no tienes ningún hogar. Crea el primero.",
+    "welcome": "Tu hogar, en marcha en un minuto",
+    "welcomeHelp": "Crea un hogar si empiezas de cero, o únete al de tu familia con el código que te han pasado.",
+    "welcomeNote": "Después podrás invitar a quien viva contigo y activar los avisos en el móvil.",
     "newHousehold": "Nuevo hogar",
     "householdName": "Nombre del hogar",
     "create": "Crear hogar",

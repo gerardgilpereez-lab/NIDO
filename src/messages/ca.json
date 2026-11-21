@@ -4,6 +4,7 @@
     "tagline": "La teva llar organitzada en un sol lloc, en família o compartint pis.",
     "skipLink": "Salta al contingut",
     "close": "Tanca l'avís",
+    "offlineBanner": "Sense connexió. Pots seguir consultant el que ja està carregat; la compra s'enviarà en tornar.",
     "confirmOk": "Confirma",
     "confirmCancel": "Cancel·la"
   },
@@ -49,6 +50,9 @@
     "hello": "Hola, {name}",
     "households": "Les teves llars",
     "empty": "Encara no tens cap llar. Crea la primera.",
+    "welcome": "La teva llar, en marxa en un minut",
+    "welcomeHelp": "Crea una llar si comences de zero, o uneix-te a la de la teva família amb el codi que t'han passat.",
+    "welcomeNote": "Després podràs convidar qui visqui amb tu i activar els avisos al mòbil.",
     "newHousehold": "Nova llar",
     "householdName": "Nom de la llar",
     "create": "Crear llar",

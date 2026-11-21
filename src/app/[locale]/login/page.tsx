@@ -32,6 +32,7 @@ export default async function LoginPage({
       {(err === 'login_failed' || err === 'email_not_confirmed') && kept.email && (
         <form action={resendConfirmation}>
           <input type="hidden" name="email" value={kept.email} />
+          {codigo && <input type="hidden" name="codigo" value={codigo} />}
           <SubmitButton className="button ghost small">{t('auth.resendConfirm')}</SubmitButton>
         </form>
       )}

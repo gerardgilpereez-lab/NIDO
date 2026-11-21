@@ -835,3 +835,27 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - CI en `.github/workflows/ci.yml`: en cada push/PR a `main` corre tipos, lint, unitarias y build, y en
   un trabajo aparte las pruebas contra PostgreSQL real. El trabajo de base de datos corre en Linux, donde
   sí se instala el binario nativo de `embedded-postgres` que falla en este Windows.
+
+## Primer uso, invitación persistente, sin conexión y E2E (20-11-2026)
+
+- **Primer uso**: «Mis hogares» ya no enseña un desplegable vacío. Si la cuenta no pertenece a ningún
+  hogar, aparece una bienvenida con dos caminos claros —crear un hogar o unirse con un código— y una nota
+  de lo que viene después. Al crear, `create_household` devuelve el id y la persona aterriza directamente
+  en su hogar, donde ya existe la tarjeta «Primeros pasos» (invitar, primer evento, primera tarea, avisos).
+- **Invitación que sobrevive al correo**: el código viaja en el `emailRedirectTo` del registro y en el
+  reenvío de confirmación. Al confirmar la cuenta, `/auth/callback` canjea la sesión y lleva a
+  `/unirse?codigo=…` con el código ya escrito, en vez de dejar a la persona en «Mis hogares» sin contexto.
+  Si el enlace se abre en otro navegador, el login conserva el código. El código se valida con la misma
+  expresión que el resto del flujo (`^[A-Za-z0-9-]{1,30}$`), nunca se usa como redirección abierta.
+- **Sin conexión**: `public/offline.html` (es/ca/en, CSS y JS externos para respetar la CSP) se precarga
+  en la caché del service worker al instalar. Cualquier navegación que falle sin red muestra esa página,
+  no el error del navegador; la compra sigue con su copia guardada. `ConnectionNotice` avisa de forma
+  discreta en toda la app cuando se pierde la conexión.
+- **Manifest**: se añaden `id`, `scope`, `lang`, `dir`, `categories` y `orientation: any`; el layout declara
+  `appleWebApp` para que iOS la abra en modo aplicación al añadirla a la pantalla de inicio.
+- **E2E de humo** con Playwright (`tests/e2e/`): portada, privacidad, robots, sitemap, favicon, manifest,
+  página sin conexión y login, más una prueba real de que el service worker sirve la página offline. La
+  configuración compila en modo producción para comprobar también la CSP. En CI corre como tercer trabajo,
+  en Chromium y contra un Supabase de relleno (no toca datos reales).
+- **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
+  revisión legal, prueba en iOS real y ficha de Play Store con TWA.

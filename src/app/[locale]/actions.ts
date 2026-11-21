@@ -54,10 +54,13 @@ export async function signUp(formData: FormData) {
 
   const origin = await siteOrigin();
   const supabase = await createClient();
+  // El código de invitación viaja también en el enlace del correo: si la persona confirma
+  // desde otro dispositivo, al volver a la app sigue teniendo delante el hogar al que unirse.
+  const callback = `${origin}/${locale}/auth/callback?tipo=registro${codigo ? `&codigo=${encodeURIComponent(codigo)}` : ''}`;
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { display_name: parsed.data.name, locale }, ...(origin ? { emailRedirectTo: `${origin}/${locale}/auth/callback?tipo=registro` } : {}) },
+    options: { data: { display_name: parsed.data.name, locale }, ...(origin ? { emailRedirectTo: callback } : {}) },
   });
   if (error) return go('/registro', withCode({ error: signUpError(error.code) }));
   if (!data.session) return go('/login', withCode({ info: 'check_email' }));
@@ -82,18 +85,21 @@ export async function signIn(formData: FormData) {
 
 // Reenvía el correo de confirmación. Responde siempre igual (exista o no la cuenta) para no revelar quién tiene cuenta.
 export async function resendConfirmation(formData: FormData) {
+  const codigo = codeOf(formData);
   const parsed = resetRequestSchema.safeParse({ email: formData.get('email') });
-  if (!parsed.success) return go('/login', { error: 'invalid' });
+  if (!parsed.success) return go('/login', codigo ? { error: 'invalid', codigo } : { error: 'invalid' });
   const locale = await getLocale();
   const origin = await siteOrigin();
   const supabase = await createClient();
+  const callback = `${origin}/${locale}/auth/callback?tipo=registro${codigo ? `&codigo=${encodeURIComponent(codigo)}` : ''}`;
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: parsed.data.email,
-    ...(origin ? { options: { emailRedirectTo: `${origin}/${locale}/auth/callback?tipo=registro` } } : {}),
+    ...(origin ? { options: { emailRedirectTo: callback } } : {}),
   });
+  const q = (info: string): Query => (codigo ? { info, codigo } : { info });
   if (error?.code === 'over_email_send_rate_limit' || error?.status === 429) return go('/login', { error: 'email_rate_limit' });
-  return go('/login', { info: 'check_email' });
+  return go('/login', q('check_email'));
 }
 
 // Pide el correo de recuperación. Responde siempre igual (exista o no la cuenta) para no revelar quién tiene cuenta.
@@ -137,9 +143,10 @@ export async function createHousehold(formData: FormData) {
   if (!parsed.success) return go('/panel', { error: 'invalid' });
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc('create_household', { p_name: parsed.data.name });
-  if (error) return go('/panel', { error: /duplicate name/.test(error.message) ? 'duplicate_household' : 'household_failed' });
-  return go('/panel', { info: 'created' });
+  const { data, error } = await supabase.rpc('create_household', { p_name: parsed.data.name });
+  if (error || typeof data !== 'string') return go('/panel', { error: error && /duplicate name/.test(error.message) ? 'duplicate_household' : 'household_failed' });
+  // Directo al hogar recién creado: allí están los primeros pasos y el aviso para invitar.
+  return go(`/hogar/${data}`, { info: 'created' });
 }
 
 export async function savePushPrefs(formData: FormData) {
