@@ -29,8 +29,8 @@ export default async function ResetPasswordPage({
       <h1>{t('auth.resetTitle')}</h1>
       {err && <p role="alert" className="error">{t(`errors.${err}`)}</p>}
       <form action={updatePassword}>
-        <label>{t('auth.newPassword')}<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
-        <label>{t('auth.confirmPassword')}<input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={72} /></label>
+        <label>{t('auth.newPassword')}<input name="password" type="password" autoComplete="new-password" required minLength={8} maxLength={72} /></label>
+        <label>{t('auth.confirmPassword')}<input name="password2" type="password" autoComplete="new-password" required minLength={8} maxLength={72} /></label>
         <small>{t('auth.passwordHint')}</small>
         <button type="submit" className="button">{t('auth.savePassword')}</button>
       </form>
