@@ -873,6 +873,20 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   `bypassCSP` porque el CSP con nonce bloquearía su script de inyección; es solo de prueba.
 - **Pendiente dentro del bloque**: extender los E2E a KW3 (INP) y a las pantallas autenticadas de compra,
   salud y push, y generar los tipos de Supabase (`supabase gen types`) para sustituir los `as` casts.
+
+## Nueva identidad: cálida y premium (24-11-2026)
+
+- Se cambia el sistema visual completo por una paleta **crema y terracota sobre verde bosque**, con
+  Bricolage para titulares y Public Sans para texto, más ritmo editorial, tarjetas con sombra suave y
+  esquinas generosas. Aplica a la app (`globals.css`), a la portada (`info.html`), a `privacidad.html`
+  y a la página sin conexión. Modo noche con la misma identidad, no el azul anterior.
+- **Logo e iconos rediseñados**: una «n» que abraza un nido, en verde bosque con el detalle terracota.
+  Se han regenerado `icon.svg`, los PNG de 192/512/maskable/Apple y `favicon.ico` con Playwright.
+  El `manifest` y el `theme-color` usan los nuevos colores.
+- Al tocar el `<style>` de `info.html` y `privacidad.html` se han **recalculado sus hashes SHA-256** en
+  `next.config.ts`; `tests/csp.test.ts` y las E2E de CSP, axe y Web Vitals siguen en verde.
+- La dirección se eligió explícitamente frente a las alternativas minimalista fría, oscura tecnológica
+  y azul pulido: el objetivo era diferenciarse de la app familiar genérica sin perder calidez.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

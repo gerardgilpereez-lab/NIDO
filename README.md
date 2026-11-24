@@ -9,6 +9,10 @@ Farmacías/Rutinas redirigidas), la Economía antigua se archivó en la etiqueta
 sustituyó por «Economía simple». La fase activa es de **consolidación**: PWA, push en el idioma de
 cada persona, CSP, accesibilidad y cierre de detalles. La fase 8 (IA) no está empezada.
 
+La identidad visual es **cálida y premium**: crema y terracota sobre verde bosque, titulares Bricolage
+y un logotipo propio (una «n» que abraza un nido). La misma paleta se usa en la portada, la app, la
+política de privacidad y la página sin conexión, con modo noche coordinado.
+
 ## Qué necesitas
 
 1. **Node.js 22 o superior** (versión LTS).
