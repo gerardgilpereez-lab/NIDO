@@ -4,14 +4,16 @@
  * sobrescribirlas; el fichero real nunca se lee ni se modifica.
  */
 import { spawn } from 'node:child_process';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = process.cwd();
 const PORT = process.env.E2E_PORT ?? '3100';
 // NODE_OPTIONS no admite comillas con espacios: copiamos el preload a una ruta sin ellos.
-const preload = path.join(tmpdir(), 'opencode', 'nido-e2e-lock.cjs');
+const preloadDir = path.join(tmpdir(), 'opencode');
+mkdirSync(preloadDir, { recursive: true });
+const preload = path.join(preloadDir, 'nido-e2e-lock.cjs');
 copyFileSync(path.join(root, 'tests', 'e2e', 'lock-env.cjs'), preload);
 const nextBin = path.join(root, 'node_modules', 'next', 'dist', 'bin', 'next');
 
