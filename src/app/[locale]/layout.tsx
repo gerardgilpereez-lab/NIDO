@@ -16,7 +16,7 @@ import RegisterServiceWorker from '@/components/RegisterServiceWorker';
 import { signOut } from './actions';
 import '../globals.css';
 
-export const viewport: Viewport = { themeColor: '#1c1c1e' };
+export const viewport: Viewport = { themeColor: '#294b63' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');

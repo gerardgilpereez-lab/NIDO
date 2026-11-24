@@ -965,6 +965,13 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Se recalcularon los hashes CSP de `info.html` y `privacidad.html`. Las 18 E2E pasan, incluyendo axe en
   claro, axe en pantallas autenticadas, carga de fuentes y presupuesto de Web Vitals. Se añadió un test
   que verifica que Inter y Jakarta cargan desde el propio dominio.
+- **Ajuste posterior**: el usuario pidió volver a la paleta azul anterior sin perder las mejoras gráficas.
+  Se restauraron los tokens azules (día `#f6fafd`/`#355f7a`, noche `#101c27`/`#a8cbe4`) en app, portada,
+  privacidad y offline, manteniendo Jakarta/Inter, glass, bento y micro-interacciones.
+- **Causa del CI rojo**: axe detectó `color-contrast` en la portada (texto `#5b7387` sobre `#f0f0f3`,
+  4,34:1) y en modo noche (botones blancos sobre `#a8cbe4`, 1,7:1), además de un `aria-label` que no
+  coincidía con el texto del botón de tema. Se oscureció el texto secundario, se añadió `--on-primary`
+  para los botones y se quitó ese `aria-label`. Ahora pasan **20 E2E**, incluido axe en modo noche.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

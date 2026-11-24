@@ -19,6 +19,22 @@ test.describe('accesibilidad (WCAG 2.1 A/AA)', () => {
   }
 });
 
+test.describe('accesibilidad en modo noche', () => {
+  for (const path of ['/info.html', '/es/login']) {
+    test(`${path} sin violaciones críticas ni graves en modo noche`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const serious = results.violations
+        .filter((v) => v.impact === 'critical' || v.impact === 'serious')
+        .map((v) => `${v.id} (${v.nodes.length})`);
+      expect(serious, `${path}: ${JSON.stringify(results.violations.map((v) => v.id))}`).toEqual([]);
+    });
+  }
+});
+
 test.describe('accesibilidad en pantallas autenticadas', () => {
   test('Hoy y Compra sin violaciones críticas ni graves', async ({ page }) => {
     await page.goto('/es/login');
