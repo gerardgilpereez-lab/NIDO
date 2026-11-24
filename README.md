@@ -13,6 +13,9 @@ La identidad visual es **azul sereno**: blanco, azul pizarra y azul marino, con 
 propias y un logotipo de nido tejado con tejadillo y cuatro puntos de la familia. La misma paleta se usa en la portada, la app, la
 política de privacidad y la página sin conexión, con modo noche coordinado.
 
+La app incluye buscador global, resumen del día, estados vacíos con una acción clara, notificaciones con
+enlace directo al módulo, exportación del historial de salud y auditoría completa para administradores.
+
 ## Qué necesitas
 
 1. **Node.js 22 o superior** (versión LTS).

@@ -359,7 +359,12 @@
     "stepInvite": "Convida qui viu amb tu",
     "stepEvent": "Crea el primer esdeveniment",
     "stepTask": "Crea la primera tasca",
-    "stepPush": "Activa els avisos al mòbil"
+    "stepPush": "Activa els avisos al mòbil",
+    "summary": "El teu dia d'un cop d'ull",
+    "sumEvents": "Esdeveniments avui",
+    "sumTasks": "Tasques",
+    "sumNotices": "Avisos",
+    "sumUpcoming": "Propers 7 dies"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",
@@ -758,7 +763,10 @@
     "stockLeft": "Queden {n}",
     "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})",
     "stockHint": "Indica quantes pastilles tens i es restaran soles cada cop que marquis «Donada».",
-    "whoSees": "Qui veu aquesta informació?"
+    "whoSees": "Qui veu aquesta informació?",
+    "adherence": "Adherència d'avui",
+    "adherenceHelp": "{given} de {total} preses registrades com a donades.",
+    "export": "Exportar l'historial (CSV)"
   },
   "docs": {
     "title": "Documents",
@@ -914,7 +922,11 @@
     "digestTitle": "Resum del matí",
     "digestOn": "Un sol avís amb el d'avui (esdeveniments, tasques i preses)",
     "digestAt": "A les",
-    "digestHelp": "Només arriba si tens alguna cosa aquell dia. És opcional i està desactivat per defecte."
+    "digestHelp": "Només arriba si tens alguna cosa aquell dia. És opcional i està desactivat per defecte.",
+    "primingTitle": "Avisos en aquest mòbil?",
+    "primingText": "Nido només t'avisarà del que triïs a «Preferències»: preses, tasques, esdeveniments que marquis i missatges. Pots canviar-ho o desactivar-ho quan vulguis. Res de publicitat.",
+    "primingOk": "Entesos, continuar",
+    "primingCancel": "Ara no"
   },
   "account": {
     "title": "El teu compte",
@@ -1271,5 +1283,13 @@
     "chat": "Xat",
     "group": "Resultats",
     "open": "Obrir"
+  },
+  "audit": {
+    "title": "Activitat completa",
+    "search": "Filtrar per acció…",
+    "filter": "Filtrar",
+    "empty": "No hi ha activitat amb aquest filtre.",
+    "back": "Torna a Membres",
+    "open": "Veure tota l'activitat"
   }
 }

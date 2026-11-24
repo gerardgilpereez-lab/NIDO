@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { siteOrigin } from '@/lib/site-url';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
@@ -313,6 +313,7 @@ export default async function HouseholdPage({
       {isAdmin && (
         <section className="card">
           <h2>{t('hogar.activity.title')}</h2>
+          <p><Link href={`/hogar/${id}/auditoria`}>{t('audit.open')}</Link></p>
           {audit.length === 0 ? <p>{t('hogar.activity.empty')}</p> : (
             <ul className="list">
               {audit.map((a) => (

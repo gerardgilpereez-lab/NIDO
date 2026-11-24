@@ -359,7 +359,12 @@
     "stepInvite": "Invite the people you live with",
     "stepEvent": "Create the first event",
     "stepTask": "Create the first task",
-    "stepPush": "Turn on phone notifications"
+    "stepPush": "Turn on phone notifications",
+    "summary": "Your day at a glance",
+    "sumEvents": "Events today",
+    "sumTasks": "Tasks",
+    "sumNotices": "Notices",
+    "sumUpcoming": "Next 7 days"
   },
   "notif": {
     "event_invited": "You are invited to “{title}”",
@@ -758,7 +763,10 @@
     "stockLeft": "{n} left",
     "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})",
     "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given».",
-    "whoSees": "Who can see this?"
+    "whoSees": "Who can see this?",
+    "adherence": "Today's adherence",
+    "adherenceHelp": "{given} of {total} doses recorded as given.",
+    "export": "Export history (CSV)"
   },
   "docs": {
     "title": "Documents",
@@ -914,7 +922,11 @@
     "digestTitle": "Morning summary",
     "digestOn": "One notification with today (events, tasks and doses)",
     "digestAt": "At",
-    "digestHelp": "It only arrives if you have something that day. Optional and off by default."
+    "digestHelp": "It only arrives if you have something that day. Optional and off by default.",
+    "primingTitle": "Notifications on this phone?",
+    "primingText": "Nido will only notify you about what you choose in Preferences: doses, tasks, events you mark and messages. You can change it or turn it off any time. No ads.",
+    "primingOk": "Got it, continue",
+    "primingCancel": "Not now"
   },
   "account": {
     "title": "Your account",
@@ -1271,5 +1283,13 @@
     "chat": "Chat",
     "group": "Results",
     "open": "Open"
+  },
+  "audit": {
+    "title": "Full activity",
+    "search": "Filter by action…",
+    "filter": "Filter",
+    "empty": "No activity matches that filter.",
+    "back": "Back to Members",
+    "open": "View all activity"
   }
 }

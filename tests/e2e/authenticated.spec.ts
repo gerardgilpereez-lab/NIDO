@@ -12,6 +12,18 @@ async function login(page: import('@playwright/test').Page, email: string) {
 }
 
 test.describe('flujos autenticados contra Supabase de pruebas', () => {
+  test('compra y salud cargan en un hogar recién creado', async ({ page }) => {
+    await login(page, 'owner@example.test');
+    await page.getByLabel('Nombre del hogar').fill('Hogar de pruebas');
+    await page.getByRole('button', { name: 'Crear hogar' }).click();
+    await page.waitForURL(/\/es\/hogar\//);
+
+    await page.getByRole('link', { name: 'Compra', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Compra' })).toBeVisible();
+    await page.getByRole('link', { name: 'Salud' }).click();
+    await expect(page.getByRole('heading', { name: 'Salud' })).toBeVisible();
+  });
+
   test('crear el primer hogar desde la bienvenida', async ({ page }) => {
     await login(page, 'owner@example.test');
 

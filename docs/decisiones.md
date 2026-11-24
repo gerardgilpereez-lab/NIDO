@@ -934,6 +934,20 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   por módulo, muestra el hogar y enlaza directamente a la pantalla correspondiente. Las consultas pasan
   por RLS: solo aparece lo que la persona ya puede ver. Es/ca/en y con `minLength=2`.
 - Nueva E2E autenticada que comprueba que el buscador se abre desde la cabecera y conserva la query.
+
+## Calidad y producto (24-11-2026, tanda 2)
+
+- **Resumen del día** en Hoy: cuatro cifras clicables (eventos de hoy, tareas que requieren atención,
+  avisos sin leer y eventos de los próximos 7 días) con accesos directos.
+- **Deep links en push**: el dispatcher abre el módulo correspondiente según el tipo de aviso
+  (calendario, tareas, salud, chat, economía, documentos) en vez de llevar siempre a Hoy.
+- **Priming antes del permiso push**: la primera vez se explica qué avisos se recibirán y que se pueden
+  cambiar, con opciones de continuar o dejarlo para después.
+- **INP** medido en la E2E de rendimiento y axe extendido a pantallas autenticadas (Hoy y Compra).
+- **Salud**: tarjeta de adherencia del día y exportación del historial a CSV (`/api/health/export`)
+  con RLS, BOM UTF-8 y celdas neutralizadas.
+- **Auditoría completa**: `/hogar/[id]/auditoria` lista los últimos 100 eventos con filtro por acción,
+  accesible solo desde Miembros para administradores; la tarjeta de Miembros sigue mostrando 10.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

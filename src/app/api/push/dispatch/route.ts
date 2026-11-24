@@ -41,6 +41,19 @@ const PREFIX_KEYS: Record<string, string> = {
   'event.invited': 'event_invited', 'event.rsvp': 'event_rsvp',
 };
 
+/** Cada aviso abre directamente el módulo al que pertenece, no siempre la pantalla Hoy. */
+function urlFor(type: string, household: string | null, lang: Lang): string {
+  if (!household) return `/${lang}/panel`;
+  const base = `/${lang}/hogar/${household}`;
+  if (type.startsWith('event.')) return `${base}/calendario`;
+  if (/^(task|routine|responsibility)\./.test(type)) return `${base}/tareas`;
+  if (type.startsWith('health.')) return `${base}/salud`;
+  if (type.startsWith('chat.')) return `${base}/chat`;
+  if (/^(expense|settlement|income|budget)\./.test(type)) return `${base}/gastos`;
+  if (type.startsWith('document.')) return `${base}/documentos`;
+  return base;
+}
+
 type Translate = (key: string, values?: Record<string, string | number | Date>) => string;
 
 function buildText(
@@ -93,7 +106,7 @@ export async function POST(req: Request) {
   const t = createTranslator({ locale: lang, messages: MESSAGES[lang], namespace: 'notif' });
   const text = buildText(t as Translate, type, title, detail, body.payload ?? {});
   const hh = /^[0-9a-f-]{36}$/.test(String(body.household)) ? body.household : null;
-  const payload = JSON.stringify({ title: type === 'chat.message' && title ? title : 'Nido', body: text, url: hh ? `/${lang}/hogar/${hh}` : `/${lang}/panel`, tag: `${type}:${randomUUID()}` });
+  const payload = JSON.stringify({ title: type === 'chat.message' && title ? title : 'Nido', body: text, url: urlFor(type, hh ?? null, lang), tag: `${type}:${randomUUID()}` });
   // Cada aviso lleva su propia etiqueta: con una etiqueta fija (p. ej. «health.dose_due») el móvil sustituye en silencio
   // la notificación anterior que siga en pantalla y la nueva no suena ni sale como banner.
   const urgency = type === 'health.dose_due' ? 'high' : 'normal';

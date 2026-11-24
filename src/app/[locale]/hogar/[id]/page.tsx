@@ -102,6 +102,16 @@ export default async function TodayPage({
         )}
       </section>
 
+      <section className="card summary-card" aria-label={t('today.summary')}>
+        <h2>{t('today.summary')}</h2>
+        <div className="summary-grid">
+          <Link href={`/hogar/${id}/calendario`}><strong>{occs.length}</strong><span>{t('today.sumEvents')}</span></Link>
+          <Link href={`/hogar/${id}/tareas`}><strong>{myTasks.length + attention.length}</strong><span>{t('today.sumTasks')}</span></Link>
+          <Link href="#notices"><strong>{notifs.length}</strong><span>{t('today.sumNotices')}</span></Link>
+          <Link href={`/hogar/${id}/calendario`}><strong>{upcoming.length}</strong><span>{t('today.sumUpcoming')}</span></Link>
+        </div>
+      </section>
+
       {(() => {
         const isAdminRole = myRole === 'owner' || myRole === 'administrator';
         const steps = [
@@ -140,7 +150,7 @@ export default async function TodayPage({
         // Primero lo que hay hoy; los bloques vacíos bajan al final.
         const blocks: Array<{ show: boolean; has: boolean; node: ReactNode }> = [
           { show: true, has: notifs.length > 0, node: (
-      <section key="notices" className="card">
+      <section key="notices" id="notices" className="card">
         <h2>{t('today.notices')}</h2>
         {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
           <>

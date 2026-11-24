@@ -108,7 +108,7 @@ export default async function PanelPage({
         <summary>{t('push.title')}</summary>
         <PushToggle
           publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
-          labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint'), test: t('push.test'), testOk: t('push.testOk'), testNone: t('push.testNone'), testFail: t('push.testFail') }}
+          labels={{ enable: t('push.enable'), disable: t('push.disable'), on: t('push.on'), unsupported: t('push.unsupported'), denied: t('push.denied'), iosHint: t('push.iosHint'), test: t('push.test'), testOk: t('push.testOk'), testNone: t('push.testNone'), testFail: t('push.testFail'), primingTitle: t('push.primingTitle'), primingText: t('push.primingText'), primingOk: t('push.primingOk'), primingCancel: t('push.primingCancel') }}
         />
         <form action={savePushPrefs}>
           <fieldset className="plain">

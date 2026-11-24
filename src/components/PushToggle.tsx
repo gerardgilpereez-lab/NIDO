@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
-type Labels = { enable: string; disable: string; on: string; unsupported: string; denied: string; iosHint: string; test: string; testOk: string; testNone: string; testFail: string };
+type Labels = {
+  enable: string; disable: string; on: string; unsupported: string; denied: string; iosHint: string;
+  test: string; testOk: string; testNone: string; testFail: string;
+  primingTitle: string; primingText: string; primingOk: string; primingCancel: string;
+};
 
 function b64ToBytes(b64: string) {
   const pad = '='.repeat((4 - (b64.length % 4)) % 4);
@@ -14,6 +18,7 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
   const [state, setState] = useState<'loading' | 'unsupported' | 'denied' | 'off' | 'on'>('loading');
   const [testMsg, setTestMsg] = useState<string | null>(null);
   const [testing, setTesting] = useState(false);
+  const [priming, setPriming] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -27,6 +32,11 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
       if (sub) fetch('/api/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) }).catch(() => {});
     })().catch(() => setState('unsupported'));
   }, [publicKey]);
+
+  async function confirmPriming() {
+    setPriming(false);
+    await enable();
+  }
 
   async function enable() {
     const perm = await Notification.requestPermission();
@@ -71,5 +81,14 @@ export default function PushToggle({ publicKey, labels }: { publicKey: string; l
         {testMsg && <p role="status"><small>{testMsg}</small></p>}
       </div>
     )
-    : <p><button type="button" className="button small" onClick={enable}>{labels.enable}</button></p>;
+    : priming ? (
+      <div className="priming">
+        <strong>{labels.primingTitle}</strong>
+        <p><small>{labels.primingText}</small></p>
+        <p className="inline">
+          <button type="button" className="button small" onClick={confirmPriming}>{labels.primingOk}</button>
+          <button type="button" className="link" onClick={() => setPriming(false)}>{labels.primingCancel}</button>
+        </p>
+      </div>
+    ) : <p><button type="button" className="button small" onClick={() => setPriming(true)}>{labels.enable}</button></p>;
 }

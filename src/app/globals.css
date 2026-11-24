@@ -158,6 +158,14 @@ label.check { display: flex; gap: 10px; align-items: center; font-weight: 400; m
 .list li.cancelled s { text-decoration-thickness: 2px; }
 .struck { text-decoration: line-through; color: var(--ink-soft); }
 
+/* Resumen del día */
+.summary-card { border-top: 4px solid var(--action); }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.summary-grid a { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; background: var(--wash); text-decoration: none; color: var(--ink); }
+.summary-grid a:hover { background: var(--action-wash); }
+.summary-grid strong { font: 700 1.9rem/1 var(--font-head); color: var(--action); letter-spacing: -.04em; }
+.summary-grid span { font-size: .82rem; font-weight: 700; color: var(--ink-soft); text-align: center; }
+
 /* Primeros pasos con progreso visible */
 .first-steps { border-top: 4px solid var(--accent); }
 .steps-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -542,6 +550,9 @@ label.check { min-height: 48px; }
 .empty p { margin: 0; max-width: 36ch; }
 .empty-art { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--surface); color: var(--action); box-shadow: 0 6px 18px rgba(29,59,82,.08); }
 .empty-art svg { width: 38px; height: 38px; }
+
+.priming { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 14px 16px; background: var(--wash); }
+.priming strong { display: block; margin-bottom: 4px; }
 
 /* Buscador global */
 .search-form { align-items: end; }

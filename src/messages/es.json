@@ -359,7 +359,12 @@
     "stepInvite": "Invita a quien vive contigo",
     "stepEvent": "Crea el primer evento",
     "stepTask": "Crea la primera tarea",
-    "stepPush": "Activa los avisos en el móvil"
+    "stepPush": "Activa los avisos en el móvil",
+    "summary": "Tu día de un vistazo",
+    "sumEvents": "Eventos hoy",
+    "sumTasks": "Tareas",
+    "sumNotices": "Avisos",
+    "sumUpcoming": "Próximos 7 días"
   },
   "notif": {
     "event_invited": "Te invitan al evento «{title}»",
@@ -758,7 +763,10 @@
     "stockLeft": "Quedan {n}",
     "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})",
     "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada».",
-    "whoSees": "¿Quién ve esta información?"
+    "whoSees": "¿Quién ve esta información?",
+    "adherence": "Adherencia de hoy",
+    "adherenceHelp": "{given} de {total} tomas registradas como dadas.",
+    "export": "Exportar historial (CSV)"
   },
   "docs": {
     "title": "Documentos",
@@ -914,7 +922,11 @@
     "digestTitle": "Resumen de la mañana",
     "digestOn": "Un solo aviso con lo de hoy (eventos, tareas y tomas)",
     "digestAt": "A las",
-    "digestHelp": "Solo llega si tienes algo ese día. Es opcional y está desactivado por defecto."
+    "digestHelp": "Solo llega si tienes algo ese día. Es opcional y está desactivado por defecto.",
+    "primingTitle": "¿Avisos en este móvil?",
+    "primingText": "Nido solo te avisará de lo que elijas en «Preferencias»: tomas, tareas, eventos que marques y mensajes. Puedes cambiarlo o desactivarlo cuando quieras. Nada de publicidad.",
+    "primingOk": "Entendido, continuar",
+    "primingCancel": "Ahora no"
   },
   "account": {
     "title": "Tu cuenta",
@@ -1271,5 +1283,13 @@
     "chat": "Chat",
     "group": "Resultados",
     "open": "Abrir"
+  },
+  "audit": {
+    "title": "Actividad completa",
+    "search": "Filtrar por acción…",
+    "filter": "Filtrar",
+    "empty": "No hay actividad con ese filtro.",
+    "back": "Volver a Miembros",
+    "open": "Ver toda la actividad"
   }
 }

@@ -101,8 +101,24 @@ export default async function HealthPage({
         </details>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
+        <p><a className="button small ghost" href={`/api/health/export?household=${id}`}>{t('health.export')}</a></p>
         {visible.length === 0 && <p>{t('health.noAccess')}</p>}
       </section>
+
+      {(() => {
+        const slots = items.filter((i) => i.kind === 'medication' && i.status === 'active')
+          .reduce((n, i) => n + i.times.length, 0);
+        const given = logs.filter((l) => l.status === 'given').length;
+        if (!slots) return null;
+        const pct = Math.max(5, Math.round((given / slots) * 20) * 5);
+        return (
+          <section className="card">
+            <h2>{t('health.adherence')}</h2>
+            <p><small>{t('health.adherenceHelp', { given, total: slots })}</small></p>
+            <div className="meter" aria-hidden="true"><span className={`w${pct}`} /></div>
+          </section>
+        );
+      })()}
 
       {visible.map((s) => {
         const mine = items.filter((i) => i.subject_user_id === s.user && i.subject_managed_id === s.managed);
