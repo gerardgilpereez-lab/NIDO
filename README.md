@@ -9,9 +9,10 @@ Farmacías/Rutinas redirigidas), la Economía antigua se archivó en la etiqueta
 sustituyó por «Economía simple». La fase activa es de **consolidación**: PWA, push en el idioma de
 cada persona, CSP, accesibilidad y cierre de detalles. La fase 8 (IA) no está empezada.
 
-La identidad visual es **azul sereno**: blanco, azul pizarra y azul marino, con ilustraciones SVG
-propias y un logotipo de nido tejado con tejadillo y cuatro puntos de la familia. La misma paleta se usa en la portada, la app, la
-política de privacidad y la página sin conexión, con modo noche coordinado.
+La identidad visual es un sistema premium **Warm Alabaster / Deep Obsidian**: fondos cálidos en día y
+negros no agresivos en noche, acento terracotta, tipografías Jakarta e Inter autoconteneradas, bento
+grid, superficies glass y micro-interacciones con resorte. El símbolo es el nido tejado con cuatro
+puntos de la familia, presente en portada, app, iconos y favicon.
 
 La app incluye buscador global, resumen del día, estados vacíos con una acción clara, notificaciones con
 enlace directo al módulo, exportación del historial de salud y auditoría completa para administradores.

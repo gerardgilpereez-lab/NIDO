@@ -948,6 +948,23 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   con RLS, BOM UTF-8 y celdas neutralizadas.
 - **Auditoría completa**: `/hogar/[id]/auditoria` lista los últimos 100 eventos con filtro por acción,
   accesible solo desde Miembros para administradores; la tarjeta de Miembros sigue mostrando 10.
+
+## Sistema de diseño premium (24-11-2026)
+
+- **Auditoría**: la interfaz anterior era funcional pero plana: superficies de un solo tono, sombras
+  mínimas, tipografía de sistema y transiciones casi inexistentes; la portada usaba una barra sólida y
+  una rejilla de tarjetas uniforme sin jerarquía.
+- **Nido Design System**: día *Warm Alabaster* (`#f5f5f7` / `#ffffff`, borde `rgba(0,0,0,.06)`, sombras
+  multicapa), noche *Deep Obsidian* (`#0b0d12` / `#13161f` / `#181c26`, borde `rgba(255,255,255,.08)`),
+  acento terracotta (`#a8542f` día, `#e39a70` noche) y categorías armonizadas (sage, índigo, ámbar,
+  rosa, teal, violeta, pizarra). Tipografías autoconteneradas **Jakarta** (titulares, tracking -0.035em)
+  e **Inter** (UI, `tabular-nums`). Radios 20/14 px y curva de resorte `cubic-bezier(.22,1,.36,1)`.
+- **Aplicado en web y app**: navegación flotante con `backdrop-filter: blur(20px)` estilo Dynamic Island,
+  bento grid asimétrico en funcionalidades, tarjetas con elevación suave en hover, botones y chips con
+  feedback `scale(.98)`, sidebar con pestaña activa terracota y barra inferior glass en móvil.
+- Se recalcularon los hashes CSP de `info.html` y `privacidad.html`. Las 18 E2E pasan, incluyendo axe en
+  claro, axe en pantallas autenticadas, carga de fuentes y presupuesto de Web Vitals. Se añadió un test
+  que verifica que Inter y Jakarta cargan desde el propio dominio.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

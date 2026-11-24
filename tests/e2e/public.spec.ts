@@ -37,6 +37,20 @@ test.describe('páginas públicas y assets de lanzamiento', () => {
   });
 });
 
+test.describe('tipografía', () => {
+  test('Inter y Jakarta se sirven desde el propio dominio', async ({ page }) => {
+    await page.goto('/es/login');
+    const loaded = await page.evaluate(async () => {
+      const check = async (url: string) => {
+        const face = new FontFace('Probe', `url(${url})`);
+        try { await face.load(); return true; } catch { return false; }
+      };
+      return [await check('/fonts/inter-latin.woff2'), await check('/fonts/jakarta-latin.woff2')];
+    });
+    expect(loaded).toEqual([true, true]);
+  });
+});
+
 test.describe('CSP de la app', () => {
   test('usa nonce por petición y no unsafe-inline', async ({ request }) => {
     const response = await request.get('/es/login');
