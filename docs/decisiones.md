@@ -867,6 +867,12 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   la respuesta, y Next lo aplica solo a sus propios scripts (verificado en el HTML servido por E2E).
   `next.config.ts` ya no pone `'unsafe-inline'` en `script-src`: la regla general queda como respaldo
   estricto para archivos públicos sin nonce, y `info.html`/`privacidad.html` siguen con hashes.
+- **Accesibilidad y rendimiento medidos**: `axe-core` recorre portada, privacidad, login y registro con
+  las reglas WCAG 2.1 A/AA y falla si hay violaciones críticas o graves (ninguna aparece hoy). Otra E2E
+  establece un presupuesto de LCP < 2,5 s y CLS < 0,1 en la pantalla de entrada. Axe usa un contexto con
+  `bypassCSP` porque el CSP con nonce bloquearía su script de inyección; es solo de prueba.
+- **Pendiente dentro del bloque**: extender los E2E a KW3 (INP) y a las pantallas autenticadas de compra,
+  salud y push, y generar los tipos de Supabase (`supabase gen types`) para sustituir los `as` casts.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

@@ -42,7 +42,7 @@ antigua, archivada).
 | `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, SEO, etc.); **135 pasan** |
 | `npm run test:db` | Pruebas de autorización contra PostgreSQL real |
 | `npm test` | Unitarias + de base de datos |
-| `npm run test:e2e` | E2E con Playwright: páginas públicas, offline, login y flujos autenticados |
+| `npm run test:e2e` | E2E con Playwright: páginas públicas, offline, login, flujos autenticados, accesibilidad y presupuesto de Web Vitals |
 | `npm run gen:permissions` | Regenera el SQL de la matriz de permisos desde `src/lib/permissions.ts` |
 
 Nota: en este Windows `npm test` no puede iniciar la base embebida porque falta el paquete
@@ -70,8 +70,8 @@ las E2E en local hace falta `npx playwright install chromium`.
 - `public/info.html` y `public/privacidad.html` — portada y privacidad, con CSP por hash.
 - `public/offline.html`, `public/sw.js`, `src/app/manifest.ts` — PWA, página sin conexión y compra offline.
 - `supabase/migrations/` — esquema, RLS y funciones (`0001`–`0050`).
-- `tests/`, `tests/db/`, `tests/e2e/` — pruebas unitarias, de base de datos y E2E (incluye un Supabase
-  simulado en memoria; no usa el proyecto real).
+- `tests/`, `tests/db/`, `tests/e2e/` — pruebas unitarias, de base de datos y E2E (Supabase simulado en
+  memoria, axe para accesibilidad y presupuesto de Web Vitals; no usan el proyecto real).
 - `docs/decisiones.md` — decisiones de producto, limitaciones e historial de fases.
 
 ## Seguridad
