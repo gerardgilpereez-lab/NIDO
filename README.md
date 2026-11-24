@@ -42,7 +42,7 @@ antigua, archivada).
 | `npm run test:unit` | Pruebas rápidas (CSP, permisos, push, PWA, SEO, etc.); **135 pasan** |
 | `npm run test:db` | Pruebas de autorización contra PostgreSQL real |
 | `npm test` | Unitarias + de base de datos |
-| `npm run test:e2e` | E2E de humo con Playwright (compila en modo producción) |
+| `npm run test:e2e` | E2E con Playwright: páginas públicas, offline, login y flujos autenticados |
 | `npm run gen:permissions` | Regenera el SQL de la matriz de permisos desde `src/lib/permissions.ts` |
 
 Nota: en este Windows `npm test` no puede iniciar la base embebida porque falta el paquete
@@ -70,7 +70,8 @@ las E2E en local hace falta `npx playwright install chromium`.
 - `public/info.html` y `public/privacidad.html` — portada y privacidad, con CSP por hash.
 - `public/offline.html`, `public/sw.js`, `src/app/manifest.ts` — PWA, página sin conexión y compra offline.
 - `supabase/migrations/` — esquema, RLS y funciones (`0001`–`0050`).
-- `tests/`, `tests/db/`, `tests/e2e/` — pruebas unitarias, de base de datos y E2E de humo.
+- `tests/`, `tests/db/`, `tests/e2e/` — pruebas unitarias, de base de datos y E2E (incluye un Supabase
+  simulado en memoria; no usa el proyecto real).
 - `docs/decisiones.md` — decisiones de producto, limitaciones e historial de fases.
 
 ## Seguridad
@@ -130,8 +131,8 @@ Deployments que el despliegue esté en **Ready** antes de comprobar la web.
 
 ## Pendientes conocidos (revisión del 20-11-2026)
 
-- Las E2E cubren las páginas públicas, el login y la página sin conexión; faltan los flujos
-  autenticados completos (registro, invitación, compra, salud, push), que necesitan datos de prueba.
+- Las E2E cubren las páginas públicas, el login, la página sin conexión, crear hogar e invitar/unirse;
+  faltan los flujos de compra, salud y push.
 - No hay monitorización de errores ni analítica; un fallo en producción se detecta por aviso de
   una persona, no por una alerta. Sentry y el uptime quedan pendientes de cuenta externa.
 - En este Windows `npm test` no puede levantar PostgreSQL embebido; el CI en Linux sí lo hace.

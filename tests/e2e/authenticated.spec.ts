@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+
+const BASE = 'http://localhost:3100';
+const PASSWORD = 'password12345';
+
+async function login(page: import('@playwright/test').Page, email: string) {
+  await page.goto('/es/login');
+  await page.getByLabel('Correo electrónico').fill(email);
+  await page.getByLabel('Contraseña').fill(PASSWORD);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL(/\/es\/panel/);
+}
+
+test.describe('flujos autenticados contra Supabase de pruebas', () => {
+  test('crear el primer hogar desde la bienvenida', async ({ page }) => {
+    await login(page, 'owner@example.test');
+
+    await expect(page.getByRole('heading', { name: 'Tu hogar, en marcha en un minuto' })).toBeVisible();
+    await page.getByLabel('Nombre del hogar').fill('Casa de prueba');
+    await page.getByRole('button', { name: 'Crear hogar' }).click();
+
+    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+    await expect(page.getByRole('heading', { name: 'Primeros pasos' })).toBeVisible();
+  });
+
+  test('crear una invitación y unirse desde otro navegador', async ({ browser, page }) => {
+    await login(page, 'inviter@example.test');
+    await page.getByLabel('Nombre del hogar').fill('Hogar compartido');
+    await page.getByRole('button', { name: 'Crear hogar' }).click();
+    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+
+    await page.getByRole('link', { name: 'Miembros' }).click();
+    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}\/miembros/);
+    await page.getByText('Invitar a alguien').click();
+    await page.getByRole('button', { name: 'Crear código' }).click();
+    const code = (await page.locator('.codebox code').textContent())?.trim() ?? '';
+    expect(code).toMatch(/^[A-Za-z0-9-]{4,30}$/);
+
+    const guestContext = await browser.newContext();
+    try {
+      const guest = await guestContext.newPage();
+      await guest.goto(`${BASE}/es/unirse?codigo=${encodeURIComponent(code)}`);
+      await expect(guest.getByRole('heading', { name: 'Unirme con un código' })).toBeVisible();
+      await guest.locator('#main').getByRole('link', { name: 'Crear cuenta' }).click();
+
+      await guest.getByLabel('Tu nombre').fill('Invitada');
+      await guest.getByLabel('Correo electrónico').fill(`guest-${Date.now()}@example.test`);
+      await guest.getByLabel('Contraseña').fill(PASSWORD);
+      await guest.getByRole('button', { name: 'Crear cuenta' }).click();
+
+      await expect(guest).toHaveURL(/\/es\/unirse\?codigo=/);
+      await expect(guest.getByLabel('Código de invitación')).toHaveValue(code);
+      await guest.getByRole('button', { name: 'Unirme' }).click();
+
+      await expect(guest).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+      await expect(guest.getByText('Te has unido al hogar.')).toBeVisible();
+
+      await page.reload();
+      await expect(page.getByText('Invitada')).toBeVisible();
+    } finally {
+      await guestContext.close();
+    }
+  });
+});

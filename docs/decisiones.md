@@ -857,6 +857,12 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   página sin conexión y login, más una prueba real de que el service worker sirve la página offline. La
   configuración compila en modo producción para comprobar también la CSP. En CI corre como tercer trabajo,
   en Chromium y contra un Supabase de relleno (no toca datos reales).
+- **E2E autenticados**: dos flujos completos —crear el primer hogar desde la bienvenida y crear una
+  invitación y unirse desde otro navegador— contra un Supabase en memoria (`mock-supabase.mjs`) que
+  implementa lo justo de Auth y PostgREST. `next-server.mjs` arranca Next en modo producción con un
+  preload (`lock-env.cjs`) que fija las variables públicas mediante un proxy de `process.env`: así
+  `.env.local` no puede redirigir las pruebas al proyecto real y **nunca se lee ni se modifica**. Son 8
+  pruebas E2E en total; ninguna usa credenciales ni datos de producción.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

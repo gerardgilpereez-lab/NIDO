@@ -8,8 +8,14 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const locale = (routing.locales as readonly string[]).includes(raw) ? raw : routing.defaultLocale;
   const code = request.nextUrl.searchParams.get('code');
   const signup = request.nextUrl.searchParams.get('tipo') === 'registro';
+  // El código de invitación viaja en el enlace del correo y se conserva tras verificar la cuenta.
+  const rawInvite = request.nextUrl.searchParams.get('codigo');
+  const invite = rawInvite && /^[A-Za-z0-9-]{1,30}$/.test(rawInvite) ? rawInvite : null;
+  const inviteQuery = invite ? `?codigo=${encodeURIComponent(invite)}` : '';
   const destinationFor = (isSignup: boolean) =>
-    `/${locale}/${isSignup ? 'panel?info=email_confirmed' : 'restablecer'}`;
+    isSignup
+      ? (invite ? `/${locale}/unirse${inviteQuery}` : `/${locale}/panel?info=email_confirmed`)
+      : `/${locale}/restablecer`;
 
   // Enlace con token_hash (plantilla de correo de Supabase): se verifica en el servidor y NO depende del
   // navegador donde se pidió el correo, así funciona aunque se abra desde la app de correo u otro dispositivo.
@@ -28,6 +34,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     if (!error) return NextResponse.redirect(new URL(destinationFor(signup), request.url));
   }
   // Enlace de confirmación abierto en otro navegador: no hay sesión, pero el correo suele estar ya confirmado.
-  if (signup || otpType === 'signup' || otpType === 'email') return NextResponse.redirect(new URL(`/${locale}/login?info=confirm_try_login`, request.url));
+  if (signup || otpType === 'signup' || otpType === 'email') {
+    const extra = invite ? `&codigo=${encodeURIComponent(invite)}` : '';
+    return NextResponse.redirect(new URL(`/${locale}/login?info=confirm_try_login${extra}`, request.url));
+  }
   return NextResponse.redirect(new URL(`/${locale}/olvide?error=reset_link_invalid`, request.url));
 }
