@@ -364,7 +364,9 @@
     "sumEvents": "Eventos hoy",
     "sumTasks": "Tareas",
     "sumNotices": "Avisos",
-    "sumUpcoming": "Próximos 7 días"
+    "sumUpcoming": "Próximos 7 días",
+    "greeting": "¡Hola! 👋",
+    "week": "Esta semana"
   },
   "notif": {
     "event_invited": "Te invitan al evento «{title}»",

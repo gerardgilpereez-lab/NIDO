@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nido · Tu hogar, perfectamente organizado</title>
-<meta name="theme-color" content="#1d3b52">
+<meta name="theme-color" content="#3b4d61">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="192x192" type="image/x-icon">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,46 +14,46 @@
 <meta property="og:image" content="/icon-512.png">
 <meta id="mdesc" name="description" content="Nido organiza tu casa en familia o compartiendo piso: calendario, tareas, compra y gastos. Privado, sin anuncios y disponible en tres idiomas.">
 <style>
-@font-face { font-family: "Inter"; font-weight: 400 800; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: "Newsreader"; font-weight: 400 600; font-display: swap; src: url('/fonts/newsreader-latin.woff2') format('woff2'); }
 @font-face { font-family: "Jakarta"; font-weight: 400 800; font-display: swap; src: url('/fonts/jakarta-latin.woff2') format('woff2'); }
-/* Nido · Warm Alabaster / Deep Obsidian. Glass, bento, resorte. */
+/* Nido · Nordic Slate & Soft Sky. Serif editorial + sans geométrica. */
 :root {
-  --bg: #f6fafd; --card: #ffffff; --ink: #1d3b52; --muted: #526878;
-  --wash: #f0f0f3; --soft: #fafafa; --primary: #355f7a; --navy: #1d3b52; --on-primary: #ffffff;
-  --accent: #7fa9cc; --accent-soft: #dcebf6; --line: #d8e5ef; --ok: #2c7a4b;
-  --c-family: #2e8b57; --c-medical: #2f6fd6; --c-school: #e08a1e; --c-party: #d6459b; --c-sport: #12a1a1; --c-work: #7a4fd1; --c-other: #7b8a83;
-  --display: "Jakarta", "Inter", sans-serif;
-  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f9fafb; --card: #ffffff; --ink: #3b4d61; --muted: #526878;
+  --wash: #f1f5f9; --soft: #f9fafb; --primary: #3b4d61; --navy: #3b4d61; --on-primary: #ffffff;
+  --accent: #2b6cb0; --accent-soft: #dfe9f3; --line: #e2e8f0; --ok: #2c7a4b;
+  --c-family: #5b8a76; --c-medical: #5b7fbf; --c-school: #c49450; --c-party: #b3709b; --c-sport: #4e9b9b; --c-work: #7a6cc0; --c-other: #7d8a97;
+  --display: "Newsreader", Georgia, serif;
+  --body: "Jakarta", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06), 0 24px 48px rgba(0,0,0,.04);
+  --shadow: 0 10px 30px -10px rgba(59,77,97,.08), 0 2px 8px -4px rgba(59,77,97,.06);
   font-variant-numeric: tabular-nums;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101c27; --card: #182936; --ink: #f6fafd; --muted: #b3c6d5;
-    --wash: #1a1e28; --soft: #11141c; --primary: #a8cbe4; --navy: #f6fafd; --on-primary: #101c27;
-    --accent: #7fa9cc; --accent-soft: #203b50; --line: #2c4355; --ok: #6cc690;
-    --c-family: #6cc690; --c-medical: #a8b8ff; --c-school: #d9a21b; --c-party: #d6459b; --c-sport: #12a1a1; --c-work: #8e6bd8; --c-other: #7b8a83;
+    --bg: #101820; --card: #1b2633; --ink: #f9fafb; --muted: #a9b8c7;
+    --wash: #1a1e28; --soft: #11141c; --primary: #dfe9f3; --navy: #f9fafb; --on-primary: #101820;
+    --accent: #7db3e8; --accent-soft: #253a50; --line: #2c3a4b; --ok: #8fd6a8;
+    --c-family: #6cc690; --c-medical: #a8b8ff; --c-school: #c49450; --c-party: #b3709b; --c-sport: #4e9b9b; --c-work: #8a7bd0; --c-other: #7d8a97;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #101c27; --card: #182936; --ink: #f6fafd; --muted: #b3c6d5;
-  --wash: #1a1e28; --soft: #11141c; --primary: #a8cbe4; --navy: #f6fafd; --on-primary: #101c27;
-  --accent: #7fa9cc; --accent-soft: #203b50; --line: #2c4355; --ok: #6cc690;
-  --c-family: #6cc690; --c-medical: #a8b8ff; --c-school: #d9a21b; --c-party: #d6459b; --c-sport: #12a1a1; --c-work: #8e6bd8; --c-other: #7b8a83;
+  --bg: #101820; --card: #1b2633; --ink: #f9fafb; --muted: #a9b8c7;
+  --wash: #1a1e28; --soft: #11141c; --primary: #dfe9f3; --navy: #f9fafb; --on-primary: #101820;
+  --accent: #7db3e8; --accent-soft: #253a50; --line: #2c3a4b; --ok: #8fd6a8;
+  --c-family: #6cc690; --c-medical: #a8b8ff; --c-school: #c49450; --c-party: #b3709b; --c-sport: #4e9b9b; --c-work: #8a7bd0; --c-other: #7d8a97;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); font-weight: 800; }
-h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 750; }
-h2.serif, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.01em; }
-h3 { font-size: 1.18rem; font-weight: 700; }
+h1, h2 { font-family: var(--display); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.7rem, 6.4vw, 4.5rem); font-weight: 600; }
+h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 600; }
+h2.serif, .serif { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+h3 { font-family: var(--body); font-size: 1.18rem; font-weight: 700; letter-spacing: -.01em; }
 p { margin: 0; max-width: 66ch; }
 svg { display: block; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -69,11 +69,12 @@ header.top { position: sticky; top: 10px; z-index: 5; max-width: 1180px; margin:
 .bar nav a:hover, .bar nav a.open { color: var(--primary); }
 .bar nav a.btn { color: var(--on-primary); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 26px; border-radius: 999px; text-decoration: none;
-  font-weight: 700; background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 18px rgba(41,75,99,.22);
+  font-weight: 700; background: var(--primary); color: var(--on-primary); box-shadow: 0 8px 20px -8px rgba(59,77,97,.35);
   transition: transform .35s var(--spring), background-color .35s var(--spring), box-shadow .35s var(--spring); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(168,84,47,.3); }
+.btn:hover { transform: translateY(-2px); background: #2c3a4b; box-shadow: 0 12px 28px rgba(59,77,97,.24); }
 .btn:active { transform: scale(.98); }
-.btn.alt { background: transparent; color: var(--primary); border: 1.5px solid var(--line); box-shadow: none; }
+.btn.alt { background: transparent; color: var(--primary); border: 1px solid #cbd5e1; box-shadow: none; }
+.btn.alt:hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn.sm { padding: 11px 20px; font-size: .95rem; }
 
 main { max-width: 1180px; margin: 0 auto; padding: 0 20px 80px; }
@@ -150,7 +151,7 @@ section { padding: 64px 0 8px; display: grid; gap: 26px; scroll-margin-top: 90px
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: .95rem; font-weight: 650; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-.stat { background: linear-gradient(145deg, var(--primary), #294b63); color: #fff; border-radius: 20px; padding: 20px 22px 18px; border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
+.stat { background: linear-gradient(145deg, var(--primary), #2c3a4b); color: #fff; border-radius: 20px; padding: 20px 22px 18px; border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
 .stat b { display: block; font: 800 2.5rem var(--display); line-height: 1; letter-spacing: -.05em; }
 .stat span { font-size: .93rem; opacity: .94; }
 

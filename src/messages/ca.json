@@ -364,7 +364,9 @@
     "sumEvents": "Esdeveniments avui",
     "sumTasks": "Tasques",
     "sumNotices": "Avisos",
-    "sumUpcoming": "Propers 7 dies"
+    "sumUpcoming": "Propers 7 dies",
+    "greeting": "Hola! 👋",
+    "week": "Aquesta setmana"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",

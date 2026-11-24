@@ -1,22 +1,23 @@
+@font-face { font-family: 'Jakarta'; font-weight: 400 800; font-display: swap; src: url('/fonts/jakarta-latin.woff2') format('woff2'); }
 :root {
   color-scheme: light dark;
-  --bg: #f6fafd;
+  --bg: #f9fafb;
   --surface: #ffffff;
-  --ink: #1d3b52;
-  --ink-soft: #5b7387;
-  --line: #d8e5ef;
-  --action: #355f7a;
+  --ink: #3b4d61;
+  --ink-soft: #5a6b7d;
+  --line: #e2e8f0;
+  --action: #3b4d61;
   --action-ink: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101c27;
-    --surface: #182936;
-    --ink: #f6fafd;
-    --ink-soft: #b3c6d5;
-    --line: #2c4355;
-    --action: #a8cbe4;
+    --bg: #101820;
+    --surface: #1b2633;
+    --ink: #f9fafb;
+    --ink-soft: #a9b8c7;
+    --line: #2c3a4b;
+    --action: #dfe9f3;
     --action-ink: #1a120d;
   }
 }
@@ -32,7 +33,7 @@ body {
   padding: 24px;
   background: var(--bg);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Jakarta', system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.55;
 }
 

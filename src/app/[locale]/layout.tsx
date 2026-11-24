@@ -16,7 +16,7 @@ import RegisterServiceWorker from '@/components/RegisterServiceWorker';
 import { signOut } from './actions';
 import '../globals.css';
 
-export const viewport: Viewport = { themeColor: '#294b63' };
+export const viewport: Viewport = { themeColor: '#3b4d61' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
@@ -51,6 +51,7 @@ export default async function LocaleLayout({
   const ta = await getTranslations('app');
 
   let signedIn = false;
+  let initials = 'N';
   try {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
@@ -61,6 +62,9 @@ export default async function LocaleLayout({
       // push le lleguen en el mismo (0040_push_locale.sql). Se hace por RPC: desde
       // 0033_hardening.sql no hay política de UPDATE directo a profiles (0050_set_my_locale.sql).
       await supabase.rpc('set_my_locale', { p_locale: locale });
+      const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', userId).maybeSingle();
+      const letters = (profile?.display_name ?? '').trim().split(/\s+/).map((w: string) => w[0] ?? '').slice(0, 2).join('').toUpperCase();
+      if (letters) initials = letters;
     }
   } catch {
     // Supabase sin configurar: la app se muestra igualmente (ver README).
@@ -69,7 +73,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
       </head>
@@ -89,6 +93,7 @@ export default async function LocaleLayout({
                     <span>{t('search')}</span>
                   </Link>
                   <Link href="/panel" className="bar-link">{t('households')}</Link>
+                  <span className="avatar" aria-hidden="true">{initials}</span>
                 </>
               ) : (
                 <>

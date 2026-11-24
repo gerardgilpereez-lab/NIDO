@@ -972,6 +972,22 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   4,34:1) y en modo noche (botones blancos sobre `#a8cbe4`, 1,7:1), además de un `aria-label` que no
   coincidía con el texto del botón de tema. Se oscureció el texto secundario, se añadió `--on-primary`
   para los botones y se quitó ese `aria-label`. Ahora pasan **20 E2E**, incluido axe en modo noche.
+
+## Nordic Slate & Soft Sky (25-11-2026)
+
+- El usuario aportó nuevas referencias y pidió una identidad editorial nórdica compartida por web y app:
+  fondo `#F9FAFB`, tarjetas `#FFFFFF`, azul pizarra `#3B4D61` (`#2C3A4B` en hover), azul cielo
+  `#DFE9F3`/`#EAF1F8`, acento activo `#2B6CB0` y divisores `#E2E8F0`.
+- **Tipografía**: **Newsreader** (serif cálida, `letter-spacing:-.02em`) para H1/H2 y **Jakarta** para
+  cuerpo, navegación y UI, con `tabular-nums`. Ambas se autoalojan en `/fonts` para cumplir la CSP.
+- **Componentes**: botones píldora (`9999px`) con flecha, iconos lineales de trazo 1,5, tarjetas de 20–28 px
+  con sombra `0 10px 30px -10px rgba(59,77,97,.08)`, checkboxes circulares en azul y tira semanal con el
+  día activo en círculo azul.
+- **Interior de la app**: cabecera clara con avatar circular de iniciales, saludo editorial «¡Hola! 👋»
+  con fecha debajo, y las mismas superficies que la portada. Se añadieron `today.greeting` y `today.week`
+  en los tres idiomas.
+- Recalculé los hashes CSP y actualicé el test de fuentes a Newsreader + Jakarta. Las 20 E2E pasan,
+  incluyendo axe en claro y noche. Se corrigió un contraste del día activo (`small` heredaba el color gris).
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

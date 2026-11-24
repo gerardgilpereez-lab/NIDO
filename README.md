@@ -9,10 +9,10 @@ Farmacías/Rutinas redirigidas), la Economía antigua se archivó en la etiqueta
 sustituyó por «Economía simple». La fase activa es de **consolidación**: PWA, push en el idioma de
 cada persona, CSP, accesibilidad y cierre de detalles. La fase 8 (IA) no está empezada.
 
-La identidad visual mantiene la **paleta azul serena** de siempre (día claro con acento azul pizarra,
-noche azul profundo) con el símbolo del nido tejado y cuatro puntos de la familia. Encima de esa paleta
-se aplican tipografías Jakarta e Inter autoconteneradas, bento grid, superficies glass y micro-interacciones
-con resorte, en portada y app.
+La identidad visual es **Nordic Slate & Soft Sky**: blanco roto cálido, azul pizarra (`#3B4D61`), azul
+cielo pastel y acento activo `#2B6CB0`, con titulares serif **Newsreader** y UI **Jakarta**. La misma
+paleta y tipografía se usan en la portada y en el interior de la app (saludo editorial, avatar, tira
+semanal, checkboxes circulares y tarjetas muy aireadas). El símbolo sigue siendo el nido tejado.
 
 La app incluye buscador global, resumen del día, estados vacíos con una acción clara, notificaciones con
 enlace directo al módulo, exportación del historial de salud y auditoría completa para administradores.

@@ -89,7 +89,8 @@ export default async function TodayPage({
     <>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('today.title')}</h1>
+        <p className="eyebrow">{t('today.title')}</p>
+        <h1 className="greeting">{t('today.greeting')}</h1>
         <p className="sub today-date">{new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date())}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
@@ -100,6 +101,18 @@ export default async function TodayPage({
             {canShop && <Link href={`/hogar/${id}/compra`} className="pill">+ {t('today.qShop')}</Link>}
           </p>
         )}
+        <div className="week-strip" aria-label={t('today.week')}>
+          {Array.from({ length: 7 }, (_, i) => {
+            const key = addDays(today, i);
+            const d = new Date(startOfDayInTimezone(key, tz));
+            return (
+              <span key={key} className={i === 0 ? 'active' : undefined}>
+                <small>{new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: tz }).format(d)}</small>
+                <strong>{d.getDate()}</strong>
+              </span>
+            );
+          })}
+        </div>
       </section>
 
       <section className="card summary-card" aria-label={t('today.summary')}>
