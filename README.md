@@ -10,7 +10,7 @@ sustituyó por «Economía simple». La fase activa es de **consolidación**: PW
 cada persona, CSP, accesibilidad y cierre de detalles. La fase 8 (IA) no está empezada.
 
 La identidad visual es **azul sereno**: blanco, azul pizarra y azul marino, con ilustraciones SVG
-propias y un logotipo de casa con un corazón dentro. La misma paleta se usa en la portada, la app, la
+propias y un logotipo de nido tejado con tejadillo y cuatro puntos de la familia. La misma paleta se usa en la portada, la app, la
 política de privacidad y la página sin conexión, con modo noche coordinado.
 
 ## Qué necesitas

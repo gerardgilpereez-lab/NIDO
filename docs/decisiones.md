@@ -908,6 +908,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Se recalcularon los hashes de `<style>` y `<script>` de `info.html` y del `<style>` de
   `privacidad.html`. Las E2E de CSP y axe vuelven a estar en verde (se corrigió un contraste del botón
   de la navegación que el `--muted` dejaba a 1,38:1 sobre el azul).
+- **Logo definitivo**: el usuario aportó un símbolo de nido tejado en terracota con cuatro puntos
+  teal y tejadillo. Se ha vectorizado en `Logo.tsx` (con variables `--logo-orange`/`--logo-teal` para
+  que contraste en la cabecera oscura y en las tarjetas claras), en `icon.svg`, en todos los iconos
+  PWA/favicon y en la portada. Sustituye al logo de casa y corazón.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 
