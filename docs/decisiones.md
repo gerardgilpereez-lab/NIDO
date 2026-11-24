@@ -880,8 +880,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   Bricolage para titulares y Public Sans para texto, más ritmo editorial, tarjetas con sombra suave y
   esquinas generosas. Aplica a la app (`globals.css`), a la portada (`info.html`), a `privacidad.html`
   y a la página sin conexión. Modo noche con la misma identidad, no el azul anterior.
-- **Logo e iconos rediseñados**: una «n» que abraza un nido, en verde bosque con el detalle terracota.
-  Se han regenerado `icon.svg`, los PNG de 192/512/maskable/Apple y `favicon.ico` con Playwright.
+- **Logo e iconos rediseñados**: una «N» de trazos gruesos con la diagonal terracota y una curva
+  inferior que sugiere el nido. Se priorizó una silueta reconocible a 16 px (favicon y pestaña) sobre
+  la ilustración anterior. Se han regenerado `icon.svg`, los PNG de 192/512/maskable/Apple y
+  `favicon.ico` con Playwright, y se ha actualizado la marca de agua de la portada.
   El `manifest` y el `theme-color` usan los nuevos colores.
 - Al tocar el `<style>` de `info.html` y `privacidad.html` se han **recalculado sus hashes SHA-256** en
   `next.config.ts`; `tests/csp.test.ts` y las E2E de CSP, axe y Web Vitals siguen en verde.
@@ -894,6 +896,18 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - **Segundo pulido gráfico**: marca de agua del nuevo logo en el hero de la portada, tarjeta de acceso
   con degradado terracota en la app, cabecera con brillo cálido y botones con sombra al pasar el ratón.
   Se eliminó el último `style="…"` inline de la portada (lo bloqueaba la CSP) usando una clase.
+
+## Cambio de dirección visual: azul sereno (24-11-2026)
+
+- El usuario aportó unas maquetas de referencia en azul pizarra/marino sobre blanco y pidió expresamente
+  esa paleta y un logo de **casa con un corazón dentro**, más profesional. Se sustituye la identidad
+  cálida anterior por esta en portada, app, privacidad, offline, favicon y `theme-color`.
+- La portada se reestructura con barra de funciones, sección «Qué es Nido», franja «Pensada para
+  compartir» y CTA final; las fotos de las maquetas no se generaron (crédito de imágenes agotado) y se
+  sustituyeron por ilustraciones SVG de interiores y personas con la misma paleta, que no pesan nada.
+- Se recalcularon los hashes de `<style>` y `<script>` de `info.html` y del `<style>` de
+  `privacidad.html`. Las E2E de CSP y axe vuelven a estar en verde (se corrigió un contraste del botón
+  de la navegación que el `--muted` dejaba a 1,38:1 sobre el azul).
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

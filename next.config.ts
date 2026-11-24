@@ -34,8 +34,8 @@ const appCsp = [
 const infoHtmlCsp = [
   "default-src 'self'",
   "img-src 'self' data: blob:",
-  "script-src 'self' 'sha256-LLww7fSrU4KpG34v267LMy4omJIW7C/45avUVMe3iBA='",
-  "style-src 'self' 'sha256-/CnUXGq3nBY9wjwkudWBIvzQY8D9S1M/0tKiYnYmlO4='",
+  "script-src 'self' 'sha256-I2HAPFCuIUkQHa1whutV2qhqCB8ZnN2RNaIiuwfJcpo='",
+  "style-src 'self' 'sha256-L5cYzJyTxpacSp1YiD9+8ImpNN0Kbw7Zj886St8mW4w='",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -44,7 +44,7 @@ const infoHtmlCsp = [
 const privacidadHtmlCsp = [
   "default-src 'self'",
   "script-src 'self' 'sha256-+mwrlT5Q+MOP1H2aQ2eacHiYndTqIlnupxDWlvLXVf0='",
-  "style-src 'self' 'sha256-avpZLLyPvdAgtFQ38raRu7F/PUCYTUnyX92XiZMgN2M='",
+  "style-src 'self' 'sha256-ZXnYbl7LgLRP47boXbJ0dnC7XZjDHQGj5C5EoT7Oo04='",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
