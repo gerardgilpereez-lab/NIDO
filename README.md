@@ -60,7 +60,7 @@ las E2E en local hace falta `npx playwright install chromium`.
 
 ## Estructura
 
-- `src/app/[locale]/` — páginas y acciones de servidor (hogar, panel, login, registro, unirse).
+- `src/app/[locale]/` — páginas y acciones de servidor (hogar, panel, login, registro, unirse, buscar).
 - `src/app/[locale]/hogar/[id]/` — módulos del hogar: hoy, calendario, tareas, compra, gastos,
   salud, chat, miembros; documentos y farmacias conservan rutas de redirección/compatibilidad.
 - `src/components/` — componentes compartidos. Los relevantes para la PWA son

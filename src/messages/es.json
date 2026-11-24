@@ -16,7 +16,8 @@
     "night": "Modo noche",
     "day": "Modo día",
     "menu": "Menú",
-    "households": "Mis hogares"
+    "households": "Mis hogares",
+    "search": "Buscar"
   },
   "auth": {
     "loginTitle": "Entrar en Nido",
@@ -1256,5 +1257,19 @@
       "fRenews": "Renovación o caducidad (opcional)",
       "renews": "Renueva {date}"
     }
+  },
+  "search": {
+    "title": "Buscar en Nido",
+    "help": "Encuentra eventos, tareas, artículos de la compra y mensajes de tus hogares.",
+    "placeholder": "Escribe para buscar…",
+    "submit": "Buscar",
+    "empty": "Sin resultados. Prueba con otra palabra.",
+    "min": "Escribe al menos 2 caracteres.",
+    "events": "Eventos",
+    "tasks": "Tareas",
+    "shopping": "Compra",
+    "chat": "Chat",
+    "group": "Resultados",
+    "open": "Abrir"
   }
 }

@@ -23,6 +23,15 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
     await expect(page.getByRole('heading', { name: 'Primeros pasos' })).toBeVisible();
   });
 
+  test('el buscador global está accesible desde la cabecera', async ({ page }) => {
+    await login(page, 'owner@example.test');
+    await page.locator('.search-link').click();
+    await expect(page).toHaveURL(/\/es\/buscar/);
+    await page.getByPlaceholder('Escribe para buscar…').fill('coche');
+    await page.getByRole('button', { name: 'Buscar' }).click();
+    await expect(page).toHaveURL(/q=coche/);
+  });
+
   test('crear una invitación y unirse desde otro navegador', async ({ browser, page }) => {
     await login(page, 'inviter@example.test');
     await page.getByLabel('Nombre del hogar').fill('Hogar compartido');

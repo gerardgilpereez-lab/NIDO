@@ -2,6 +2,7 @@ import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AutoRefresh from '@/components/AutoRefresh';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import EmptyState from '@/components/EmptyState';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
@@ -37,7 +38,7 @@ export default async function ChatPage({
       <section className="card">
         <h1>{t('chat.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
-        {msgs.length === 0 ? <p>{t('chat.none')}</p> : (
+        {msgs.length === 0 ? <EmptyState text={t('chat.none')} kind="chat" /> : (
           <ul className="chat" aria-live="polite">
             {msgs.map((m) => (
               <li key={m.id} className={m.sender_id === me ? 'mine' : undefined}>

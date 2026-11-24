@@ -16,7 +16,8 @@
     "night": "Night mode",
     "day": "Day mode",
     "menu": "Menu",
-    "households": "My households"
+    "households": "My households",
+    "search": "Search"
   },
   "auth": {
     "loginTitle": "Sign in to Nido",
@@ -1256,5 +1257,19 @@
       "fRenews": "Renewal or expiry (optional)",
       "renews": "Renews {date}"
     }
+  },
+  "search": {
+    "title": "Search Nido",
+    "help": "Find events, tasks, shopping items and messages from your households.",
+    "placeholder": "Type to search…",
+    "submit": "Search",
+    "empty": "No results. Try another word.",
+    "min": "Type at least 2 characters.",
+    "events": "Events",
+    "tasks": "Tasks",
+    "shopping": "Shopping",
+    "chat": "Chat",
+    "group": "Results",
+    "open": "Open"
   }
 }

@@ -117,7 +117,7 @@ export default async function ShoppingPage({
         <h1>{t('shop.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
-        {lists.length === 0 && <EmptyState text={t('shop.none')}>{canCreate && <a href="#nueva-lista" className="button">+ {t('shop.firstCta')}</a>}</EmptyState>}
+        {lists.length === 0 && <EmptyState text={t('shop.none')} kind="shopping">{canCreate && <a href="#nueva-lista" className="button">+ {t('shop.firstCta')}</a>}</EmptyState>}
         {canCreate && (
           <HashDetails id="nueva-lista" className="section"><summary>{t('shop.createList')}</summary>
           <form action={createShoppingList} className="inline">{h()}

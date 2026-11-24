@@ -1,6 +1,7 @@
 import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
+import EmptyState from '@/components/EmptyState';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import TimesPicker from '@/components/TimesPicker';
 import { loadHouseholdContext } from '@/lib/context';
@@ -162,7 +163,7 @@ export default async function HealthPage({
                 </>
               );
             })()}
-            {mine.length === 0 && <p><small>{t('health.none')}</small></p>}
+            {mine.length === 0 && <EmptyState text={t('health.none')} kind="health" />}
             {others.length > 0 && (
               <ul className="list">
                 {others.map((i) => (

@@ -57,7 +57,7 @@ export default async function TasksPage({
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
         <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
-        {tasks.length === 0 ? <EmptyState text={t('tasks.none')}>{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
+        {tasks.length === 0 ? <EmptyState text={t('tasks.none')} kind="tasks">{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
           <ul className="list">
             {tasks.map((k) => {
               const mine = k.assignee_id === me;

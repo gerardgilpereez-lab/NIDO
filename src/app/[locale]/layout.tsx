@@ -84,7 +84,13 @@ export default async function LocaleLayout({
             <Link href="/" className="brand"><Logo />Nido</Link>
             <nav>
               {signedIn ? (
-                <Link href="/panel" className="bar-link">{t('households')}</Link>
+                <>
+                  <Link href="/buscar" className="bar-link search-link" aria-label={t('search')}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 5 5" /></svg>
+                    <span>{t('search')}</span>
+                  </Link>
+                  <Link href="/panel" className="bar-link">{t('households')}</Link>
+                </>
               ) : (
                 <>
                   <Link href="/login" className="bar-link">{t('login')}</Link>

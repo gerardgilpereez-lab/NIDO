@@ -16,7 +16,8 @@
     "night": "Mode nit",
     "day": "Mode dia",
     "menu": "Menú",
-    "households": "Les meves llars"
+    "households": "Les meves llars",
+    "search": "Cercar"
   },
   "auth": {
     "loginTitle": "Entrar a Nido",
@@ -1256,5 +1257,19 @@
       "fRenews": "Renovació o caducitat (opcional)",
       "renews": "Renova {date}"
     }
+  },
+  "search": {
+    "title": "Cercar a Nido",
+    "help": "Troba esdeveniments, tasques, articles de la compra i missatges dels teus llars.",
+    "placeholder": "Escriu per cercar…",
+    "submit": "Cercar",
+    "empty": "Sense resultats. Prova amb una altra paraula.",
+    "min": "Escriu almenys 2 caràcters.",
+    "events": "Esdeveniments",
+    "tasks": "Tasques",
+    "shopping": "Compra",
+    "chat": "Xat",
+    "group": "Resultats",
+    "open": "Obrir"
   }
 }

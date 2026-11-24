@@ -923,6 +923,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - **Primer uso del panel** con iconos vectoriales para «crear hogar» y «unirse con código», de modo
   que las dos opciones se reconozcan de un vistazo sin leer toda la explicación.
 - Todo ello sin estilos inline (CSP estricta) y con los mismos colores que el resto de la app.
+
+## Estados vacíos y buscador global (24-11-2026)
+
+- `EmptyState` acepta una `kind` (`shopping`, `tasks`, `health`, `chat`, `calendar`, `nest`) y pinta una
+  ilustración vectorial en un badge con la frase y un único botón de siguiente paso. Se aplica en compra,
+  tareas, rutinas, chat y salud; los estados vacíos dejan de ser un párrafo suelto.
+- **Buscador global** en `/buscar`, enlazado desde la cabecera (icono de lupa). Busca por título en
+  eventos y tareas, por nombre en artículos de la compra y por texto en mensajes, agrupa los resultados
+  por módulo, muestra el hogar y enlaza directamente a la pantalla correspondiente. Las consultas pasan
+  por RLS: solo aparece lo que la persona ya puede ver. Es/ca/en y con `minLength=2`.
+- Nueva E2E autenticada que comprueba que el buscador se abre desde la cabecera y conserva la query.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

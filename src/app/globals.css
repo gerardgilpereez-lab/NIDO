@@ -89,6 +89,9 @@ small { color: var(--ink-soft); font-size: .92rem; }
 .bar .link { text-decoration: none; padding: 8px 4px; }
 .bar .link:hover, .bar nav a:hover { text-decoration: underline; }
 .bar :focus-visible { outline-color: var(--accent); }
+.search-link { display: inline-flex; align-items: center; gap: 7px; }
+.search-link svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 520px) { .search-link span { display: none; } }
 
 /* Franja con el hogar activo, encima de las pestañas de cada hogar (ver layout de /hogar/[id]). */
 .household-bar { background: var(--action-wash); padding: 8px clamp(14px, 3vw, 28px); }
@@ -535,8 +538,19 @@ details[open]:not(.section):not(.menu):not(.more):not(.fab):not(.addday) { paddi
 .fab[open] summary { background: var(--action); color: #fff; }
 input[type='checkbox']:not(.switch) { width: 28px; height: 28px; }
 label.check { min-height: 48px; }
-.empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 24px 14px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-soft); }
+.empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 30px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-soft); background: linear-gradient(160deg, var(--wash), var(--surface)); }
 .empty p { margin: 0; max-width: 36ch; }
+.empty-art { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--surface); color: var(--action); box-shadow: 0 6px 18px rgba(29,59,82,.08); }
+.empty-art svg { width: 38px; height: 38px; }
+
+/* Buscador global */
+.search-form { align-items: end; }
+.search-form label { flex: 1; min-width: 220px; }
+.empty-line { padding: 18px 0 4px; color: var(--ink-soft); }
+.search-results { display: grid; gap: 22px; margin-top: 18px; }
+.search-results h2 { font-size: 1.15rem; }
+.search-results li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.search-results li small { text-align: right; }
 .pwfield { display: grid; gap: 6px; }
 .pwfield > label { font-weight: 700; }
 .pwrow { display: flex; gap: 8px; align-items: stretch; }
