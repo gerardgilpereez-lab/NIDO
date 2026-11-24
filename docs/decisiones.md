@@ -887,6 +887,13 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   `next.config.ts`; `tests/csp.test.ts` y las E2E de CSP, axe y Web Vitals siguen en verde.
 - La dirección se eligió explícitamente frente a las alternativas minimalista fría, oscura tecnológica
   y azul pulido: el objetivo era diferenciarse de la app familiar genérica sin perder calidez.
+- **Señales para Google y pestaña del navegador**: `info.html` declara `icon.svg`, `favicon.ico` y el
+  icono de Apple, fija `theme-color`, y cambia título, descripción y `og:*` por textos profesionales y
+  coherentes en es/ca/en (también en el script que reescribe el `<title>` al cambiar de idioma). El
+  resultado en Google puede tardar en aparecer: depende del recrawl y de la caché de miniaturas.
+- **Segundo pulido gráfico**: marca de agua del nuevo logo en el hero de la portada, tarjeta de acceso
+  con degradado terracota en la app, cabecera con brillo cálido y botones con sombra al pasar el ratón.
+  Se eliminó el último `style="…"` inline de la portada (lo bloqueaba la CSP) usando una clase.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 
