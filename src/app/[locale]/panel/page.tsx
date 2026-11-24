@@ -56,6 +56,7 @@ export default async function PanelPage({
           <p>{t('panel.welcomeHelp')}</p>
           <div className="onboarding-options">
             <section>
+              <p className="onboarding-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m4 11 8-7 8 7" /><path d="M7 10v10h10V10" /><path d="M10 20v-6h4v6" /></svg></p>
               <h3>{t('panel.newHousehold')}</h3>
               <form action={createHousehold}>
                 <label>{t('panel.householdName')}<input name="name" required maxLength={80} autoFocus /></label>
@@ -63,6 +64,7 @@ export default async function PanelPage({
               </form>
             </section>
             <section>
+              <p className="onboarding-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="8" cy="12" r="3.2" /><path d="M11.2 12H21m-4-4 4 4-4 4" /></svg></p>
               <h3>{t('join.title')}</h3>
               <p><small>{t('join.help')}</small></p>
               <form action={joinHousehold}>

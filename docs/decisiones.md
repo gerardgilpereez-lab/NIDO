@@ -912,6 +912,17 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   teal y tejadillo. Se ha vectorizado en `Logo.tsx` (con variables `--logo-orange`/`--logo-teal` para
   que contraste en la cabecera oscura y en las tarjetas claras), en `icon.svg`, en todos los iconos
   PWA/favicon y en la portada. Sustituye al logo de casa y corazón.
+
+## Mejoras de interfaz interior (24-11-2026)
+
+- **Primeros pasos con progreso**: la tarjeta de Hoy muestra ahora `hechos/total`, una barra de
+  progreso con pasos de 5 % y los pasos numerados en vez de círculos vacíos; añade una franja superior
+  terracota para distinguirla del resto de tarjetas.
+- **Acciones rápidas** con pastilla rellena en azul lavanda y hover terracota; la pestaña activa del
+  menú lateral lleva una franja interior terracota.
+- **Primer uso del panel** con iconos vectoriales para «crear hogar» y «unirse con código», de modo
+  que las dos opciones se reconozcan de un vistazo sin leer toda la explicación.
+- Todo ello sin estilos inline (CSP estricta) y con los mismos colores que el resto de la app.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

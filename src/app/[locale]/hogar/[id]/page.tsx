@@ -111,18 +111,27 @@ export default async function TodayPage({
           { done: false, href: '/panel', label: t('today.stepPush'), show: true },
         ].filter((x) => x.show);
         const pending = steps.filter((x) => !x.done).length;
+        const done = steps.length - pending;
+        const pct = Math.max(5, Math.round((done / steps.length) * 20) * 5);
         if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasks.length > 0 || attention.length > 0))) return null;
         return (
-          <section className="card">
-            <h2>{t('today.firstSteps')}</h2>
-            <p><small>{t('today.firstStepsHelp', { n: pending })}</small></p>
-            <ul className="list">
-              {steps.map((x) => (
+          <section className="card first-steps">
+            <div className="steps-head">
+              <div>
+                <h2>{t('today.firstSteps')}</h2>
+                <p><small>{t('today.firstStepsHelp', { n: pending })}</small></p>
+              </div>
+              <span className="steps-count">{done}/{steps.length}</span>
+            </div>
+            <div className="meter steps-meter" aria-hidden="true"><span className={`w${pct}`} /></div>
+            <ol className="list step-list">
+              {steps.map((x, i) => (
                 <li key={x.href + x.label} className={x.done ? 'done' : undefined}>
-                  <span aria-hidden="true">{x.done ? '✓' : '○'}</span> <Link href={x.href}>{x.label}</Link>
+                  <span className="step-n" aria-hidden="true">{x.done ? '✓' : i + 1}</span>
+                  <Link href={x.href}>{x.label}</Link>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
         );
       })()}
