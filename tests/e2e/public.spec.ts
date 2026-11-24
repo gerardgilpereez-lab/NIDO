@@ -37,6 +37,19 @@ test.describe('páginas públicas y assets de lanzamiento', () => {
   });
 });
 
+test.describe('CSP de la app', () => {
+  test('usa nonce por petición y no unsafe-inline', async ({ request }) => {
+    const response = await request.get('/es/login');
+    const csp = response.headers()['content-security-policy'] ?? '';
+    expect(csp).toContain("'nonce-");
+    expect(csp).not.toContain("'unsafe-inline'");
+
+    // El navegador oculta el atributo nonce en el DOM, así que se comprueba en el HTML servido.
+    const html = await response.text();
+    expect(html).toMatch(/<script[^>]*nonce="[A-Za-z0-9+/=_-]+"/);
+  });
+});
+
 test.describe('página sin conexión', () => {
   test.use({ locale: 'es-ES' });
 

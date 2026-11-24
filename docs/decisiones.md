@@ -863,6 +863,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   preload (`lock-env.cjs`) que fija las variables públicas mediante un proxy de `process.env`: así
   `.env.local` no puede redirigir las pruebas al proyecto real y **nunca se lee ni se modifica**. Son 8
   pruebas E2E en total; ninguna usa credenciales ni datos de producción.
+- **CSP con nonce**: `src/proxy.ts` genera un nonce por petición, lo pone en el header de la request y en
+  la respuesta, y Next lo aplica solo a sus propios scripts (verificado en el HTML servido por E2E).
+  `next.config.ts` ya no pone `'unsafe-inline'` en `script-src`: la regla general queda como respaldo
+  estricto para archivos públicos sin nonce, y `info.html`/`privacidad.html` siguen con hashes.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

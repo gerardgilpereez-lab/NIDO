@@ -81,8 +81,8 @@ las E2E en local hace falta `npx playwright install chromium`.
   En concreto, el idioma se guarda con la RPC `set_my_locale(text)` (`SECURITY DEFINER`,
   ejecutable solo por `authenticated`), para que los push salgan en es/ca/en.
 - CSP por tipo de ruta: hashes exactos en `info.html` y `privacidad.html`, `default-src 'none'`
-  en `/api/*`. En el resto de la app `script-src` conserva `'unsafe-inline'` a propósito porque
-  Next.js inyecta scripts de hidratación distintos en cada petición; `style-src` ya no lo usa.
+  en `/api/*`. En el resto de la app `src/proxy.ts` genera un **nonce por petición** y Next lo
+  aplica a sus scripts de hidratación; no hay `'unsafe-inline'` en `script-src` ni en `style-src`.
 - La clave *anon* es pública por diseño; la `service_role` no aparece en el código ni en
   `.env.local`. Los secretos de push viven en variables de Vercel y su copia local fuera del repo.
 
@@ -116,7 +116,7 @@ caducar su acceso le quita el acceso al instante.
 | 8 — IA | No empezada |
 | Economía v1 (fases 1–5: reparto, contratos, banca, previsión, CSV) | Archivada en la etiqueta `economia-v1`; tablas antiguas intactas |
 | Economía simple | Sueldo, fijos y reparto recomendado; planes «Mi plan» y «Hogar»; migración `0049` |
-| Consolidación actual | Primer uso guiado, PWA con página sin conexión, push localizado, CSP, E2E de humo y arreglos de producción (20-11-2026) |
+| Consolidación actual | Primer uso guiado, PWA sin conexión, push localizado, CSP con nonce, E2E autenticados y arreglos de producción (20-11-2026) |
 
 Farmacias de guardia está desactivado y su URL lleva a Hoy; Responsabilidades redirige a
 `/tareas#rutinas`. Banca sigue oculta (`FEATURES.banking = false`).

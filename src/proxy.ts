@@ -6,7 +6,29 @@ import { routing } from './i18n/routing';
 const handleI18n = createMiddleware(routing);
 
 export async function proxy(request: NextRequest) {
+  // Un nonce nuevo por petición: Next lo coloca automáticamente en sus scripts y estilos
+  // inline cuando ve este header, así que la app no necesita 'unsafe-inline' en script-src.
+  const nonce = Buffer.from(globalThis.crypto.randomUUID()).toString('base64');
+  const isDev = process.env.NODE_ENV === 'development';
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
+    `style-src 'self' 'nonce-${nonce}'`,
+    "img-src 'self' data: blob:",
+    "connect-src 'self' https://*.supabase.co",
+    "font-src 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+    "base-uri 'self'",
+  ].join('; ');
+
+  // El middleware de next-intl debe ver los mismos headers que el renderizado.
+  request.headers.set('x-nonce', nonce);
+  request.headers.set('Content-Security-Policy', csp);
+
   const response = handleI18n(request);
+  response.headers.set('Content-Security-Policy', csp);
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

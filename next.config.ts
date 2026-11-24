@@ -7,14 +7,11 @@ const isProd = process.env.NODE_ENV === 'production';
 
 // CSP only in production (dev tooling needs eval/websockets).
 //
-// script-src 'unsafe-inline': Next.js (App Router, con Turbopack) inyecta en cada página
-// varios <script> inline con los datos de hidratación (self.__next_f.push(...)), que cambian
-// en cada petición. No se pueden fijar con un hash (el contenido varía) y quitarlo sin más
-// rompería toda la interactividad del cliente. La alternativa correcta es un nonce por
-// petición generado en el middleware (src/proxy.ts) y propagado hasta el layout — se deja
-// pendiente como mejora aparte porque antes hay que comprobar, con un despliegue de prueba,
-// que ese nonce llega intacto a través del middleware de next-intl (que no es cosa nuestra)
-// sin romper la detección de idioma en producción.
+// script-src sin 'unsafe-inline': las páginas de la app reciben su CSP con nonce desde
+// src/proxy.ts (Next inyecta el nonce en los scripts de hidratación automáticamente).
+// Esta regla general queda como respaldo para archivos públicos sin nonce (offline.html,
+// iconos, fuentes): no necesitan scripts inline. Las rutas /api y las páginas con hash
+// (info.html, privacidad.html) tienen reglas propias más abajo.
 //
 // style-src: ya no hace falta 'unsafe-inline'. Los únicos 4 estilos inline que tenía la app
 // (anchos de campo fijos y la barra de gasto) se pasaron a clases CSS (ver globals.css).
@@ -22,7 +19,7 @@ const appCsp = [
   "default-src 'self'",
   "img-src 'self' data: blob:",
   "connect-src 'self' https://*.supabase.co",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self'",
   "style-src 'self'",
   "frame-ancestors 'none'",
   "form-action 'self'",
