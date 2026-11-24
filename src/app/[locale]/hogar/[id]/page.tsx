@@ -89,8 +89,7 @@ export default async function TodayPage({
     <>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
-        <p className="eyebrow">{t('today.title')}</p>
-        <h1 className="greeting">{t('today.greeting')}</h1>
+        <h1>{t('today.title')}</h1>
         <p className="sub today-date">{new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date())}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}

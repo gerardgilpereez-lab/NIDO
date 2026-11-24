@@ -177,8 +177,6 @@ input[type='checkbox']:active { transform: scale(.92); }
 .list li.cancelled s { text-decoration-thickness: 2px; }
 .struck { text-decoration: line-through; color: var(--ink-soft); }
 
-.eyebrow { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-.greeting { font-size: clamp(2rem, 5vw, 2.9rem); margin-bottom: 2px; }
 .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
 .week-strip > span { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; border-radius: 18px; color: var(--ink-soft); }
 .week-strip small { font-size: .72rem; font-weight: 700; text-transform: capitalize; }
