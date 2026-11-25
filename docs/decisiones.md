@@ -1018,6 +1018,14 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   y sombra, la cabecera del módulo incorpora un lavado fotográfico muy tenue del salón, y Hoy termina con
   una tarjeta de marca «Organiza. Comparte. Disfruta.». El móvil no muestra ninguno de estos elementos:
   todo está dentro de `@media (min-width: 960px)`.
+
+## Pulido final de móvil (25-11-2026)
+
+- Resumen del día compacto de **cuatro métricas en una sola fila** (dos filas solo en pantallas <360 px),
+  con números más contenidos y etiquetas de dos líneas.
+- Tarjetas con radio 24 px y brillo interior `inset 0 1px 0 rgba(255,255,255,.9)` (versión tenue en noche).
+- Selector de vistas de Economía en una sola fila deslizable, sin saltos de línea.
+- Punto indicador bajo la pestaña activa de la barra inferior. Sin cambios en escritorio.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 
