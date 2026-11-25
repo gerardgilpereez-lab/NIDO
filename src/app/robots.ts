@@ -1,27 +1,10 @@
 import type { MetadataRoute } from 'next';
 
 /**
- * La app privada no se indexa: solo la portada y la política de privacidad son
- * públicas. Las rutas de la app llevan el idioma delante (/es/panel, /ca/hogar/...),
- * de ahí los comodines.
+ * Nido no está listado en buscadores: es accesible solo para quien tenga el enlace.
+ * No se bloquea el rastreo (Disallow) a propósito: así los buscadores pueden leer el
+ * noindex (cabecera X-Robots-Tag y meta) y retirar lo que ya tuvieran guardado.
  */
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: '*',
-      allow: ['/', '/info.html', '/privacidad.html', '/condiciones.html'],
-      disallow: [
-        '/api/',
-        '/*/panel',
-        '/*/login',
-        '/*/registro',
-        '/*/olvide',
-        '/*/restablecer',
-        '/*/unirse',
-        '/*/hogar/',
-        '/*/auth/',
-      ],
-    },
-    sitemap: 'https://nidohub.app/sitemap.xml',
-  };
+  return { rules: { userAgent: '*', allow: '/' } };
 }

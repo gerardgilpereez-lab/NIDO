@@ -63,6 +63,8 @@ const condicionesHtmlCsp = [
 const apiCsp = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
 
 const baseSecurityHeaders = [
+  // Nido no es público: ningún buscador debe listarlo. Solo entra quien tenga el enlace.
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

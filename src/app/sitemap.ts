@@ -1,11 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-/** Solo las páginas públicas: la app en sí es privada y va con noindex. */
+/** Vacío a propósito: Nido no se ofrece a los buscadores, solo se comparte por enlace. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://nidohub.app';
-  return [
-    { url: `${base}/info.html`, changeFrequency: 'monthly', priority: 1 },
-    { url: `${base}/privacidad.html`, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${base}/condiciones.html`, changeFrequency: 'yearly', priority: 0.4 },
-  ];
+  return [];
 }

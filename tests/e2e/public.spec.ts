@@ -12,14 +12,14 @@ test.describe('páginas públicas y assets de lanzamiento', () => {
     expect(privacy.headers()['content-security-policy']).toContain("style-src 'self' 'sha256-");
   });
 
-  test('robots, sitemap y favicon', async ({ request }) => {
+  test('robots, sitemap vacío, noindex y favicon', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);
-    expect(await robots.text()).toContain('Sitemap: https://nidohub.app/sitemap.xml');
+    expect(await robots.text()).not.toContain('Sitemap:');
+    expect(robots.headers()['x-robots-tag']).toContain('noindex');
 
     const sitemap = await request.get('/sitemap.xml');
-    expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain('https://nidohub.app/info.html');
+    expect(await sitemap.text()).not.toContain('<loc>');
 
     const icon = await request.get('/favicon.ico');
     expect(icon.status()).toBe(200);

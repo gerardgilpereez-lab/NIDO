@@ -15,14 +15,13 @@ describe('pulido de lanzamiento', () => {
     expect(readFileSync(new URL('src/app/[locale]/layout.tsx', root), 'utf8')).toContain("url: '/favicon.ico'");
   });
 
-  it('publica robots.txt y sitemap.xml solo de las páginas públicas', () => {
-    const r = robots();
-    expect(r.sitemap).toBe('https://nidohub.app/sitemap.xml');
-    const rules = Array.isArray(r.rules) ? r.rules[0] : r.rules;
-    expect(rules.allow).toContain('/info.html');
-    expect(rules.disallow).toContain('/*/panel');
-    const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toEqual(['https://nidohub.app/info.html', 'https://nidohub.app/privacidad.html', 'https://nidohub.app/condiciones.html']);
+  it('no se ofrece a los buscadores: sin sitemap y con noindex en cabecera y en las páginas estáticas', () => {
+    expect(sitemap()).toEqual([]);
+    expect(robots().sitemap).toBeUndefined();
+    expect(readFileSync(new URL('next.config.ts', root), 'utf8')).toContain("'noindex, nofollow, noarchive'");
+    for (const f of ['info', 'privacidad', 'condiciones']) {
+      expect(readFileSync(new URL(`public/${f}.html`, root), 'utf8')).toContain('<meta name="robots" content="noindex, nofollow, noarchive">');
+    }
   });
 
   it('no mete formularios dentro de párrafos (hidratación de /salud)', () => {
