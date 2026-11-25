@@ -1367,3 +1367,25 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .agenda-ev.cat-c1 { --cat: var(--cat-c1); } .agenda-ev.cat-c2 { --cat: var(--cat-c2); } .agenda-ev.cat-c3 { --cat: var(--cat-c3); } .agenda-ev.cat-c4 { --cat: var(--cat-c4); }
 .agenda-ev.cat-c5 { --cat: var(--cat-c5); } .agenda-ev.cat-c6 { --cat: var(--cat-c6); } .agenda-ev.cat-c7 { --cat: var(--cat-c7); } .agenda-ev.cat-c8 { --cat: var(--cat-c8); }
 @media (min-width: 641px) { .month-agenda { display: none; } }
+
+/* Móvil: la celda enseña el título de lo que hay (máx. 2) y "+N"; la agenda de abajo da el detalle */
+.more-m { display: none; }
+@media (max-width: 640px) {
+  .month { gap: 3px 2px; }
+  .cell { min-height: 78px; padding: 3px 1px 2px; align-content: start; justify-items: stretch; gap: 2px; }
+  .cell > b { justify-self: center; width: 26px; height: 26px; font-size: .9rem; }
+  .cell .chips { display: grid; gap: 2px; justify-content: stretch; min-height: 0; }
+  .cell .chips .mini { --cat: var(--action); width: auto; height: auto; border-radius: 4px; padding: 1px 3px; font-size: 9.5px; line-height: 1.15; font-weight: 600; color: var(--ink);
+    white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
+    background: color-mix(in srgb, var(--cat) 24%, transparent); border: 0; border-left: 3px solid var(--cat) !important; }
+  .cell .chips .mini i { display: none; }
+  .cell .chips .mini:nth-child(n+3) { display: none; }
+  .cell .chips .mini.cat-family { --cat: var(--cat-family); } .cell .chips .mini.cat-medical { --cat: var(--cat-medical); }
+  .cell .chips .mini.cat-school { --cat: var(--cat-school); } .cell .chips .mini.cat-party { --cat: var(--cat-party); }
+  .cell .chips .mini.cat-sport { --cat: var(--cat-sport); } .cell .chips .mini.cat-work { --cat: var(--cat-work); }
+  .cell .chips .mini.cat-other { --cat: var(--cat-other); }
+  .cell .chips .mini.cat-c1 { --cat: var(--cat-c1); } .cell .chips .mini.cat-c2 { --cat: var(--cat-c2); } .cell .chips .mini.cat-c3 { --cat: var(--cat-c3); } .cell .chips .mini.cat-c4 { --cat: var(--cat-c4); }
+  .cell .chips .mini.cat-c5 { --cat: var(--cat-c5); } .cell .chips .mini.cat-c6 { --cat: var(--cat-c6); } .cell .chips .mini.cat-c7 { --cat: var(--cat-c7); } .cell .chips .mini.cat-c8 { --cat: var(--cat-c8); }
+  .more-d { display: none; }
+  .more-m { display: block; text-align: center; font-size: 10px; }
+}

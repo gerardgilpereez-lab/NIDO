@@ -287,7 +287,8 @@ export default async function CalendarPage({
                           {!o.ev.all_day && <i>{fmtTime.format(o.start)}</i>} {o.ev.title}
                         </span>
                       ))}
-                      {list.length > 3 && <span className="more">+{list.length - 3}</span>}
+                      {list.length > 3 && <span className="more more-d">+{list.length - 3}</span>}
+                      {list.length > 2 && <span className="more more-m">+{list.length - 2}</span>}
                     </span>
                   </Link>
                 );
