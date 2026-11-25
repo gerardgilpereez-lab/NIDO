@@ -39,7 +39,7 @@ test.describe('páginas públicas y assets de lanzamiento', () => {
 
 test.describe('banco visual de la portada', () => {
   test('las fotografías se sirven desde /images', async ({ request }) => {
-    for (const name of ['hero-woman.png', 'living-room.png', 'dog.png', 'couple.png']) {
+    for (const name of ['portada.jpg', 'living-room.png', 'dog.png', 'pareja.jpg']) {
       const res = await request.get(`/images/${name}`);
       expect(res.status(), name).toBe(200);
     }

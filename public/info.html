@@ -59,14 +59,13 @@ img { display:block; max-width:100%; height:auto; }
 .wrap { max-width:1120px; margin:0 auto; padding-left:20px; padding-right:20px; }
 section.wrap { padding-top:56px; display:grid; gap:20px; }
 .hero { position:relative; background:var(--hero); display:grid; }
-.hero img { width:100%; aspect-ratio:968/875; object-fit:cover; object-position:top; }
+.hero img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:76% center; }
 .hero-txt { display:grid; gap:20px; padding:30px 20px 40px; }
 .hero-txt p { font-size:1.25rem; max-width:24em; }
 section.duo { grid-template-columns:minmax(0,1fr); align-items:center; gap:34px; }
 .duo-txt { display:grid; gap:18px; }
 .pic { width:100%; border-radius:24px; object-fit:cover; }
 .pic.room { aspect-ratio:1000/520; }
-.pic.couple { aspect-ratio:1108/665; object-position:top; }
 .pic.dog { aspect-ratio:840/400; object-position:top; }
 .phonebox { display:flex; justify-content:center; }
 .phone { width:min(300px,100%); background:#161a21; padding:9px; border-radius:42px; box-shadow:0 24px 50px rgba(30,50,80,.22); transform:rotate(-5deg); }
@@ -116,9 +115,9 @@ footer { text-align:center; font-size:.85rem; padding:24px 20px 40px; border-top
   .brand { margin-right:20px; }
   .headcta { display:inline-block; }
   .hero { min-height:600px; align-items:center; }
-  .hero img { position:absolute; right:0; top:0; width:62%; height:100%; aspect-ratio:auto; object-position:50% 15%; -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%); mask-image:linear-gradient(90deg,transparent,#000 24%); }
+  .hero img { position:absolute; right:0; top:0; width:68%; height:100%; aspect-ratio:auto; object-position:82% center; -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%); mask-image:linear-gradient(90deg,transparent,#000 30%); }
   .hero-txt { position:relative; width:100%; max-width:1120px; margin:0 auto; padding:60px 20px; }
-  .hero-txt > * { max-width:520px; }
+  .hero-txt > * { max-width:min(520px,40vw); }
   section.duo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px; }
   .duo-txt.line { border-left:1px solid var(--line); padding-left:60px; }
   .strip { grid-template-columns:repeat(6,1fr); }
@@ -126,7 +125,7 @@ footer { text-align:center; font-size:.85rem; padding:24px 20px 40px; border-top
   .band { justify-content:flex-start; padding:26px 40px; }
   .band .btn { margin-left:auto; }
 }
-@media (min-width:860px) and (max-width:1120px) { .tools .tbtn { display:none; } }
+@media (min-width:860px) and (max-width:1120px) { .headcta { display:none; } .hero h1 { font-size:2.5rem; } .hero img { width:62%; } .hero-txt > * { max-width:36vw; } .hero-txt p { font-size:1.1rem; } }
 </style>
 </head>
 <body>
@@ -160,7 +159,7 @@ footer { text-align:center; font-size:.85rem; padding:24px 20px 40px; border-top
 </header>
 <main>
 <div class="view" id="v-inicio">
- <section class="hero"><img src="/images/hero-woman.png" alt="" width="968" height="940">
+ <section class="hero"><img src="/images/portada.jpg" alt="" width="1264" height="848">
   <div class="hero-txt"><h1 data-t="h1">Tu hogar, perfectamente organizado</h1><p data-t="lead">Calendario, tareas, compra, salud, gastos y mucho más... en una sola app.</p><a data-t="nav_start" class="btn" href="/">Empezar ahora →</a></div></section>
  <section class="duo wrap"><div class="phonebox" aria-hidden="true"><div class="phone"><div class="scr">
 <div class="ph-top"><span class="logo"><svg class="home" aria-hidden="true"><use href="#i-home"/></svg>Nido</span><span class="av">MP</span></div>
@@ -175,7 +174,7 @@ footer { text-align:center; font-size:.85rem; padding:24px 20px 40px; border-top
 
 <div class="view" id="v-que">
  <section class="duo wrap"><div class="duo-txt"><h1 data-t="que_h" class="serif">¿Qué es Nido?</h1><p data-t="que_p">Nido es una aplicación web para organizar la vida diaria de tu familia o de un grupo que convive, como un piso compartido.</p><p data-t="que_p2">Todo lo importante, en un solo lugar, con permisos por persona y a tu medida.</p></div><img class="pic room" src="/images/living-room.png" alt="" width="1000" height="520"></section>
- <section class="duo wrap"><div class="duo-txt"><h2 data-t="all_h">Pensada para todos</h2><p data-t="sh_p">Familias, parejas, pisos compartidos... Nido se adapta a vosotros.</p><ul class="checks"><li data-t="sh1">Comparte y organiza en familia</li><li data-t="sh2">Cuida de los tuyos</li><li data-t="sh3">Con el control, siempre</li></ul><a data-t="nav_start" class="btn" href="/">Empezar ahora →</a></div><img class="pic couple" src="/images/couple.png" alt="" width="1108" height="780"></section>
+ <section class="duo wrap"><div class="duo-txt"><h2 data-t="all_h">Pensada para todos</h2><p data-t="sh_p">Familias, parejas, pisos compartidos... Nido se adapta a vosotros.</p><ul class="checks"><li data-t="sh1">Comparte y organiza en familia</li><li data-t="sh2">Cuida de los tuyos</li><li data-t="sh3">Con el control, siempre</li></ul><a data-t="nav_start" class="btn" href="/">Empezar ahora →</a></div><img class="pic couple" src="/images/pareja.jpg" alt="" width="1264" height="848"></section>
  <section class="duo wrap"><img class="pic dog" src="/images/dog.png" alt="" width="840" height="560"><div class="duo-txt"><h2 data-t="sh_h">Pensada para compartir</h2><p data-t="f_pets_p">Salud y medicación, también para quienes no tienen cuenta.</p><a data-t="discover" class="btn" href="#funciones">Descubrir más →</a></div></section>
  <section class="wrap"><h2 data-t="p_h" class="center">Privado y sin ruido</h2><div class="cards"><article class="card"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3 data-t="p_1">Cada uno ve lo suyo</h3><p data-t="p_1p">Seis roles con permisos. Lo que no te toca, no lo ves.</p></article><article class="card"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><h3 data-t="p_2">Avisos que no molestan</h3><p data-t="p_2p">Solo suena lo importante. Tú eliges qué.</p></article><article class="card"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><h3 data-t="p_3">Tus datos, tuyos</h3><p data-t="p_3p">Servidores en la UE y borrado de cuenta cuando quieras. <a href="/privacidad.html">Privacidad</a></p></article></div></section>
  <div class="wrap"><div class="band"><svg class="home" aria-hidden="true"><use href="#i-home"/></svg><span class="rule"></span><p data-t="band">Organiza. Comparte. Disfruta.</p><a data-t="nav_start" class="btn" href="/">Empezar ahora →</a></div></div>
