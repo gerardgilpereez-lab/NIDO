@@ -54,6 +54,7 @@
     "registerSub": "Gratis y sin anuncios. Tardas un minuto."
   },
   "panel": {
+    "people": "{n, plural, one {# persona} other {# personas}}",
     "title": "Mis hogares",
     "hello": "Hola, {name}",
     "households": "Tus hogares",
@@ -506,6 +507,8 @@
     "feedStopConfirm": "¿Desactivar el enlace? Dejará de funcionar donde ya lo hayas añadido."
   },
   "tasks": {
+    "filterOpen": "Pendientes",
+    "filterAll": "Todas",
     "title": "Tareas",
     "none": "No hay tareas puntuales pendientes. Las rutinas de la casa están más abajo.",
     "showDone": "Ver también las terminadas",

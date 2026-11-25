@@ -199,29 +199,32 @@ export default async function TodayPage({
         <section key="tasks" className="card today-tasks">
           <h2>{t('today.myTasks')}</h2>
           {myTasks.length === 0 ? <p>{t('today.noTasks')}</p> : (
-            <ul className="list">
+            <ul className="list task-list">
               {myTasks.map((k) => (
-                <li key={k.id}>
-                  <div>
-                    <strong>{k.title}</strong> {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}{' '}
-                    {k.due_at && <small>{when(k.due_at)}</small>}
-                    {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn"> ⚠ {t('tasks.overdue')}</span>}
-                  </div>
-                  {k.status === 'pending' ? (
-                    <div className="inline">
+                <li key={k.id} className="task-row">
+                  {can(myRole, 'tasks', 'confirm', overrides) ? (
+                    <form action={setTaskStatus} className="tick-form">
+                      <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
+                      <button className="tick" name="status" value="done" type="submit" aria-label={`${t('tasks.complete')}: ${k.title}`}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.2 3.2L17 9" /></svg>
+                      </button>
+                    </form>
+                  ) : <span className="tick static" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>}
+                  <div className="task-body">
+                    <strong>{k.title}</strong>
+                    <small>
+                      {k.due_at && when(k.due_at)}
+                      {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}
+                    </small>
+                    {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn">⚠ {t('tasks.overdue')}</span>}
+                    {k.status === 'pending' && (
                       <form action={respondTask} className="inline">
                         <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
                         <button className="button small" name="accept" value="yes" type="submit">{t('tasks.accept')}</button>
                         <button className="button small danger" name="accept" value="no" type="submit">{t('tasks.reject')}</button>
                       </form>
-                    </div>
-                  ) : can(myRole, 'tasks', 'confirm', overrides) && (
-                    <form action={setTaskStatus} className="inline">
-                      <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
-                      {k.status === 'accepted' && <button className="button small ghost" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
-                      <button className="button small" name="status" value="done" type="submit">{t('tasks.complete')}</button>
-                    </form>
-                  )}
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

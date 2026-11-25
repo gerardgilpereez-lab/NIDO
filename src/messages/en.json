@@ -54,6 +54,7 @@
     "registerSub": "Free and ad-free. Takes a minute."
   },
   "panel": {
+    "people": "{n, plural, one {# person} other {# people}}",
     "title": "My households",
     "hello": "Hi, {name}",
     "households": "Your households",
@@ -506,6 +507,8 @@
     "feedStopConfirm": "Turn off the link? It will stop working wherever you already added it."
   },
   "tasks": {
+    "filterOpen": "To do",
+    "filterAll": "All",
     "title": "Tasks",
     "none": "No one-off tasks pending. Household routines are further down.",
     "showDone": "Also show finished",

@@ -1168,3 +1168,124 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 /* Cifras del resumen en la misma familia que el resto de la app. */
 .summary-grid strong { font-family: var(--font-body); font-weight: 750; }
 @media (max-width: 959.98px) { .bar { background: color-mix(in srgb, var(--bar-bg) 94%, transparent); } }
+
+/* ════════════════════════════════════════════════════════════════════
+   FASE 2 · Pantallas
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Filtros compactos (Tareas) ── */
+.seg-mini { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 14px; background: var(--action-wash); border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg-mini a { flex: none; padding: 7px 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; text-decoration: none; color: var(--ink-soft) !important; white-space: nowrap; }
+.seg-mini a[aria-current='page'] { background: var(--surface); color: var(--ink) !important; box-shadow: 0 2px 8px -3px rgba(16,32,47,.3); }
+
+/* ── Filas de tarea con casilla redonda de un toque ── */
+.task-list li.task-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 14px; padding-block: 14px; }
+.tick-form { margin: 0; display: block; }
+.tick { flex: none; width: 30px; height: 30px; margin-top: -2px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 2px solid var(--line-strong); background: transparent; color: transparent; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.tick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tick:hover, .tick:focus-visible { border-color: var(--action); color: var(--action); }
+.tick:active, .tick.on { background: var(--action); border-color: var(--action); color: var(--on-action); transform: scale(.92); }
+.tick.static { cursor: default; opacity: .55; }
+.task-body { display: grid; gap: 4px; min-width: 0; }
+.task-body > strong { font-size: 1.02rem; line-height: 1.3; }
+.task-body > small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--ink-soft); }
+.task-body > small .badge { font-size: .76rem; padding: 0 8px; }
+.task-body form.inline { margin: 6px 0 0; }
+.task-notes { margin: 2px 0 0; font-size: .95rem; color: var(--ink-soft); }
+.task-row.done .task-body > strong { color: var(--ink-soft); }
+.link.small-link { min-height: 32px; padding: 4px 0; font-size: .9rem; }
+.task-body > details { margin-top: 6px; }
+
+/* ── Compra ── */
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.list-head h2 { margin: 0; }
+.count-pill, .qty-pill { flex: none; display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--action-wash); color: var(--ink); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.shop-list li { padding-block: 4px; }
+.shop-row { min-height: 52px; }
+.shop-box { border-radius: 50%; width: 26px; height: 26px; }
+.shop-name { font-size: 1.02rem; font-weight: 600; }
+.icon-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { background: var(--danger-wash); color: var(--danger); }
+.add-row { display: flex !important; gap: 8px; align-items: center; margin-top: 10px; padding: 6px; background: var(--shell); border: 1px solid var(--line); border-radius: 18px; }
+.add-row input { min-height: 44px; border: 0; background: transparent; padding-inline: 10px; }
+.add-row input[name='quantity'] { width: 5.5rem; flex: none; border-left: 1px solid var(--line); border-radius: 0; }
+.add-row input:focus { outline: none; }
+.add-row:focus-within { border-color: var(--action); box-shadow: 0 0 0 3px var(--accent-soft); }
+.add-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; flex: none; }
+.add-btn svg { width: 20px; height: 20px; }
+
+/* ── Chat tipo mensajería ── */
+.chat { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: none; overflow: visible; border: 0; }
+.chat li { max-width: none; }
+.chat .chat-day { align-self: center; margin: 10px 0 4px; }
+.chat .chat-day span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--action-wash); color: var(--ink-soft); font-size: .78rem; font-weight: 700; text-transform: capitalize; }
+.chat .bubble { position: relative; align-self: flex-start; max-width: 82%; padding: 8px 12px 6px; border-radius: 20px 20px 20px 6px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: 0 4px 14px -10px rgba(16,32,47,.4); }
+.chat .bubble.mine { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--action); border-color: var(--action); color: var(--on-action); }
+.chat .bubble p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
+.chat .chat-name { display: block; font-weight: 750; color: var(--action); font-size: .8rem; margin-bottom: 2px; }
+.chat .chat-foot { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 2px; font-size: .72rem; opacity: .75; }
+.chat .chat-foot form { margin: 0; }
+.chat .chat-del { width: 26px; height: 26px; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; opacity: .8; }
+.chat .chat-del svg { width: 15px; height: 15px; }
+.chat .bubble.mine .chat-foot { color: var(--on-action); }
+.chat-compose { display: flex !important; gap: 8px; align-items: center; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 8px 24px -14px rgba(16,32,47,.45); }
+.chat-compose input { border: 0; background: transparent; min-height: 44px; border-radius: 999px; }
+.chat-compose input:focus { outline: none; }
+.chat-compose:focus-within { border-color: var(--action); }
+.chat-send { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; flex: none; }
+.chat-send svg { width: 20px; height: 20px; }
+@media (max-width: 959.98px) {
+  .chat-compose { position: sticky; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 6; }
+  .chat-card .empty { margin-bottom: 12px; }
+}
+
+/* ── Mis hogares ── */
+.home-cards { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 12px; }
+.home-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 16px; border-radius: 22px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px -18px rgba(16,32,47,.35); color: var(--ink) !important; text-decoration: none; transition: transform .2s var(--spring), box-shadow .2s; }
+.home-card:hover { box-shadow: 0 14px 34px -16px rgba(16,32,47,.45); }
+@media (prefers-reduced-motion: no-preference) { .home-card:active { transform: scale(.98); } }
+.home-mark { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--action); }
+.home-mark svg { width: 30px; height: 30px; }
+.home-info strong { display: block; font-size: 1.08rem; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.home-info small { color: var(--ink-soft); }
+.home-avs { display: flex; }
+.mini-av { width: 30px; height: 30px; margin-left: -8px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 800;
+  background: var(--action-wash); color: var(--ink); border: 2px solid var(--surface); }
+.mini-av.more { background: var(--line); }
+.chev { width: 20px; height: 20px; color: var(--ink-soft); }
+@media (max-width: 420px) { .home-avs { display: none; } .home-card { grid-template-columns: auto minmax(0, 1fr) auto; } }
+@media (max-width: 959.98px) {
+  main > .panel-page { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 4px 4px 0 !important; overflow: visible; }
+  main > .panel-page > h1 { font: 750 2.1rem/1.08 var(--font-body); letter-spacing: -.03em; margin: 0 0 .2rem; }
+  main > .panel-page > h1 + p { color: var(--ink-soft); margin-top: 0; }
+  main > .panel-page > details.section > summary { background: var(--surface); }
+  main > .panel-page .signout-row { margin-top: 22px; }
+}
+
+/* ── Listas y tarjetas: más aire y separadores finos ── */
+@media (max-width: 959.98px) {
+  .card { border-radius: 22px; }
+  .list li { border-top-color: color-mix(in srgb, var(--line) 70%, transparent); }
+  .empty { padding: 22px 16px; gap: 10px; }
+}
+.chat li.chat-day { background: none; border: 0; padding: 0; box-shadow: none; max-width: none; }
+.chat .chat-del { margin: 0; }
+/* Editar una tarea: un enlace discreto, no una caja grande en cada fila. */
+.task-body > details:not([open]) { border: 0 !important; background: none !important; padding: 0 !important; }
+.task-body > details > summary { display: inline-flex !important; width: auto !important; min-height: 32px !important; padding: 2px 0 !important; border: 0 !important; background: none !important;
+  font-size: .9rem !important; font-weight: 650; color: var(--link) !important; gap: 6px; }
+.task-body > details > summary::after { width: 7px !important; height: 7px !important; }
+.task-body > details[open] { margin-top: 8px; border-radius: 16px; }
+/* Fila de añadir artículo en una sola línea */
+.add-row input { width: auto; flex: 1 1 auto; min-width: 0; }
+.add-row input[name='quantity'] { flex: 0 0 5.5rem; }
+/* Lo mismo en cualquier fila de lista (Miembros, Rutinas, Salud…): «Gestionar» como enlace. */
+.list li > details:not([open]), .list li > div > details:not([open]) { border: 0 !important; background: none !important; padding: 0 !important; }
+.list li > details > summary, .list li > div > details > summary { display: inline-flex !important; width: auto !important; min-height: 32px !important; padding: 2px 0 !important;
+  border: 0 !important; background: none !important; font-size: .9rem !important; font-weight: 650; color: var(--link) !important; gap: 6px; }
+.list li > details > summary::after, .list li > div > details > summary::after { width: 7px !important; height: 7px !important; }
+.list li > details[open], .list li > div > details[open] { margin-top: 8px; border-radius: 16px; }

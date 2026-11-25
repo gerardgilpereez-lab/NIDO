@@ -6,6 +6,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
 import HashDetails from '@/components/HashDetails';
+import Logo from '@/components/Logo';
 import { createHousehold, savePushPrefs, deleteAccount, signOut } from '../actions';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { joinHousehold } from '../hogar/actions';
@@ -40,12 +41,24 @@ export default async function PanelPage({
   const { data: rows } = await supabase
     .from('household_members').select('role, households(id, name)').eq('user_id', auth.user.id).eq('status', 'active');
   const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
+  // Quién hay en cada hogar, para enseñar sus iniciales en la tarjeta (como los grupos de una app de mensajería).
+  const ids = memberships.map((m) => m.households!.id);
+  const { data: peopleRows } = ids.length
+    ? await supabase.from('household_members').select('household_id, profiles(display_name)').in('household_id', ids).eq('status', 'active')
+    : { data: [] };
+  const people = new Map<string, string[]>();
+  for (const r of (peopleRows ?? []) as unknown as Array<{ household_id: string; profiles: { display_name: string } | null }>) {
+    const list = people.get(r.household_id) ?? [];
+    list.push(r.profiles?.display_name ?? '');
+    people.set(r.household_id, list);
+  }
+  const initialsOf = (n: string) => n.trim().split(/\s+/).map((w) => w[0] ?? '').slice(0, 2).join('').toUpperCase() || '·';
 
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
 
   return (
-    <section className="card">
+    <section className="card panel-page">
       <h1>{t('panel.title')}</h1>
       <p>{t('panel.hello', { name: profile?.display_name ?? '' })}</p>
       {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
@@ -78,15 +91,29 @@ export default async function PanelPage({
         </div>
       ) : (
         <>
-          <ul className="households">
-            {memberships.map((m) => (
-              <li key={m.households!.id}>
-                <Link href={`/hogar/${m.households!.id}`}><strong>{m.households!.name}</strong></Link>{' '}
-                <span className="badge">
-                  {HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}
-                </span>
-              </li>
-            ))}
+          <ul className="home-cards">
+            {memberships.map((m) => {
+              const hid = m.households!.id;
+              const ppl = people.get(hid) ?? [];
+              return (
+                <li key={hid}>
+                  <Link href={`/hogar/${hid}`} className="home-card">
+                    <span className="home-mark" aria-hidden="true"><Logo /></span>
+                    <span className="home-info">
+                      <strong>{m.households!.name}</strong>
+                      <small>{HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}{ppl.length > 0 && ` · ${t('panel.people', { n: ppl.length })}`}</small>
+                    </span>
+                    {ppl.length > 0 && (
+                      <span className="home-avs" aria-hidden="true">
+                        {ppl.slice(0, 3).map((n, i) => <span key={i} className="mini-av">{initialsOf(n)}</span>)}
+                        {ppl.length > 3 && <span className="mini-av more">+{ppl.length - 3}</span>}
+                      </span>
+                    )}
+                    <svg className="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <details className="section">

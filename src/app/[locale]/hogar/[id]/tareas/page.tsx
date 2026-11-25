@@ -7,7 +7,7 @@ import QuickDate from '@/components/QuickDate';
 import { quickLabels } from '@/lib/quick-labels';
 import { Link } from '@/i18n/navigation';
 import { ASSIGNABLE_ROLES, loadHouseholdContext } from '@/lib/context';
-import { nowMs, utcToLocalInput } from '@/lib/dates';
+import { dayKeyOf, nowMs, utcToLocalInput } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
 import RoutinesSection from '@/components/RoutinesSection';
@@ -38,6 +38,14 @@ export default async function TasksPage({
   const assignable = members.filter((m) => ASSIGNABLE_ROLES.includes(m.role));
   const name = (uid: string | null) => (uid ? members.find((m) => m.user_id === uid)?.display_name ?? '—' : t('tasks.unassigned'));
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
+  // Fechas en lenguaje natural («mañana · 20:00»), como en «Hoy».
+  const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
+  const rel = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const todayKey = dayKeyOf(new Date(), tz);
+  const when = (iso: string) => {
+    const days = Math.round((Date.parse(dayKeyOf(iso, tz)) - Date.parse(todayKey)) / 86400000);
+    return Math.abs(days) <= 14 ? `${rel.format(days, 'day')} · ${time.format(new Date(iso))}` : fmt.format(new Date(iso));
+  };
   const err = pick(ERROR_CODES, sp.error);
   const inf = pick(INFO_CODES, sp.info);
   const now = nowMs();
@@ -56,35 +64,51 @@ export default async function TasksPage({
         <h1>{t('tasks.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
-        <p><a href="#rutinas">{t('resp.title')} ↓</a> · <Link href={`/hogar/${id}/tareas${showAll ? '' : '?ver=todas'}`}>{showAll ? t('tasks.hideDone') : t('tasks.showDone')}</Link></p>
+        {/* Filtros como en una app: pendientes / con terminadas, y acceso a las rutinas. */}
+        <nav className="seg-mini" aria-label={t('tasks.title')}>
+          <Link href={`/hogar/${id}/tareas`} aria-current={showAll ? undefined : 'page'}>{t('tasks.filterOpen')}</Link>
+          <Link href={`/hogar/${id}/tareas?ver=todas`} aria-current={showAll ? 'page' : undefined}>{t('tasks.filterAll')}</Link>
+          <a href="#rutinas">{t('resp.title')}</a>
+        </nav>
         {tasks.length === 0 ? <EmptyState text={t('tasks.none')} kind="tasks">{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
-          <ul className="list">
+          <ul className="list task-list">
             {tasks.map((k) => {
               const mine = k.assignee_id === me;
               const open = ['pending', 'accepted', 'in_progress'].includes(k.status);
+              const canTick = open && canConfirm && (mine || canEdit);
+              const late = open && k.due_at && new Date(k.due_at).getTime() < now;
               return (
-                <li key={k.id}>
-                  <div>
-                    <strong>{k.title}</strong> {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}{' '}
-                    <span className="badge">{t(`tasks.status.${k.status}`)}</span>
-                    {k.recurrence ? <span className="badge">{t('cal.repeats')}</span> : null}
-                  </div>
-                  <small>{name(k.assignee_id)}{k.due_at ? ` · ${fmt.format(new Date(k.due_at))}` : ''}</small>
-                  {open && k.due_at && new Date(k.due_at).getTime() < now && <span className="warn">⚠ {t('tasks.overdue')}</span>}
-                  {k.status === 'rejected' && <span className="warn">⚠ {t('tasks.rejectedHint')}</span>}
-                  {k.notes && <p>{k.notes}</p>}
-                  {mine && k.status === 'pending' && (
-                    <form action={respondTask} className="inline">{h(k.id)}
-                      <button className="button small" name="accept" value="yes" type="submit">{t('tasks.accept')}</button>
-                      <button className="button small danger" name="accept" value="no" type="submit">{t('tasks.reject')}</button>
+                <li key={k.id} className={`task-row${k.status === 'done' ? ' done' : ''}`}>
+                  {/* Un toque en el círculo y la tarea queda hecha. */}
+                  {canTick ? (
+                    <form action={setTaskStatus} className="tick-form">{h(k.id)}
+                      <button className="tick" name="status" value="done" type="submit" aria-label={`${t('tasks.complete')}: ${k.title}`}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.2 3.2L17 9" /></svg>
+                      </button>
                     </form>
-                  )}
-                  {mine && canConfirm && ['accepted', 'in_progress'].includes(k.status) && (
-                    <form action={setTaskStatus} className="inline">{h(k.id)}
-                      {k.status === 'accepted' && <button className="button small ghost" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>}
-                      <button className="button small" name="status" value="done" type="submit">{t('tasks.complete')}</button>
-                    </form>
-                  )}
+                  ) : <span className={`tick static${k.status === 'done' ? ' on' : ''}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>}
+                  <div className="task-body">
+                    <strong className={k.status === 'done' ? 'struck' : undefined}>{k.title}</strong>
+                    <small>
+                      {name(k.assignee_id)}{k.due_at ? ` · ${when(k.due_at)}` : ''}
+                      {k.status !== 'accepted' && k.status !== 'done' && <span className="badge">{t(`tasks.status.${k.status}`)}</span>}
+                      {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}
+                      {k.recurrence ? <span className="badge">{t('cal.repeats')}</span> : null}
+                    </small>
+                    {late && <span className="warn">⚠ {t('tasks.overdue')}</span>}
+                    {k.status === 'rejected' && <span className="warn">⚠ {t('tasks.rejectedHint')}</span>}
+                    {k.notes && <p className="task-notes">{k.notes}</p>}
+                    {mine && k.status === 'pending' && (
+                      <form action={respondTask} className="inline">{h(k.id)}
+                        <button className="button small" name="accept" value="yes" type="submit">{t('tasks.accept')}</button>
+                        <button className="button small danger" name="accept" value="no" type="submit">{t('tasks.reject')}</button>
+                      </form>
+                    )}
+                    {mine && canConfirm && k.status === 'accepted' && (
+                      <form action={setTaskStatus} className="inline">{h(k.id)}
+                        <button className="link small-link" name="status" value="in_progress" type="submit">{t('tasks.start')}</button>
+                      </form>
+                    )}
                   {canEdit && open && (
                     <details>
                       <summary>{t('tasks.manage')}</summary>
@@ -109,6 +133,7 @@ export default async function TasksPage({
                       </form>
                     </details>
                   )}
+                  </div>
                 </li>
               );
             })}

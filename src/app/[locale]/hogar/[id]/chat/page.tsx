@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AutoRefresh from '@/components/AutoRefresh';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import EmptyState from '@/components/EmptyState';
+import ChatScroll from '@/components/ChatScroll';
+import { dayKeyOf } from '@/lib/dates';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, pick } from '@/lib/messages';
 import { can } from '@/lib/permissions';
@@ -28,41 +30,62 @@ export default async function ChatPage({
   const msgs = ((data ?? []) as Msg[]).reverse();
   if (canView) await supabase.rpc('mark_chat_read', { p_household: id });
   const name = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short', timeZone: tz });
+  const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
+  const dayFmt = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz });
+  const rel = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const todayKey = dayKeyOf(new Date(), tz);
+  const dayLabel = (iso: string) => {
+    const k = dayKeyOf(iso, tz);
+    const diff = Math.round((Date.parse(k) - Date.parse(todayKey)) / 86400000);
+    return diff >= -1 ? rel.format(diff, 'day') : dayFmt.format(new Date(iso));
+  };
   const err = pick(ERROR_CODES, sp.error);
 
   return (
     <>
       <HouseholdTabs id={id} current="chat" role={myRole} overrides={overrides} />
       {canView && <AutoRefresh seconds={8} />}
-      <section className="card">
+      <section className="card chat-card">
         <h1>{t('chat.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {msgs.length === 0 ? <EmptyState text={t('chat.none')} kind="chat" /> : (
           <ul className="chat" aria-live="polite">
-            {msgs.map((m) => (
-              <li key={m.id} className={m.sender_id === me ? 'mine' : undefined}>
-                <div className="chat-meta">
-                  <small>{m.sender_id === me ? t('chat.you') : name(m.sender_id)} · {fmt.format(new Date(m.created_at))}</small>
-                  {!m.deleted_at && (m.sender_id === me || canModerate) && (
-                    <form action={deleteMessage}>
-                      <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" /><input type="hidden" name="id" value={m.id} />
-                      <button className="chat-del" type="submit" data-confirm={t('confirm.sure')} aria-label={t('chat.delete')} title={t('chat.delete')}>×</button>
-                    </form>
-                  )}
-                </div>
-                {m.deleted_at ? <em>{t('chat.deleted')}</em> : <p>{m.body}</p>}
-              </li>
-            ))}
+            {msgs.map((m, i) => {
+              const prev = msgs[i - 1];
+              const newDay = !prev || dayKeyOf(prev.created_at, tz) !== dayKeyOf(m.created_at, tz);
+              const mine = m.sender_id === me;
+              const showName = !mine && (newDay || prev?.sender_id !== m.sender_id);
+              return [
+                newDay && <li key={`d-${m.id}`} className="chat-day"><span>{dayLabel(m.created_at)}</span></li>,
+                <li key={m.id} className={`bubble${mine ? ' mine' : ''}`}>
+                  {showName && <small className="chat-name">{name(m.sender_id)}</small>}
+                  {m.deleted_at ? <em>{t('chat.deleted')}</em> : <p>{m.body}</p>}
+                  <span className="chat-foot">
+                    <time dateTime={m.created_at}>{time.format(new Date(m.created_at))}</time>
+                    {!m.deleted_at && (mine || canModerate) && (
+                      <form action={deleteMessage}>
+                        <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" /><input type="hidden" name="id" value={m.id} />
+                        <button className="chat-del" type="submit" data-confirm={t('confirm.sure')} aria-label={t('chat.delete')} title={t('chat.delete')}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+                        </button>
+                      </form>
+                    )}
+                  </span>
+                </li>,
+              ];
+            })}
           </ul>
         )}
         {canSend ? (
-          <form action={sendMessage} className="inline">
+          <form action={sendMessage} className="inline chat-compose">
             <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" />
             <input name="body" placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} required maxLength={2000} autoComplete="off" className="flex-fill" />
-            <button className="button" type="submit">{t('chat.send')}</button>
+            <button className="button chat-send" type="submit" aria-label={t('chat.send')}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </button>
           </form>
         ) : <p><small>{t('chat.readOnly')}</small></p>}
+        <ChatScroll count={msgs.length} />
       </section>
     </>
   );

@@ -54,6 +54,7 @@
     "registerSub": "Gratis i sense anuncis. Trigues un minut."
   },
   "panel": {
+    "people": "{n, plural, one {# persona} other {# persones}}",
     "title": "Les meves llars",
     "hello": "Hola, {name}",
     "households": "Les teves llars",
@@ -506,6 +507,8 @@
     "feedStopConfirm": "Vols desactivar l'enllaç? Deixarà de funcionar allà on ja l'hagis afegit."
   },
   "tasks": {
+    "filterOpen": "Pendents",
+    "filterAll": "Totes",
     "title": "Tasques",
     "none": "No hi ha tasques puntuals pendents. Les rutines de casa són més avall.",
     "showDone": "Veure també les acabades",
