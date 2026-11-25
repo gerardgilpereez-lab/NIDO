@@ -11,7 +11,7 @@
   "nav": {
     "login": "Entrar",
     "register": "Crear cuenta",
-    "logout": "Salir",
+    "logout": "Cerrar sesión",
     "language": "English",
     "night": "Modo noche",
     "day": "Modo día",

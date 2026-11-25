@@ -11,7 +11,7 @@
   "nav": {
     "login": "Entrar",
     "register": "Crear compte",
-    "logout": "Sortir",
+    "logout": "Tancar la sessió",
     "language": "Idioma",
     "night": "Mode nit",
     "day": "Mode dia",

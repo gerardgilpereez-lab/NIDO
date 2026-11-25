@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
-import { createHousehold, savePushPrefs, deleteAccount } from '../actions';
+import { createHousehold, savePushPrefs, deleteAccount, signOut } from '../actions';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { joinHousehold } from '../hogar/actions';
 
@@ -150,6 +150,10 @@ export default async function PanelPage({
 
       <details className="section">
         <summary>{t('account.title')}</summary>
+        {/* Cerrar sesión también aquí: en el menu ☰ pasaba desapercibido. */}
+        <ClearOfflineQueue action={signOut}>
+          <button type="submit" className="button ghost">{t('nav.logout')}</button>
+        </ClearOfflineQueue>
         <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
         <details>
           <summary>{t('account.delete')}</summary>
