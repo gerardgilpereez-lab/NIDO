@@ -369,7 +369,8 @@
     "week": "This week",
     "greetMorning": "Good morning, {name}",
     "greetAfternoon": "Good afternoon, {name}",
-    "greetEvening": "Good evening, {name}"
+    "greetEvening": "Good evening, {name}",
+    "dayMarks": "{events, plural, =0 {} one {# event} other {# events}}{tasks, plural, =0 {} one { · # task} other { · # tasks}}"
   },
   "notif": {
     "event_invited": "You are invited to “{title}”",

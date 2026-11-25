@@ -369,7 +369,8 @@
     "week": "Aquesta setmana",
     "greetMorning": "Bon dia, {name}",
     "greetAfternoon": "Bona tarda, {name}",
-    "greetEvening": "Bona nit, {name}"
+    "greetEvening": "Bona nit, {name}",
+    "dayMarks": "{events, plural, =0 {} one {# esdeveniment} other {# esdeveniments}}{tasks, plural, =0 {} one { · # tasca} other { · # tasques}}"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",

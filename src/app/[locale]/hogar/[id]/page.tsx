@@ -89,6 +89,11 @@ export default async function TodayPage({
   const hour = utcToWall(now, tz).h;
   const myName = (members.find((m) => m.user_id === me)?.display_name ?? '').trim().split(/\s+/)[0];
   const greetKey = hour >= 6 && hour < 14 ? 'greetMorning' : hour >= 14 && hour < 21 ? 'greetAfternoon' : 'greetEvening';
+  // Marcas de la tira semanal: cuántos eventos y tareas mías caen cada día.
+  const marks = new Map<string, { ev: number; tk: number }>();
+  const bump = (key: string, k: 'ev' | 'tk') => { const m = marks.get(key) ?? { ev: 0, tk: 0 }; m[k] += 1; marks.set(key, m); };
+  for (const o of weekOccs) bump(dayKeyOf(o.start, tz), 'ev');
+  for (const k of myTasks) if (k.due_at) bump(dayKeyOf(k.due_at, tz), 'tk');
   const rel = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const when = (iso: string) => {
     const days = Math.round((Date.parse(dayKeyOf(iso, tz)) - Date.parse(today)) / 86400000);
@@ -120,6 +125,17 @@ export default async function TodayPage({
                 <small>{new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: tz }).format(d)}</small>
                 {/* El número sale de la clave del día: getDate() en el servidor (UTC) daba el día anterior. */}
                 <strong>{Number(key.slice(8))}</strong>
+                {(() => {
+                  const m = marks.get(key);
+                  if (!m) return <span className="day-marks" aria-hidden="true" />;
+                  const dots = [...Array(Math.min(m.ev, 3)).fill('ev'), ...Array(Math.min(m.tk, 3 - Math.min(m.ev, 3))).fill('tk')] as string[];
+                  return (
+                    <>
+                      <span className="day-marks" aria-hidden="true">{dots.map((c, j) => <i key={j} className={c} />)}</span>
+                      <span className="sr-only">{t('today.dayMarks', { events: m.ev, tasks: m.tk })}</span>
+                    </>
+                  );
+                })()}
               </Link>
             );
           })}
