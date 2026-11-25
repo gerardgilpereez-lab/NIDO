@@ -1010,6 +1010,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   columnas (navegación lateral + dos columnas de contenido), con el resumen del día y los primeros pasos
   en paralelo. El móvil conserva su barra inferior y sus tarjetas apiladas: las dos vistas comparten
   tokens y componentes, pero no se pisan porque cada una vive en su propio `@media`.
+- **Ajuste de densidad**: el espacio de trabajo se ensanchó a 1360 px, se redujo el cuerpo a 16 px y el
+  padding de tarjetas en escritorio, y se añadió un degradado de fondo y una marca de agua tenue para
+  evitar el aspecto disperso. En la portada se eliminó el bento asimétrico: las nueve tarjetas comparten
+  ahora el mismo ancho (tres por fila), para que «Resumen de cada mañana» no quede desplazada.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

@@ -137,7 +137,6 @@ section { padding: 64px 0 8px; display: grid; gap: 26px; scroll-margin-top: 90px
 .features svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
 .grid .card { grid-column: span 4; }
-.grid .card:nth-child(1), .grid .card:nth-child(4) { grid-column: span 6; }
 .card { background: var(--card); border: 1px solid rgba(0,0,0,.06); border-radius: 22px; padding: 22px; display: grid; gap: 10px; align-content: start;
   box-shadow: var(--shadow); transition: transform .4s var(--spring), box-shadow .4s var(--spring), border-color .4s var(--spring); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card { border-color: rgba(255,255,255,.08); } }
