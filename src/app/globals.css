@@ -991,3 +991,5 @@ h2, .hero h1 { font-weight: 500; }
   .today-hero h1 { font-size: 2.3rem; }
   main:has(> .tabs) > .today-hero { padding: 26px 30px; }
 }
+/* La marca de agua del fondo sobresalía 40 px y creaba desplazamiento lateral en el ordenador. */
+@media (min-width: 960px) { main:has(> .tabs)::after { right: 0; } }
