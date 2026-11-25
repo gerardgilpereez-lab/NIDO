@@ -23,6 +23,12 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
     await expect(page.getByRole('heading', { name: 'Compra' })).toBeVisible();
     await page.getByRole('link', { name: 'Salud' }).click();
     await expect(page.getByRole('heading', { name: 'Salud' })).toBeVisible();
+    // Los enlaces internos llevan el uuid, pero la barra de direcciones muestra el nombre del hogar.
+    await expect(page).toHaveURL(/\/es\/hogar\/hogar-de-pruebas-\d+\/salud$/);
+    // Y la dirección con nombre se puede abrir directamente (recarga o enlace compartido).
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Salud' })).toBeVisible();
+    await expect(page).toHaveURL(/\/es\/hogar\/hogar-de-pruebas-\d+\/salud$/);
   });
 
   test('crear el primer hogar desde la bienvenida', async ({ page }) => {
@@ -32,7 +38,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
     await page.getByLabel('Nombre del hogar').fill('Casa de prueba');
     await page.getByRole('button', { name: 'Crear hogar' }).click();
 
-    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+    await expect(page).toHaveURL(/\/es\/hogar\/casa-de-prueba-\d+(\/|$)/); // la dirección lleva el nombre del hogar, no el uuid
     await expect(page.getByRole('heading', { name: 'Primeros pasos' })).toBeVisible();
   });
 
@@ -49,10 +55,10 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
     await login(page);
     await page.getByLabel('Nombre del hogar').fill('Hogar compartido');
     await page.getByRole('button', { name: 'Crear hogar' }).click();
-    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+    await expect(page).toHaveURL(/\/es\/hogar\/[a-z0-9-]+/);
 
     await page.getByRole('link', { name: 'Miembros' }).click();
-    await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}\/miembros/);
+    await expect(page).toHaveURL(/\/es\/hogar\/[a-z0-9-]+\/miembros/);
     await page.getByText('Invitar a alguien').click();
     await page.getByRole('button', { name: 'Crear código' }).click();
     const code = (await page.locator('.codebox code').textContent())?.trim() ?? '';
@@ -74,7 +80,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
       await expect(guest.getByLabel('Código de invitación')).toHaveValue(code);
       await guest.getByRole('button', { name: 'Unirme' }).click();
 
-      await expect(guest).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);
+      await expect(guest).toHaveURL(/\/es\/hogar\/[a-z0-9-]+/);
       await expect(guest.getByText('Te has unido al hogar.')).toBeVisible();
 
       await page.reload();

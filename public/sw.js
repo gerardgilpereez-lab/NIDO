@@ -14,9 +14,9 @@ self.addEventListener('notificationclick', (event) => {
   }));
 });
 
-const CACHE = 'nido-offline-v2';
+const CACHE = 'nido-offline-v3';
 const OFFLINE = '/offline.html';
-const SHOP = /\/hogar\/[0-9a-f-]{36}\/compra\/?$/;
+const SHOP = /\/hogar\/[^/]+\/compra\/?$/;
 
 function offline() {
   return caches.match(OFFLINE).then((hit) => hit || new Response('Sin conexión', {

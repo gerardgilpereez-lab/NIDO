@@ -1,9 +1,34 @@
 import createMiddleware from 'next-intl/middleware';
 import { createServerClient } from '@supabase/ssr';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
 
 const handleI18n = createMiddleware(routing);
+
+// Direcciones legibles: /es/hogar/casa-gerard-y-ainara/calendario. Por dentro la app sigue
+// trabajando con el uuid del hogar: aquí se traduce uno a otro. Las direcciones antiguas con
+// uuid (enlaces guardados, avisos push) saltan solas a la versión con nombre.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const HOGAR = new RegExp(`^/(${routing.locales.join('|')})/hogar/([^/]+)(/.*)?$`);
+const TTL_MS = 10 * 60 * 1000;
+const seen = new Map<string, { value: string; at: number }>();
+
+type Db = ReturnType<typeof createServerClient>;
+
+/** uuid -> slug (by 'id') o slug -> uuid (by 'slug'). Null si no existe o no es visible para esa persona. */
+async function lookupHousehold(db: Db, by: 'id' | 'slug', key: string): Promise<string | null> {
+  const k = `${by}:${key}`;
+  const hit = seen.get(k);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+  const { data } = await db.from('households').select('id, slug').eq(by, key).limit(1).maybeSingle();
+  const value = data ? (by === 'id' ? (data.slug as string | null) : (data.id as string)) : null;
+  if (value && data) {
+    seen.set(`id:${data.id}`, { value: data.slug as string, at: Date.now() });
+    seen.set(`slug:${data.slug}`, { value: data.id as string, at: Date.now() });
+    if (seen.size > 500) seen.clear();
+  }
+  return value;
+}
 
 export async function proxy(request: NextRequest) {
   // Un nonce nuevo por petición: Next lo coloca automáticamente en sus scripts y estilos
@@ -32,9 +57,13 @@ export async function proxy(request: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return response;
+  const route = HOGAR.exec(request.nextUrl.pathname);
+  const slugRoute = route && !UUID.test(route[2]) ? route : null;
+  const toPanel = () => NextResponse.redirect(new URL(`/${route?.[1] ?? routing.defaultLocale}/panel`, request.url));
   // Visitas sin sesión (portada, entrar, registro): no hay nada que refrescar.
-  if (!request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) return response;
+  if (!url || !anonKey || !request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) {
+    return slugRoute ? toPanel() : response;
+  }
 
   // Refresca la sesión de Supabase y devuelve las cookies actualizadas.
   const supabase = createServerClient(url, anonKey, {
@@ -49,6 +78,30 @@ export async function proxy(request: NextRequest) {
     },
   });
   await supabase.auth.getUser();
+  if (!route) return response;
+
+  // Devuelve otra respuesta conservando las cookies de sesión recién refrescadas y la CSP.
+  const carry = (next: NextResponse) => {
+    response.cookies.getAll().forEach((c) => next.cookies.set(c));
+    next.headers.set('Content-Security-Policy', csp);
+    return next;
+  };
+  const [, locale, seg, rest = ''] = route;
+  if (slugRoute) {
+    const id = await lookupHousehold(supabase, 'slug', seg).catch(() => null);
+    if (!id) return carry(toPanel());
+    const target = request.nextUrl.clone();
+    target.pathname = `/${locale}/hogar/${id}${rest}`;
+    return carry(NextResponse.rewrite(target, { request: { headers: request.headers } }));
+  }
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const slug = await lookupHousehold(supabase, 'id', seg).catch(() => null);
+    if (slug) {
+      const target = request.nextUrl.clone();
+      target.pathname = `/${locale}/hogar/${slug}${rest}`;
+      return carry(NextResponse.redirect(target, 307));
+    }
+  }
   return response;
 }
 

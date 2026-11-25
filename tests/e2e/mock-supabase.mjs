@@ -132,7 +132,8 @@ function rpc(name, body, user) {
       return [];
     case 'create_household': {
       const id = randomUUID();
-      db.households.push({ id, name: body.p_name, timezone: 'Europe/Madrid', owner_id: user.id });
+      const slug = String(body.p_name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'hogar';
+      db.households.push({ id, name: body.p_name, slug: `${slug}-${db.households.length + 1}`, timezone: 'Europe/Madrid', owner_id: user.id });
       db.household_members.push({
         household_id: id, user_id: user.id, role: 'owner', status: 'active', joined_at: now(),
       });

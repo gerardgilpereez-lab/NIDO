@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import HouseholdSwitcher from '@/components/HouseholdSwitcher';
+import PrettyUrl from '@/components/PrettyUrl';
 
 /**
  * Antes no se veía en ningún sitio en qué hogar estabas, ni había forma rápida de cambiar de
@@ -22,7 +23,7 @@ export default async function HouseholdLayout({
   if (!me) return children;
 
   const [{ data: current }, { data: rows }] = await Promise.all([
-    supabase.from('households').select('id, name').eq('id', id).maybeSingle(),
+    supabase.from('households').select('id, name, slug').eq('id', id).maybeSingle(),
     supabase.from('household_members').select('households(id, name)').eq('user_id', me).eq('status', 'active'),
   ]);
   if (!current) return children;
@@ -32,7 +33,8 @@ export default async function HouseholdLayout({
   return (
     <>
       <div className="household-bar">
-        <HouseholdSwitcher current={current} households={households} switchLabel={t('switchHousehold')} />
+        <PrettyUrl id={current.id} slug={current.slug} />
+        <HouseholdSwitcher current={{ id: current.id, name: current.name }} households={households} switchLabel={t('switchHousehold')} />
       </div>
       {children}
     </>
