@@ -43,6 +43,7 @@ export default async function EconomyPage({ params, searchParams }: {
     <>
       <HouseholdTabs id={id} current="gastos" role={myRole} overrides={overrides} />
       <section className="card plan-head">
+        <span className="plan-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 8.6c-.6-.9-1.6-1.3-2.8-1.3-1.7 0-2.8.9-2.8 2.1 0 3 5.8 1.3 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.4-.5-3-1.5M12 5.5v1.8M12 16.7v1.8"/></svg></span>
         <h1 className="plan-title">{t('plan.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}

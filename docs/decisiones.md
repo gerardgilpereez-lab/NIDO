@@ -997,6 +997,15 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   del bento de funcionalidades y sección final con la pareja. Los párrafos se acortaron en los tres idiomas
   (también en el mapa `D` incrustado en `info.html`).
 - Nuevo E2E que verifica que las cuatro imágenes se sirven desde `/images`. Las 21 E2E pasan.
+
+## Acabado visual del interior de la app (25-11-2026)
+
+- Misma identidad Nordic que la portada: cabecera de cada módulo con degradado suave azul cielo,
+  icono lineal (trazo 1,5) en Economía y etiqueta «Secciones del hogar» sobre la navegación lateral.
+- Calendario: el día actual se resalta con un **círculo azul** alrededor del número, en vez de un borde
+  de celda. Tarjetas de resumen alternan fondo lavado y superficie blanca con borde, con hover suave.
+- Botones píldora, checkboxes circulares y navegación inferior glass ya aplicados; se mantienen 21 E2E,
+  axe en claro/noche y el presupuesto de Web Vitals.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

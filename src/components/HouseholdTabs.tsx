@@ -55,7 +55,7 @@ export default async function HouseholdTabs({
   const visible = tabs.filter(([, , show]) => show);
   const secondary = visible.slice(PRIMARY);
   const icon = (d: string) => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
   );
   const badge = unread > 0 ? <span className="badge" aria-label={`${unread}`}>{unread > 99 ? '99+' : unread}</span> : null;
   const item = ([key, href]: [Tab, string, boolean], cls?: string) => (
@@ -67,6 +67,7 @@ export default async function HouseholdTabs({
   return (
     <>
     <nav className="tabs" aria-label={t('label')}>
+      <span className="nav-caption" aria-hidden="true">{t('label')}</span>
       {visible.map((tab, i) => item(tab, i >= PRIMARY ? 'sec' : undefined))}
       {secondary.length > 0 && (
         <MenuDetails

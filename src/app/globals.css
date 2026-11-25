@@ -187,7 +187,9 @@ input[type='checkbox']:active { transform: scale(.92); }
 /* Resumen del día */
 .summary-card { border-top: 4px solid var(--action); }
 .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
-.summary-grid a { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; background: var(--wash); text-decoration: none; color: var(--ink); }
+.summary-grid a { display: grid; justify-items: center; gap: 2px; padding: 14px 8px; border-radius: 16px; background: var(--wash); text-decoration: none; color: var(--ink); transition: transform .35s var(--spring), background-color .35s var(--spring); }
+.summary-grid a:nth-child(even) { background: var(--surface); border: 1px solid var(--line); }
+.summary-grid a:hover { background: var(--accent-soft); transform: translateY(-2px); }
 .summary-grid a:hover { background: var(--action-wash); }
 .summary-grid strong { font: 700 1.9rem/1 var(--font-head); color: var(--action); letter-spacing: -.04em; }
 .summary-grid span { font-size: .82rem; font-weight: 700; color: var(--ink-soft); text-align: center; }
@@ -222,6 +224,11 @@ details[open] > summary { margin-bottom: 4px; }
 .quick .pill:hover { background: var(--accent-soft); border-color: var(--accent); }
 .tabs a[aria-current='page'], .pill[aria-current='page'] { background: var(--action); border-color: var(--action); color: var(--on-action); }
 .tabs svg { width: 20px; height: 20px; flex: none; stroke-width: 1.5; }
+.nav-caption { display: none; }
+@media (min-width: 960px) {
+  .nav-caption { display: block; width: 100%; padding: 2px 14px 6px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+}
+main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, var(--accent-soft), var(--surface) 72%); border-color: var(--line); }
 .tabs .badge { background: var(--accent); color: var(--on-accent); padding: 0 8px; }
 .tabs a[aria-current='page'] .badge { background: var(--on-action); color: var(--action); }
 
@@ -239,7 +246,9 @@ details[open] > summary { margin-bottom: 4px; }
 .wdh { text-align: center; font-weight: 700; font-size: .8rem; color: var(--ink-soft); padding-bottom: 2px; }
 .cell { min-height: 104px; border: 1px solid var(--line); border-radius: 10px; padding: 5px 6px; display: grid; align-content: start; gap: 3px; text-decoration: none; color: var(--ink); font-size: .82rem; overflow: hidden; background: var(--raised); }
 .cell:hover { border-color: var(--action); }
-.cell.today { border: 2px solid var(--accent); background: var(--action-wash); }
+.cell.today { border: 1.5px solid var(--accent); background: var(--action-wash); }
+.cell b { font-size: .85rem; font-weight: 700; }
+.cell.today b { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: .8rem; }
 .cell.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
 .cell.out { background: transparent; color: var(--ink-soft); }
 .chips { display: grid; gap: 2px; min-width: 0; }
@@ -805,8 +814,10 @@ main:has(> .landing-top) > .card { max-width: 960px; margin-inline: auto; }
 .plan-seg-wants, .plan-dot-wants { --bucket: #7a93c4; }
 .plan-seg-savings, .plan-dot-savings { --bucket: #6f8f66; }
 .plan-seg-cushion, .plan-dot-cushion { --bucket: #c1714a; }
-.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.plan-title { margin: 0; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%); }
+.plan-mark { flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--surface); color: var(--action); display: grid; place-items: center; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.plan-mark svg { width: 26px; height: 26px; }
+.plan-title { margin: 0; margin-right: auto; }
 .plan-views { margin: 0; }
 .plan-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; text-align: center; }
 .plan-donut-center strong { font-family: var(--font-head); font-size: 1.15rem; }
