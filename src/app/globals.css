@@ -184,6 +184,16 @@ input[type='checkbox']:active { transform: scale(.92); }
 .week-strip > span.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 16px -6px rgba(43,108,176,.5); }
 .week-strip > span.active small { color: var(--on-accent); }
 
+.studio-note { display: none; }
+@media (min-width: 960px) {
+  .studio-note { display: flex; grid-column: 2 / -1; align-items: center; gap: 20px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%); }
+  .studio-mark { flex: none; width: 58px; height: 58px; border-radius: 18px; background: var(--surface); color: var(--action); display: grid; place-items: center; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .studio-mark svg { width: 36px; height: 36px; }
+  .studio-note h2 { margin: 0; font-size: 1.5rem; }
+  .studio-note p { margin: 2px 0 0; }
+  .studio-rule { flex: 1; height: 1px; background: var(--line); }
+}
+
 /* Resumen del día */
 .summary-card { border-top: 4px solid var(--action); }
 .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -228,7 +238,11 @@ details[open] > summary { margin-bottom: 4px; }
 @media (min-width: 960px) {
   .nav-caption { display: block; width: 100%; padding: 2px 14px 6px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 }
-main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, var(--accent-soft), var(--surface) 72%); border-color: var(--line); }
+main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, var(--accent-soft), var(--surface) 72%); border-color: var(--line); position: relative; overflow: hidden; }
+@media (min-width: 960px) {
+  main:has(> .tabs) > .card:first-of-type::after { content: ""; position: absolute; right: 0; top: 0; width: 38%; height: 100%; background: url('/images/living-room.png') center / cover no-repeat; opacity: .13; border-radius: 0 24px 24px 0; pointer-events: none; }
+  main:has(> .tabs) > .card:first-of-type > * { position: relative; z-index: 1; }
+}
 .tabs .badge { background: var(--accent); color: var(--on-accent); padding: 0 8px; }
 .tabs a[aria-current='page'] .badge { background: var(--on-action); color: var(--action); }
 
@@ -246,7 +260,7 @@ main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, va
     grid-auto-rows: min-content;
   }
   main:has(> .tabs) > * { grid-column: 2 / -1; }
-  main:has(> .tabs) > .tabs { grid-column: 1; grid-row: 1 / span 40; flex-direction: column; overflow: visible; margin: 0; padding: 0; position: sticky; top: 20px; background: transparent; gap: 6px; }
+  main:has(> .tabs) > .tabs { grid-column: 1; grid-row: 1 / span 40; flex-direction: column; overflow: visible; margin: 0; padding: 12px 10px; position: sticky; top: 20px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(20px); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); gap: 4px; }
   main:has(> .tabs) > .summary-card { grid-column: 2; }
   main:has(> .tabs) > .first-steps { grid-column: 3; }
   .tabs a { border-radius: 14px; border-color: transparent; background: transparent; padding: 11px 16px; }

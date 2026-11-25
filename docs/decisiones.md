@@ -1014,6 +1014,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   padding de tarjetas en escritorio, y se añadió un degradado de fondo y una marca de agua tenue para
   evitar el aspecto disperso. En la portada se eliminó el bento asimétrico: las nueve tarjetas comparten
   ahora el mismo ancho (tres por fila), para que «Resumen de cada mañana» no quede desplazada.
+- **_acabado de estudio_ en escritorio**: la navegación lateral pasa a ser una superficie glass con borde
+  y sombra, la cabecera del módulo incorpora un lavado fotográfico muy tenue del salón, y Hoy termina con
+  una tarjeta de marca «Organiza. Comparte. Disfruta.». El móvil no muestra ninguno de estos elementos:
+  todo está dentro de `@media (min-width: 960px)`.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

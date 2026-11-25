@@ -1300,5 +1300,8 @@
   "f_health_p": "Tomas, recordatorios y aviso cuando quedan pocas pastillas.",
   "f_fam_p": "Comparte eventos con el cole, la familia o tus amigos.",
   "f_pets": "Cuidar de los tuyos",
-  "f_pets_p": "Salud y medicación, también para quienes no tienen cuenta."
+  "f_pets_p": "Salud y medicación, también para quienes no tienen cuenta.",
+  "studio": {
+    "note": "Organiza. Comparte. Disfruta."
+  }
 }

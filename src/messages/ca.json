@@ -1300,5 +1300,8 @@
   "f_health_p": "Preses, recordatoris i avís quan queden poques pastilles.",
   "f_fam_p": "Comparteix esdeveniments amb l'escola, la família o els amics.",
   "f_pets": "Cuidar dels teus",
-  "f_pets_p": "Salut i medicació, també per a qui no té compte."
+  "f_pets_p": "Salut i medicació, també per a qui no té compte.",
+  "studio": {
+    "note": "Organitza. Comparteix. Gaudeix."
+  }
 }

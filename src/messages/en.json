@@ -1300,5 +1300,8 @@
   "f_health_p": "Doses, reminders and a warning when pills run low.",
   "f_fam_p": "Share events with school, family or friends.",
   "f_pets": "Look after your people",
-  "f_pets_p": "Health and medication, even for those without an account."
+  "f_pets_p": "Health and medication, even for those without an account.",
+  "studio": {
+    "note": "Organise. Share. Enjoy."
+  }
 }

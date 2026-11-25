@@ -1,6 +1,7 @@
 import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
+import Logo from '@/components/Logo';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
@@ -298,6 +299,14 @@ export default async function TodayPage({
 
 
 
+      <section className="card studio-note">
+        <span className="studio-mark"><Logo /></span>
+        <div>
+          <h2>{t('studio.note')}</h2>
+          <p><small>{t('app.tagline')}</small></p>
+        </div>
+        <span className="studio-rule" aria-hidden="true"></span>
+      </section>
     </>
   );
 }
