@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
@@ -47,6 +48,9 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
+  // El proxy pone un nonce por petición en la CSP; sin él, el navegador bloquea el script
+  // que recupera el modo día/noche guardado y siempre se aplicaba el del sistema.
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const t = await getTranslations('nav');
   const ta = await getTranslations('app');
 
@@ -75,7 +79,7 @@ export default async function LocaleLayout({
       <head>
         <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "try{var v=localStorage.getItem('nido-theme');if(v)document.documentElement.setAttribute('data-theme',v)}catch(e){}" }} />
       </head>
       <body>
         <RegisterServiceWorker />
