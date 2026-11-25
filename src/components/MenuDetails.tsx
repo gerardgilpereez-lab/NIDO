@@ -26,7 +26,11 @@ export default function MenuDetails({
     <details
       ref={ref}
       className={className}
-      onClick={(e) => { if ((e.target as HTMLElement).closest('a') && ref.current) ref.current.open = false; }}
+      onClick={(e) => {
+        if (!ref.current) return;
+        // Tocar un enlace del menú, o el fondo oscuro de la hoja (un ::before del propio <details>), lo cierra.
+        if ((e.target as HTMLElement).closest('a') || e.target === ref.current) { if (e.target === ref.current) e.preventDefault(); ref.current.open = false; }
+      }}
     >
       <summary className={summaryClassName} aria-label={summaryLabel}>{summary}</summary>
       {children}

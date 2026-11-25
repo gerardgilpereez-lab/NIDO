@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { HOUSEHOLD_ROLES, PUSH_GROUPS, type HouseholdRole } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
+import HashDetails from '@/components/HashDetails';
 import { createHousehold, savePushPrefs, deleteAccount, signOut } from '../actions';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { joinHousehold } from '../hogar/actions';
@@ -104,7 +105,7 @@ export default async function PanelPage({
         </>
       )}
 
-      <details className="section">
+      <HashDetails id="avisos" className="section">
         <summary>{t('push.title')}</summary>
         <PushToggle
           publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''}
@@ -146,7 +147,7 @@ export default async function PanelPage({
           </fieldset>
           <button type="submit" className="button small">{t('cal.save')}</button>
         </form>
-      </details>
+      </HashDetails>
 
       <details className="section">
         <summary>{t('account.title')}</summary>

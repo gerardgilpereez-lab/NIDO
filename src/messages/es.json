@@ -14,6 +14,8 @@
     "confirmCancel": "Cancelar"
   },
   "nav": {
+    "profile": "Tu perfil",
+    "notifications": "Avisos del móvil",
     "login": "Entrar",
     "register": "Crear cuenta",
     "logout": "Cerrar sesión",

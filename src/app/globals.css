@@ -938,7 +938,7 @@ h2, .hero h1 { font-weight: 500; }
 .plan-views .chip { flex: none; display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
 /* Entrada suave de las tarjetas. */
 @media (prefers-reduced-motion: no-preference) {
-  main > .card, main > .quiet-group { animation: card-in .45s var(--spring) both; }
+  main > .card, main > .quiet-group { animation: card-in .45s var(--spring) backwards; }
   main > .card:nth-of-type(2) { animation-delay: .04s; }
   main > .card:nth-of-type(3) { animation-delay: .08s; }
   main > .card:nth-of-type(n+4) { animation-delay: .12s; }
@@ -1020,3 +1020,151 @@ h2, .hero h1 { font-weight: 500; }
   main, main:has(> .tabs) { padding-bottom: 24px; }
   .app-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   FASE 1 · Sensación de app nativa (revisión premium, 25-11)
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Toque: sin destello azul del navegador y con respuesta física. */
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .button:active, .chip:active, .pill:active, .menu-item:active, .households li:active { transform: scale(.97); }
+}
+
+/* Tipografía unificada: títulos de tarjeta y de desplegables en sans, como en las apps del sistema.
+   La serifa queda para la marca en la web informativa. */
+.card h2, details.section > summary, details.plan-add > summary, .quiet-group > .card h2 {
+  font-family: var(--font-body); font-weight: 700; letter-spacing: -.015em;
+}
+.card > h2 { font-size: 1.18rem; }
+.households a { font-family: var(--font-body); font-weight: 700; letter-spacing: -.01em; }
+
+/* El ☰ de las páginas sin sesión era blanco sobre blanco. */
+.bar .menu > summary { color: var(--bar-ink); }
+.bar .menu > summary:hover, .bar .menu[open] > summary { background: var(--action-wash); }
+
+/* ── Cabecera ── */
+.bar { position: sticky; top: 0; z-index: 40; padding-top: max(10px, env(safe-area-inset-top)); }
+.bar-title { position: absolute; left: 50%; top: max(10px, env(safe-area-inset-top)); height: 44px; display: flex; align-items: center;
+  transform: translate(-50%, 6px); max-width: 44vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-weight: 700; font-size: 1.02rem; color: var(--bar-ink); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--spring); }
+.bar-title.on { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 960px) { .bar-title { display: none; } }
+
+/* Avatar = acceso al perfil */
+.profile > summary { list-style: none; cursor: pointer; border-radius: 50%; padding: 0; width: auto; }
+.profile > summary::-webkit-details-marker { display: none; }
+.profile > summary .avatar { transition: box-shadow .2s; }
+.profile[open] > summary .avatar, .profile > summary:hover .avatar { box-shadow: 0 0 0 3px var(--accent-soft); }
+.avatar.lg { width: 52px; height: 52px; font-size: 1.05rem; }
+.profile-sheet { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 320px; padding: 10px; display: grid; gap: 8px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 60px -20px rgba(16,32,47,.45); }
+.profile-head { display: flex; align-items: center; gap: 12px; padding: 8px 8px 10px; }
+.profile-head strong { display: block; font-size: 1.05rem; }
+.profile-head small { display: block; overflow-wrap: anywhere; }
+.sheet-group { display: grid; background: var(--shell); border-radius: 16px; padding: 4px; }
+.profile-sheet form { margin: 0; display: block; }
+.profile-sheet .menu-item, .profile-sheet .theme-toggle, .profile-sheet a.menu-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--ink) !important; font: inherit; font-size: .98rem; font-weight: 600; text-decoration: none; cursor: pointer; text-align: left; }
+.profile-sheet .menu-item svg { width: 22px; height: 22px; flex: none; color: var(--action); }
+.profile-sheet .menu-item:hover, .profile-sheet .theme-toggle:hover { background: var(--action-wash); }
+.profile-sheet .theme-toggle::before { content: ""; width: 22px; height: 22px; flex: none; border-radius: 50%; box-shadow: inset -7px -3px 0 0 var(--action); }
+.profile-sheet .menu-item.danger { color: var(--danger) !important; justify-content: center; background: var(--danger-wash); border-radius: 14px; }
+.profile-sheet .menu-item.danger svg { color: var(--danger); }
+.langs-row { cursor: default; }
+.langs-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.langs-links a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: .9rem; text-decoration: none; color: var(--ink) !important; }
+
+/* ── Hojas que suben desde abajo (móvil) ──
+   Perfil, botón + y los desplegables de crear/editar. El fondo oscuro es la sombra extendida;
+   un ::before transparente recoge el toque para cerrar (ver SheetCloser y MenuDetails). */
+@keyframes sheet-up { from { transform: translateY(48px); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (max-width: 959.98px) {
+  .profile[open] > .profile-sheet,
+  .fab[open] > ul,
+  details.section[open], details.plan-add[open], details.addday[open] {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; z-index: 90;
+    margin: 0 !important; max-height: calc(100dvh - 64px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--surface) !important; border: 0 !important; border-radius: 28px 28px 0 0 !important;
+    padding: 26px 16px calc(22px + env(safe-area-inset-bottom)) !important;
+    box-shadow: 0 -10px 40px rgba(8,16,28,.25), 0 0 0 100vmax rgba(8,16,28,.45) !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .profile[open] > .profile-sheet, .fab[open] > ul,
+    details.section[open], details.plan-add[open], details.addday[open] { animation: sheet-up .34s var(--spring); }
+  }
+  /* asa superior */
+  .profile[open] > .profile-sheet::before, .fab[open] > ul::before,
+  details.section[open] > summary::before, details.plan-add[open] > summary::before, details.addday[open] > summary::before {
+    content: ""; position: absolute; top: -16px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--line-strong); }
+  .profile[open] > .profile-sheet::before, .fab[open] > ul::before { top: 9px; }
+  /* capa invisible a pantalla completa para cerrar al tocar fuera */
+  .profile[open]::before, .fab[open]::before,
+  details.section[open]::before, details.plan-add[open]::before, details.addday[open]::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; }
+  .profile[open], .fab[open] { z-index: 90; }
+  body:has(details.section[open], details.plan-add[open], details.addday[open], .profile[open], .fab[open]) { overflow: hidden; }
+  /* cabecera de la hoja: el título del desplegable, fijo arriba al desplazar */
+  details.section[open] > summary, details.plan-add[open] > summary, details.addday[open] > summary {
+    position: sticky; top: -26px; z-index: 3; margin: -26px -16px 10px !important; padding: 26px 16px 14px !important;
+    background: var(--surface) !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 28px 28px 0 0 !important;
+    font-size: 1.15rem; font-weight: 750; min-height: 0; }
+  /* el botón de guardar queda pegado al borde inferior de la hoja */
+  details.section[open] > form:not(.inline) > button.button[type='submit']:last-child,
+  details.addday[open] > form:not(.inline) > button.button[type='submit']:last-child { bottom: 0; }
+  /* hoja de perfil */
+  .profile[open] > .profile-sheet { gap: 10px; padding-top: 28px !important; }
+  /* hoja del botón +: accesos grandes con icono */
+  .fab[open] > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; padding-top: 30px !important; }
+  .fab[open] > summary { opacity: 0; pointer-events: none; }
+  .fab .sheet-title { grid-column: 1 / -1; font-weight: 750; font-size: 1.15rem; padding: 0 4px 4px; }
+  .fab li a { display: grid; gap: 10px; justify-items: start; padding: 16px; border-radius: 18px; background: var(--action-wash); font-size: 1rem; }
+  .fab li a svg { width: 28px; height: 28px; color: var(--action); stroke-width: 1.8; }
+}
+@media (min-width: 960px) {
+  .fab .sheet-title { display: none; }
+  .fab li a { display: flex; align-items: center; gap: 10px; }
+  .fab li a svg { width: 20px; height: 20px; }
+}
+
+/* ── Título grande de cada sección (móvil) ──
+   La primera tarjeta deja de ser una caja: su título pasa a ser el título grande de la pantalla. */
+@media (max-width: 959.98px) {
+  .household-bar { padding: 14px 20px 0; }
+  main:has(> .tabs) { padding-top: 6px; }
+  main:has(> .tabs) > .card:first-of-type { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 4px 6px !important; overflow: visible; }
+  main:has(> .tabs) > .card:first-of-type > h1 { font: 750 2.1rem/1.08 var(--font-body); letter-spacing: -.03em; margin: 0 0 .4rem; }
+  main:has(> .tabs) > .card:first-of-type > h1 + .sub { margin-top: 0; }
+  main:has(> .tabs) > .card:first-of-type .empty { background: var(--surface); border-style: solid; border-color: var(--line); }
+  /* el encabezado de Economía lleva su icono */
+  main:has(> .tabs) > .card:first-of-type > .plan-head, main:has(> .tabs) > .card:first-of-type h1 { color: var(--ink); }
+}
+
+/* ── Barra inferior: icono con píldora en la sección activa (móvil) ── */
+@media (max-width: 959.98px) {
+  .tabs { padding-top: 8px; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -18px rgba(16,32,47,.35); }
+  .tabs > a, .tabs .more > summary { gap: 4px; min-height: 56px; font-size: .72rem; font-weight: 650; color: var(--ink-soft); }
+  .tabs > a svg, .tabs .more > summary svg { width: 58px; height: 30px; padding: 3px 0; border-radius: 999px; stroke-width: 1.8; transition: background .25s var(--spring); }
+  .tabs > a[aria-current='page'], .tabs .more.active > summary, .tabs .more[open] > summary { background: transparent !important; color: var(--ink) !important; font-weight: 750; }
+  .tabs > a[aria-current='page'] svg, .tabs .more.active > summary svg, .tabs .more[open] > summary svg { background: var(--accent-soft); color: var(--action); }
+  .tabs a[aria-current='page']::after { display: none; }
+}
+
+/* ── Pie legal: dentro del hogar, en el móvil, vive en tu perfil (no detrás de la barra inferior) ── */
+@media (max-width: 959.98px) {
+  body:has(main > .tabs) .app-footer { display: none; }
+  main:has(> .tabs) { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+}
+/* Una hoja abierta no puede quedar atrapada en una tarjeta con transformación (rompería position: fixed). */
+@media (max-width: 959.98px) {
+  :is(.card, .quiet-group, .today-grid, .today-col):has(details.section[open], details.plan-add[open], details.addday[open], .fab[open]) { transform: none !important; animation: none !important; }
+}
+@media (max-width: 959.98px) {
+  /* Economía: el icono no empuja el título; el título grande manda, como en el resto de secciones. */
+  main:has(> .tabs) > .plan-head .plan-mark { display: none; }
+  main:has(> .tabs) > .plan-head .plan-title { flex-basis: 100%; margin-right: 0; }
+}
+/* Cifras del resumen en la misma familia que el resto de la app. */
+.summary-grid strong { font-family: var(--font-body); font-weight: 750; }
+@media (max-width: 959.98px) { .bar { background: color-mix(in srgb, var(--bar-bg) 94%, transparent); } }

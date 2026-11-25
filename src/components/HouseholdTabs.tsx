@@ -45,11 +45,11 @@ export default async function HouseholdTabs({
     ['documentos', `/hogar/${id}/documentos`, FEATURES.documents && can(role, 'documents', 'view', overrides)],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
-  const quick: Array<[string, string, boolean]> = [
-    [t('fabEvent'), `/hogar/${id}/calendario?vista=mes#dia`, can(role, 'calendar', 'create', overrides)],
-    [t('fabTask'), `/hogar/${id}/tareas#nueva`, can(role, 'tasks', 'create', overrides)],
-    [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides)],
-    [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides)],
+  const quick: Array<[string, string, boolean, string]> = [
+    [t('fabEvent'), `/hogar/${id}/calendario?vista=mes#dia`, can(role, 'calendar', 'create', overrides), ICONS.calendario],
+    [t('fabTask'), `/hogar/${id}/tareas#nueva`, can(role, 'tasks', 'create', overrides), ICONS.tareas],
+    [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides), ICONS.compra],
+    [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides), ICONS.gastos],
   ];
   const showFab = !['hoy', 'chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
   const visible = tabs.filter(([, , show]) => show);
@@ -81,7 +81,8 @@ export default async function HouseholdTabs({
     {showFab && (
       <MenuDetails className="fab" summaryLabel={t('fabLabel')}>
         <ul>
-          {quick.filter(([, , ok]) => ok).map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+          <li className="sheet-title" aria-hidden="true">{t('fabLabel')}</li>
+          {quick.filter(([, , ok]) => ok).map(([label, href, , d]) => <li key={href}><Link href={href}>{icon(d)}<span>{label}</span></Link></li>)}
         </ul>
       </MenuDetails>
     )}
