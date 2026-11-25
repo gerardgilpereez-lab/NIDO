@@ -125,8 +125,11 @@ export default async function HealthPage({
         const meds = mine.filter((i) => i.kind === 'medication');
         const others = mine.filter((i) => i.kind !== 'medication');
         return (
-          <section className="card" key={s.key}>
-            <h2>{s.user === me ? t('health.selfLabel', { name: s.name }) : s.name}</h2>
+          <section className="card person-card" key={s.key}>
+            <div className="person-head">
+              <span className="avatar" aria-hidden="true">{s.name.trim().split(/\s+/).map((w) => w[0] ?? '').slice(0, 2).join('').toUpperCase() || '·'}</span>
+              <h2>{s.user === me ? t('health.selfLabel', { name: s.name }) : s.name}</h2>
+            </div>
             {(() => {
               const card = cards.find((c) => c.subject_user_id === s.user && c.subject_managed_id === s.managed);
               const seen = checkins.find((c) => c.subject_user_id === s.user && c.subject_managed_id === s.managed);
@@ -146,7 +149,10 @@ export default async function HealthPage({
                     {s.level >= 2 && (
                       <form action={checkinPerson} className="inline">{h()}
                         <input type="hidden" name="subject" value={s.key} />
-                        <button className="button small" type="submit">{t('health.checkin')}</button>
+                        <button className="button small checkin-btn" type="submit">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 12.5 4 4L18 8" /></svg>
+                          {t('health.checkin')}
+                        </button>
                       </form>
                     )}
                   </div>

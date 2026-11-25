@@ -1289,3 +1289,63 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
   border: 0 !important; background: none !important; font-size: .9rem !important; font-weight: 650; color: var(--link) !important; gap: 6px; }
 .list li > details > summary::after, .list li > div > details > summary::after { width: 7px !important; height: 7px !important; }
 .list li > details[open], .list li > div > details[open] { margin-top: 8px; border-radius: 16px; }
+
+/* ════════════════════════════════════════════════════════════════════
+   FASE 3 · Calendario, Salud, Economía y detalles
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Chat: «Miércoles, 11 de noviembre» (solo la primera letra en mayúscula). */
+.chat .chat-day span { text-transform: none; }
+.chat .chat-day span::first-letter { text-transform: uppercase; }
+
+/* ── Calendario ── */
+.cal-head .seg { display: flex; gap: 4px; padding: 4px; background: var(--action-wash); border-radius: 999px; margin: 6px 0 12px; }
+.cal-head .seg .pill { flex: 1 1 0; justify-content: center; min-height: 38px; padding: 6px 4px; border: 0; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: .92rem; }
+.cal-head .seg .pill[aria-current='page'] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(16,32,47,.3); }
+.cal-head .seg .pill:hover { background: var(--surface); }
+.cal-head .navrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
+.cal-head .navrow strong { font-size: 1.15rem; font-weight: 750; text-transform: capitalize; }
+.cal-head .navrow .pill { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.2rem; }
+.month-card { padding: 12px !important; }
+.month .wdh { font-size: .72rem; letter-spacing: .04em; }
+.cell { border: 0; background: transparent; border-radius: 12px; }
+.cell:hover { background: var(--action-wash); }
+.cell.today { background: transparent; border: 0; }
+.cell.sel { outline: 0; background: var(--accent-soft); }
+/* Eventos del día: tarjeta con barra de color de su tipo */
+.list li[class*='cat-'] { position: relative; padding-left: 16px; }
+.list li[class*='cat-']::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 4px; background: var(--cat, var(--action)); }
+.list li.cat-family { --cat: var(--cat-family); } .list li.cat-medical { --cat: var(--cat-medical); } .list li.cat-school { --cat: var(--cat-school); }
+.list li.cat-party { --cat: var(--cat-party); } .list li.cat-sport { --cat: var(--cat-sport); } .list li.cat-work { --cat: var(--cat-work); } .list li.cat-other { --cat: var(--cat-other); }
+.list li.cat-c1 { --cat: var(--cat-c1); } .list li.cat-c2 { --cat: var(--cat-c2); } .list li.cat-c3 { --cat: var(--cat-c3); } .list li.cat-c4 { --cat: var(--cat-c4); }
+.list li.cat-c5 { --cat: var(--cat-c5); } .list li.cat-c6 { --cat: var(--cat-c6); } .list li.cat-c7 { --cat: var(--cat-c7); } .list li.cat-c8 { --cat: var(--cat-c8); }
+.list li[class*='cat-'] > div > .dot:first-child { display: none; }
+#dia > h2 { text-transform: none; }
+#dia > h2::first-letter { text-transform: uppercase; }
+.addday > summary.button { width: 100%; }
+
+/* ── Salud ── */
+.person-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.person-head h2 { margin: 0; }
+.person-head .avatar { width: 44px; height: 44px; font-size: .9rem; }
+.checkin-btn { gap: 6px; }
+.checkin-btn svg { width: 18px; height: 18px; }
+.seen-line { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--ink-soft); }
+.seen-line.ok { color: var(--money-in); font-weight: 700; }
+.person-card h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-top: 1.1rem; }
+
+/* ── Economía ── */
+.plan-views .chip { min-height: 40px; }
+@media (max-width: 959.98px) {
+  .plan-views { padding: 4px; background: var(--action-wash); border-radius: 999px; gap: 4px; }
+  .plan-views .chip { flex: 1 0 auto; justify-content: center; border: 0; background: transparent; color: var(--ink-soft); }
+  .plan-views .chip.chip-active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(16,32,47,.3); }
+}
+
+/* ── Zonas de toque y foco ── */
+.icon-btn, .tick, .chat-del { touch-action: manipulation; }
+:focus-visible { outline-offset: 3px; }
+.list li[class*='cat-'] { border-left: 0 !important; }
+.cal-head .seg .pill[aria-current='page'] { color: var(--ink) !important; }
+.cal-head .navrow strong { text-transform: none; }
+.cal-head .navrow strong::first-letter { text-transform: uppercase; }
