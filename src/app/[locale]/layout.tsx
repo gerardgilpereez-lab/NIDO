@@ -119,6 +119,15 @@ export default async function LocaleLayout({
             </nav>
           </header>
           <main id="main" tabIndex={-1}>{children}</main>
+          <footer className="app-footer">
+            <nav aria-label={ta('footerLegal')}>
+              <a href={`/privacidad.html?lang=${locale}`}>{ta('footerPrivacy')}</a>
+              <a href={`/condiciones.html?lang=${locale}`}>{ta('footerTerms')}</a>
+              <a href={`/privacidad.html?lang=${locale}#cookies`}>{ta('footerCookies')}</a>
+              <a href="mailto:soporte@nidohub.app">{ta('footerContact')}</a>
+            </nav>
+            <small>© {new Date().getFullYear()} Nido</small>
+          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

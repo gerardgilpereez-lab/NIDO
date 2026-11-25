@@ -36,6 +36,7 @@ describe('CSP', () => {
     for (const [page, block] of [
       ['public/info.html', 'infoHtmlCsp'],
       ['public/privacidad.html', 'privacidadHtmlCsp'],
+      ['public/condiciones.html', 'condicionesHtmlCsp'],
     ] as const) {
       expect(configuredHashes(config, block), page).toEqual(actualHashes(page));
     }

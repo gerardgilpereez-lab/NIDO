@@ -34,8 +34,8 @@ const appCsp = [
 const infoHtmlCsp = [
   "default-src 'self'",
   "img-src 'self' data: blob:",
-  "script-src 'self' 'sha256-Lacpg7R/gsW8fMjxKwjkLrkadkKtTIPzpOr7/vpTvb0='",
-  "style-src 'self' 'sha256-tqFiqmPz5qfKA8onZpgK6dhuqurOyHG5ESm9/iWNj4A='",
+  "script-src 'self' 'sha256-IkbgcHA2M05uM0cs9mq+4wHRPmWA816nlZpPutvYpIs='",
+  "style-src 'self' 'sha256-bqEwkMFGFHDgS49xg7ffZLyL8ijCiicmd+4HI3uHgb0='",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -43,7 +43,16 @@ const infoHtmlCsp = [
 
 const privacidadHtmlCsp = [
   "default-src 'self'",
-  "script-src 'self' 'sha256-+mwrlT5Q+MOP1H2aQ2eacHiYndTqIlnupxDWlvLXVf0='",
+  "script-src 'self' 'sha256-1zDLgc8wTe5NmhhFySaWAbcqXGaFi+O+kRoHkd5sWcE='",
+  "style-src 'self' 'sha256-eaqpd4RREgaZXHPF200gjH/qbLc1x8aXyCKGw++8Y9k='",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'self'",
+].join('; ');
+
+const condicionesHtmlCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'sha256-amMiqHmlRjs9pCEQqXNfdcQLmFMUgYN9vV8l7vIAYJo='",
   "style-src 'self' 'sha256-eaqpd4RREgaZXHPF200gjH/qbLc1x8aXyCKGw++8Y9k='",
   "frame-ancestors 'none'",
   "form-action 'self'",
@@ -75,6 +84,7 @@ const nextConfig: NextConfig = {
       { source: '/api/:path*', headers: withCsp(apiCsp) },
       { source: '/info.html', headers: withCsp(infoHtmlCsp) },
       { source: '/privacidad.html', headers: withCsp(privacidadHtmlCsp) },
+      { source: '/condiciones.html', headers: withCsp(condicionesHtmlCsp) },
       { source: '/fonts/:path*', headers: longCache },
     ];
   },

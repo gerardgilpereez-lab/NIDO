@@ -1,5 +1,10 @@
 {
   "app": {
+    "footerLegal": "Enllaços legals",
+    "footerPrivacy": "Privacitat",
+    "footerTerms": "Condicions d'ús",
+    "footerCookies": "Galetes",
+    "footerContact": "Contacte",
     "name": "Nido",
     "tagline": "La teva llar organitzada en un sol lloc, en família o compartint pis.",
     "skipLink": "Salta al contingut",

@@ -150,10 +150,6 @@ export default async function PanelPage({
 
       <details className="section">
         <summary>{t('account.title')}</summary>
-        {/* Cerrar sesión también aquí: en el menu ☰ pasaba desapercibido. */}
-        <ClearOfflineQueue action={signOut}>
-          <button type="submit" className="button ghost">{t('nav.logout')}</button>
-        </ClearOfflineQueue>
         <p><a href="/privacidad.html">{t('account.privacy')}</a></p>
         <details>
           <summary>{t('account.delete')}</summary>
@@ -164,6 +160,14 @@ export default async function PanelPage({
           </ClearOfflineQueue>
         </details>
       </details>
+
+      {/* Cerrar sesión a la vista, fuera de los desplegables (en el menú ☰ pasaba desapercibido). */}
+      <ClearOfflineQueue action={signOut} className="signout-row">
+        <button type="submit" className="button ghost signout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" /></svg>
+          {t('nav.logout')}
+        </button>
+      </ClearOfflineQueue>
     </section>
   );
 }

@@ -1,5 +1,10 @@
 {
   "app": {
+    "footerLegal": "Legal links",
+    "footerPrivacy": "Privacy",
+    "footerTerms": "Terms of use",
+    "footerCookies": "Cookies",
+    "footerContact": "Contact",
     "name": "Nido",
     "tagline": "Your home organised in one place — family or flatshare.",
     "skipLink": "Skip to content",

@@ -22,7 +22,7 @@ describe('pulido de lanzamiento', () => {
     expect(rules.allow).toContain('/info.html');
     expect(rules.disallow).toContain('/*/panel');
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toEqual(['https://nidohub.app/info.html', 'https://nidohub.app/privacidad.html']);
+    expect(urls).toEqual(['https://nidohub.app/info.html', 'https://nidohub.app/privacidad.html', 'https://nidohub.app/condiciones.html']);
   });
 
   it('no mete formularios dentro de párrafos (hidratación de /salud)', () => {

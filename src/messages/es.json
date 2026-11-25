@@ -1,5 +1,10 @@
 {
   "app": {
+    "footerLegal": "Enlaces legales",
+    "footerPrivacy": "Privacidad",
+    "footerTerms": "Condiciones de uso",
+    "footerCookies": "Cookies",
+    "footerContact": "Contacto",
     "name": "Nido",
     "tagline": "Tu hogar organizado en un solo lugar, en familia o compartiendo piso.",
     "skipLink": "Saltar al contenido",

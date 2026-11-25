@@ -1005,3 +1005,18 @@ h2, .hero h1 { font-weight: 500; }
 @media (min-width: 960px) and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) main:has(> .tabs) > .card:first-of-type::after { background-image: url('/images/hero-motif-dark.svg'); }
 }
+
+/* Cerrar sesión a la vista en «Mis hogares». */
+.signout-row { margin: 18px 0 0; }
+.signout-row .signout { width: 100%; gap: 10px; }
+.signout svg { width: 20px; height: 20px; }
+/* Pie legal de la app. */
+.app-footer { max-width: 1360px; margin: 0 auto; padding: 8px clamp(14px, 3vw, 28px) 32px; display: grid; gap: 6px; justify-items: center; text-align: center; color: var(--ink-soft); }
+.app-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.app-footer a { font-size: .85rem; font-weight: 600; color: var(--ink-soft) !important; text-decoration: none; padding: 6px 2px; }
+.app-footer a:hover { color: var(--ink) !important; text-decoration: underline; }
+.app-footer small { font-size: .78rem; }
+@media (max-width: 959.98px) {
+  main, main:has(> .tabs) { padding-bottom: 24px; }
+  .app-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
