@@ -104,7 +104,7 @@ export default async function TodayPage({
   return (
     <>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
-      <section className="card">
+      <section className="card today-hero">
         <h1>{myName ? t(`today.${greetKey}`, { name: myName }) : t('today.title')}</h1>
         <p className="sub today-date">{new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date())}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
@@ -142,54 +142,12 @@ export default async function TodayPage({
         </div>
       </section>
 
-      <section className="card summary-card" aria-label={t('today.summary')}>
-        <h2>{t('today.summary')}</h2>
-        <div className="summary-grid">
-          <Link href={`/hogar/${id}/calendario`}><strong>{occs.length}</strong><span>{t('today.sumEvents')}</span></Link>
-          <Link href={`/hogar/${id}/tareas`}><strong>{myTasks.length + attention.length}</strong><span>{t('today.sumTasks')}</span></Link>
-          <Link href="#notices"><strong>{notifs.length}</strong><span>{t('today.sumNotices')}</span></Link>
-          <Link href={`/hogar/${id}/calendario`}><strong>{upcoming.length}</strong><span>{t('today.sumUpcoming')}</span></Link>
-        </div>
-      </section>
 
-      {(() => {
-        const isAdminRole = myRole === 'owner' || myRole === 'administrator';
-        const steps = [
-          { done: members.length > 1, href: `/hogar/${id}/miembros`, label: t('today.stepInvite'), show: isAdminRole },
-          { done: weekOccs.length > 0, href: `/hogar/${id}/calendario`, label: t('today.stepEvent'), show: canNewEvent },
-          { done: myTasks.length > 0 || attention.length > 0, href: `/hogar/${id}/tareas#nueva`, label: t('today.stepTask'), show: canNewTask },
-          { done: false, href: '/panel', label: t('today.stepPush'), show: true },
-        ].filter((x) => x.show);
-        const pending = steps.filter((x) => !x.done).length;
-        const done = steps.length - pending;
-        const pct = Math.max(5, Math.round((done / steps.length) * 20) * 5);
-        if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasks.length > 0 || attention.length > 0))) return null;
-        return (
-          <section className="card first-steps">
-            <div className="steps-head">
-              <div>
-                <h2>{t('today.firstSteps')}</h2>
-                <p><small>{t('today.firstStepsHelp', { n: pending })}</small></p>
-              </div>
-              <span className="steps-count">{done}/{steps.length}</span>
-            </div>
-            <div className="meter steps-meter" aria-hidden="true"><span className={`w${pct}`} /></div>
-            <ol className="list step-list">
-              {steps.map((x, i) => (
-                <li key={x.href + x.label} className={x.done ? 'done' : undefined}>
-                  <span className="step-n" aria-hidden="true">{x.done ? '✓' : i + 1}</span>
-                  <Link href={x.href}>{x.label}</Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        );
-      })()}
 
       {(() => {
         // Primero lo que hay hoy; los bloques vacíos bajan al final.
-        const blocks: Array<{ show: boolean; has: boolean; node: ReactNode }> = [
-          { show: true, has: notifs.length > 0, node: (
+        const blocks: Array<{ side?: boolean; show: boolean; has: boolean; node: ReactNode }> = [
+          { side: true, show: true, has: notifs.length > 0, node: (
       <section key="notices" id="notices" className="card">
         <h2>{t('today.notices')}</h2>
         {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
@@ -220,7 +178,7 @@ export default async function TodayPage({
         )}
       </section>
           ) },
-          { show: canCal, has: occs.length > 0, node: (
+          { side: true, show: canCal, has: occs.length > 0, node: (
         <section key="events" className="card">
           <h2>{t('today.events')}</h2>
           {occs.length === 0 ? <p>{t('today.noEvents')}</p> : (
@@ -238,7 +196,7 @@ export default async function TodayPage({
         </section>
           ) },
           { show: canTasks, has: myTasks.length > 0 || attention.length > 0, node: (
-        <section key="tasks" className="card">
+        <section key="tasks" className="card today-tasks">
           <h2>{t('today.myTasks')}</h2>
           {myTasks.length === 0 ? <p>{t('today.noTasks')}</p> : (
             <ul className="list">
@@ -296,15 +254,21 @@ export default async function TodayPage({
           <p><Link href={`/hogar/${id}/documentos`}>{t('docs.title')}</Link></p>
         </section>
           ) },
-          { show: canCal, has: upcoming.length > 0, node: (
+          { side: true, show: canCal, has: upcoming.length > 0, node: (
         <section key="upcoming" className="card">
           <h2>{t('today.upcoming')}</h2>
           {upcoming.length === 0 ? <p>{t('today.noUpcoming')}</p> : (
             <ul className="list">
               {upcoming.map((o) => (
-                <li key={o.key}>
-                  <strong>{o.ev.title}</strong>{' '}
-                  <small>{fmtUpcoming.format(o.start)}{o.ev.all_day ? '' : ` · ${time.format(o.start)}`}</small>
+                <li key={o.key} className="dated">
+                  <span className="date-chip" aria-hidden="true">
+                    <b>{Number(dayKeyOf(o.start, tz).slice(8))}</b>
+                    <small>{new Intl.DateTimeFormat(locale, { month: 'short', timeZone: tz }).format(o.start)}</small>
+                  </span>
+                  <span>
+                    <strong>{o.ev.title}</strong>
+                    <small>{fmtUpcoming.format(o.start)}{o.ev.all_day ? '' : ` · ${time.format(o.start)}`}</small>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -312,13 +276,65 @@ export default async function TodayPage({
         </section>
           ) },
         ];
+        // Escritorio: columna principal (lo que hay que hacer) y lateral (resumen y agenda).
+        // En el móvil las dos columnas se funden en una sola lista (ver .today-grid en globals.css).
         const shown = blocks.filter((b) => b.show);
-        const empty = shown.filter((b) => !b.has);
+        const main = shown.filter((b) => !b.side);
+        const side = shown.filter((b) => b.side);
+        const sideEmpty = side.filter((b) => !b.has);
         return (
-          <>
-            {shown.filter((b) => b.has).map((b) => b.node)}
-            {empty.length > 0 && <div className="quiet-group">{empty.map((b) => b.node)}</div>}
-          </>
+          <div className="today-grid">
+            <div className="today-col">
+                  {(() => {
+                    const isAdminRole = myRole === 'owner' || myRole === 'administrator';
+                    const steps = [
+                      { done: members.length > 1, href: `/hogar/${id}/miembros`, label: t('today.stepInvite'), show: isAdminRole },
+                      { done: weekOccs.length > 0, href: `/hogar/${id}/calendario`, label: t('today.stepEvent'), show: canNewEvent },
+                      { done: myTasks.length > 0 || attention.length > 0, href: `/hogar/${id}/tareas#nueva`, label: t('today.stepTask'), show: canNewTask },
+                      { done: false, href: '/panel', label: t('today.stepPush'), show: true },
+                    ].filter((x) => x.show);
+                    const pending = steps.filter((x) => !x.done).length;
+                    const done = steps.length - pending;
+                    const pct = Math.max(5, Math.round((done / steps.length) * 20) * 5);
+                    if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasks.length > 0 || attention.length > 0))) return null;
+                    return (
+                      <section className="card first-steps">
+                        <div className="steps-head">
+                          <div>
+                            <h2>{t('today.firstSteps')}</h2>
+                            <p><small>{t('today.firstStepsHelp', { n: pending })}</small></p>
+                          </div>
+                          <span className="steps-count">{done}/{steps.length}</span>
+                        </div>
+                        <div className="meter steps-meter" aria-hidden="true"><span className={`w${pct}`} /></div>
+                        <ol className="list step-list">
+                          {steps.map((x, i) => (
+                            <li key={x.href + x.label} className={x.done ? 'done' : undefined}>
+                              <span className="step-n" aria-hidden="true">{x.done ? '✓' : i + 1}</span>
+                              <Link href={x.href}>{x.label}</Link>
+                            </li>
+                          ))}
+                        </ol>
+                      </section>
+                    );
+                  })()}
+              {main.filter((b) => b.has).map((b) => b.node)}
+              {main.filter((b) => !b.has).map((b) => b.node)}
+            </div>
+            <aside className="today-col today-side">
+            <section className="card summary-card" aria-label={t('today.summary')}>
+              <h2>{t('today.summary')}</h2>
+              <div className="summary-grid">
+                <Link href={`/hogar/${id}/calendario`}><strong>{occs.length}</strong><span>{t('today.sumEvents')}</span></Link>
+                <Link href={`/hogar/${id}/tareas`}><strong>{myTasks.length + attention.length}</strong><span>{t('today.sumTasks')}</span></Link>
+                <Link href="#notices"><strong>{notifs.length}</strong><span>{t('today.sumNotices')}</span></Link>
+                <Link href={`/hogar/${id}/calendario`}><strong>{upcoming.length}</strong><span>{t('today.sumUpcoming')}</span></Link>
+              </div>
+            </section>
+              {side.filter((b) => b.has).map((b) => b.node)}
+              {sideEmpty.length > 0 && <div className="quiet-group">{sideEmpty.map((b) => b.node)}</div>}
+            </aside>
+          </div>
         );
       })()}
 

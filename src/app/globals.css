@@ -954,3 +954,40 @@ h2, .hero h1 { font-weight: 500; }
 .week-strip > a.active .day-marks i.ev { background: var(--on-accent); }
 .week-strip > a.active .day-marks i.tk { border-color: var(--on-accent); }
 .week-strip > a.active strong { color: var(--on-accent); }
+
+/* «Hoy» como panel (revisión premium 2) */
+.today-grid { display: grid; gap: 18px; margin-top: 18px; }
+.today-col { display: contents; }
+.today-grid .card, .today-grid .quiet-group { margin: 0; }
+.today-side > .summary-card { order: -1; }
+.summary-card, .first-steps { border-top-width: 1px; border-top-color: var(--line); }
+.studio-rule { display: none; }
+/* Tareas: título y fecha a la izquierda, acciones a la derecha. */
+.today-tasks .list li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; }
+.today-tasks .list li > div:first-child small { display: block; color: var(--ink-soft); margin-top: 2px; }
+.today-tasks .list li form { margin: 0; flex-wrap: nowrap; }
+@media (max-width: 520px) { .today-tasks .list li { grid-template-columns: 1fr; } }
+/* Próximos días con ficha de fecha. */
+.list li.dated { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
+.list li.dated small { display: block; color: var(--ink-soft); }
+.date-chip { display: grid; place-items: center; width: 50px; height: 54px; border-radius: 14px; background: var(--action-wash); color: var(--ink); line-height: 1.05; }
+.date-chip b { font: 600 1.35rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.date-chip small { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+/* Títulos de tarjeta con más presencia. */
+.today-grid .card > h2 { font-size: 1.45rem; margin-bottom: .35rem; }
+.today-grid .quiet-group > .card h2 { font-size: 1.1rem; }
+@media (min-width: 960px) {
+  .today-grid { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); align-items: start; margin-top: 0; }
+  .today-col { display: grid; gap: 16px; align-content: start; }
+  .today-side { position: sticky; top: 20px; }
+  .today-side .summary-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .today-side .summary-grid a { padding: 14px 6px; }
+  .today-side .summary-grid strong { font-size: 1.9rem; }
+  .today-side .summary-grid span { font-size: .74rem; }
+  .today-side .quiet-group { grid-template-columns: 1fr; }
+  /* La semana ocupa la zona de texto, sin pisar la foto del encabezado. */
+  .today-hero .week-strip { max-width: 60%; gap: 8px; }
+  .today-hero .week-strip > a { padding: 10px 4px; }
+  .today-hero h1 { font-size: 2.3rem; }
+  main:has(> .tabs) > .today-hero { padding: 26px 30px; }
+}
