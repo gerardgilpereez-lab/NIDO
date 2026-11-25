@@ -1389,3 +1389,9 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
   .more-d { display: none; }
   .more-m { display: block; text-align: center; font-size: 10px; }
 }
+/* Ajuste: filas bajas si no hay eventos y títulos en una línea con "…" (sin partir palabras) */
+@media (max-width: 640px) {
+  .cell { min-height: 52px; }
+  .cell:has(.mini) { min-height: 62px; }
+  .cell .chips .mini { display: block; -webkit-line-clamp: unset; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; font-size: 10px; line-height: 1.3; padding: 1px 3px; }
+}
