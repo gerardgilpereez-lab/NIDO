@@ -993,3 +993,15 @@ h2, .hero h1 { font-weight: 500; }
 }
 /* La marca de agua del fondo sobresalía 40 px y creaba desplazamiento lateral en el ordenador. */
 @media (min-width: 960px) { main:has(> .tabs)::after { right: 0; } }
+/* Encabezado: ilustración propia de Nido (casa y tarjetas de calendario, tarea y compra) en vez de la foto del sofá. */
+@media (min-width: 960px) {
+  main:has(> .tabs) > .card:first-of-type::after {
+    width: 44%; opacity: 1; border-radius: 0 24px 24px 0;
+    background: url('/images/hero-motif-light.svg') center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%);
+  }
+  :root[data-theme="dark"] main:has(> .tabs) > .card:first-of-type::after { background-image: url('/images/hero-motif-dark.svg'); }
+}
+@media (min-width: 960px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main:has(> .tabs) > .card:first-of-type::after { background-image: url('/images/hero-motif-dark.svg'); }
+}
