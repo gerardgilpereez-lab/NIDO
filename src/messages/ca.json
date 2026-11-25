@@ -311,7 +311,8 @@
       "budget_plan_saved": "Pla econòmic actualitzat",
       "budget_item_saved": "Partida del pla econòmic desada",
       "budget_item_deleted": "Partida del pla econòmic esborrada"
-    }
+    },
+    "membersList": "Qui en forma part"
   },
   "tabs": {
     "label": "Seccions de la llar",
@@ -365,7 +366,10 @@
     "sumTasks": "Tasques",
     "sumNotices": "Avisos",
     "sumUpcoming": "Propers 7 dies",
-    "week": "Aquesta setmana"
+    "week": "Aquesta setmana",
+    "greetMorning": "Bon dia, {name}",
+    "greetAfternoon": "Bona tarda, {name}",
+    "greetEvening": "Bona nit, {name}"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",

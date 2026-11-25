@@ -5,7 +5,7 @@ import Logo from '@/components/Logo';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { loadHouseholdContext } from '@/lib/context';
-import { addDays, dayKeyOf, nowMs, startOfDayInTimezone } from '@/lib/dates';
+import { addDays, dayKeyOf, nowMs, startOfDayInTimezone, utcToWall } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { loadOccurrences } from '@/lib/planner-data';
 import { FEATURES } from '@/lib/features';
@@ -85,12 +85,22 @@ export default async function TodayPage({
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
   const now = nowMs();
+  // Saludo según la hora del hogar y fechas de tareas en lenguaje natural («mañana · 20:00»).
+  const hour = utcToWall(now, tz).h;
+  const myName = (members.find((m) => m.user_id === me)?.display_name ?? '').trim().split(/\s+/)[0];
+  const greetKey = hour >= 6 && hour < 14 ? 'greetMorning' : hour >= 14 && hour < 21 ? 'greetAfternoon' : 'greetEvening';
+  const rel = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const when = (iso: string) => {
+    const days = Math.round((Date.parse(dayKeyOf(iso, tz)) - Date.parse(today)) / 86400000);
+    const label = Math.abs(days) <= 14 ? rel.format(days, 'day') : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso));
+    return `${label} · ${time.format(new Date(iso))}`;
+  };
 
   return (
     <>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
       <section className="card">
-        <h1>{t('today.title')}</h1>
+        <h1>{myName ? t(`today.${greetKey}`, { name: myName }) : t('today.title')}</h1>
         <p className="sub today-date">{new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date())}</p>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
@@ -106,10 +116,11 @@ export default async function TodayPage({
             const key = addDays(today, i);
             const d = new Date(startOfDayInTimezone(key, tz));
             return (
-              <span key={key} className={i === 0 ? 'active' : undefined}>
+              <Link key={key} href={`/hogar/${id}/calendario?vista=mes&fecha=${key}#dia`} className={i === 0 ? 'active' : undefined} aria-current={i === 0 ? 'date' : undefined}>
                 <small>{new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: tz }).format(d)}</small>
-                <strong>{d.getDate()}</strong>
-              </span>
+                {/* El número sale de la clave del día: getDate() en el servidor (UTC) daba el día anterior. */}
+                <strong>{Number(key.slice(8))}</strong>
+              </Link>
             );
           })}
         </div>
@@ -219,7 +230,7 @@ export default async function TodayPage({
                 <li key={k.id}>
                   <div>
                     <strong>{k.title}</strong> {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}{' '}
-                    {k.due_at && <small>{dateTime.format(new Date(k.due_at))}</small>}
+                    {k.due_at && <small>{when(k.due_at)}</small>}
                     {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn"> ⚠ {t('tasks.overdue')}</span>}
                   </div>
                   {k.status === 'pending' ? (

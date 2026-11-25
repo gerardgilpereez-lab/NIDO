@@ -311,7 +311,8 @@
       "budget_plan_saved": "Plan económico actualizado",
       "budget_item_saved": "Partida del plan económico guardada",
       "budget_item_deleted": "Partida del plan económico borrada"
-    }
+    },
+    "membersList": "Quién forma parte"
   },
   "tabs": {
     "label": "Secciones del hogar",
@@ -365,7 +366,10 @@
     "sumTasks": "Tareas",
     "sumNotices": "Avisos",
     "sumUpcoming": "Próximos 7 días",
-    "week": "Esta semana"
+    "week": "Esta semana",
+    "greetMorning": "Buenos días, {name}",
+    "greetAfternoon": "Buenas tardes, {name}",
+    "greetEvening": "Buenas noches, {name}"
   },
   "notif": {
     "event_invited": "Te invitan al evento «{title}»",

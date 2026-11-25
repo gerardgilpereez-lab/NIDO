@@ -126,7 +126,7 @@ export default async function HouseholdPage({
       </section>
 
       <section className="card">
-        <h2>{t('hogar.members')}</h2>
+        <h2>{t('hogar.membersList')}</h2>
         <ul className="list">
           {members.map((m) => {
             const ov = overrides.filter((o) => o.user_id === m.user_id);

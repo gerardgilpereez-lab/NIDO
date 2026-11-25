@@ -905,3 +905,43 @@ h2, .hero h1 { font-weight: 500; }
 .brand { font-family: var(--font-body); font-weight: 500; font-size: 1.7rem; letter-spacing: 0; }
 .button { font-weight: 600; }
 .bar-link.strong { border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; }
+
+/* Revisión premium (25-11) */
+/* Cabecera del móvil en una sola línea: el logo ya lleva a «Mis hogares». */
+@media (max-width: 520px) {
+  .bar { flex-wrap: nowrap; padding-block: 10px; }
+  .bar nav { flex-wrap: nowrap; gap: 4px; }
+  .bar .households-link { display: none; }
+  .brand { font-size: 1.4rem; }
+  .brand svg { width: 30px; height: 30px; }
+}
+/* Botón flotante: antes tomaba el color de la cabecera y desaparecía sobre el fondo. */
+.fab summary, .fab[open] summary { background: var(--action); color: var(--on-action); box-shadow: 0 10px 26px -6px rgba(16, 32, 47, .45); }
+/* Hogar activo: etiqueta discreta en vez de franja de color. */
+.household-bar { background: transparent; padding-top: 14px; padding-bottom: 0; }
+.household-bar .household-name { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+/* Semana de «Hoy»: cada día abre su agenda. */
+.week-strip > a { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; border-radius: 18px; color: var(--ink-soft); text-decoration: none; transition: background .25s var(--spring), transform .25s var(--spring); }
+.week-strip > a:hover { background: var(--action-wash); color: var(--ink); }
+.week-strip > a.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 16px -6px rgba(43,108,176,.5); }
+.week-strip > a.active small { color: var(--on-accent); }
+/* Resumen: todas las cifras con el mismo peso visual. */
+.summary-grid a, .summary-grid a:nth-child(even) { background: var(--action-wash); border: 1px solid transparent; }
+.summary-grid a:hover { border-color: var(--line-strong); }
+/* Cifras alineadas en dinero y contadores. */
+.summary-grid strong, .money-in, .money-out, .pot-balance strong, .plan-kpi strong, .plan-donut-center strong { font-variant-numeric: tabular-nums; }
+/* Compra: filas compactas (los formularios de cada fila no añaden margen). */
+.shop-row form { margin: 0; }
+.list li:has(> .shop-row) { padding-block: 6px; }
+/* Pestañas de Economía: sin cortes de línea; se desplazan si no caben. */
+.plan-views { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.plan-views .chip { flex: none; display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
+/* Entrada suave de las tarjetas. */
+@media (prefers-reduced-motion: no-preference) {
+  main > .card, main > .quiet-group { animation: card-in .45s var(--spring) both; }
+  main > .card:nth-of-type(2) { animation-delay: .04s; }
+  main > .card:nth-of-type(3) { animation-delay: .08s; }
+  main > .card:nth-of-type(n+4) { animation-delay: .12s; }
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+::selection { background: var(--accent-soft); color: var(--ink); }

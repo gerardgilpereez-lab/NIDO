@@ -16,7 +16,7 @@ import RegisterServiceWorker from '@/components/RegisterServiceWorker';
 import { signOut } from './actions';
 import '../globals.css';
 
-export const viewport: Viewport = { themeColor: '#3b5f89' };
+export const viewport: Viewport = { themeColor: '#3b4d61' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
@@ -92,7 +92,7 @@ export default async function LocaleLayout({
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 5 5" /></svg>
                     <span>{t('search')}</span>
                   </Link>
-                  <Link href="/panel" className="bar-link">{t('households')}</Link>
+                  <Link href="/panel" className="bar-link households-link">{t('households')}</Link>
                   <span className="avatar" aria-hidden="true">{initials}</span>
                 </>
               ) : (

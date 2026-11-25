@@ -251,3 +251,9 @@ export default async function EconomyPage({ params, searchParams }: {
     </>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: t('tabs.gastos') };
+}
