@@ -1006,6 +1006,10 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   de celda. Tarjetas de resumen alternan fondo lavado y superficie blanca con borde, con hover suave.
 - Botones píldora, checkboxes circulares y navegación inferior glass ya aplicados; se mantienen 21 E2E,
   axe en claro/noche y el presupuesto de Web Vitals.
+- **Escritorio diferenciado**: a partir de 960 px el interior pasa a un espacio de trabajo de tres
+  columnas (navegación lateral + dos columnas de contenido), con el resumen del día y los primeros pasos
+  en paralelo. El móvil conserva su barra inferior y sus tarjetas apiladas: las dos vistas comparten
+  tokens y componentes, pero no se pisan porque cada una vive en su propio `@media`.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

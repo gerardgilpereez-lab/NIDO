@@ -233,12 +233,23 @@ main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, va
 .tabs a[aria-current='page'] .badge { background: var(--on-action); color: var(--action); }
 
 @media (min-width: 960px) {
-  main:has(> .tabs) { max-width: 1060px; display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 32px; align-items: start; grid-auto-rows: min-content; }
-  main:has(> .tabs) > * { grid-column: 2; }
-  main:has(> .tabs) > .tabs { grid-column: 1; grid-row: 1 / span 30; flex-direction: column; overflow: visible; margin: 0; padding: 0; position: sticky; top: 20px; background: transparent; gap: 6px; }
-  .tabs a { border-radius: 14px; border-color: transparent; background: transparent; padding: 10px 14px; }
+  main:has(> .tabs) {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 26px;
+    row-gap: 18px;
+    align-items: start;
+    grid-auto-rows: min-content;
+  }
+  main:has(> .tabs) > * { grid-column: 2 / -1; }
+  main:has(> .tabs) > .tabs { grid-column: 1; grid-row: 1 / span 40; flex-direction: column; overflow: visible; margin: 0; padding: 0; position: sticky; top: 20px; background: transparent; gap: 6px; }
+  main:has(> .tabs) > .summary-card { grid-column: 2; }
+  main:has(> .tabs) > .first-steps { grid-column: 3; }
+  .tabs a { border-radius: 14px; border-color: transparent; background: transparent; padding: 11px 16px; }
   .tabs a:hover { background: var(--action-wash); border-color: transparent; }
-  .tabs a[aria-current='page'] { background: var(--action); box-shadow: inset 4px 0 var(--accent); }
+  .tabs a[aria-current='page'] { background: var(--action); color: var(--on-action); box-shadow: inset 4px 0 var(--accent); }
+  main:has(> .tabs) > .card { padding: clamp(22px, 2vw, 30px); }
 }
 
 /* Calendario */
