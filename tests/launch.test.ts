@@ -35,6 +35,7 @@ describe('pulido de lanzamiento', () => {
     expect(m.id).toBe('/');
     expect(m.scope).toBe('/');
     expect(m.display).toBe('standalone');
+    expect(m.start_url).toBe('/panel'); // la app de Android abre la aplicación, no la web informativa
     expect(m.icons?.some((i) => i.purpose === 'maskable')).toBe(true);
   });
 

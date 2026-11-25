@@ -12,13 +12,19 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Toda la familia, organizada en un solo lugar.',
     lang: 'es',
     dir: 'ltr',
-    start_url: '/',
+    // La app instalada (PWA o Google Play) abre directamente el panel; sin sesión, /panel lleva al login.
+    start_url: '/panel',
     scope: '/',
     display: 'standalone',
     orientation: 'any',
     background_color: '#f8f9fc',
     theme_color: '#3b5f89',
     categories: ['productivity', 'lifestyle'],
+    prefer_related_applications: false,
+    shortcuts: [
+      { name: 'Mis hogares', short_name: 'Hogares', url: '/panel', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+      { name: 'Buscar', short_name: 'Buscar', url: '/buscar', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+    ],
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

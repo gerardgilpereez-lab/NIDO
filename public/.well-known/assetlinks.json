@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "nidohub.app",
+        "sha256_cert_fingerprints": ["11:69:27:A6:1F:D8:E7:5E:10:87:E0:1F:76:FC:5B:B6:06:97:00:51:49:74:D6:5E:2B:40:F4:50:45:04:9E:F1"]
+      }
+    }]
