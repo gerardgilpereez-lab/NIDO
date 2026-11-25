@@ -9,30 +9,30 @@
 
 :root {
   /* Warm Alabaster · día editorial */
-  --shell: #f9fafb;
+  --shell: #f8f9fc;
   --surface: #ffffff;
   --raised: #ffffff;
-  --ink: #3b4d61;
-  --ink-soft: #5a6b7d;
-  --action: #3b4d61;
-  --link: #3b4d61;
-  --action-strong: #2c3a4b;
-  --action-wash: #eaf1f8;
-  --accent: #2b6cb0;
-  --accent-soft: #dfe9f3;
+  --ink: #2f4f76;
+  --ink-soft: #4f6784;
+  --action: #3b5f89;
+  --link: #3b5f89;
+  --action-strong: #2f4f76;
+  --action-wash: #e8eff8;
+  --accent: #3b5f89;
+  --accent-soft: #dce8f8;
   --warn-wash: #fdf6e8;
-  --line: #e2e8f0;
-  --line-strong: #d2d2d8;
+  --line: #cfdbea;
+  --line-strong: #b7c8de;
   --danger: #a2332b;
   --danger-wash: #fdeeee;
   --ok-wash: #e6f2ea;
   --money-in: #2c7a4b;
   --money-out: #9d4a2c;
-  --badge-ink: #2c3a4b;
+  --badge-ink: #2f4f76;
   --on-accent: #ffffff;
   --on-action: #ffffff;
-  --bar-bg: #ffffff;
-  --bar-ink: #3b4d61;
+  --bar-bg: #f8f9fc;
+  --bar-ink: #2f4f76;
   --logo-orange: #c2762f;
   --logo-teal: #1d6b78;
   /* Categorías del calendario: pastel/vibrante armonizadas */
@@ -50,33 +50,33 @@
 /* Modo noche: sigue el sistema salvo que la persona elija uno con el botón. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --shell: #101820; --surface: #1b2633; --raised: #22303f; --ink: #f9fafb; --ink-soft: #a9b8c7;
-  --action: #dfe9f3; --action-strong: #b9cbdc; --action-wash: #26384a; --accent: #7db3e8; --accent-soft: #253a50; --warn-wash: #343021; --link: #7db3e8;
-  --line: #2c3a4b; --line-strong: #3a4150; --danger: #ffb3a6; --danger-wash: #3a2424; --ok-wash: #1a2b22;
-  --money-in: #8fd6a8; --money-out: #ffb894; --badge-ink: #f9fafb; --on-accent: #101820; --on-action: #101820;
-  --bar-bg: #1b2633; --bar-ink: #f9fafb;
+  --shell: #101820; --surface: #1a2533; --raised: #1d2b3d; --ink: #e8f0fa; --ink-soft: #c3d2e4;
+  --action: #b5d0f0; --action-strong: #d3e3f7; --action-wash: #1d2b3d; --accent: #b5d0f0; --accent-soft: #253a50; --warn-wash: #343021; --link: #b5d0f0;
+  --line: #31455e; --line-strong: #45607f; --danger: #ffb3a6; --danger-wash: #3a2424; --ok-wash: #1a2b22;
+  --money-in: #8fd6a8; --money-out: #ffb894; --badge-ink: #e8f0fa; --on-accent: #10202f; --on-action: #10202f;
+  --bar-bg: #101820; --bar-ink: #e8f0fa;
   --logo-orange: #2b6cb0; --logo-teal: #8fd0dc;
   --cat-family: #6cc690; --cat-medical: #a8b8ff; --cat-school: #c49450;
   --cat-party: #b3709b; --cat-sport: #4e9b9b; --cat-work: #8a7bd0; --cat-other: #7d8a97;
   color-scheme: dark;
   }
-:root:not([data-theme="light"]) a:not(.button):not(.brand):not(.chip):not(.cell) { color: #7db3e8; }
-:root:not([data-theme="light"]) .error { color: #ffb3a6; } :root:not([data-theme="light"]) .info { color: #7db3e8; } :root:not([data-theme="light"]) .warn { color: #f0c48b; }
+:root:not([data-theme="light"]) a:not(.button):not(.brand):not(.chip):not(.cell) { color: #b5d0f0; }
+:root:not([data-theme="light"]) .error { color: #ffb3a6; } :root:not([data-theme="light"]) .info { color: #b5d0f0; } :root:not([data-theme="light"]) .warn { color: #f0c48b; }
 :root:not([data-theme="light"]) .prio-high { background: #4a3a17; } :root:not([data-theme="light"]) .prio-urgent { background: #4d2622; } :root:not([data-theme="light"]) .prio-low { background: #22352a; }
 }
 :root[data-theme="dark"] {
-  --shell: #101820; --surface: #1b2633; --raised: #22303f; --ink: #f9fafb; --ink-soft: #a9b8c7;
-  --action: #dfe9f3; --action-strong: #b9cbdc; --action-wash: #26384a; --accent: #7db3e8; --accent-soft: #253a50; --warn-wash: #343021; --link: #7db3e8;
-  --line: #2c3a4b; --line-strong: #3a4150; --danger: #ffb3a6; --danger-wash: #3a2424; --ok-wash: #1a2b22;
-  --money-in: #8fd6a8; --money-out: #ffb894; --badge-ink: #f9fafb; --on-accent: #101820; --on-action: #101820;
-  --bar-bg: #1b2633; --bar-ink: #f9fafb;
+  --shell: #101820; --surface: #1a2533; --raised: #1d2b3d; --ink: #e8f0fa; --ink-soft: #c3d2e4;
+  --action: #b5d0f0; --action-strong: #d3e3f7; --action-wash: #1d2b3d; --accent: #b5d0f0; --accent-soft: #253a50; --warn-wash: #343021; --link: #b5d0f0;
+  --line: #31455e; --line-strong: #45607f; --danger: #ffb3a6; --danger-wash: #3a2424; --ok-wash: #1a2b22;
+  --money-in: #8fd6a8; --money-out: #ffb894; --badge-ink: #e8f0fa; --on-accent: #10202f; --on-action: #10202f;
+  --bar-bg: #101820; --bar-ink: #e8f0fa;
   --logo-orange: #2b6cb0; --logo-teal: #8fd0dc;
   --cat-family: #6cc690; --cat-medical: #a8b8ff; --cat-school: #c49450;
   --cat-party: #b3709b; --cat-sport: #4e9b9b; --cat-work: #8a7bd0; --cat-other: #7d8a97;
   color-scheme: dark;
 }
-:root[data-theme="dark"] a:not(.button):not(.brand):not(.chip):not(.cell) { color: #7db3e8; }
-:root[data-theme="dark"] .error { color: #ffb3a6; } :root[data-theme="dark"] .info { color: #7db3e8; } :root[data-theme="dark"] .warn { color: #f0c48b; }
+:root[data-theme="dark"] a:not(.button):not(.brand):not(.chip):not(.cell) { color: #b5d0f0; }
+:root[data-theme="dark"] .error { color: #ffb3a6; } :root[data-theme="dark"] .info { color: #b5d0f0; } :root[data-theme="dark"] .warn { color: #f0c48b; }
 :root[data-theme="dark"] .prio-high { background: #4a3a17; } :root[data-theme="dark"] .prio-urgent { background: #4d2622; } :root[data-theme="dark"] .prio-low { background: #22352a; }
 :root[data-theme="dark"] .bar { --logo-orange: #2b6cb0; --logo-teal: #8fd0dc; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar { --logo-orange: #2b6cb0; --logo-teal: #8fd0dc; } }
@@ -896,3 +896,12 @@ details.plan-add > summary::-webkit-details-marker { display: none; }
 .plan-due-late { color: var(--danger); font-weight: 700; }
 .plan-kpi-warn strong { color: var(--warn, #d8b355); }
 .plan-kpi-bad strong { color: var(--danger); }
+
+/* Estética compartida con la web informativa (public/info.html). */
+h1 { font-family: var(--font-body); font-weight: 500; }
+h2, .hero h1 { font-weight: 500; }
+.hero h1 { font-family: var(--font-body); }
+.bar { box-shadow: none; }
+.brand { font-family: var(--font-body); font-weight: 500; font-size: 1.7rem; letter-spacing: 0; }
+.button { font-weight: 600; }
+.bar-link.strong { border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; }
