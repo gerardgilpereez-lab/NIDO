@@ -34,8 +34,8 @@ const appCsp = [
 const infoHtmlCsp = [
   "default-src 'self'",
   "img-src 'self' data: blob:",
-  "script-src 'self' 'sha256-RktFNpnUiZYFLBbB6yN693cbyx0OlufKDVSe+ZzUIGQ='",
-  "style-src 'self' 'sha256-rVtC2JWSVkiSiMftjFTPhkGt4mztYrR9QBWTHfpfOUk='",
+  "script-src 'self' 'sha256-sJUmo/KqtdL4tTzNX7ncgXDy9Pq62CsgjE1p1J4nWyI='",
+  "style-src 'self' 'sha256-/LGziZdzIdXWo1AeRP6UWQF5bw2PWuDor474/EkcELI='",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
