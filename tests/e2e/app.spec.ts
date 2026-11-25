@@ -6,7 +6,7 @@ test.describe('app', () => {
     page.on('pageerror', (error) => errors.push(error.message));
 
     await page.goto('/');
-    await expect(page).toHaveURL(/\/(es|ca|en)(\/|$)/);
+    await expect(page).toHaveURL(/\/info\.html\?lang=(es|ca|en)/);
     await expect(page.locator('html')).toHaveAttribute('lang', /^(es|ca|en)$/);
 
     await page.goto('/es/login');
