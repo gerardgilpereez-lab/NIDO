@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import SubmitButton from '@/components/SubmitButton';
-import { Link } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
+import { createClient } from '@/lib/supabase/server';
 import Logo from '@/components/Logo';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { resendConfirmation, signIn } from '../actions';
@@ -16,6 +17,14 @@ export default async function LoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { error, info, codigo } = await searchParams;
+  // Con la sesión ya iniciada (p. ej. al pulsar «Entrar» en la web informativa) no se vuelve
+  // a pedir la contraseña: se va al panel, o a unirse al hogar si se traía un código.
+  let signedIn = false;
+  try {
+    const { data } = await (await createClient()).auth.getClaims();
+    signedIn = !!data?.claims.sub;
+  } catch { /* Supabase sin configurar: se muestra el formulario */ }
+  if (signedIn) redirect({ href: codigo ? { pathname: '/unirse', query: { codigo } } : '/panel', locale });
   const t = await getTranslations();
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
