@@ -988,6 +988,15 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
   a petición del usuario; se conserva `today.week` en los tres idiomas para la tira semanal.
 - Recalculé los hashes CSP y actualicé el test de fuentes a Newsreader + Jakarta. Las 20 E2E pasan,
   incluyendo axe en claro y noche. Se corrigió un contraste del día activo (`small` heredaba el color gris).
+
+## Portada visual con banco de imágenes (25-11-2026)
+
+- El usuario pidió más estructura y menos texto. Se recortaron cuatro fotografías de sus propias maquetas
+  (`hero-woman`, `living-room`, `dog`, `couple`) a `public/images/`, sin logos ni textos incrustados.
+- Hero con foto grande y móvil flotante, sección «Qué es Nido» con foto de salón, tarjeta de perro dentro
+  del bento de funcionalidades y sección final con la pareja. Los párrafos se acortaron en los tres idiomas
+  (también en el mapa `D` incrustado en `info.html`).
+- Nuevo E2E que verifica que las cuatro imágenes se sirven desde `/images`. Las 21 E2E pasan.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

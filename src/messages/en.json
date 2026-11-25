@@ -1292,5 +1292,13 @@
     "empty": "No activity matches that filter.",
     "back": "Back to Members",
     "open": "View all activity"
-  }
+  },
+  "lead": "Calendar, tasks, shopping, health and budget. Everything for your home in one private place.",
+  "que_p": "The app for people who live together: from families to flatshares. Everyone sees only their own.",
+  "f_cal_p": "Appointments, school and reminders, nothing missed.",
+  "f_exp_p": "Salary, fixed costs and a clear split for savings, fun and a safety cushion.",
+  "f_health_p": "Doses, reminders and a warning when pills run low.",
+  "f_fam_p": "Share events with school, family or friends.",
+  "f_pets": "Look after your people",
+  "f_pets_p": "Health and medication, even for those without an account."
 }

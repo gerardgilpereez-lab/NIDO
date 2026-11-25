@@ -1292,5 +1292,13 @@
     "empty": "No hi ha activitat amb aquest filtre.",
     "back": "Torna a Membres",
     "open": "Veure tota l'activitat"
-  }
+  },
+  "lead": "Calendari, tasques, compra, salut i economia. Tot de casa, en un sol lloc i amb privacitat.",
+  "que_p": "L'app per a qui viu junts: des de la família fins al pis compartit. Cadascú veu només el seu.",
+  "f_cal_p": "Cites, escola i avisos sense perdre res.",
+  "f_exp_p": "Sou, despeses fixes i un repartiment clar entre estalvi, lleure i coixí.",
+  "f_health_p": "Preses, recordatoris i avís quan queden poques pastilles.",
+  "f_fam_p": "Comparteix esdeveniments amb l'escola, la família o els amics.",
+  "f_pets": "Cuidar dels teus",
+  "f_pets_p": "Salut i medicació, també per a qui no té compte."
 }

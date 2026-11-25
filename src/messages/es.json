@@ -1292,5 +1292,13 @@
     "empty": "No hay actividad con ese filtro.",
     "back": "Volver a Miembros",
     "open": "Ver toda la actividad"
-  }
+  },
+  "lead": "Calendario, tareas, compra, salud y economía. Todo lo de casa, en un solo lugar y con privacidad.",
+  "que_p": "La app para quienes viven juntos: desde la familia hasta el piso compartido. Cada persona ve solo lo suyo.",
+  "f_cal_p": "Citas, colegio y avisos sin perderte nada.",
+  "f_exp_p": "Sueldo, fijos y un reparto claro entre ahorro, ocio y colchón.",
+  "f_health_p": "Tomas, recordatorios y aviso cuando quedan pocas pastillas.",
+  "f_fam_p": "Comparte eventos con el cole, la familia o tus amigos.",
+  "f_pets": "Cuidar de los tuyos",
+  "f_pets_p": "Salud y medicación, también para quienes no tienen cuenta."
 }

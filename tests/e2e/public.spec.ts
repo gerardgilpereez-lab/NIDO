@@ -37,6 +37,15 @@ test.describe('páginas públicas y assets de lanzamiento', () => {
   });
 });
 
+test.describe('banco visual de la portada', () => {
+  test('las fotografías se sirven desde /images', async ({ request }) => {
+    for (const name of ['hero-woman.png', 'living-room.png', 'dog.png', 'couple.png']) {
+      const res = await request.get(`/images/${name}`);
+      expect(res.status(), name).toBe(200);
+    }
+  });
+});
+
 test.describe('tipografía', () => {
   test('Newsreader y Jakarta se sirven desde el propio dominio', async ({ page }) => {
     await page.goto('/es/login');
