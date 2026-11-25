@@ -416,6 +416,7 @@
   },
   "cal": {
     "title": "Calendari",
+    "monthAgenda": "Agenda del mes",
     "view": {
       "dia": "Dia",
       "semana": "Setmana",

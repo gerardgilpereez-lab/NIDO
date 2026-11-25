@@ -416,6 +416,7 @@
   },
   "cal": {
     "title": "Calendar",
+    "monthAgenda": "Month agenda",
     "view": {
       "dia": "Day",
       "semana": "Week",

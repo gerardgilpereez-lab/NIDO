@@ -1349,3 +1349,21 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .cal-head .seg .pill[aria-current='page'] { color: var(--ink) !important; }
 .cal-head .navrow strong { text-transform: none; }
 .cal-head .navrow strong::first-letter { text-transform: uppercase; }
+
+/* Agenda del mes (móvil): qué tienes cada día, sin tener que tocar el punto */
+.month-agenda ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.month-agenda li { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.month-agenda li::before { content: none; }
+.agenda-day { display: flex; gap: 12px; align-items: flex-start; padding: 8px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.agenda-day:hover, .agenda-day:active { background: var(--action-wash); }
+.agenda-day.today .date-chip { background: var(--accent); color: var(--on-accent); }
+.agenda-day.today .date-chip small { color: inherit; }
+.agenda-items { display: grid; gap: 6px; flex: 1; min-width: 0; padding-top: 2px; }
+.agenda-ev { display: grid; gap: 1px; padding-left: 10px; border-left: 4px solid var(--cat, var(--action)); min-width: 0; }
+.agenda-ev strong { overflow-wrap: anywhere; }
+.agenda-ev small { color: var(--ink-soft); }
+.agenda-ev.cat-family { --cat: var(--cat-family); } .agenda-ev.cat-medical { --cat: var(--cat-medical); } .agenda-ev.cat-school { --cat: var(--cat-school); }
+.agenda-ev.cat-party { --cat: var(--cat-party); } .agenda-ev.cat-sport { --cat: var(--cat-sport); } .agenda-ev.cat-work { --cat: var(--cat-work); } .agenda-ev.cat-other { --cat: var(--cat-other); }
+.agenda-ev.cat-c1 { --cat: var(--cat-c1); } .agenda-ev.cat-c2 { --cat: var(--cat-c2); } .agenda-ev.cat-c3 { --cat: var(--cat-c3); } .agenda-ev.cat-c4 { --cat: var(--cat-c4); }
+.agenda-ev.cat-c5 { --cat: var(--cat-c5); } .agenda-ev.cat-c6 { --cat: var(--cat-c6); } .agenda-ev.cat-c7 { --cat: var(--cat-c7); } .agenda-ev.cat-c8 { --cat: var(--cat-c8); }
+@media (min-width: 641px) { .month-agenda { display: none; } }

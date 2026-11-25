@@ -1,0 +1,20 @@
+{
+  "packageId": "app.nidohub.twa",
+  "host": "nidohub.app",
+  "name": "Nido",
+  "launcherName": "Nido",
+  "display": "standalone",
+  "themeColor": "#2c5282",
+  "navigationColor": "#2c5282",
+  "backgroundColor": "#eaf0f7",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://nidohub.app/icon-512.png",
+  "maskableIconUrl": "https://nidohub.app/icon-maskable-512.png",
+  "webManifestUrl": "https://nidohub.app/manifest.webmanifest",
+  "appVersionName": "1.0.0",
+  "appVersion": "1",
+  "signingKey": { "path": "../../CLAVES-NIDO-PRIVADO/nido-android.keystore", "alias": "nido" },
+  "fallbackType": "customtabs",
+  "orientation": "default"
+}

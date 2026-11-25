@@ -121,6 +121,11 @@ export default async function CalendarPage({
     </>
   );
 
+  const monthAgenda = Array.from({ length: r.days }, (_, i) => addDays(r.start, i))
+    .filter((k) => k.slice(0, 7) === date.slice(0, 7))
+    .map((k) => [k, (byDay.get(k) ?? []).filter((o) => !o.cancelled)] as const)
+    .filter(([, l]) => l.length > 0);
+
   const eventItem = (o: Occ) => {
     if (o.cancelled) {
       return (
@@ -289,6 +294,28 @@ export default async function CalendarPage({
               })}
             </div>
           </SwipeNav>
+          {monthAgenda.length > 0 && (
+            <section className="card month-agenda">
+              <h2>{t('cal.monthAgenda')}</h2>
+              <ul>
+                {monthAgenda.map(([k, list]) => (
+                  <li key={k}>
+                    <Link href={`${nav(k, 'mes')}#dia`} className={`agenda-day${k === today ? ' today' : ''}`}>
+                      <span className="date-chip"><small>{fmtWd.format(utcNoon(k))}</small><b>{Number(k.slice(8))}</b></span>
+                      <span className="agenda-items">
+                        {list.map((o) => (
+                          <span key={o.key} className={`agenda-ev cat-${cat(o.ev.category)}`}>
+                            <strong>{o.ev.title}</strong>
+                            <small>{o.ev.all_day ? t('cal.allDay') : fmtTime.format(o.start)}{o.ev.location ? ` · ${o.ev.location}` : ''}</small>
+                          </span>
+                        ))}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section className="card" id="dia">
             <h2>{fmtDay.format(utcNoon(date))}</h2>
             {dayList.length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{dayList.map(eventItem)}</ul>}
