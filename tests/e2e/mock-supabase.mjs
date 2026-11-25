@@ -170,8 +170,9 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/auth/v1/health') return send(res, 200, { status: 'ok' });
     if (url.pathname === '/auth/v1/token' && req.method === 'POST') {
       const body = await readBody(req);
-      const user = db.users.find((u) => u.email === body.email);
-      if (!user || body.password !== 'password12345') return send(res, 400, { message: 'Invalid login credentials' });
+      if (body.password !== 'password12345' || typeof body.email !== 'string') return send(res, 400, { message: 'Invalid login credentials' });
+      // Cada test usa un correo único: el mock crea al usuario la primera vez para no compartir estado.
+      const user = db.users.find((u) => u.email === body.email) ?? makeUser(body.email, 'Test User').user;
       const token = jwtFor(user.id, user.email);
       tokens.set(token, user.id);
       return send(res, 200, session(user, token));

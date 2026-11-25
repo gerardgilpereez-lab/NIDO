@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 const BASE = 'http://localhost:3100';
 const PASSWORD = 'password12345';
 
-async function login(page: import('@playwright/test').Page, email: string) {
+async function login(page: import('@playwright/test').Page) {
+  const email = `owner-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`;
   await page.goto('/es/login');
   await page.getByLabel('Correo electrónico').fill(email);
   await page.getByLabel('Contraseña').fill(PASSWORD);
@@ -13,7 +14,7 @@ async function login(page: import('@playwright/test').Page, email: string) {
 
 test.describe('flujos autenticados contra Supabase de pruebas', () => {
   test('compra y salud cargan en un hogar recién creado', async ({ page }) => {
-    await login(page, 'owner@example.test');
+    await login(page);
     await page.getByLabel('Nombre del hogar').fill('Hogar de pruebas');
     await page.getByRole('button', { name: 'Crear hogar' }).click();
     await page.waitForURL(/\/es\/hogar\//);
@@ -25,7 +26,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
   });
 
   test('crear el primer hogar desde la bienvenida', async ({ page }) => {
-    await login(page, 'owner@example.test');
+    await login(page);
 
     await expect(page.getByRole('heading', { name: 'Tu hogar, en marcha en un minuto' })).toBeVisible();
     await page.getByLabel('Nombre del hogar').fill('Casa de prueba');
@@ -36,7 +37,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
   });
 
   test('el buscador global está accesible desde la cabecera', async ({ page }) => {
-    await login(page, 'owner@example.test');
+    await login(page);
     await page.locator('.search-link').click();
     await expect(page).toHaveURL(/\/es\/buscar/);
     await page.getByPlaceholder('Escribe para buscar…').fill('coche');
@@ -45,7 +46,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
   });
 
   test('crear una invitación y unirse desde otro navegador', async ({ browser, page }) => {
-    await login(page, 'inviter@example.test');
+    await login(page);
     await page.getByLabel('Nombre del hogar').fill('Hogar compartido');
     await page.getByRole('button', { name: 'Crear hogar' }).click();
     await expect(page).toHaveURL(/\/es\/hogar\/[0-9a-f-]{36}/);

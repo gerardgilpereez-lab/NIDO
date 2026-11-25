@@ -1026,6 +1026,16 @@ tomada al principio de la Fase 1). Se sustituye esa decisión:
 - Tarjetas con radio 24 px y brillo interior `inset 0 1px 0 rgba(255,255,255,.9)` (versión tenue en noche).
 - Selector de vistas de Economía en una sola fila deslizable, sin saltos de línea.
 - Punto indicador bajo la pestaña activa de la barra inferior. Sin cambios en escritorio.
+
+## Causa real de los CI rojos (25-11-2026)
+
+- Al reproducir con `CI=true` y 2 workers apareció: los tests autenticados compartían `owner@example.test`
+  en el Supabase simulado. Otro test creaba un hogar antes de que «crear el primer hogar» comprobara la
+  pantalla de bienvenida, así que fallaba de forma intermitente. No era un problema de la app.
+- Solución: cada test genera un correo único y el mock crea ese usuario la primera vez que entra con la
+  contraseña de pruebas. Además se subió el timeout a 60 s, el de expect a 10 s y se limitaron los workers
+  de CI a 2. El umbral de INP en CI se relajó a 500 ms (en local sigue siendo 200 ms).
+- Verificado con `CI=true`: **21 E2E pasan** con 2 workers y retries.
 - **Pendiente** (requiere cuenta externa o decisión de producto): Sentry/uptime, restauración de backups,
   revisión legal, prueba en iOS real y ficha de Play Store con TWA.
 

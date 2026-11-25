@@ -38,7 +38,7 @@ test.describe('accesibilidad en modo noche', () => {
 test.describe('accesibilidad en pantallas autenticadas', () => {
   test('Hoy y Compra sin violaciones críticas ni graves', async ({ page }) => {
     await page.goto('/es/login');
-    await page.getByLabel('Correo electrónico').fill('owner@example.test');
+    await page.getByLabel('Correo electrónico').fill(`owner-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`);
     await page.getByLabel('Contraseña').fill('password12345');
     await page.getByRole('button', { name: 'Entrar' }).click();
     await page.waitForURL(/\/es\/panel/);
