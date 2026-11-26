@@ -1323,23 +1323,47 @@
   },
   "training": {
     "title": "Entrenamiento",
-    "intro": "Rutinas genéricas de gimnasio para la semana. Elige cuántos días vas a entrenar.",
+    "intro": "Rutinas sencillas de gimnasio para toda la semana. Elige cuántos días quieres entrenar y sigue el plan.",
     "choose": "Días por semana",
-    "week": "Tu semana",
-    "rest": "Descanso",
+    "week": "Tu semana: {n} días de entreno",
+    "rest": "Día de descanso",
+    "restText": "Hoy toca recuperar. Un paseo, estiramientos suaves y dormir bien también cuentan.",
     "today": "Hoy",
     "plans": {
       "full3": "3 días",
       "split4": "4 días",
       "ppl6": "6 días"
     },
-    "about": {
-      "full3": "Cuerpo completo: una buena opción para empezar.",
-      "split4": "Alterna tren superior e inferior.",
-      "ppl6": "Empuje, tirón y pierna: para quien ya tiene experiencia."
+    "level": {
+      "full3": "Para empezar",
+      "split4": "Intermedio",
+      "ppl6": "Avanzado"
     },
-    "tipsTitle": "Antes de empezar",
-    "tips": "Calienta de 5 a 10 minutos. Descansa entre 60 y 120 segundos por serie y usa un peso con el que mantengas una buena técnica.",
-    "disclaimer": "Orientación general, no sustituye a un entrenador ni a un médico. Si tienes dolor, una lesión o un problema de salud, consulta antes."
+    "about": {
+      "full3": "Cuerpo completo en cada sesión, con un día de descanso entre medias.",
+      "split4": "Alterna tren superior e inferior: dos días de cada.",
+      "ppl6": "Empuje, tirón y pierna, dos veces por semana."
+    },
+    "minutes": "≈ {n} min",
+    "exercises": "{n, plural, one {# ejercicio} other {# ejercicios}}",
+    "muscle": {
+      "legs": "Piernas",
+      "chest": "Pecho",
+      "back": "Espalda",
+      "shoulders": "Hombros",
+      "arms": "Brazos",
+      "core": "Abdomen"
+    },
+    "warmup": "Empieza con 5-10 minutos de calentamiento suave. Descansa 1-2 minutos entre series.",
+    "progress": "{n} de {total} hechos",
+    "done": "¡Sesión completada! Buen trabajo.",
+    "how": "Cómo hacerlo",
+    "reset": "Empezar de nuevo",
+    "tipsTitle": "Consejos básicos",
+    "tip1": "La técnica va antes que el peso: elige uno con el que puedas hacer todas las repeticiones bien.",
+    "tip2": "Cuando completes todas las series con facilidad, sube un poco el peso la semana siguiente.",
+    "tip3": "Bebe agua durante la sesión y respeta los días de descanso.",
+    "tip4": "Si un ejercicio te molesta, cámbialo por otro del mismo grupo muscular.",
+    "disclaimer": "Orientación general: no sustituye a un entrenador ni a un médico. Si tienes dolor, una lesión o un problema de salud, consulta antes de empezar. Lo que marcas se guarda solo en este dispositivo."
   }
 }

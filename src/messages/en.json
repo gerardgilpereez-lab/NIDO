@@ -1323,23 +1323,47 @@
   },
   "training": {
     "title": "Training",
-    "intro": "Generic weekly gym routines. Choose how many days you will train.",
+    "intro": "Simple gym routines for the whole week. Choose how many days you want to train and follow the plan.",
     "choose": "Days per week",
-    "week": "Your week",
-    "rest": "Rest",
+    "week": "Your week: {n} training days",
+    "rest": "Rest day",
+    "restText": "Today is for recovery. A walk, gentle stretching and good sleep all count.",
     "today": "Today",
     "plans": {
       "full3": "3 days",
       "split4": "4 days",
       "ppl6": "6 days"
     },
-    "about": {
-      "full3": "Full body: a good place to start.",
-      "split4": "Alternates upper and lower body.",
-      "ppl6": "Push, pull and legs: for experienced lifters."
+    "level": {
+      "full3": "Beginner",
+      "split4": "Intermediate",
+      "ppl6": "Advanced"
     },
-    "tipsTitle": "Before you start",
-    "tips": "Warm up for 5 to 10 minutes. Rest 60 to 120 seconds between sets and use a weight you can lift with good form.",
-    "disclaimer": "General guidance, not a substitute for a coach or a doctor. If you have pain, an injury or a health condition, ask first."
+    "about": {
+      "full3": "Full body every session, with a rest day in between.",
+      "split4": "Alternates upper and lower body: two days each.",
+      "ppl6": "Push, pull and legs, twice a week."
+    },
+    "minutes": "≈ {n} min",
+    "exercises": "{n, plural, one {# exercise} other {# exercises}}",
+    "muscle": {
+      "legs": "Legs",
+      "chest": "Chest",
+      "back": "Back",
+      "shoulders": "Shoulders",
+      "arms": "Arms",
+      "core": "Core"
+    },
+    "warmup": "Start with a 5-10 minute gentle warm-up. Rest 1-2 minutes between sets.",
+    "progress": "{n} of {total} done",
+    "done": "Session complete! Great work.",
+    "how": "How to do it",
+    "reset": "Start over",
+    "tipsTitle": "Basic tips",
+    "tip1": "Form comes before weight: pick one you can lift for every rep with good technique.",
+    "tip2": "When all sets feel easy, add a little weight the following week.",
+    "tip3": "Drink water during the session and respect your rest days.",
+    "tip4": "If an exercise bothers you, swap it for another one for the same muscle group.",
+    "disclaimer": "General guidance: not a substitute for a coach or a doctor. If you have pain, an injury or a health condition, ask before you start. What you tick is saved on this device only."
   }
 }
