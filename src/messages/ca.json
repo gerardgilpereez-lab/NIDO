@@ -1364,6 +1364,20 @@
     "tip2": "Quan completis totes les sèries amb facilitat, puja una mica el pes la setmana següent.",
     "tip3": "Beu aigua durant la sessió i respecta els dies de descans.",
     "tip4": "Si un exercici et molesta, canvia’l per un altre del mateix grup muscular.",
-    "disclaimer": "Orientació general: no substitueix un entrenador ni un metge. Si tens dolor, una lesió o un problema de salut, consulta-ho abans de començar. El que marques es guarda només en aquest dispositiu."
+    "disclaimer": "Orientació general: no substitueix un entrenador ni un metge. Si tens dolor, una lesió o un problema de salut, consulta-ho abans de començar. El que marques es guarda només en aquest dispositiu.",
+    "close": "Tancar avís",
+    "daysTitle": "Canviar els meus dies",
+    "daysHelp": "Marca {n} dies",
+    "daysSave": "Desar dies",
+    "daysSaved": "Dies desats.",
+    "daysError": "Marca exactament {n} dies per a aquest pla.",
+    "timer": "Descans entre sèries",
+    "timerStop": "Aturar",
+    "timerDone": "A per la sèrie següent!",
+    "timerStarted": "Descans de {n} segons en marxa.",
+    "timerSeconds": "{n} segons",
+    "todayCard": "Entrenament d’avui",
+    "todayRest": "Avui toca descans",
+    "todayOpen": "Veure rutina"
   }
 }

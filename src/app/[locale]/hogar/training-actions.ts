@@ -3,18 +3,39 @@
 import { cookies } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
-import { PLAN_COOKIE, PLAN_KEYS, type PlanKey } from '@/lib/training';
+import { DAYS_COOKIE, PLAN_COOKIE, PLAN_KEYS, PLANS, planKey, type PlanKey } from '@/lib/training';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const YEAR = 60 * 60 * 24 * 365;
+const opts = { httpOnly: true, sameSite: 'lax', path: '/', maxAge: YEAR } as const;
 
-/** Guarda en este dispositivo cuántos días por semana entrena la persona (no va a la base de datos). */
-export async function choosePlan(fd: FormData) {
-  const plan = String(fd.get('plan'));
-  const household = String(fd.get('household'));
+async function back(household: string, query?: Record<string, string>): Promise<never> {
   const locale = await getLocale();
   if (!UUID.test(household)) return redirect({ href: '/panel', locale });
+  return redirect({ href: { pathname: `/hogar/${household}/entrenamiento`, query }, locale });
+}
+
+/**
+ * El plan y los días se guardan en este dispositivo (cookies), no en la base de datos:
+ * el entrenamiento es personal y no hace falta compartirlo con el hogar.
+ */
+export async function choosePlan(fd: FormData) {
+  const plan = String(fd.get('plan'));
   if (PLAN_KEYS.includes(plan as PlanKey)) {
-    (await cookies()).set(PLAN_COOKIE, plan, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 365 });
+    const jar = await cookies();
+    jar.set(PLAN_COOKIE, plan, opts);
+    jar.delete(DAYS_COOKIE); // los días de otro plan no encajan: vuelve a los de por defecto
   }
-  return redirect({ href: `/hogar/${household}/entrenamiento`, locale });
+  return back(String(fd.get('household')));
+}
+
+export async function chooseDays(fd: FormData) {
+  const jar = await cookies();
+  const plan = planKey(jar.get(PLAN_COOKIE)?.value);
+  const need = PLANS[plan].sessions.length;
+  const days = [...new Set(fd.getAll('day').map(Number))].filter((d) => Number.isInteger(d) && d >= 0 && d <= 6).sort((a, b) => a - b);
+  if (days.length !== need) return back(String(fd.get('household')), { dias: 'error' });
+  jar.set(PLAN_COOKIE, plan, opts);
+  jar.set(DAYS_COOKIE, days.join(','), opts);
+  return back(String(fd.get('household')), { dias: 'ok' });
 }

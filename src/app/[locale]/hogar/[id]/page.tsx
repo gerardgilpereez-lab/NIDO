@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -10,6 +11,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { loadOccurrences } from '@/lib/planner-data';
 import { FEATURES } from '@/lib/features';
 import { can } from '@/lib/permissions';
+import { DAYS_COOKIE, minutes, parseDays, PLAN_COOKIE, planKey, text as trText, weekFor } from '@/lib/training';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
 type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
@@ -101,6 +103,13 @@ export default async function TodayPage({
     return `${label} · ${time.format(new Date(iso))}`;
   };
 
+  // Entreno de hoy: solo para quien ya ha elegido un plan en este dispositivo.
+  const jar = await cookies();
+  const gymPlan = jar.get(PLAN_COOKIE)?.value;
+  const gymToday = gymPlan
+    ? weekFor(planKey(gymPlan), parseDays(jar.get(DAYS_COOKIE)?.value, planKey(gymPlan)))[(new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7]
+    : undefined;
+
   return (
     <>
       <HouseholdTabs id={id} current="hoy" role={myRole} overrides={overrides} />
@@ -141,6 +150,16 @@ export default async function TodayPage({
           })}
         </div>
       </section>
+      {gymPlan && (
+        <Link href={`/hogar/${id}/entrenamiento`} className="card gym-today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 10v4M6 7v10M6 12h12M18 7v10M21 10v4" /></svg>
+          <span>
+            <small>{gymToday ? t('training.todayCard') : t('training.title')}</small>
+            <strong>{gymToday ? `${trText(gymToday.name, locale)} · ${t('training.minutes', { n: minutes(gymToday) })}` : t('training.todayRest')}</strong>
+          </span>
+          <span className="gym-today-go">{t('training.todayOpen')} →</span>
+        </Link>
+      )}
 
 
 

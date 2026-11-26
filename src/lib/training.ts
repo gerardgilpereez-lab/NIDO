@@ -38,15 +38,32 @@ const lower: Session = { name: ['Tren inferior', 'Tren inferior', 'Lower body'],
 const push: Session = { name: ['Empuje', 'Empenta', 'Push'], items: [['bench', 4, '6-10'], ['incline', 3, '8-12'], ['shoulder', 3, '8-10'], ['lateral', 3, '12-15'], ['triceps', 3, '10-15']] };
 const pull: Session = { name: ['Tirón', 'Tracció', 'Pull'], items: [['pulldown', 4, '8-10'], ['row', 4, '8-12'], ['facePull', 3, '12-15'], ['biceps', 3, '10-12'], ['crunch', 3, '15']] };
 
-/** Siete posiciones, de lunes a domingo; null = descanso. */
+/** Sesiones de cada plan, en orden, y los días en que caen por defecto (0 = lunes … 6 = domingo). */
 export const PLANS = {
-  full3: [fullA, null, fullB, null, fullC, null, null],
-  split4: [upper, lower, null, upper, lower, null, null],
-  ppl6: [push, pull, lower, push, pull, lower, null],
-} satisfies Record<string, ReadonlyArray<Session | null>>;
+  full3: { sessions: [fullA, fullB, fullC], days: [0, 2, 4] },
+  split4: { sessions: [upper, lower, upper, lower], days: [0, 1, 3, 4] },
+  ppl6: { sessions: [push, pull, lower, push, pull, lower], days: [0, 1, 2, 3, 4, 5] },
+} satisfies Record<string, { sessions: readonly Session[]; days: readonly number[] }>;
 export type PlanKey = keyof typeof PLANS;
 export const PLAN_KEYS = Object.keys(PLANS) as PlanKey[];
 export const PLAN_COOKIE = 'nido_gym';
+export const DAYS_COOKIE = 'nido_gym_days';
+export const REST_SECONDS = [60, 90, 120] as const;
+
+/** Días elegidos («1,3,5»). Si no encajan con el plan (número o valores), se usan los de por defecto. */
+export function parseDays(value: string | undefined, plan: PlanKey): number[] {
+  const need = PLANS[plan].sessions.length;
+  const list = (value ?? '').split(',').filter(Boolean).map(Number);
+  const ok = list.length === need && new Set(list).size === need && list.every((d) => Number.isInteger(d) && d >= 0 && d <= 6);
+  return ok ? [...list].sort((x, y) => x - y) : [...PLANS[plan].days];
+}
+
+/** Semana de lunes a domingo: la sesión de cada día o null si es descanso. */
+export function weekFor(plan: PlanKey, days: number[]): Array<Session | null> {
+  const week: Array<Session | null> = Array(7).fill(null);
+  days.forEach((d, i) => { week[d] = PLANS[plan].sessions[i]; });
+  return week;
+}
 
 export const planKey = (v: string | undefined): PlanKey => (v && Object.hasOwn(PLANS, v) ? (v as PlanKey) : 'full3');
 export const text = (v: Text, locale: string) => v[locale === 'ca' ? 1 : locale === 'en' ? 2 : 0];

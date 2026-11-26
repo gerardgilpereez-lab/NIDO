@@ -1364,6 +1364,20 @@
     "tip2": "When all sets feel easy, add a little weight the following week.",
     "tip3": "Drink water during the session and respect your rest days.",
     "tip4": "If an exercise bothers you, swap it for another one for the same muscle group.",
-    "disclaimer": "General guidance: not a substitute for a coach or a doctor. If you have pain, an injury or a health condition, ask before you start. What you tick is saved on this device only."
+    "disclaimer": "General guidance: not a substitute for a coach or a doctor. If you have pain, an injury or a health condition, ask before you start. What you tick is saved on this device only.",
+    "close": "Close notice",
+    "daysTitle": "Change my days",
+    "daysHelp": "Tick {n} days",
+    "daysSave": "Save days",
+    "daysSaved": "Days saved.",
+    "daysError": "Tick exactly {n} days for this plan.",
+    "timer": "Rest between sets",
+    "timerStop": "Stop",
+    "timerDone": "On to the next set!",
+    "timerStarted": "{n}-second rest started.",
+    "timerSeconds": "{n} seconds",
+    "todayCard": "Today’s workout",
+    "todayRest": "Rest day today",
+    "todayOpen": "See routine"
   }
 }

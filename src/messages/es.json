@@ -1364,6 +1364,20 @@
     "tip2": "Cuando completes todas las series con facilidad, sube un poco el peso la semana siguiente.",
     "tip3": "Bebe agua durante la sesión y respeta los días de descanso.",
     "tip4": "Si un ejercicio te molesta, cámbialo por otro del mismo grupo muscular.",
-    "disclaimer": "Orientación general: no sustituye a un entrenador ni a un médico. Si tienes dolor, una lesión o un problema de salud, consulta antes de empezar. Lo que marcas se guarda solo en este dispositivo."
+    "disclaimer": "Orientación general: no sustituye a un entrenador ni a un médico. Si tienes dolor, una lesión o un problema de salud, consulta antes de empezar. Lo que marcas se guarda solo en este dispositivo.",
+    "close": "Cerrar aviso",
+    "daysTitle": "Cambiar mis días",
+    "daysHelp": "Marca {n} días",
+    "daysSave": "Guardar días",
+    "daysSaved": "Días guardados.",
+    "daysError": "Marca exactamente {n} días para este plan.",
+    "timer": "Descanso entre series",
+    "timerStop": "Parar",
+    "timerDone": "¡A por la siguiente serie!",
+    "timerStarted": "Descanso de {n} segundos en marcha.",
+    "timerSeconds": "{n} segundos",
+    "todayCard": "Entreno de hoy",
+    "todayRest": "Hoy toca descanso",
+    "todayOpen": "Ver rutina"
   }
 }
