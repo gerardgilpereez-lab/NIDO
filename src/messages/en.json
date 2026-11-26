@@ -380,7 +380,7 @@
     "greetAfternoon": "Good afternoon, {name}",
     "greetEvening": "Good evening, {name}",
     "dayMarks": "{events, plural, =0 {} one {# event} other {# events}}{tasks, plural, =0 {} one { · # task} other { · # tasks}}",
-    "laterTasks": "{n, plural, one {And # more task later on.} other {And # more tasks later on.}}"
+    "laterTasks": "And {n, plural, one {# more task} other {# more tasks}} later on."
   },
   "notif": {
     "event_invited": "You are invited to “{title}”",

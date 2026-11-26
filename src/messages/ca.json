@@ -380,7 +380,7 @@
     "greetAfternoon": "Bona tarda, {name}",
     "greetEvening": "Bona nit, {name}",
     "dayMarks": "{events, plural, =0 {} one {# esdeveniment} other {# esdeveniments}}{tasks, plural, =0 {} one { · # tasca} other { · # tasques}}",
-    "laterTasks": "{n, plural, one {I # tasca més endavant.} other {I # tasques més endavant.}}"
+    "laterTasks": "I {n, plural, one {# tasca més} other {# tasques més}} endavant."
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",

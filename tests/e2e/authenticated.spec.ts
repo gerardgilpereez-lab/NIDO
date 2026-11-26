@@ -98,7 +98,7 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
 
     await page.getByRole('link', { name: 'Tareas', exact: true }).click();
     await page.getByText('Nueva tarea', { exact: true }).click();
-    await page.getByLabel('Título').fill('Sacar la basura');
+    await page.locator('#nueva').getByLabel('Título').fill('Sacar la basura');
     await page.getByRole('button', { name: 'Crear tarea' }).click();
     await expect(page.getByText('Sacar la basura')).toBeVisible();
 
