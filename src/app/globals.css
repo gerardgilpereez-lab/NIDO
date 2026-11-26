@@ -1473,7 +1473,7 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .gym-timer.running .button.ghost { color: var(--on-action); border-color: var(--on-action); background: transparent; }
 .gym-clock { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .card.gym-today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 18px; text-decoration: none; color: var(--ink) !important; }
-.gym-today svg { width: 40px; height: 40px; padding: 8px; border-radius: 14px; background: var(--action-wash); color: var(--action); }
+.gym-today > svg { width: 40px; height: 40px; padding: 8px; border-radius: 14px; background: var(--action-wash); color: var(--action); }
 .gym-today span { display: grid; min-width: 0; }
 .gym-today small { font-size: .88rem; font-weight: 600; }
 .gym-today strong { overflow-wrap: anywhere; }
