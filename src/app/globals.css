@@ -1484,3 +1484,31 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
   .card.gym-today { grid-template-columns: auto minmax(0, 1fr); }
   .gym-today .gym-today-go { display: none; }
 }
+
+/* Respuesta instantánea (components/Instant.tsx): el cambio se ve al tocar, antes de que conteste el servidor. */
+.task-row:has(.tick.on) .task-body strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+.task-row:has(.tick.on) { opacity: .6; transition: opacity .3s var(--spring); }
+.tick:disabled { cursor: default; }
+.shop-row:has(.shop-tick[aria-checked='true']) .shop-name > span:first-child { text-decoration: line-through; text-decoration-thickness: 2px; }
+.shop-row:has(form .shop-tick[aria-checked='false']) .shop-name > .struck { text-decoration: none; }
+.instant-done { background: var(--ok-wash); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .tick.on svg, .shop-tick[aria-checked='true'] .shop-box { animation: tick-pop .28s var(--spring); }
+}
+@keyframes tick-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.gym-invite > a { display: grid; min-width: 0; text-decoration: none; color: var(--ink) !important; }
+.gym-invite > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.gym-invite { position: relative; }
+.gym-invite form { position: relative; z-index: 1; margin: 0; }
+.gym-invite-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; }
+.gym-invite-x:hover { background: var(--action-wash); }
+.gym-invite-x svg { width: 20px; height: 20px; }
+@media (max-width: 400px) { .card.gym-invite { grid-template-columns: auto minmax(0, 1fr) auto; } }
+
+/* Tareas: en el móvil se crea con el botón +; el desplegable «Nueva tarea» solo se ve abierto, como hoja. */
+@media (max-width: 959.98px) {
+  .card.create-card:has(> details:not([open])) { display: none; }
+}
+.all-clear { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--ok-wash); font-weight: 600; }
+.all-clear::before { content: "✓"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 99px; background: var(--action); color: var(--on-action); font-weight: 800; }

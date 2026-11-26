@@ -1,4 +1,5 @@
 import EmptyState from '@/components/EmptyState';
+import { InstantChoice } from '@/components/Instant';
 import { getTranslations } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import QuickDate from '@/components/QuickDate';
@@ -122,9 +123,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   {r.review_on && r.review_on < todayLocal && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
                   {r.notes && <p>{r.notes}</p>}
                   {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= addDays(todayLocal, earlyWindowDays(r.recurrence, r.weekdays, dayKeyOf(new Date(r.due_at), tz))) && (
-                    <form action={setTaskStatus} className="inline">{h(r.id)}
-                      <button className="button small" name="status" value="done" type="submit">{t('resp.done')}</button>
-                    </form>
+                    <InstantChoice action={setTaskStatus} name="status" choices={[{ value: 'done', label: t('resp.done'), done: t('resp.doneNow') }]}>{h(r.id)}</InstantChoice>
                   )}
                   {canConfirm && mineOrBackup && last && dayKeyOf(new Date(last.completed_at), tz) >= addDays(todayLocal, -7) && (
                     <form action={undoRoutineDone} className="inline">{h(r.id)}

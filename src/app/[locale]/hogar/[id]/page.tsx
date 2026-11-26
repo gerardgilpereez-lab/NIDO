@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import Toast from '@/components/Toast';
+import { InstantTick } from '@/components/Instant';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import Logo from '@/components/Logo';
@@ -11,7 +12,8 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { loadOccurrences } from '@/lib/planner-data';
 import { FEATURES } from '@/lib/features';
 import { can } from '@/lib/permissions';
-import { DAYS_COOKIE, minutes, parseDays, PLAN_COOKIE, planKey, text as trText, weekFor } from '@/lib/training';
+import { DAYS_COOKIE, GYM_HIDE_COOKIE, minutes, parseDays, PLAN_COOKIE, planKey, text as trText, weekFor } from '@/lib/training';
+import { hideGymInvite } from '../training-actions';
 import { markNotificationsRead, respondTask, setTaskStatus } from '../planner-actions';
 
 type Task = { id: string; title: string; status: string; priority: string; due_at: string | null; assignee_id: string | null };
@@ -67,7 +69,12 @@ export default async function TodayPage({
   const canNewEvent = can(myRole, 'calendar', 'create', overrides);
   const canNewTask = can(myRole, 'tasks', 'create', overrides);
   const canShop = can(myRole, 'shopping', 'create', overrides);
-  const myTasks = (myTasksRaw ?? []) as Task[];
+  const myTasksAll = (myTasksRaw ?? []) as Task[];
+  // «Hoy» enseña lo que toca ya: atrasado, hoy, mañana o sin fecha. Lo que vence más adelante
+  // está en Tareas (y cuenta en la tira semanal).
+  const horizon = startOfDayInTimezone(addDays(today, 2), tz);
+  const myTasks = myTasksAll.filter((k) => !k.due_at || new Date(k.due_at).getTime() < new Date(horizon).getTime());
+  const laterTasks = myTasksAll.length - myTasks.length;
   const attention = (attentionRaw ?? []) as Task[];
   const resp = (respRaw ?? []) as Array<{ id: string; title: string; assignee_id: string | null; backup_id: string | null }>;
 
@@ -95,7 +102,7 @@ export default async function TodayPage({
   const marks = new Map<string, { ev: number; tk: number }>();
   const bump = (key: string, k: 'ev' | 'tk') => { const m = marks.get(key) ?? { ev: 0, tk: 0 }; m[k] += 1; marks.set(key, m); };
   for (const o of weekOccs) bump(dayKeyOf(o.start, tz), 'ev');
-  for (const k of myTasks) if (k.due_at) bump(dayKeyOf(k.due_at, tz), 'tk');
+  for (const k of myTasksAll) if (k.due_at) bump(dayKeyOf(k.due_at, tz), 'tk');
   const rel = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const when = (iso: string) => {
     const days = Math.round((Date.parse(dayKeyOf(iso, tz)) - Date.parse(today)) / 86400000);
@@ -106,6 +113,7 @@ export default async function TodayPage({
   // Entreno de hoy: solo para quien ya ha elegido un plan en este dispositivo.
   const jar = await cookies();
   const gymPlan = jar.get(PLAN_COOKIE)?.value;
+  const gymInvite = !gymPlan && jar.get(GYM_HIDE_COOKIE)?.value !== '1';
   const gymToday = gymPlan
     ? weekFor(planKey(gymPlan), parseDays(jar.get(DAYS_COOKIE)?.value, planKey(gymPlan)))[(new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7]
     : undefined;
@@ -160,11 +168,26 @@ export default async function TodayPage({
           <span className="gym-today-go">{t('training.todayOpen')} →</span>
         </Link>
       )}
+      {gymInvite && (
+        <div className="card gym-today gym-invite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M3 10v4M6 7v10M6 12h12M18 7v10M21 10v4" /></svg>
+          <Link href={`/hogar/${id}/entrenamiento`}>
+            <small>{t('training.title')}</small>
+            <strong>{t('training.invite')}</strong>
+          </Link>
+          <form action={hideGymInvite}>
+            <input type="hidden" name="household" value={id} />
+            <button type="submit" className="gym-invite-x" aria-label={t('training.inviteHide')}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </form>
+        </div>
+      )}
 
 
 
       {(() => {
-        // Primero lo que hay hoy; los bloques vacíos bajan al final.
+        // Solo bloques con contenido; en escritorio se reparten en dos columnas.
         const blocks: Array<{ side?: boolean; show: boolean; has: boolean; node: ReactNode }> = [
           { side: true, show: true, has: notifs.length > 0, node: (
       <section key="notices" id="notices" className="card">
@@ -222,12 +245,9 @@ export default async function TodayPage({
               {myTasks.map((k) => (
                 <li key={k.id} className="task-row">
                   {can(myRole, 'tasks', 'confirm', overrides) ? (
-                    <form action={setTaskStatus} className="tick-form">
+                    <InstantTick action={setTaskStatus} label={`${t('tasks.complete')}: ${k.title}`}>
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
-                      <button className="tick" name="status" value="done" type="submit" aria-label={`${t('tasks.complete')}: ${k.title}`}>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.2 3.2L17 9" /></svg>
-                      </button>
-                    </form>
+                    </InstantTick>
                   ) : <span className="tick static" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>}
                   <div className="task-body">
                     <strong>{k.title}</strong>
@@ -248,6 +268,7 @@ export default async function TodayPage({
               ))}
             </ul>
           )}
+          {laterTasks > 0 && <p><small>{t('today.laterTasks', { n: laterTasks })}</small></p>}
           {attention.length > 0 && (
             <p className="warn">⚠ {t('today.attention', { n: attention.length })} <Link href={`/hogar/${id}/tareas`}>{t('today.review')}</Link></p>
           )}
@@ -300,10 +321,10 @@ export default async function TodayPage({
         ];
         // Escritorio: columna principal (lo que hay que hacer) y lateral (resumen y agenda).
         // En el móvil las dos columnas se funden en una sola lista (ver .today-grid en globals.css).
-        const shown = blocks.filter((b) => b.show);
+        // Los bloques vacíos no se muestran: el resumen del día ya dice «0 eventos», «0 avisos»…
+        const shown = blocks.filter((b) => b.show && b.has);
         const main = shown.filter((b) => !b.side);
         const side = shown.filter((b) => b.side);
-        const sideEmpty = side.filter((b) => !b.has);
         return (
           <div className="today-grid">
             <div className="today-col">
@@ -312,13 +333,13 @@ export default async function TodayPage({
                     const steps = [
                       { done: members.length > 1, href: `/hogar/${id}/miembros`, label: t('today.stepInvite'), show: isAdminRole },
                       { done: weekOccs.length > 0, href: `/hogar/${id}/calendario`, label: t('today.stepEvent'), show: canNewEvent },
-                      { done: myTasks.length > 0 || attention.length > 0, href: `/hogar/${id}/tareas#nueva`, label: t('today.stepTask'), show: canNewTask },
+                      { done: myTasksAll.length > 0 || attention.length > 0, href: `/hogar/${id}/tareas#nueva`, label: t('today.stepTask'), show: canNewTask },
                       { done: false, href: '/panel', label: t('today.stepPush'), show: true },
                     ].filter((x) => x.show);
                     const pending = steps.filter((x) => !x.done).length;
                     const done = steps.length - pending;
                     const pct = Math.max(5, Math.round((done / steps.length) * 20) * 5);
-                    if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasks.length > 0 || attention.length > 0))) return null;
+                    if (steps.length < 2 || (members.length > 1 && weekOccs.length > 0 && (myTasksAll.length > 0 || attention.length > 0))) return null;
                     return (
                       <section className="card first-steps">
                         <div className="steps-head">
@@ -340,8 +361,7 @@ export default async function TodayPage({
                       </section>
                     );
                   })()}
-              {main.filter((b) => b.has).map((b) => b.node)}
-              {main.filter((b) => !b.has).map((b) => b.node)}
+              {main.map((b) => b.node)}
             </div>
             <aside className="today-col today-side">
             <section className="card summary-card" aria-label={t('today.summary')}>
@@ -353,8 +373,7 @@ export default async function TodayPage({
                 <Link href={`/hogar/${id}/calendario`}><strong>{upcoming.length}</strong><span>{t('today.sumUpcoming')}</span></Link>
               </div>
             </section>
-              {side.filter((b) => b.has).map((b) => b.node)}
-              {sideEmpty.length > 0 && <div className="quiet-group">{sideEmpty.map((b) => b.node)}</div>}
+              {side.map((b) => b.node)}
             </aside>
           </div>
         );

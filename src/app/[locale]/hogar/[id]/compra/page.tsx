@@ -1,4 +1,5 @@
 import Toast from '@/components/Toast';
+import { InstantShopTick } from '@/components/Instant';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
@@ -61,12 +62,7 @@ export default async function ShoppingPage({
               <li key={i.id} className={i.checked ? 'done' : undefined}>
                 <div className="shop-row">
                   {canCheck ? (
-                    <form action={checkShoppingItem} data-shop-check="">
-                      {h(i.id)}<input type="hidden" name="checked" value={i.checked ? 'no' : 'yes'} />
-                      <button className="shop-tick" type="submit" role="checkbox" aria-checked={i.checked} aria-label={i.name}>
-                        <span className="shop-box" aria-hidden="true">{i.checked ? '✓' : ''}</span>
-                      </button>
-                    </form>
+                    <InstantShopTick key={`${i.id}-${i.checked}`} action={checkShoppingItem} checked={i.checked} label={i.name}>{h(i.id)}</InstantShopTick>
                   ) : <span className="shop-tick" aria-hidden="true"><span className="shop-box">{i.checked ? '✓' : ''}</span></span>}
                   <span className="shop-name">
                     <span className={i.checked ? 'struck' : undefined}>{i.name}</span>

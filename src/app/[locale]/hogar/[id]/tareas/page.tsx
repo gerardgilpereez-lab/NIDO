@@ -1,4 +1,5 @@
 import Toast from '@/components/Toast';
+import { InstantTick } from '@/components/Instant';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
@@ -35,6 +36,11 @@ export default async function TasksPage({
     .in('status', showAll ? ['pending', 'accepted', 'in_progress', 'done', 'rejected', 'cancelled'] : ['pending', 'accepted', 'in_progress', 'rejected'])
     .order('due_at', { nullsFirst: false }).limit(200);
   const tasks = (data ?? []) as Task[];
+  // «Crear la primera tarea» solo si de verdad no hay ninguna (ni hechas ni rutinas).
+  const { count: everCount } = tasks.length === 0
+    ? await supabase.from('tasks').select('id', { count: 'exact', head: true }).eq('household_id', id)
+    : { count: tasks.length };
+  const brandNew = (everCount ?? 0) === 0;
   const assignable = members.filter((m) => ASSIGNABLE_ROLES.includes(m.role));
   const name = (uid: string | null) => (uid ? members.find((m) => m.user_id === uid)?.display_name ?? '—' : t('tasks.unassigned'));
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: tz });
@@ -70,7 +76,9 @@ export default async function TasksPage({
           <Link href={`/hogar/${id}/tareas?ver=todas`} aria-current={showAll ? 'page' : undefined}>{t('tasks.filterAll')}</Link>
           <a href="#rutinas">{t('resp.title')}</a>
         </nav>
-        {tasks.length === 0 ? <EmptyState text={t('tasks.none')} kind="tasks">{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState> : (
+        {tasks.length === 0 ? (brandNew
+          ? <EmptyState text={t('tasks.none')} kind="tasks">{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState>
+          : <p className="all-clear">{t('tasks.allClear')}</p>) : (
           <ul className="list task-list">
             {tasks.map((k) => {
               const mine = k.assignee_id === me;
@@ -81,11 +89,7 @@ export default async function TasksPage({
                 <li key={k.id} className={`task-row${k.status === 'done' ? ' done' : ''}`}>
                   {/* Un toque en el círculo y la tarea queda hecha. */}
                   {canTick ? (
-                    <form action={setTaskStatus} className="tick-form">{h(k.id)}
-                      <button className="tick" name="status" value="done" type="submit" aria-label={`${t('tasks.complete')}: ${k.title}`}>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12.5 3.2 3.2L17 9" /></svg>
-                      </button>
-                    </form>
+                    <InstantTick action={setTaskStatus} label={`${t('tasks.complete')}: ${k.title}`}>{h(k.id)}</InstantTick>
                   ) : <span className={`tick static${k.status === 'done' ? ' on' : ''}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.5 3.2 3.2L17 9" /></svg></span>}
                   <div className="task-body">
                     <strong className={k.status === 'done' ? 'struck' : undefined}>{k.title}</strong>
@@ -142,7 +146,7 @@ export default async function TasksPage({
       </section>
 
       {canCreate && (
-        <section className="card">
+        <section className="card create-card">
           <HashDetails id="nueva" className="section"><summary>{t('tasks.new')}</summary>
           <form action={createTask}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>

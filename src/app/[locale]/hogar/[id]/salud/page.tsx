@@ -1,4 +1,5 @@
 import Toast from '@/components/Toast';
+import { InstantChoice } from '@/components/Instant';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
 import EmptyState from '@/components/EmptyState';
@@ -214,19 +215,17 @@ export default async function HealthPage({
                       <div className="inline" key={d.slot}>
                         <span>{d.slot}</span>
                         {d.state === 'pending' ? (s.level >= 2 ? (
-                          <form action={logDose} className="inline">{h(i.id)}
-                            <input type="hidden" name="slot" value={d.slot} /><input type="hidden" name="date" value={today} />
-                            <button className="button small" name="status" value="given" type="submit">{t('health.give')}</button>
-                            <button className="button small danger" name="status" value="skipped" type="submit">{t('health.skip')}</button>
-                          </form>
+                          <InstantChoice action={logDose} name="status" choices={[
+                            { value: 'given', label: t('health.give'), done: t('health.given') },
+                            { value: 'skipped', label: t('health.skip'), done: t('health.skipped'), className: 'button small danger' },
+                          ]}>{h(i.id)}<input type="hidden" name="slot" value={d.slot} /><input type="hidden" name="date" value={today} /></InstantChoice>
                         ) : <span className="badge">{t('health.pending')}</span>) : <span className="badge">{t(`health.${d.state}`)}</span>}
                       </div>
                     ))}
                     {i.status === 'active' && i.times.length === 0 && s.level >= 2 && (
-                      <form action={logDose} className="inline">{h(i.id)}
-                        <input type="hidden" name="slot" value="prn" /><input type="hidden" name="date" value={today} />
-                        <button className="button small" name="status" value="given" type="submit">{t('health.give')}</button>
-                      </form>
+                      <InstantChoice action={logDose} name="status" choices={[{ value: 'given', label: t('health.give'), done: t('health.given') }]}>
+                        {h(i.id)}<input type="hidden" name="slot" value="prn" /><input type="hidden" name="date" value={today} />
+                      </InstantChoice>
                     )}
                     {i.status === 'active' && s.level >= 2 && (
                       <details className="section compact">

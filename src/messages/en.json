@@ -357,7 +357,7 @@
     "attention": "{n, plural, one {# task needs attention (unassigned or rejected).} other {# tasks need attention (unassigned or rejected).}}",
     "review": "Review",
     "openTasks": "See all tasks",
-    "myResponsibilities": "My responsibilities",
+    "myResponsibilities": "Routines you back up",
     "docsExpiring": "Documents expiring soon",
     "qEvent": "Event",
     "qTask": "Task",
@@ -379,7 +379,8 @@
     "greetMorning": "Good morning, {name}",
     "greetAfternoon": "Good afternoon, {name}",
     "greetEvening": "Good evening, {name}",
-    "dayMarks": "{events, plural, =0 {} one {# event} other {# events}}{tasks, plural, =0 {} one { · # task} other { · # tasks}}"
+    "dayMarks": "{events, plural, =0 {} one {# event} other {# events}}{tasks, plural, =0 {} one { · # task} other { · # tasks}}",
+    "laterTasks": "{n, plural, one {And # more task later on.} other {And # more tasks later on.}}"
   },
   "notif": {
     "event_invited": "You are invited to “{title}”",
@@ -547,7 +548,8 @@
     },
     "moreOptions": "More options",
     "cancelTask": "Cancel task",
-    "firstCta": "Create the first task"
+    "firstCta": "Create the first task",
+    "allClear": "All caught up: no pending tasks. Household routines are further down."
   },
   "resp": {
     "title": "Household routines",
@@ -583,7 +585,8 @@
     "pendingWeek": "Pending",
     "overdue": "Overdue",
     "streak": "Streak: {n}",
-    "firstCta": "Create the first routine"
+    "firstCta": "Create the first routine",
+    "doneNow": "Done today"
   },
   "shop": {
     "title": "Shopping",
@@ -1378,6 +1381,8 @@
     "timerSeconds": "{n} seconds",
     "todayCard": "Today’s workout",
     "todayRest": "Rest day today",
-    "todayOpen": "See routine"
+    "todayOpen": "See routine",
+    "invite": "Do you train? Pick your weekly plan",
+    "inviteHide": "Don’t show again"
   }
 }

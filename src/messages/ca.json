@@ -357,7 +357,7 @@
     "attention": "{n, plural, one {# tasca necessita atenció (sense assignar o rebutjada).} other {# tasques necessiten atenció (sense assignar o rebutjades).}}",
     "review": "Revisar",
     "openTasks": "Veure totes les tasques",
-    "myResponsibilities": "Les meves responsabilitats",
+    "myResponsibilities": "Rutines en què ets suplent",
     "docsExpiring": "Documents que caduquen aviat",
     "qEvent": "Esdeveniment",
     "qTask": "Tasca",
@@ -379,7 +379,8 @@
     "greetMorning": "Bon dia, {name}",
     "greetAfternoon": "Bona tarda, {name}",
     "greetEvening": "Bona nit, {name}",
-    "dayMarks": "{events, plural, =0 {} one {# esdeveniment} other {# esdeveniments}}{tasks, plural, =0 {} one { · # tasca} other { · # tasques}}"
+    "dayMarks": "{events, plural, =0 {} one {# esdeveniment} other {# esdeveniments}}{tasks, plural, =0 {} one { · # tasca} other { · # tasques}}",
+    "laterTasks": "{n, plural, one {I # tasca més endavant.} other {I # tasques més endavant.}}"
   },
   "notif": {
     "event_invited": "Et conviden a l'esdeveniment «{title}»",
@@ -547,7 +548,8 @@
     },
     "moreOptions": "Més opcions",
     "cancelTask": "Cancel·lar tasca",
-    "firstCta": "Crea la primera tasca"
+    "firstCta": "Crea la primera tasca",
+    "allClear": "Tot al dia: no tens tasques pendents. Les rutines de casa són més avall."
   },
   "resp": {
     "title": "Rutines de la llar",
@@ -583,7 +585,8 @@
     "pendingWeek": "Pendent",
     "overdue": "Endarrerida",
     "streak": "Ratxa: {n}",
-    "firstCta": "Crea la primera rutina"
+    "firstCta": "Crea la primera rutina",
+    "doneNow": "Fet avui"
   },
   "shop": {
     "title": "Compra",
@@ -1378,6 +1381,8 @@
     "timerSeconds": "{n} segons",
     "todayCard": "Entrenament d’avui",
     "todayRest": "Avui toca descans",
-    "todayOpen": "Veure rutina"
+    "todayOpen": "Veure rutina",
+    "invite": "Entrenes? Tria el teu pla setmanal",
+    "inviteHide": "No mostrar més"
   }
 }

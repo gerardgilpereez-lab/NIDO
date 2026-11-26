@@ -89,4 +89,24 @@ test.describe('flujos autenticados contra Supabase de pruebas', () => {
       await guestContext.close();
     }
   });
+
+  test('marcar una tarea como hecha responde al momento y se guarda', async ({ page }) => {
+    await login(page);
+    await page.getByLabel('Nombre del hogar').fill('Hogar tareas');
+    await page.getByRole('button', { name: 'Crear hogar' }).click();
+    await page.waitForURL(/\/es\/hogar\//);
+
+    await page.getByRole('link', { name: 'Tareas', exact: true }).click();
+    await page.getByText('Nueva tarea', { exact: true }).click();
+    await page.getByLabel('Título').fill('Sacar la basura');
+    await page.getByRole('button', { name: 'Crear tarea' }).click();
+    await expect(page.getByText('Sacar la basura')).toBeVisible();
+
+    const tick = page.getByRole('button', { name: 'Completar: Sacar la basura' });
+    await tick.click();
+    // Tras guardar en el servidor, la tarea sale de «Pendientes».
+    await expect(page.getByText('Sacar la basura')).toHaveCount(0);
+    await page.goto(page.url().replace(/\/tareas.*$/, '/tareas?ver=todas'));
+    await expect(page.getByText('Sacar la basura')).toBeVisible();
+  });
 });

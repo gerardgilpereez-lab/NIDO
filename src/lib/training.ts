@@ -48,6 +48,7 @@ export type PlanKey = keyof typeof PLANS;
 export const PLAN_KEYS = Object.keys(PLANS) as PlanKey[];
 export const PLAN_COOKIE = 'nido_gym';
 export const DAYS_COOKIE = 'nido_gym_days';
+export const GYM_HIDE_COOKIE = 'nido_gym_hide';
 export const REST_SECONDS = [60, 90, 120] as const;
 
 /** Días elegidos («1,3,5»). Si no encajan con el plan (número o valores), se usan los de por defecto. */

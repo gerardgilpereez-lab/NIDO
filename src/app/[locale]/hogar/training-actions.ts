@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
-import { DAYS_COOKIE, PLAN_COOKIE, PLAN_KEYS, PLANS, planKey, type PlanKey } from '@/lib/training';
+import { DAYS_COOKIE, GYM_HIDE_COOKIE, PLAN_COOKIE, PLAN_KEYS, PLANS, planKey, type PlanKey } from '@/lib/training';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const YEAR = 60 * 60 * 24 * 365;
@@ -38,4 +38,12 @@ export async function chooseDays(fd: FormData) {
   jar.set(PLAN_COOKIE, plan, opts);
   jar.set(DAYS_COOKIE, days.join(','), opts);
   return back(String(fd.get('household')), { dias: 'ok' });
+}
+
+/** Oculta en Hoy la invitación a elegir plan (solo en este dispositivo). */
+export async function hideGymInvite(fd: FormData) {
+  (await cookies()).set(GYM_HIDE_COOKIE, '1', opts);
+  const locale = await getLocale();
+  const household = String(fd.get('household'));
+  return redirect({ href: UUID.test(household) ? `/hogar/${household}` : '/panel', locale });
 }

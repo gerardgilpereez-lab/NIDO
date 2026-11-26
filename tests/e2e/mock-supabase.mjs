@@ -101,6 +101,8 @@ function filtersOf(url) {
   const filters = {};
   for (const [key, value] of url.searchParams) {
     if (typeof value === 'string' && value.startsWith('eq.')) filters[key] = value.slice(3);
+    // in.(a,b): se guarda como lista y se compara con «uno de».
+    if (typeof value === 'string' && value.startsWith('in.(')) filters[key] = value.slice(4, -1).split(',').map((v) => v.replace(/^"|"$/g, ''));
   }
   return filters;
 }
@@ -108,7 +110,7 @@ function filtersOf(url) {
 function rowsOf(table, url) {
   const filters = filtersOf(url);
   let rows = (db[table] ?? []).filter((row) =>
-    Object.entries(filters).every(([key, value]) => String(row[key]) === value));
+    Object.entries(filters).every(([key, value]) => (Array.isArray(value) ? value.includes(String(row[key])) : String(row[key]) === value)));
   if (table === 'household_members') {
     rows = rows.map((row) => ({
       ...row,
@@ -156,6 +158,21 @@ function rpc(name, body, user) {
         household_id: invite.household_id, user_id: user.id, role: invite.role, status: 'active', joined_at: now(),
       });
       return invite.household_id;
+    }
+    case 'create_task': {
+      const id = randomUUID();
+      db.tasks.push({
+        id, household_id: body.p_household, title: body.p_title, notes: body.p_notes ?? null, status: body.p_assignee ? 'accepted' : 'pending',
+        priority: body.p_priority ?? 'normal', due_at: body.p_due ?? null, assignee_id: body.p_assignee ?? null, recurrence: null, routine: false,
+        backup_id: null, created_at: now(),
+      });
+      return id;
+    }
+    case 'set_task_status': {
+      const task = db.tasks.find((k) => k.id === body.p_task);
+      if (!task) throw new Error('task not found');
+      task.status = body.p_status;
+      return null;
     }
     default:
       return [];

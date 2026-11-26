@@ -357,7 +357,7 @@
     "attention": "{n, plural, one {# tarea necesita atención (sin asignar o rechazada).} other {# tareas necesitan atención (sin asignar o rechazadas).}}",
     "review": "Revisar",
     "openTasks": "Ver todas las tareas",
-    "myResponsibilities": "Mis responsabilidades",
+    "myResponsibilities": "Rutinas en las que eres suplente",
     "docsExpiring": "Documentos que caducan pronto",
     "qEvent": "Evento",
     "qTask": "Tarea",
@@ -379,7 +379,8 @@
     "greetMorning": "Buenos días, {name}",
     "greetAfternoon": "Buenas tardes, {name}",
     "greetEvening": "Buenas noches, {name}",
-    "dayMarks": "{events, plural, =0 {} one {# evento} other {# eventos}}{tasks, plural, =0 {} one { · # tarea} other { · # tareas}}"
+    "dayMarks": "{events, plural, =0 {} one {# evento} other {# eventos}}{tasks, plural, =0 {} one { · # tarea} other { · # tareas}}",
+    "laterTasks": "{n, plural, one {Y # tarea más adelante.} other {Y # tareas más adelante.}}"
   },
   "notif": {
     "event_invited": "Te invitan al evento «{title}»",
@@ -547,7 +548,8 @@
     },
     "moreOptions": "Más opciones",
     "cancelTask": "Cancelar tarea",
-    "firstCta": "Crear la primera tarea"
+    "firstCta": "Crear la primera tarea",
+    "allClear": "Todo al día: no tienes tareas pendientes. Las rutinas de la casa están más abajo."
   },
   "resp": {
     "title": "Rutinas del hogar",
@@ -583,7 +585,8 @@
     "pendingWeek": "Pendiente",
     "overdue": "Atrasada",
     "streak": "Racha: {n}",
-    "firstCta": "Crear la primera rutina"
+    "firstCta": "Crear la primera rutina",
+    "doneNow": "Hecho hoy"
   },
   "shop": {
     "title": "Compra",
@@ -1378,6 +1381,8 @@
     "timerSeconds": "{n} segundos",
     "todayCard": "Entreno de hoy",
     "todayRest": "Hoy toca descanso",
-    "todayOpen": "Ver rutina"
+    "todayOpen": "Ver rutina",
+    "invite": "¿Entrenas? Elige tu plan semanal",
+    "inviteHide": "No mostrar más"
   }
 }
