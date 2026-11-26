@@ -11,7 +11,8 @@
     "close": "Tanca l'avís",
     "offlineBanner": "Sense connexió. Pots seguir consultant el que ja està carregat; la compra s'enviarà en tornar.",
     "confirmOk": "Confirma",
-    "confirmCancel": "Cancel·la"
+    "confirmCancel": "Cancel·la",
+    "saving": "Desant…"
   },
   "nav": {
     "profile": "El teu perfil",

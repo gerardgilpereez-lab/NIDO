@@ -1,5 +1,5 @@
 import Toast from '@/components/Toast';
-import { InstantTick } from '@/components/Instant';
+import { InstantCreate, InstantTick } from '@/components/Instant';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
@@ -76,6 +76,7 @@ export default async function TasksPage({
           <Link href={`/hogar/${id}/tareas?ver=todas`} aria-current={showAll ? 'page' : undefined}>{t('tasks.filterAll')}</Link>
           <a href="#rutinas">{t('resp.title')}</a>
         </nav>
+        <ul className="list pending-list" id="pending-tasks" />
         {tasks.length === 0 ? (brandNew
           ? <EmptyState text={t('tasks.none')} kind="tasks">{canCreate && <a href="#nueva" className="button">+ {t('tasks.firstCta')}</a>}</EmptyState>
           : <p className="all-clear">{t('tasks.allClear')}</p>) : (
@@ -148,7 +149,7 @@ export default async function TasksPage({
       {canCreate && (
         <section className="card create-card">
           <HashDetails id="nueva" className="section"><summary>{t('tasks.new')}</summary>
-          <form action={createTask}>{h()}
+          <InstantCreate action={createTask} pendingInto="pending-tasks" savingLabel={t('app.saving')}>{h()}
             <label>{t('tasks.fTitle')}<input name="title" required maxLength={120} /></label>
             <QuickDate name="due" mode="datetime" label={t('tasks.fDue')} labels={ql} defaultTime="20:00" />
             <label>{t('tasks.fAssignee')}
@@ -170,7 +171,7 @@ export default async function TasksPage({
               <QuickDate name="until" label={t('cal.fUntil')} labels={ql} />
             </details>
             <button className="button" type="submit">{t('tasks.create')}</button>
-          </form>
+          </InstantCreate>
         </HashDetails>
         </section>
       )}

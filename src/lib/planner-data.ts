@@ -27,11 +27,11 @@ export async function loadOccurrences(supabase: Supabase, household: string, fro
   if (events.length === 0) return [];
 
   const evIds = events.map((e) => e.id);
-  const [{ data: parts }, { data: mans }] = await Promise.all([
+  const [{ data: parts }, { data: mans }, { data: exc }] = await Promise.all([
     supabase.from('event_participants').select('event_id, user_id, response').in('event_id', evIds),
     supabase.from('event_managed_participants').select('event_id, managed_profile_id').in('event_id', evIds),
+    supabase.from('event_exceptions').select('event_id, occurrence_index').in('event_id', evIds),
   ]);
-  const { data: exc } = await supabase.from('event_exceptions').select('event_id, occurrence_index').in('event_id', evIds);
   const skipped = new Set(((exc ?? []) as Array<{ event_id: string; occurrence_index: number }>).map((x) => `${x.event_id}:${x.occurrence_index}`));
   const partsBy = new Map<string, Occ['participants']>();
   for (const p of (parts ?? []) as Array<{ event_id: string; user_id: string; response: Occ['participants'][number]['response'] }>) {

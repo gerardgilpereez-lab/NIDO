@@ -1,5 +1,5 @@
 import Toast from '@/components/Toast';
-import { InstantShopTick } from '@/components/Instant';
+import { InstantShopTick, ShopAddForm, ShopDelete } from '@/components/Instant';
 import EmptyState from '@/components/EmptyState';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import OfflineShopping from '@/components/OfflineShopping';
@@ -70,11 +70,7 @@ export default async function ShoppingPage({
                   </span>
                   {i.quantity && <span className="qty-pill">{i.quantity}</span>}
                   {canEdit && (
-                    <form action={deleteShoppingItem}>{h(i.id)}
-                      <button className="icon-btn shop-remove" type="submit" aria-label={`${t('shop.delete')}: ${i.name}`} title={t('shop.delete')}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
-                      </button>
-                    </form>
+                    <ShopDelete id={i.id} label={`${t('shop.delete')}: ${i.name}`} fallback={deleteShoppingItem}>{h(i.id)}</ShopDelete>
                   )}
                 </div>
               </li>
@@ -82,14 +78,12 @@ export default async function ShoppingPage({
           </ul>
         )}
         {l.status === 'active' && canCreate && (
-          <form action={addShoppingItem} className="inline add-row">
-            {h()}<input type="hidden" name="list" value={l.id} />
-            <input name="name" placeholder={t('shop.item')} aria-label={t('shop.item')} required maxLength={120} />
-            <input name="quantity" placeholder={t('shop.qty')} aria-label={t('shop.qty')} maxLength={40} size={8} />
-            <button className="button small add-btn" type="submit" aria-label={t('shop.add')}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-            </button>
-          </form>
+          <ShopAddForm
+            list={l.id}
+            itemsKey={its.map((i) => i.id).join(',')}
+            labels={{ item: t('shop.item'), qty: t('shop.qty'), add: t('shop.add'), saving: t('app.saving') }}
+            fallback={addShoppingItem}
+          >{h()}</ShopAddForm>
         )}
         {canEdit && (
           <div className="inline">

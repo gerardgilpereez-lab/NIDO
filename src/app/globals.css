@@ -1512,3 +1512,18 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 }
 .all-clear { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--ok-wash); font-weight: 600; }
 .all-clear::before { content: "✓"; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 99px; background: var(--action); color: var(--on-action); font-weight: 800; }
+
+/* Compra: artículos que se están guardando y filas que se acaban de quitar. */
+.shop-pending { margin-top: 0; }
+.shop-pending li { opacity: .75; }
+.list li:has(form[data-gone]) { display: none; }
+
+/* Elementos recién creados mientras se guardan (InstantCreate). */
+.pending-list:empty { display: none; }
+.pending-list { margin: 0 0 6px; }
+.pending-row { display: flex !important; align-items: center; gap: 12px; opacity: .8; }
+.pending-row > span:last-child { display: grid; }
+.pending-row small { color: var(--ink); font-size: .85rem; }
+.pending-dot { flex: none; width: 10px; height: 10px; border-radius: 99px; background: var(--action); }
+@media (prefers-reduced-motion: no-preference) { .pending-dot { animation: pending-pulse 1s ease-in-out infinite alternate; } }
+@keyframes pending-pulse { from { opacity: .35; } to { opacity: 1; } }

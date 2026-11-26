@@ -11,7 +11,8 @@
     "close": "Cerrar aviso",
     "offlineBanner": "Sin conexión. Puedes seguir consultando lo que ya está cargado; la compra se enviará al volver.",
     "confirmOk": "Confirmar",
-    "confirmCancel": "Cancelar"
+    "confirmCancel": "Cancelar",
+    "saving": "Guardando…"
   },
   "nav": {
     "profile": "Tu perfil",

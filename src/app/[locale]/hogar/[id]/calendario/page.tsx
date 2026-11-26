@@ -4,6 +4,7 @@ import { siteOrigin } from '@/lib/site-url';
 import CopyButton from '@/components/CopyButton';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HashDetails from '@/components/HashDetails';
+import { InstantCreate } from '@/components/Instant';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import QuickDate from '@/components/QuickDate';
 import ReminderPicker from '@/components/ReminderPicker';
@@ -54,8 +55,28 @@ export default async function CalendarPage({
   const canView = can(myRole, 'calendar', 'view', overrides);
   const canCreate = can(myRole, 'calendar', 'create', overrides);
   const canEdit = can(myRole, 'calendar', 'edit', overrides);
-  const allOccs = canView ? await loadOccurrences(supabase, id, from, to, tz, { includeCancelled: canEdit }) : [];
-  const { data: managedRaw } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
+  type Linked = { id: string; title: string; location: string | null; start_at: string; all_day: boolean; category: string; host_name: string; my_response: string | null; my_guests: number | null };
+  type Resp = { household_name: string; response: string; guests: number };
+  // Todo lo que no depende entre sí va a la vez (antes eran ~10 consultas una detrás de otra).
+  const [allOccs, { data: managedRaw }, sharedPart, { data: linkedRows }, { data: customRaw }, { data: hh }] = await Promise.all([
+    canView ? loadOccurrences(supabase, id, from, to, tz, { includeCancelled: canEdit }) : Promise.resolve([] as Occ[]),
+    supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null),
+    // Eventos compartidos con otros hogares y lo que ha respondido cada uno.
+    (async () => {
+      if (!canEdit) return { ids: new Set<string>(), responses: new Map<string, Resp[]>() };
+      const { data: sharedRows } = await supabase.from('events').select('id').eq('household_id', id).eq('shared', true).eq('status', 'active');
+      const ids = new Set(((sharedRows ?? []) as Array<{ id: string }>).map((x) => x.id));
+      const responses = new Map<string, Resp[]>();
+      await Promise.all([...ids].map(async (eid) => {
+        const { data } = await supabase.rpc('event_responses', { p_event: eid });
+        responses.set(eid, (data ?? []) as Resp[]);
+      }));
+      return { ids, responses };
+    })(),
+    canView ? supabase.rpc('linked_events', { p_household: id }) : Promise.resolve({ data: [] }),
+    canView ? supabase.from('event_categories').select('id, name, color').eq('household_id', id).order('created_at') : Promise.resolve({ data: [] }),
+    supabase.from('households').select('hidden_categories').eq('id', id).maybeSingle(),
+  ]);
   const managed = (managedRaw ?? []) as Array<{ id: string; name: string }>;
   const mName = (mid: string) => managed.find((m) => m.id === mid)?.name ?? '—';
   const uName = (uid: string) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
@@ -86,23 +107,10 @@ export default async function CalendarPage({
   const keep = `vista=${view}&fecha=${date}`;
   const today = dayKeyOf(new Date(), tz);
 
-  const { data: sharedRows } = canEdit
-    ? await supabase.from('events').select('id').eq('household_id', id).eq('shared', true).eq('status', 'active')
-    : { data: [] };
-  const sharedIds = new Set(((sharedRows ?? []) as Array<{ id: string }>).map((x) => x.id));
-  type Linked = { id: string; title: string; location: string | null; start_at: string; all_day: boolean; category: string; host_name: string; my_response: string | null; my_guests: number | null };
-  const { data: linkedRows } = canView ? await supabase.rpc('linked_events', { p_household: id }) : { data: [] };
+  const sharedIds = sharedPart.ids;
   const linked = (linkedRows ?? []) as Linked[];
-  const sharedList = [...sharedIds];
-  type Resp = { household_name: string; response: string; guests: number };
-  const responses = new Map<string, Resp[]>();
-  await Promise.all(sharedList.map(async (eid) => {
-    const { data } = await supabase.rpc('event_responses', { p_event: eid });
-    responses.set(eid, (data ?? []) as Resp[]);
-  }));
-  const { data: customRaw } = canView ? await supabase.from('event_categories').select('id, name, color').eq('household_id', id).order('created_at') : { data: [] };
+  const responses = sharedPart.responses;
   const customCats = (customRaw ?? []) as CustomCategory[];
-  const { data: hh } = await supabase.from('households').select('hidden_categories').eq('id', id).maybeSingle();
   const hiddenCats = ((hh?.hidden_categories ?? []) as string[]);
   const shownDefaults = EVENT_CATEGORIES.filter((c) => !hiddenCats.includes(c));
   const cat = (c: string) => resolveCategory(c, customCats).cls;
@@ -212,7 +220,7 @@ export default async function CalendarPage({
   };
 
   const createForm = () => (
-    <form action={createEvent}>
+    <InstantCreate action={createEvent} pendingInto="pending-events" savingLabel={t('app.saving')}>
       {hidden()}
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
       <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
@@ -247,7 +255,7 @@ export default async function CalendarPage({
         <QuickDate name="until" label={t('cal.fUntil')} labels={ql} />
       </details>
       <button className="button" type="submit">{t('cal.create')}</button>
-    </form>
+    </InstantCreate>
   );
 
   const { data: feedToken } = await supabase.rpc('my_calendar_feed', { p_household: id });
@@ -319,6 +327,7 @@ export default async function CalendarPage({
           )}
           <section className="card" id="dia">
             <h2>{fmtDay.format(utcNoon(date))}</h2>
+            <ul className="list pending-list" id="pending-events" />
             {dayList.length === 0 ? <p><small>{t('cal.none')}</small></p> : <ul className="list">{dayList.map(eventItem)}</ul>}
             {canCreate && (
               <HashDetails id="agregar" openOn="dia" openKey={date} className="addday">
@@ -406,6 +415,7 @@ export default async function CalendarPage({
 
       {canCreate && view !== 'mes' && (
         <section className="card">
+          <ul className="list pending-list" id="pending-events" />
           <HashDetails id="nuevo-evento" className="section"><summary>{t('cal.new')}</summary>
           {createForm()}
         </HashDetails>
