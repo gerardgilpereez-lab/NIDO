@@ -65,10 +65,12 @@ export function InstantChoice({ action, name, choices, children }: {
  */
 let shopRefresh: ReturnType<typeof setTimeout> | null = null;
 type Router = ReturnType<typeof useRouter>;
-/** Pone al día la página en segundo plano 1,2 s después del último cambio (agrupa varios toques). */
+/** Pone al día la página en segundo plano 3 s después del último cambio (agrupa varios toques). */
 function scheduleRefresh(router: Router) {
   if (shopRefresh) clearTimeout(shopRefresh);
-  shopRefresh = setTimeout(() => { shopRefresh = null; router.refresh(); }, 1200);
+  // El cambio ya se ve entero en pantalla (ver CSS de la compra): esto solo pone al día el
+  // contador y la caché. Se espera a que dejes de tocar 3 s para no cargar el navegador mientras marcas.
+  shopRefresh = setTimeout(() => { shopRefresh = null; router.refresh(); }, 3000);
 }
 async function postJson(url: string, body: unknown) {
   const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });

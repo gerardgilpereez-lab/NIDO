@@ -60,10 +60,11 @@ export default async function HouseholdTabs({
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
   );
   const badge = unread > 0 ? <span className="badge" aria-label={`${unread}`}>{unread > 99 ? '99+' : unread}</span> : null;
-  const item = ([key, href]: [Tab, string, boolean], cls?: string) => (
-    // prefetch: la sección entera (con sus datos) se carga en segundo plano al verse el enlace,
-    // así al tocarla aparece al instante. Se renueva cada 30 s (staleTimes.static en next.config).
-    <Link key={key} href={href} prefetch className={cls} aria-current={key === current ? 'page' : undefined}>
+  const item = ([key, href]: [Tab, string, boolean], cls?: string, full = false) => (
+    // full: la sección entera (con sus datos) se precarga en segundo plano, así al tocarla aparece
+    // al instante (se renueva cada 30 s, staleTimes.static). Solo las 4 de la barra inferior: en el
+    // ordenador se ven todas y precargarlas todas cargaba de peticiones el navegador tras cada cambio.
+    <Link key={key} href={href} prefetch={full ? true : undefined} className={cls} aria-current={key === current ? 'page' : undefined}>
       {icon(ICONS[key])}<span>{t(key)}</span>{key === 'chat' && badge}
     </Link>
   );
@@ -72,7 +73,7 @@ export default async function HouseholdTabs({
     <>
     <nav className="tabs" aria-label={t('label')}>
       <span className="nav-caption" aria-hidden="true">{t('label')}</span>
-      {visible.map((tab, i) => item(tab, i >= PRIMARY ? 'sec' : undefined))}
+      {visible.map((tab, i) => item(tab, i >= PRIMARY ? 'sec' : undefined, i < PRIMARY))}
       {secondary.length > 0 && (
         <MenuDetails
           className={`more${inMore ? ' active' : ''}`}

@@ -1527,3 +1527,11 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .pending-dot { flex: none; width: 10px; height: 10px; border-radius: 99px; background: var(--action); }
 @media (prefers-reduced-motion: no-preference) { .pending-dot { animation: pending-pulse 1s ease-in-out infinite alternate; } }
 @keyframes pending-pulse { from { opacity: .35; } to { opacity: 1; } }
+
+/* Compra: el artículo marcado se ve comprado al momento (relleno, gris y al final de la lista)
+   sin esperar a que el servidor devuelva la lista; aria-checked lo cambia InstantShopTick. */
+.shop-list > li:has(.shop-tick[aria-checked='true']) { order: 1; color: var(--ink-soft); }
+.shop-list > li:has(form .shop-tick[aria-checked='false']) { order: 0; color: var(--ink); }
+.shop-tick[aria-checked='true'] .shop-box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.shop-list > li:has(form .shop-tick[aria-checked='false']) .shop-box { background: var(--raised); border-color: var(--line-strong); }
+.shop-row:has(.shop-tick[aria-checked='true']) .shop-name > span:first-child { color: var(--ink-soft); }
