@@ -498,8 +498,9 @@ form.inline input[name='name'] { flex: 2 1 170px; }
   .tabs > a svg, .tabs .more > summary svg { width: 24px; height: 24px; }
   .tabs > a[aria-current='page'], .tabs .more.active > summary, .tabs .more[open] > summary { background: var(--action-wash); color: var(--ink); border: 0; }
   .tabs > a .badge, .tabs .more > summary .badge { position: absolute; top: 2px; left: calc(50% + 6px); font-size: .68rem; padding: 0 6px; }
-  .more-sheet { position: absolute; right: 8px; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 16px)); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
-  .more-sheet a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--raised); color: var(--ink); font-size: .95rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
+  .more-sheet { position: absolute; right: 8px; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 16px)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+  /* Icono encima del texto: «Entrenamiento» no cabía al lado del icono y la columna se salía de la pantalla. */
+  .more-sheet a { display: flex; flex-direction: column; justify-content: center; text-align: center; min-width: 0; gap: 4px; min-height: 64px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--raised); color: var(--ink); font-size: .95rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
   .more-sheet a[aria-current='page'] { background: var(--accent); border-color: var(--accent); }
   .more-sheet svg { width: 22px; height: 22px; flex: none; color: var(--link); }
   .more-sheet a[aria-current='page'] svg { color: var(--ink); }
