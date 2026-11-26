@@ -21,18 +21,20 @@ export default async function SearchPage({
   const t = await getTranslations();
 
   const supabase = await createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return redirect({ href: '/login', locale });
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!auth?.claims.sub) return redirect({ href: '/login', locale });
 
   const results: Result[] = [];
   let households = new Map<string, string>();
 
   if (q.length >= 2) {
     const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-    const { data: hs } = await supabase.from('households').select('id, name');
+    const [{ data: hs }, { data: lists }] = await Promise.all([
+      supabase.from('households').select('id, name'),
+      supabase.from('shopping_lists').select('id, household_id, name, status'),
+    ]);
     households = new Map(((hs ?? []) as Array<{ id: string; name: string }>).map((h) => [h.id, h.name]));
 
-    const { data: lists } = await supabase.from('shopping_lists').select('id, household_id');
     const listIds = ((lists ?? []) as Array<{ id: string }>).map((l) => l.id);
     const listHome = new Map(((lists ?? []) as Array<{ id: string; household_id: string }>).map((l) => [l.id, l.household_id]));
 
@@ -52,6 +54,13 @@ export default async function SearchPage({
     }
     for (const k of (tasks.data ?? []) as Array<{ id: string; household_id: string; title: string; due_at: string | null }>) {
       results.push({ id: k.id, household: nameOf(k.household_id), title: k.title, sub: k.due_at ? new Date(k.due_at).toLocaleString(locale) : undefined, href: `/hogar/${k.household_id}/tareas`, group: 'tasks' });
+    }
+    // Las listas también se encuentran por su nombre («compra» → «Compra Mercadona»).
+    const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (const l of (lists ?? []) as Array<{ id: string; household_id: string; name: string; status: string }>) {
+      if (l.status === 'active' && norm(l.name).includes(norm(q))) {
+        results.push({ id: l.id, household: nameOf(l.household_id), title: l.name, href: `/hogar/${l.household_id}/compra`, group: 'shopping' });
+      }
     }
     for (const s of (shopping.data ?? []) as Array<{ id: string; list_id: string; name: string; quantity: string | null }>) {
       const hid = listHome.get(s.list_id);

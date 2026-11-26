@@ -251,7 +251,8 @@ main:has(> .tabs) > .card:first-of-type { background: linear-gradient(135deg, va
 .tabs a[aria-current='page'] .badge { background: var(--on-action); color: var(--action); }
 
 @media (min-width: 960px) {
-  body { font-size: 16px; background-image: radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 32rem); }
+  /* no-repeat: en páginas más cortas que la pantalla el degradado se repetía y dejaba un rectángulo con bordes rectos. */
+  body { font-size: 16px; background-image: radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 32rem); background-repeat: no-repeat; min-height: 100dvh; }
   main:has(> .tabs) { position: relative; }
   main:has(> .tabs)::after { content: ""; position: absolute; right: -40px; bottom: 60px; width: 420px; height: 420px; background: url('/icon.svg') center / contain no-repeat; opacity: .045; pointer-events: none; }
   main:has(> .tabs) {
@@ -1535,3 +1536,10 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 .shop-tick[aria-checked='true'] .shop-box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .shop-list > li:has(form .shop-tick[aria-checked='false']) .shop-box { background: var(--raised); border-color: var(--line-strong); }
 .shop-row:has(.shop-tick[aria-checked='true']) .shop-name > span:first-child { color: var(--ink-soft); }
+
+/* Escritorio: el dibujo de la cabecera (casa y tarjetas) solo donde hay espacio libre. En cabeceras
+   con controles o contenido (Calendario, Tareas, Compra, Economía, Salud, Chat…) quedaba debajo de
+   botones, desplegables y mensajes. */
+@media (min-width: 960px) {
+  main:has(> .tabs) > .card:first-of-type:has(nav, form, details, ul, ol, .chat, .seg-mini)::after { display: none; }
+}
