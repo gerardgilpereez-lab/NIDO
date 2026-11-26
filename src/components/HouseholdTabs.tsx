@@ -61,7 +61,9 @@ export default async function HouseholdTabs({
   );
   const badge = unread > 0 ? <span className="badge" aria-label={`${unread}`}>{unread > 99 ? '99+' : unread}</span> : null;
   const item = ([key, href]: [Tab, string, boolean], cls?: string) => (
-    <Link key={key} href={href} className={cls} aria-current={key === current ? 'page' : undefined}>
+    // prefetch: la sección entera (con sus datos) se carga en segundo plano al verse el enlace,
+    // así al tocarla aparece al instante. Se renueva cada 30 s (staleTimes.static en next.config).
+    <Link key={key} href={href} prefetch className={cls} aria-current={key === current ? 'page' : undefined}>
       {icon(ICONS[key])}<span>{t(key)}</span>{key === 'chat' && badge}
     </Link>
   );

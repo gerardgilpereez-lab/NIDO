@@ -96,7 +96,10 @@ export async function proxy(request: NextRequest) {
     target.pathname = `/${locale}/hogar/${id}${rest}`;
     return carry(NextResponse.rewrite(target, { request: { headers: request.headers } }));
   }
-  if (request.method === 'GET' || request.method === 'HEAD') {
+  // Navegaciones y precargas dentro de la app (cabecera RSC): sin redirección, que costaba un
+  // viaje de ida y vuelta más en cada toque. La barra de direcciones la pone bonita PrettyUrl.
+  const inApp = request.headers.has('rsc') || request.headers.has('next-router-prefetch');
+  if ((request.method === 'GET' || request.method === 'HEAD') && !inApp) {
     const slug = await lookupHousehold(supabase, 'id', seg).catch(() => null);
     if (slug) {
       const target = request.nextUrl.clone();

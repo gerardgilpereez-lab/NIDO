@@ -94,7 +94,8 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: '11mb' },
     // Una pestaña ya visitada se vuelve a mostrar al instante durante 30 s (luego se pide de nuevo).
     // Cualquier cambio (acciones con revalidatePath o router.refresh) vacía esta caché.
-    staleTimes: { dynamic: 30 },
+    // static: secciones precargadas enteras desde la barra inferior (prefetch); 30 s es el mínimo.
+    staleTimes: { dynamic: 30, static: 30 },
   },
 };
 

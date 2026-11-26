@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import { routing } from '@/i18n/routing';
@@ -62,6 +62,11 @@ export default async function LocaleLayout({
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const t = await getTranslations('nav');
   const ta = await getTranslations('app');
+  // Al navegador solo van los textos que usan componentes de cliente con useTranslations
+  // (app, errorPage, pharm). Antes viajaban los ~58 KB de todos los textos en cada carga:
+  // el resto se traduce en el servidor y llega ya escrito.
+  const all = await getMessages();
+  const clientMessages = { app: all.app, errorPage: all.errorPage, pharm: all.pharm };
 
   let signedIn = false;
   let initials = 'N';
@@ -97,7 +102,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <RegisterServiceWorker />
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <ConnectionNotice />
           <ConfirmGuard okLabel={ta('confirmOk')} cancelLabel={ta('confirmCancel')} />
           <a href="#main" className="skip">{ta('skipLink')}</a>

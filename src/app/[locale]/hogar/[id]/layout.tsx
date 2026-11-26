@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import HouseholdSwitcher from '@/components/HouseholdSwitcher';
 import PrettyUrl from '@/components/PrettyUrl';
+import FreshOnReturn from '@/components/FreshOnReturn';
 
 /**
  * Antes no se veía en ningún sitio en qué hogar estabas, ni había forma rápida de cambiar de
@@ -34,6 +35,7 @@ export default async function HouseholdLayout({
     <>
       <div className="household-bar">
         <PrettyUrl id={current.id} slug={current.slug} />
+        <FreshOnReturn />
         <HouseholdSwitcher current={{ id: current.id, name: current.name }} households={households} switchLabel={t('switchHousehold')} />
       </div>
       {children}
