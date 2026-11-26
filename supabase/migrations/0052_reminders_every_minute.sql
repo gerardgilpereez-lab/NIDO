@@ -11,3 +11,25 @@ do $$ begin
 exception when others then
   raise notice 'pg_cron no disponible (entorno de pruebas)';
 end $$;
+
+-- Servidor siempre despierto: tras unos minutos sin visitas, Vercel duerme la app y la primera
+-- apertura tardaba ~1,5 s más. Cada 3 minutos se visita la página de entrar (sin sesión, no toca
+-- datos). La dirección sale de push_url (app_settings), la misma que usan los avisos.
+create or replace function public.keep_warm() returns void
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_url text;
+begin
+  select replace(value, '/api/push/dispatch', '/es/login') into v_url from public.app_settings where key = 'push_url';
+  if v_url is null then return; end if;
+  perform net.http_get(url := v_url);
+exception when others then
+  null; -- nunca debe fallar por esto
+end;
+$$;
+revoke all on function public.keep_warm() from public, anon, authenticated;
+
+do $$ begin
+  perform cron.schedule('nido-keep-warm', '*/3 * * * *', 'select public.keep_warm()');
+exception when others then
+  raise notice 'pg_cron no disponible (entorno de pruebas)';
+end $$;
