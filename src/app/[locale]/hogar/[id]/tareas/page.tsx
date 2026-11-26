@@ -100,8 +100,8 @@ export default async function TasksPage({
                       {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}
                       {k.recurrence ? <span className="badge">{t('cal.repeats')}</span> : null}
                     </small>
-                    {late && <span className="warn">⚠ {t('tasks.overdue')}</span>}
-                    {k.status === 'rejected' && <span className="warn">⚠ {t('tasks.rejectedHint')}</span>}
+                    {late && <span className="warn">{t('tasks.overdue')}</span>}
+                    {k.status === 'rejected' && <span className="warn">{t('tasks.rejectedHint')}</span>}
                     {k.notes && <p className="task-notes">{k.notes}</p>}
                     {mine && k.status === 'pending' && (
                       <form action={respondTask} className="inline">{h(k.id)}

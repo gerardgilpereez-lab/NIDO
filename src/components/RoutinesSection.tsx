@@ -72,7 +72,7 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
               <li key={r.id}>
                 <strong>{r.title}</strong>{' '}
                 {d ? <span className="badge">✓ {t('resp.doneWeek')} · {dateFmt.format(new Date(d.completed_at))} · {name(d.completed_by)}</span>
-                  : overdue ? <span className="warn">⚠ {t('resp.overdue')}</span>
+                  : overdue ? <span className="warn">{t('resp.overdue')}</span>
                   : <span className="badge">{t('resp.pendingWeek')}{r.due_at ? ` · ${dateFmt.format(new Date(r.due_at))}` : ''}</span>}
               </li>
             ))}
@@ -117,10 +117,10 @@ export default async function RoutinesSection({ locale, id, ctx }: { locale: str
                   <div><strong>{r.title}</strong> <span className="badge">{r.weekdays.length ? r.weekdays.map((n) => dayName(n, 'long')).join(', ') : t(`resp.freq.${freqOf(r)}`)}</span></div>
                   <small>{t('resp.owner')}: {name(r.assignee_id)}{r.backup_id ? ` · ${t('resp.backup')}: ${name(r.backup_id)}` : ` · ${t('resp.noBackup')}`}{r.review_on ? ` · ${t('resp.review')}: ${r.review_on}` : ''}</small>
                   {r.due_at && <small>{t('resp.next')}: {dateFmt.format(new Date(r.due_at))}</small>}
-                  {(() => { const n = streak((history.get(r.id) ?? []).map((x) => x.completed_at), r.recurrence, r.weekdays, todayLocal, tz); return n >= 2 ? <small>🔥 {t('resp.streak', { n })}</small> : null; })()}
+                  {(() => { const n = streak((history.get(r.id) ?? []).map((x) => x.completed_at), r.recurrence, r.weekdays, todayLocal, tz); return n >= 2 ? <small className="streak">{t('resp.streak', { n })}</small> : null; })()}
                   {last && <small>{t('resp.lastDone', { name: name(last.completed_by), date: dateFmt.format(new Date(last.completed_at)) })}</small>}
-                  {!r.backup_id && <span className="warn">⚠ {t('resp.noBackup')}</span>}
-                  {r.review_on && r.review_on < todayLocal && <span className="warn">⚠ {t('resp.reviewDue')}</span>}
+                  {!r.backup_id && <span className="warn">{t('resp.noBackup')}</span>}
+                  {r.review_on && r.review_on < todayLocal && <span className="warn">{t('resp.reviewDue')}</span>}
                   {r.notes && <p>{r.notes}</p>}
                   {canConfirm && mineOrBackup && r.due_at && dayKeyOf(new Date(r.due_at), tz) <= addDays(todayLocal, earlyWindowDays(r.recurrence, r.weekdays, dayKeyOf(new Date(r.due_at), tz))) && (
                     <InstantChoice action={setTaskStatus} name="status" choices={[{ value: 'done', label: t('resp.done'), done: t('resp.doneNow') }]}>{h(r.id)}</InstantChoice>

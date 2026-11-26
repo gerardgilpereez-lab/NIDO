@@ -788,7 +788,8 @@
     "whoSees": "Qui veu aquesta informació?",
     "adherence": "Adherència d'avui",
     "adherenceHelp": "{given} de {total} preses registrades com a donades.",
-    "export": "Exportar l'historial (CSV)"
+    "export": "Exportar l'historial (CSV)",
+    "stoppedGroup": "{n, plural, one {# medicació retirada} other {# medicacions retirades}}"
   },
   "docs": {
     "title": "Documents",
@@ -858,7 +859,8 @@
     "delete": "Esborrar",
     "deleted": "Missatge esborrat",
     "you": "Tu",
-    "readOnly": "Només pots llegir aquest xat."
+    "readOnly": "Només pots llegir aquest xat.",
+    "sending": "Enviant…"
   },
   "quick": {
     "today": "Avui",
@@ -1058,7 +1060,7 @@
     "perMonth": "{amount}/mes",
     "noPlan": "Sense aportació fixa",
     "thisMonth": "Aquest mes: {amount}",
-    "missedBadge": "⚠ no ha aportat",
+    "missedBadge": "no ha aportat",
     "setup": "Aportació fixa de cadascú",
     "setupHint": "El que cada persona posa al compte comú cada mes. Deixa-ho buit o a 0 si no aporta.",
     "addMove": "Apuntar aportació extra o una que ha faltat",

@@ -788,7 +788,8 @@
     "whoSees": "Who can see this?",
     "adherence": "Today's adherence",
     "adherenceHelp": "{given} of {total} doses recorded as given.",
-    "export": "Export history (CSV)"
+    "export": "Export history (CSV)",
+    "stoppedGroup": "{n, plural, one {# stopped medication} other {# stopped medications}}"
   },
   "docs": {
     "title": "Documents",
@@ -858,7 +859,8 @@
     "delete": "Delete",
     "deleted": "Message deleted",
     "you": "You",
-    "readOnly": "You can only read this chat."
+    "readOnly": "You can only read this chat.",
+    "sending": "Sending…"
   },
   "quick": {
     "today": "Today",
@@ -1058,7 +1060,7 @@
     "perMonth": "{amount}/month",
     "noPlan": "No fixed contribution",
     "thisMonth": "This month: {amount}",
-    "missedBadge": "⚠ missed",
+    "missedBadge": "missed",
     "setup": "Fixed monthly contribution",
     "setupHint": "What each person puts into the joint account every month. Leave empty or 0 if they don’t.",
     "addMove": "Log an extra or a missed contribution",

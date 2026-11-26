@@ -99,10 +99,10 @@ export default async function HealthPage({
         <details className="section compact">
           <summary>{t('health.whoSees')}</summary>
           <p><small>{t('health.intro')}</small></p>
+          <p><a className="button small ghost" href={`/api/health/export?household=${id}`}>{t('health.export')}</a></p>
         </details>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
         {inf && <Toast kind="info" text={t(`messages.${inf}`)} close={t('app.close')} />}
-        <p><a className="button small ghost" href={`/api/health/export?household=${id}`}>{t('health.export')}</a></p>
         {visible.length === 0 && <p>{t('health.noAccess')}</p>}
       </section>
 
@@ -124,6 +124,52 @@ export default async function HealthPage({
       {visible.map((s) => {
         const mine = items.filter((i) => i.subject_user_id === s.user && i.subject_managed_id === s.managed);
         const meds = mine.filter((i) => i.kind === 'medication');
+        const activeMeds = meds.filter((i) => i.status !== 'stopped');
+        const stoppedMeds = meds.filter((i) => i.status === 'stopped');
+        const medItem = (i: Item) => {
+                const slots = dosesForDay(i, today, logs);
+                return (
+                  <li key={i.id} className={i.status === 'stopped' ? 'done' : undefined}>
+                    <div><strong>{i.title}</strong>{i.dose ? ` · ${i.dose}` : ''} {i.status === 'stopped' && <span className="badge">{t('health.stopped')}</span>}</div>
+                    {i.detail && <small>{i.detail}</small>}
+                    {i.status === 'active' && i.times.length === 0 && <small>{t('health.asNeeded')}</small>}
+                    {i.status === 'active' && i.stock_units !== null && (() => {
+                      const days = i.times.length ? Math.floor(i.stock_units / i.times.length) : null;
+                      return <div><span className={`badge${days !== null && days <= 5 ? ' warn' : ''}`}>{days === null ? t('health.stockLeft', { n: i.stock_units }) : t('health.stockDays', { n: i.stock_units, days })}</span></div>;
+                    })()}
+                    {i.status === 'active' && slots.map((d) => (
+                      <div className="inline" key={d.slot}>
+                        <span>{d.slot}</span>
+                        {d.state === 'pending' ? (s.level >= 2 ? (
+                          <InstantChoice action={logDose} name="status" choices={[
+                            { value: 'given', label: t('health.give'), done: t('health.given') },
+                            { value: 'skipped', label: t('health.skip'), done: t('health.skipped'), className: 'button small danger' },
+                          ]}>{h(i.id)}<input type="hidden" name="slot" value={d.slot} /><input type="hidden" name="date" value={today} /></InstantChoice>
+                        ) : <span className="badge">{t('health.pending')}</span>) : <span className="badge">{t(`health.${d.state}`)}</span>}
+                      </div>
+                    ))}
+                    {i.status === 'active' && i.times.length === 0 && s.level >= 2 && (
+                      <InstantChoice action={logDose} name="status" choices={[{ value: 'given', label: t('health.give'), done: t('health.given') }]}>
+                        {h(i.id)}<input type="hidden" name="slot" value="prn" /><input type="hidden" name="date" value={today} />
+                      </InstantChoice>
+                    )}
+                    {i.status === 'active' && s.level >= 2 && (
+                      <details className="section compact">
+                        <summary>{t('health.moreOptions')}</summary>
+                        <form action={setMedStock} className="inline">{h(i.id)}
+                          {i.stock_units === null && <small>{t('health.stockHint')}</small>}
+                          <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
+                          <button className="button small" type="submit">{t('health.stockSave')}</button>
+                        </form>
+                        {s.level >= 3 && editForm(i)}
+                        {s.level >= 3 && (
+                          <form action={stopHealthItem} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.stop')}</button></form>
+                        )}
+                      </details>
+                    )}
+                  </li>
+                );
+        };
         const others = mine.filter((i) => i.kind !== 'medication');
         return (
           <section className="card person-card" key={s.key}>
@@ -139,15 +185,15 @@ export default async function HealthPage({
               return (
                 <>
                   <div className="inline">
-                    {seen && (
+                    {seen && s.user !== me && (
                       <span className={`seen-line${seenToday ? ' ok' : ''}`}>
                         {seenToday
                           ? t('health.seenToday', { name: seen.checked_by ? uname(seen.checked_by) : '—', time: fmtSeen.format(new Date(seen.checked_at)) })
                           : t('health.seenLast', { name: seen.checked_by ? uname(seen.checked_by) : '—', when: fmtSeenDay.format(new Date(seen.checked_at)) })}
                       </span>
                     )}
-                    {!seen && s.level >= 2 && <small>{t('health.neverSeen')}</small>}
-                    {s.level >= 2 && (
+                    {!seen && s.level >= 2 && s.user !== me && <small>{t('health.neverSeen')}</small>}
+                    {s.level >= 2 && s.user !== me && (
                       <form action={checkinPerson} className="inline">{h()}
                         <input type="hidden" name="subject" value={s.key} />
                         <button className="button small checkin-btn" type="submit">
@@ -198,53 +244,16 @@ export default async function HealthPage({
                 ))}
               </ul>
             )}
-            {meds.length > 0 && <h3>{t('health.meds')}</h3>}
+            {activeMeds.length > 0 && <h3>{t('health.meds')}</h3>}
             <ul className="list">
-              {meds.map((i) => {
-                const slots = dosesForDay(i, today, logs);
-                return (
-                  <li key={i.id} className={i.status === 'stopped' ? 'done' : undefined}>
-                    <div><strong>{i.title}</strong>{i.dose ? ` · ${i.dose}` : ''} {i.status === 'stopped' && <span className="badge">{t('health.stopped')}</span>}</div>
-                    {i.detail && <small>{i.detail}</small>}
-                    {i.status === 'active' && i.times.length === 0 && <small>{t('health.asNeeded')}</small>}
-                    {i.status === 'active' && i.stock_units !== null && (() => {
-                      const days = i.times.length ? Math.floor(i.stock_units / i.times.length) : null;
-                      return <div><span className={`badge${days !== null && days <= 5 ? ' warn' : ''}`}>{days === null ? t('health.stockLeft', { n: i.stock_units }) : t('health.stockDays', { n: i.stock_units, days })}</span></div>;
-                    })()}
-                    {i.status === 'active' && slots.map((d) => (
-                      <div className="inline" key={d.slot}>
-                        <span>{d.slot}</span>
-                        {d.state === 'pending' ? (s.level >= 2 ? (
-                          <InstantChoice action={logDose} name="status" choices={[
-                            { value: 'given', label: t('health.give'), done: t('health.given') },
-                            { value: 'skipped', label: t('health.skip'), done: t('health.skipped'), className: 'button small danger' },
-                          ]}>{h(i.id)}<input type="hidden" name="slot" value={d.slot} /><input type="hidden" name="date" value={today} /></InstantChoice>
-                        ) : <span className="badge">{t('health.pending')}</span>) : <span className="badge">{t(`health.${d.state}`)}</span>}
-                      </div>
-                    ))}
-                    {i.status === 'active' && i.times.length === 0 && s.level >= 2 && (
-                      <InstantChoice action={logDose} name="status" choices={[{ value: 'given', label: t('health.give'), done: t('health.given') }]}>
-                        {h(i.id)}<input type="hidden" name="slot" value="prn" /><input type="hidden" name="date" value={today} />
-                      </InstantChoice>
-                    )}
-                    {i.status === 'active' && s.level >= 2 && (
-                      <details className="section compact">
-                        <summary>{t('health.moreOptions')}</summary>
-                        <form action={setMedStock} className="inline">{h(i.id)}
-                          {i.stock_units === null && <small>{t('health.stockHint')}</small>}
-                          <label>{t('health.stockLabel')} <input name="units" type="number" inputMode="numeric" min={0} max={10000} placeholder="0" defaultValue={i.stock_units ?? ''} className="w-narrow-lg" /></label>
-                          <button className="button small" type="submit">{t('health.stockSave')}</button>
-                        </form>
-                        {s.level >= 3 && editForm(i)}
-                        {s.level >= 3 && (
-                          <form action={stopHealthItem} className="inline">{h(i.id)}<button data-confirm={t('confirm.sure')} className="link" type="submit">{t('health.stop')}</button></form>
-                        )}
-                      </details>
-                    )}
-                  </li>
-                );
-              })}
+              {activeMeds.map(medItem)}
             </ul>
+            {stoppedMeds.length > 0 && (
+              <details className="stopped-meds">
+                <summary>{t('health.stoppedGroup', { n: stoppedMeds.length })}</summary>
+                <ul className="list">{stoppedMeds.map(medItem)}</ul>
+              </details>
+            )}
           </section>
         );
       })}

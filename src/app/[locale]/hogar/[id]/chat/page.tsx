@@ -1,6 +1,7 @@
 import Toast from '@/components/Toast';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import AutoRefresh from '@/components/AutoRefresh';
+import ChatLive from '@/components/ChatLive';
+import { InstantCreate } from '@/components/Instant';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import EmptyState from '@/components/EmptyState';
 import ChatScroll from '@/components/ChatScroll';
@@ -44,7 +45,7 @@ export default async function ChatPage({
   return (
     <>
       <HouseholdTabs id={id} current="chat" role={myRole} overrides={overrides} />
-      {canView && <AutoRefresh seconds={8} />}
+      {canView && <ChatLive household={id} sig={(() => { const last = msgs[msgs.length - 1]; return last ? `${last.id}:${last.deleted_at ?? ''}` : ''; })()} />}
       <section className="card chat-card">
         <h1>{t('chat.title')}</h1>
         {err && <Toast kind="error" text={t(`errors.${err}`)} close={t('app.close')} />}
@@ -76,14 +77,15 @@ export default async function ChatPage({
             })}
           </ul>
         )}
+        <ul className="chat chat-pending" id="pending-chat" />
         {canSend ? (
-          <form action={sendMessage} className="inline chat-compose">
+          <InstantCreate action={sendMessage} className="inline chat-compose" pendingInto="pending-chat" titleField="body" variant="bubble" scrollTo="chat-end" savingLabel={t('chat.sending')}>
             <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="chat" />
             <input name="body" placeholder={t('chat.placeholder')} aria-label={t('chat.placeholder')} required maxLength={2000} autoComplete="off" className="flex-fill" />
             <button className="button chat-send" type="submit" aria-label={t('chat.send')}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
             </button>
-          </form>
+          </InstantCreate>
         ) : <p><small>{t('chat.readOnly')}</small></p>}
         <ChatScroll count={msgs.length} />
       </section>

@@ -32,8 +32,10 @@ export default async function EconomyPage({ params, searchParams }: {
   const wantsDocs = sp.plan === 'docs' && canDocs;
   const wantsHome = sp.plan === 'hogar';
   const scope: 'personal' | 'household' = (wantsHome && canHome) || !canPersonal ? 'household' : 'personal';
+  // Importes redondos sin «,00» (1574 €); con céntimos, siempre dos decimales (12,50 €).
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
-  const eur = (c: number) => money.format(c / 100);
+  const moneyWhole = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const eur = (c: number) => (c % 100 === 0 ? moneyWhole : money).format(c / 100);
   const name = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
   const adults = members.filter((m) => ['owner', 'administrator', 'adult'].includes(m.role));
   const planKey = wantsDocs ? 'docs' : scope === 'household' ? 'hogar' : 'personal';
@@ -160,7 +162,7 @@ export default async function EconomyPage({ params, searchParams }: {
           </section>
 
           <section className="card plan-hero" id="reparto">
-            {plan.warnings.filter((w) => !(w === 'fixedHeavy' && plan.warnings.includes('fixedOverNeeds'))).map((w) => <p key={w} className="notice">⚠️ {t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
+            {plan.warnings.filter((w) => !(w === 'fixedHeavy' && plan.warnings.includes('fixedOverNeeds'))).map((w) => <p key={w} className="notice notice-warn">{t(`plan.warn.${w}`, { fixed: eur(fixed), income: eur(income) })}</p>)}
             <div className="plan-hero-grid">
               <div className="plan-donut" role="img" aria-label={t('plan.barAria')}>
                 {donut(buckets.map((b) => ({ key: b.k, pct: (b.cents / income) * 100 })), 168, 5.5)}

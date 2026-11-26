@@ -38,7 +38,7 @@ export default async function EconomyDocs({ supabase, id, me, locale, tz, t, can
         <HashDetails id={`d-${d.id}`} className="plan-item">
           <summary className="plan-line">
             <span className="plan-name">{d.title}{d.visibility === 'private' && <small> · {t('docs.private')}</small>}</span>
-            {d.expires_on && <span className={`plan-due${late ? ' plan-due-late' : near ? ' plan-due-soon' : ''}`}>{late ? '⚠ ' : near ? '⏰ ' : ''}{d.expires_on}</span>}
+            {d.expires_on && <span className={`plan-due${late ? ' plan-due-late' : near ? ' plan-due-soon' : ''}`}>{d.expires_on}</span>}
           </summary>
           <div className="plan-edit">
             <p><small>{t(`docs.cat.${d.category}`)} · {who(d.uploaded_by)} · {kb(Number(d.size_bytes))}{d.expires_on ? ` · ${late ? t('docs.expired') : t('plan.docs.renews', { date: d.expires_on })}` : ''}</small></p>

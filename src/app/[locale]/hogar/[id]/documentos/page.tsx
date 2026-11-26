@@ -56,8 +56,8 @@ export default async function DocumentsPage({
               <li key={d.id}>
                 <div><strong>{d.title}</strong> <span className="badge">{t(`docs.cat.${d.category}`)}</span>{d.visibility === 'private' && <span className="badge">{t('docs.private')}</span>}</div>
                 <small>{who(d.uploaded_by)} · {kb(Number(d.size_bytes))}{d.expires_on ? ` · ${t('docs.expires', { date: d.expires_on })}` : ''}</small>
-                {d.expires_on && d.expires_on < today && <span className="warn">⚠ {t('docs.expired')}</span>}
-                {d.expires_on && d.expires_on >= today && d.expires_on <= soon && <span className="warn">⚠ {t('docs.expiring')}</span>}
+                {d.expires_on && d.expires_on < today && <span className="warn">{t('docs.expired')}</span>}
+                {d.expires_on && d.expires_on >= today && d.expires_on <= soon && <span className="warn">{t('docs.expiring')}</span>}
                 <div className="inline">
                   {canDownload && <a className="button small" href={`/${locale}/hogar/${id}/documentos/${d.id}`}>{t('docs.download')}</a>}
                   {(d.uploaded_by === me || (canEdit && d.visibility === 'household')) && (

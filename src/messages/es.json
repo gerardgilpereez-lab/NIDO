@@ -788,7 +788,8 @@
     "whoSees": "¿Quién ve esta información?",
     "adherence": "Adherencia de hoy",
     "adherenceHelp": "{given} de {total} tomas registradas como dadas.",
-    "export": "Exportar historial (CSV)"
+    "export": "Exportar historial (CSV)",
+    "stoppedGroup": "{n, plural, one {# medicación retirada} other {# medicaciones retiradas}}"
   },
   "docs": {
     "title": "Documentos",
@@ -858,7 +859,8 @@
     "delete": "Borrar",
     "deleted": "Mensaje borrado",
     "you": "Tú",
-    "readOnly": "Solo puedes leer este chat."
+    "readOnly": "Solo puedes leer este chat.",
+    "sending": "Enviando…"
   },
   "quick": {
     "today": "Hoy",
@@ -1058,7 +1060,7 @@
     "perMonth": "{amount}/mes",
     "noPlan": "Sin aportación fija",
     "thisMonth": "Este mes: {amount}",
-    "missedBadge": "⚠ no aportó",
+    "missedBadge": "no aportó",
     "setup": "Aportación fija de cada uno",
     "setupHint": "Lo que cada persona mete en la cuenta común cada mes. Deja vacío o en 0 si no aporta.",
     "addMove": "Apuntar aportación extra o una que faltó",

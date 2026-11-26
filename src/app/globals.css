@@ -1,5 +1,6 @@
-/* Nido · sistema visual (identidad cálida y premium)
-   Crema y terracota sobre verde bosque. Bricolage para titulares editoriales, Public Sans para texto.
+/* Nido · sistema visual (identidad premium «Nordic Slate & Soft Sky»)
+   Azul pizarra sobre blanco roto (día) y azul noche (noche). Jakarta para toda la app;
+   Newsreader (serif) solo para la marca y la web informativa.
    Texto base 18 px, objetivos táctiles de 44 px o más, foco siempre visible.
    Contraste WCAG AAA: todo texto normal ≥ 7:1 sobre su fondo, en claro y en oscuro (se vigila
    con axe en las E2E). --badge-ink es el texto de etiquetas sobre --action-wash;
@@ -1543,3 +1544,26 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 960px) {
   main:has(> .tabs) > .card:first-of-type:has(nav, form, details, ul, ol, .chat, .seg-mini)::after { display: none; }
 }
+
+/* Iconos propios en lugar de emojis (⚠, ⚠️, 🔥, ⏰): se ven igual en todos los móviles y siguen el color del texto. */
+.warn, .notice-warn, .streak, .plan-due-late, .plan-due-soon { display: inline-flex; align-items: center; gap: 6px; }
+.warn::before, .notice-warn::before, .streak::before, .plan-due-late::before, .plan-due-soon::before {
+  content: ""; flex: none; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%202%2020h20L12%203z%27/%3E%3Cpath%20d%3D%27M12%2010v4M12%2017h.01%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%202%2020h20L12%203z%27/%3E%3Cpath%20d%3D%27M12%2010v4M12%2017h.01%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.notice-warn { display: flex; align-items: flex-start; }
+.notice-warn::before { margin-top: .25em; }
+.streak::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203c1%203%205%205%205%2010a5%205%200%200%201-10%200c0-2%201-3%202-4%200%202%201%203%202%203%200-3-1-5%201-9z%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203c1%203%205%205%205%2010a5%205%200%200%201-10%200c0-2%201-3%202-4%200%202%201%203%202%203%200-3-1-5%201-9z%27/%3E%3C/svg%3E"); }
+.plan-due-soon::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%207v5l3%202%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%207v5l3%202%27/%3E%3C/svg%3E"); }
+
+/* Tipografía coherente: dentro de la app, cifras y títulos de tarjeta en la misma letra que el resto
+   (antes la serif aparecía suelta en Economía, el donut y Entrenamiento). Cifras tabulares para que no bailen. */
+.plan-kpi strong, .plan-donut-center strong, .pot-balance strong, .summary-grid strong, .codebox code, .gym-session h2 {
+  font-family: var(--font-body); font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.gym-session h2 { font-size: 1.55rem; }
+
+/* Chat: mensaje propio mientras se envía. */
+.chat-pending:empty { display: none; }
+.chat-pending { margin-top: 0; }
+.pending-bubble { opacity: .7; }

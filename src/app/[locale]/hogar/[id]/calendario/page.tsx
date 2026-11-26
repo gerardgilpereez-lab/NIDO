@@ -163,7 +163,7 @@ export default async function CalendarPage({
         {(o.participants.length > 0 || o.managed.length > 0) && (
           <small>{[...o.participants.map((p) => `${uName(p.user_id)}${p.response === 'declined' ? ' ✗' : p.response === 'accepted' ? ' ✓' : ' ?'}`), ...o.managed.map(mName)].join(', ')}</small>
         )}
-        {o.conflicts.length > 0 && <span className="warn">⚠ {t('cal.conflict')}</span>}
+        {o.conflicts.length > 0 && <span className="warn">{t('cal.conflict')}</span>}
         {mine && (
           <form action={respondEvent} className="inline">
             {hidden(e.id)}

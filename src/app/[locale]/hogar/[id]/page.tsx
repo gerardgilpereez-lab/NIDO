@@ -229,7 +229,7 @@ export default async function TodayPage({
                 <li key={o.key}>
                   <strong>{o.ev.title}</strong>{' '}
                   <small>{o.ev.all_day ? t('cal.allDay') : `${time.format(o.start)}–${time.format(o.end)}`}{o.ev.location ? ` · ${o.ev.location}` : ''}</small>
-                  {o.conflicts.length > 0 && <span className="warn">⚠ {t('cal.conflict')}</span>}
+                  {o.conflicts.length > 0 && <span className="warn">{t('cal.conflict')}</span>}
                 </li>
               ))}
             </ul>
@@ -255,7 +255,7 @@ export default async function TodayPage({
                       {k.due_at && when(k.due_at)}
                       {k.priority !== 'normal' && <span className={`badge prio-${k.priority}`}>{t(`tasks.priority.${k.priority}`)}</span>}
                     </small>
-                    {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn">⚠ {t('tasks.overdue')}</span>}
+                    {k.due_at && new Date(k.due_at).getTime() < now && <span className="warn">{t('tasks.overdue')}</span>}
                     {k.status === 'pending' && (
                       <form action={respondTask} className="inline">
                         <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={k.id} /><input type="hidden" name="section" value="hoy" />
@@ -270,7 +270,7 @@ export default async function TodayPage({
           )}
           {laterTasks > 0 && <p><small>{t('today.laterTasks', { n: laterTasks })}</small></p>}
           {attention.length > 0 && (
-            <p className="warn">⚠ {t('today.attention', { n: attention.length })} <Link href={`/hogar/${id}/tareas`}>{t('today.review')}</Link></p>
+            <p className="warn">{t('today.attention', { n: attention.length })} <Link href={`/hogar/${id}/tareas`}>{t('today.review')}</Link></p>
           )}
           <p><Link href={`/hogar/${id}/tareas`}>{t('today.openTasks')}</Link></p>
         </section>
@@ -292,7 +292,7 @@ export default async function TodayPage({
         <section key="expiring" className="card">
           <h2>{t('today.docsExpiring')}</h2>
           <ul className="list">
-            {expiring.map((d) => <li key={d.id}><strong>{d.title}</strong> <span className="warn">⚠ {d.expires_on < today ? t('docs.expired') : t('docs.expires', { date: d.expires_on })}</span></li>)}
+            {expiring.map((d) => <li key={d.id}><strong>{d.title}</strong> <span className="warn">{d.expires_on < today ? t('docs.expired') : t('docs.expires', { date: d.expires_on })}</span></li>)}
           </ul>
           <p><Link href={`/hogar/${id}/documentos`}>{t('docs.title')}</Link></p>
         </section>

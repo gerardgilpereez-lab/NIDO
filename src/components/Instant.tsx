@@ -225,12 +225,16 @@ export function ShopDelete({ id, label, fallback, children }: { id: string; labe
  * «Guardando…». Cuando el servidor contesta, la página trae el elemento de verdad y el provisional
  * desaparece solo; si hubo un error, desaparece y sale el aviso de siempre.
  */
-export function InstantCreate({ action, pendingInto, titleField = 'title', savingLabel, className, children }: {
+export function InstantCreate({ action, pendingInto, titleField = 'title', savingLabel, className, variant = 'row', scrollTo, children }: {
   action: Action;
   pendingInto: string;
   titleField?: string;
   savingLabel: string;
   className?: string;
+  /** row: fila de lista (tareas, eventos); bubble: burbuja de chat propia. */
+  variant?: 'row' | 'bubble';
+  /** id de un elemento al que desplazarse tras añadir (p. ej. el final del chat). */
+  scrollTo?: string;
   children: ReactNode;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -250,17 +254,23 @@ export function InstantCreate({ action, pendingInto, titleField = 'title', savin
           const title = String(fd.get(titleField) ?? '').trim();
           if (title) addPending(title);
           formRef.current?.closest('details')?.removeAttribute('open');
+          if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ block: 'end' }));
           buzz();
           await action(fd);
         }}
       >{children}</form>
       {target && pending.length > 0 && createPortal(
-        pending.map((title, i) => (
+        pending.map((title, i) => (variant === 'bubble' ? (
+          <li key={`${i}-${title}`} className="bubble mine pending-bubble" aria-live="polite">
+            <p>{title}</p>
+            <span className="chat-foot">{savingLabel}</span>
+          </li>
+        ) : (
           <li key={`${i}-${title}`} className="pending-row" aria-live="polite">
             <span className="pending-dot" aria-hidden="true" />
             <span><strong>{title}</strong><small>{savingLabel}</small></span>
           </li>
-        )),
+        ))),
         target,
       )}
     </>

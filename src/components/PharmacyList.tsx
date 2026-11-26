@@ -114,7 +114,7 @@ export default function PharmacyList({ pharmacies, duties, nowISO }: { pharmacie
     <>
       <p>
         <strong>{t('verified', { date: lastCheck ? stamp.format(new Date(lastCheck)) : '—' })}</strong>
-        {lastCheck && isStale(lastCheck, now) && <span role="alert" className="warn"> ⚠ {t('stale')}</span>}
+        {lastCheck && isStale(lastCheck, now) && <span role="alert" className="warn">{t('stale')}</span>}
       </p>
       <p><small>{t('pilot')} {t('checkPhone')}</small></p>
 
