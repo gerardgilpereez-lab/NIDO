@@ -323,6 +323,7 @@
     "membersList": "Quién forma parte"
   },
   "tabs": {
+    "entrenamiento": "Entrenamiento",
     "label": "Secciones del hogar",
     "hoy": "Hoy",
     "calendario": "Calendario",
@@ -1319,5 +1320,26 @@
   "f_pets_p": "Salud y medicación, también para quienes no tienen cuenta.",
   "studio": {
     "note": "Organiza. Comparte. Disfruta."
+  },
+  "training": {
+    "title": "Entrenamiento",
+    "intro": "Rutinas genéricas de gimnasio para la semana. Elige cuántos días vas a entrenar.",
+    "choose": "Días por semana",
+    "week": "Tu semana",
+    "rest": "Descanso",
+    "today": "Hoy",
+    "plans": {
+      "full3": "3 días",
+      "split4": "4 días",
+      "ppl6": "6 días"
+    },
+    "about": {
+      "full3": "Cuerpo completo: una buena opción para empezar.",
+      "split4": "Alterna tren superior e inferior.",
+      "ppl6": "Empuje, tirón y pierna: para quien ya tiene experiencia."
+    },
+    "tipsTitle": "Antes de empezar",
+    "tips": "Calienta de 5 a 10 minutos. Descansa entre 60 y 120 segundos por serie y usa un peso con el que mantengas una buena técnica.",
+    "disclaimer": "Orientación general, no sustituye a un entrenador ni a un médico. Si tienes dolor, una lesión o un problema de salud, consulta antes."
   }
 }

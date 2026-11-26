@@ -323,6 +323,7 @@
     "membersList": "Who's in this home"
   },
   "tabs": {
+    "entrenamiento": "Training",
     "label": "Household sections",
     "hoy": "Today",
     "calendario": "Calendar",
@@ -1319,5 +1320,26 @@
   "f_pets_p": "Health and medication, even for those without an account.",
   "studio": {
     "note": "Organise. Share. Enjoy."
+  },
+  "training": {
+    "title": "Training",
+    "intro": "Generic weekly gym routines. Choose how many days you will train.",
+    "choose": "Days per week",
+    "week": "Your week",
+    "rest": "Rest",
+    "today": "Today",
+    "plans": {
+      "full3": "3 days",
+      "split4": "4 days",
+      "ppl6": "6 days"
+    },
+    "about": {
+      "full3": "Full body: a good place to start.",
+      "split4": "Alternates upper and lower body.",
+      "ppl6": "Push, pull and legs: for experienced lifters."
+    },
+    "tipsTitle": "Before you start",
+    "tips": "Warm up for 5 to 10 minutes. Rest 60 to 120 seconds between sets and use a weight you can lift with good form.",
+    "disclaimer": "General guidance, not a substitute for a coach or a doctor. If you have pain, an injury or a health condition, ask first."
   }
 }

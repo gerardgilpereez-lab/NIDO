@@ -8,7 +8,7 @@ import MenuDetails from '@/components/MenuDetails';
 const MORE_ICON = 'M5 12h.01M12 12h.01M19 12h.01';
 const PRIMARY = 4; // en móvil: cuatro secciones fijas abajo y el resto dentro de «Más»
 
-type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'documentos' | 'farmacias' | 'chat' | 'miembros';
+type Tab = 'hoy' | 'calendario' | 'tareas' | 'responsabilidades' | 'compra' | 'gastos' | 'salud' | 'entrenamiento' | 'documentos' | 'farmacias' | 'chat' | 'miembros';
 
 const ICONS: Record<Tab, string> = {
   hoy: 'M4 11l8-7 8 7M6 10v9h12v-9',
@@ -18,6 +18,7 @@ const ICONS: Record<Tab, string> = {
   compra: 'M4 5h2l2 10h9l2-7H7M10 19v.01M16 19v.01',
   gastos: 'M4 8h16v10H4zM4 12h16M15 15h2',
   salud: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  entrenamiento: 'M3 10v4M6 7v10M6 12h12M18 7v10M21 10v4',
   documentos: 'M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5',
   farmacias: 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',
   chat: 'M4 5h16v11H9l-5 4z',
@@ -42,6 +43,7 @@ export default async function HouseholdTabs({
     ['chat', `/hogar/${id}/chat`, can(role, 'chat', 'view', overrides)],
     ['gastos', `/hogar/${id}/gastos`, can(role, 'expenses', 'view', overrides)],
     ['salud', `/hogar/${id}/salud`, role !== null && role !== 'viewer'],
+    ['entrenamiento', `/hogar/${id}/entrenamiento`, true],
     ['documentos', `/hogar/${id}/documentos`, FEATURES.documents && can(role, 'documents', 'view', overrides)],
     ['miembros', `/hogar/${id}/miembros`, true],
   ];
@@ -51,7 +53,7 @@ export default async function HouseholdTabs({
     [t('fabShop'), `/hogar/${id}/compra`, can(role, 'shopping', 'create', overrides), ICONS.compra],
     [t('fabExpense'), `/hogar/${id}/gastos#nuevo`, can(role, 'expenses', 'create', overrides), ICONS.gastos],
   ];
-  const showFab = !['hoy', 'chat', 'miembros', 'salud', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
+  const showFab = !['hoy', 'chat', 'miembros', 'salud', 'entrenamiento', 'documentos', 'farmacias'].includes(current) && quick.some(([, , ok]) => ok);
   const visible = tabs.filter(([, , show]) => show);
   const secondary = visible.slice(PRIMARY);
   const icon = (d: string) => (
