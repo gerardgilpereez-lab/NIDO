@@ -77,7 +77,9 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  // getClaims refresca la sesión si ha caducado (igual que getUser) pero verifica el token aquí
+  // mismo con la clave pública ES256 (en caché), sin una llamada a Supabase Auth en cada página.
+  await supabase.auth.getClaims();
   if (!route) return response;
 
   // Devuelve otra respuesta conservando las cookies de sesión recién refrescadas y la CSP.

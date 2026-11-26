@@ -62,7 +62,7 @@ export default async function ShoppingPage({
               <li key={i.id} className={i.checked ? 'done' : undefined}>
                 <div className="shop-row">
                   {canCheck ? (
-                    <InstantShopTick key={`${i.id}-${i.checked}`} action={checkShoppingItem} checked={i.checked} label={i.name}>{h(i.id)}</InstantShopTick>
+                    <InstantShopTick key={`${i.id}-${i.checked}`} id={i.id} checked={i.checked} label={i.name} fallback={checkShoppingItem}>{h(i.id)}</InstantShopTick>
                   ) : <span className="shop-tick" aria-hidden="true"><span className="shop-box">{i.checked ? '✓' : ''}</span></span>}
                   <span className="shop-name">
                     <span className={i.checked ? 'struck' : undefined}>{i.name}</span>

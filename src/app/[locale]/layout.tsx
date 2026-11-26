@@ -77,8 +77,9 @@ export default async function LocaleLayout({
       // Recuerda el idioma con el que navega cada persona para que los avisos
       // push le lleguen en el mismo (0040_push_locale.sql). Se hace por RPC: desde
       // 0033_hardening.sql no hay política de UPDATE directo a profiles (0050_set_my_locale.sql).
-      await supabase.rpc('set_my_locale', { p_locale: locale });
-      const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', userId).maybeSingle();
+      // Solo se escribe cuando cambia: antes era una escritura en cada página, antes de leer el perfil.
+      const { data: profile } = await supabase.from('profiles').select('display_name, locale').eq('id', userId).maybeSingle();
+      if (profile && profile.locale !== locale) await supabase.rpc('set_my_locale', { p_locale: locale });
       displayName = (profile?.display_name ?? '').trim();
       const letters = (profile?.display_name ?? '').trim().split(/\s+/).map((w: string) => w[0] ?? '').slice(0, 2).join('').toUpperCase();
       if (letters) initials = letters;

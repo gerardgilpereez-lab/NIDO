@@ -90,7 +90,12 @@ const nextConfig: NextConfig = {
       { source: '/fonts/:path*', headers: longCache },
     ];
   },
-  experimental: { serverActions: { bodySizeLimit: '11mb' } },
+  experimental: {
+    serverActions: { bodySizeLimit: '11mb' },
+    // Una pestaña ya visitada se vuelve a mostrar al instante durante 30 s (luego se pide de nuevo).
+    // Cualquier cambio (acciones con revalidatePath o router.refresh) vacía esta caché.
+    staleTimes: { dynamic: 30 },
+  },
 };
 
 export default withNextIntl(nextConfig);

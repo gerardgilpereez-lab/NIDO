@@ -1,6 +1,7 @@
 'use client';
 
-import { useOptimistic, type ReactNode } from 'react';
+import { useOptimistic, useState, useTransition, type FormEvent, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 
 /**
  * Respuesta instantánea al tocar. El cambio se ve en el momento (useOptimistic) y la acción del
@@ -54,13 +55,48 @@ export function InstantChoice({ action, name, choices, children }: {
   );
 }
 
-/** Casilla de un artículo de la compra. Mantiene data-shop-check para la compra sin conexión. */
-export function InstantShopTick({ action, checked, label, children }: { action: Action; checked: boolean; label: string; children: ReactNode }) {
-  const [on, setOn] = useOptimistic(checked);
+/**
+ * Casilla de un artículo de la compra. Va directa a /api/shopping/check (una sola llamada a la
+ * base de datos): sin redirección, sin repintar la página entera y sin aviso «Artículo
+ * actualizado». Un segundo después del último toque, la página se refresca en segundo plano
+ * para poner al día el contador y el orden. Sin conexión, OfflineShopping intercepta el envío
+ * (data-shop-check) antes que React y lo guarda en cola, como siempre.
+ */
+let shopRefresh: ReturnType<typeof setTimeout> | null = null;
+
+export function InstantShopTick({ id, checked, label, fallback, children }: {
+  id: string; checked: boolean; label: string;
+  /** Acción de servidor de siempre: se usa si la llamada directa falla (p. ej. sesión caducada, que la acción sí renueva). */
+  fallback: Action;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const [on, setOn] = useState(checked);
+  const [, startTransition] = useTransition();
+  const toggle = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const next = !on;
+    setOn(next);
+    buzz();
+    try {
+      const r = await fetch('/api/shopping/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, checked: next }) });
+      if (!r.ok) throw new Error(String(r.status));
+    } catch {
+      // Reintento por la acción de servidor: renueva la sesión y, si tampoco puede, la página
+      // vuelve al estado real y muestra el aviso de error de siempre.
+      const fd = new FormData(form);
+      fd.set('checked', next ? 'yes' : 'no');
+      startTransition(async () => { await fallback(fd); });
+      return;
+    }
+    if (shopRefresh) clearTimeout(shopRefresh);
+    shopRefresh = setTimeout(() => { shopRefresh = null; router.refresh(); }, 1200);
+  };
   return (
-    <form data-shop-check="" action={async (fd) => { setOn(!on); buzz(); fd.set('checked', on ? 'no' : 'yes'); await action(fd); }}>
+    <form data-shop-check="" onSubmit={toggle}>
+      {/* Hogar, id y sección (para la acción de reserva y para OfflineShopping sin conexión). */}
       {children}
-      {/* Lo lee OfflineShopping cuando no hay conexión. */}
       <input type="hidden" name="checked" value={on ? 'no' : 'yes'} />
       <button className="shop-tick" type="submit" role="checkbox" aria-checked={on} aria-label={label}>
         <span className="shop-box" aria-hidden="true">{on ? '✓' : ''}</span>
