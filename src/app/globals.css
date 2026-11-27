@@ -1107,6 +1107,9 @@ a, button, summary, label { -webkit-tap-highlight-color: transparent; }
   details.section[open]::before, details.plan-add[open]::before, details.addday[open]::before {
     content: ""; position: fixed; inset: 0; z-index: -1; }
   .profile[open], .fab[open] { z-index: 90; }
+  /* El desenfoque de la cabecera encierra dentro de ella lo que sea position: fixed (en iPhone la hoja
+     del perfil salía cortada por arriba): se quita mientras la hoja está abierta. */
+  .bar:has(.profile[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
   body:has(details.section[open], details.plan-add[open], details.addday[open], .profile[open], .fab[open]) { overflow: hidden; }
   /* cabecera de la hoja: el título del desplegable, fijo arriba al desplazar */
   details.section[open] > summary, details.plan-add[open] > summary, details.addday[open] > summary {
