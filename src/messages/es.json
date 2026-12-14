@@ -12,7 +12,8 @@
     "offlineBanner": "Sin conexión. Puedes seguir consultando lo que ya está cargado; la compra se enviará al volver.",
     "confirmOk": "Confirmar",
     "confirmCancel": "Cancelar",
-    "saving": "Guardando…"
+    "saving": "Guardando…",
+    "loadMore": "Cargar más"
   },
   "nav": {
     "profile": "Tu perfil",
@@ -158,6 +159,7 @@
     "household_failed": "No se ha podido crear el hogar.",
     "forbidden": "No tienes permiso para hacer esto.",
     "invalid_invitation": "El código no es válido, ha caducado o ya se ha usado.",
+    "too_many_attempts": "Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar.",
     "already_member": "Ya formas parte de este hogar.",
     "expiry_required": "Los cuidadores necesitan una fecha de fin de acceso futura.",
     "not_allowed": "Ese permiso no se puede conceder a esta persona.",
@@ -405,6 +407,7 @@
     "health_stock_low": "Quedan pocas pastillas de {title}",
     "digest_morning": "Tu día: {events, plural, one {# evento} other {# eventos}}, {tasks, plural, one {# tarea} other {# tareas}}, {doses, plural, one {# toma} other {# tomas}}",
     "chat_message": "{title}: {detail}",
+    "test": "Aviso de prueba: ¡las notificaciones funcionan!",
     "health_dose_due_take": "Toca tomar {detail}",
     "health_dose_due_give": "Toca dar a {title}: {detail}",
     "chat_wrote": "{title} ha escrito en el chat",
@@ -489,6 +492,7 @@
     "inviteLinked": "Avisar a los hogares enlazados",
     "responses": "Respuestas de otros hogares",
     "noResponses": "Aún no han respondido",
+    "pendingResponse": "Sin respuesta",
     "catManage": "Tipos de evento",
     "catManageHelp": "Crea tus propios tipos con color y oculta los que no uses.",
     "catNew": "Nuevo tipo",
@@ -786,8 +790,8 @@
     "stockDays": "Quedan {n} (≈ {days, plural, one {# día} other {# días}})",
     "stockHint": "Indica cuántas pastillas tienes y se restarán solas cada vez que marques «Dada».",
     "whoSees": "¿Quién ve esta información?",
-    "adherence": "Adherencia de hoy",
-    "adherenceHelp": "{given} de {total} tomas registradas como dadas.",
+    "adherence": "Adherencia del hogar hoy",
+    "adherenceHelp": "{given} de {total} tomas de hoy registradas como dadas (personas que ves).",
     "export": "Exportar historial (CSV)",
     "stoppedGroup": "{n, plural, one {# medicación retirada} other {# medicaciones retiradas}}"
   },

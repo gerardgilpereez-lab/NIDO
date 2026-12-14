@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { sendNotification, setVapidDetails } from 'web-push';
 import { createClient } from '@/lib/supabase/server';
+import { langOf, pushTestPayload } from '@/lib/push-test';
 
 export const runtime = 'nodejs';
 
@@ -11,13 +12,18 @@ export async function POST() {
   if (!pub || !priv) return Response.json({ sent: 0, failed: 0, error: 'config' }, { status: 500 });
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
-  if (!claims?.claims.sub) return new Response('forbidden', { status: 403 });
-  const { data } = await supabase.rpc('my_push_subs');
+  const sub = claims?.claims.sub;
+  if (!sub) return new Response('forbidden', { status: 403 });
+  const [{ data }, { data: profile }] = await Promise.all([
+    supabase.rpc('my_push_subs'),
+    supabase.from('profiles').select('locale').eq('id', sub).maybeSingle(),
+  ]);
   const subs = ((data ?? []) as Array<{ endpoint: string; p256dh: string; auth: string }>).slice(0, 10);
   if (subs.length === 0) return Response.json({ sent: 0, failed: 0 });
 
   setVapidDetails('mailto:soporte@nidohub.app', pub, priv);
-  const payload = JSON.stringify({ title: 'Nido', body: 'Aviso de prueba: ¡las notificaciones funcionan!', url: '/es/panel', tag: `test:${randomUUID()}` });
+  const { body, url } = pushTestPayload(langOf((profile as { locale?: string | null } | null)?.locale));
+  const payload = JSON.stringify({ title: 'Nido', body, url, tag: `test:${randomUUID()}` });
   let sent = 0, failed = 0;
   await Promise.all(subs.map(async (s) => {
     try {

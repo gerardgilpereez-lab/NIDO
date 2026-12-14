@@ -58,7 +58,7 @@ export default async function CalendarPage({
   type Linked = { id: string; title: string; location: string | null; start_at: string; all_day: boolean; category: string; host_name: string; my_response: string | null; my_guests: number | null };
   type Resp = { household_name: string; response: string; guests: number };
   // Todo lo que no depende entre sí va a la vez (antes eran ~10 consultas una detrás de otra).
-  const [allOccs, { data: managedRaw }, sharedPart, { data: linkedRows }, { data: customRaw }, { data: hh }] = await Promise.all([
+  const [allOccs, { data: managedRaw }, sharedPart, { data: linkedRows }, { data: customRaw }, { data: hh }, { data: feedToken }, originResolved] = await Promise.all([
     canView ? loadOccurrences(supabase, id, from, to, tz, { includeCancelled: canEdit }) : Promise.resolve([] as Occ[]),
     supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null),
     // Eventos compartidos con otros hogares y lo que ha respondido cada uno.
@@ -67,16 +67,26 @@ export default async function CalendarPage({
       const { data: sharedRows } = await supabase.from('events').select('id').eq('household_id', id).eq('shared', true).eq('status', 'active');
       const ids = new Set(((sharedRows ?? []) as Array<{ id: string }>).map((x) => x.id));
       const responses = new Map<string, Resp[]>();
-      await Promise.all([...ids].map(async (eid) => {
-        const { data } = await supabase.rpc('event_responses', { p_event: eid });
-        responses.set(eid, (data ?? []) as Resp[]);
-      }));
+      if (ids.size) {
+        // Una sola llamada para todos los eventos compartidos (antes, un RPC por evento).
+        const { data } = await supabase.rpc('event_responses_many', { p_events: [...ids] });
+        for (const row of (data ?? []) as Array<{ event_id: string; household_name: string; response: string; guests: number }>) {
+          const list = responses.get(row.event_id) ?? [];
+          list.push({ household_name: row.household_name, response: row.response, guests: row.guests });
+          responses.set(row.event_id, list);
+        }
+      }
       return { ids, responses };
     })(),
     canView ? supabase.rpc('linked_events', { p_household: id }) : Promise.resolve({ data: [] }),
     canView ? supabase.from('event_categories').select('id, name, color').eq('household_id', id).order('created_at') : Promise.resolve({ data: [] }),
     supabase.from('households').select('hidden_categories').eq('id', id).maybeSingle(),
+    supabase.rpc('my_calendar_feed', { p_household: id }),
+    siteOrigin(),
   ]);
+  // El feed se muestra con el origen real (incluye http y puerto en local); webcal solo cambia el esquema.
+  const feedUrl = typeof feedToken === 'string' ? `${originResolved ?? 'http://localhost:3000'}/api/calendario/${feedToken}.ics` : null;
+  const webcalUrl = feedUrl ? feedUrl.replace(/^https?:\/\//, 'webcal://') : null;
   const managed = (managedRaw ?? []) as Array<{ id: string; name: string }>;
   const mName = (mid: string) => managed.find((m) => m.id === mid)?.name ?? '—';
   const uName = (uid: string) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
@@ -161,7 +171,15 @@ export default async function CalendarPage({
           {e.recurrence && <span className="badge">{t('cal.repeats')}</span>}
         </div>
         {(o.participants.length > 0 || o.managed.length > 0) && (
-          <small>{[...o.participants.map((p) => `${uName(p.user_id)}${p.response === 'declined' ? ' ✗' : p.response === 'accepted' ? ' ✓' : ' ?'}`), ...o.managed.map(mName)].join(', ')}</small>
+          <>
+            <small aria-hidden="true">{[...o.participants.map((p) => `${uName(p.user_id)}${p.response === 'declined' ? ' ✗' : p.response === 'accepted' ? ' ✓' : ' ?'}`), ...o.managed.map(mName)].join(', ')}</small>
+            <span className="sr-only">
+              {[
+                ...o.participants.map((p) => `${uName(p.user_id)}: ${p.response === 'declined' ? t('cal.decline') : p.response === 'accepted' ? t('cal.accept') : t('cal.pendingResponse')}`),
+                ...o.managed.map(mName),
+              ].join(', ')}
+            </span>
+          </>
         )}
         {o.conflicts.length > 0 && <span className="warn">{t('cal.conflict')}</span>}
         {mine && (
@@ -257,11 +275,6 @@ export default async function CalendarPage({
       <button className="button" type="submit">{t('cal.create')}</button>
     </InstantCreate>
   );
-
-  const { data: feedToken } = await supabase.rpc('my_calendar_feed', { p_household: id });
-  const origin = await siteOrigin();
-  const host = origin ? origin.replace(/^https?:\/\//, '') : 'localhost:3000';
-  const feedPath = typeof feedToken === 'string' ? `${host}/api/calendario/${feedToken}.ics` : null;
 
   return (
     <>
@@ -436,12 +449,12 @@ export default async function CalendarPage({
       <details className="section">
         <summary>{t('cal.feedTitle')}</summary>
         <p><small>{t('cal.feedHelp')}</small></p>
-        {feedPath ? (
+        {feedUrl ? (
           <>
-            <input readOnly aria-label={t('cal.feedTitle')} value={`https://${feedPath}`} />
+            <input readOnly aria-label={t('cal.feedTitle')} value={feedUrl} />
             <p className="inline quick">
-              <CopyButton value={`https://${feedPath}`} label={t('cal.feedCopy')} doneLabel={t('cal.feedCopied')} />
-              <a className="button small" href={`webcal://${feedPath}`}>{t('cal.feedApple')}</a>
+              <CopyButton value={feedUrl} label={t('cal.feedCopy')} doneLabel={t('cal.feedCopied')} />
+              <a className="button small" href={webcalUrl ?? feedUrl}>{t('cal.feedApple')}</a>
             </p>
             <p><small>{t('cal.feedGoogle')}</small></p>
             <form action={revokeCalendarFeed} className="inline">

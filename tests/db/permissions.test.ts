@@ -225,20 +225,20 @@ describe('invitaciones', () => {
     const code = await db.asCommit(owner, async (q) => (await q("select public.create_invitation($1,'viewer',72,null) as c", [hid])).rows[0].c as string);
     const u1 = await db.newUser('u1@x.es'), u2 = await db.newUser('u2@x.es');
     await db.asCommit(u1, (q) => q('select public.accept_invitation($1)', [code.toLowerCase()]));
-    await expect(db.as(u2, (q) => q('select public.accept_invitation($1)', [code]))).rejects.toThrow(/invalid invitation/);
+    expect((await db.as(u2, (q) => q('select public.accept_invitation($1)', [code]))).rows[0].accept_invitation).toBeNull();
   });
   it('rechaza códigos inventados, caducados y revocados con el mismo error', async () => {
     const u = await db.newUser('u3@x.es');
-    await expect(db.as(u, (q) => q("select public.accept_invitation('AAAA-BBBB-CCCC')"))).rejects.toThrow(/invalid invitation/);
+    expect((await db.as(u, (q) => q("select public.accept_invitation('AAAA-BBBB-CCCC')"))).rows[0].accept_invitation).toBeNull();
 
     const code = await db.asCommit(owner, async (q) => (await q("select public.create_invitation($1,'viewer',72,null) as c", [hid])).rows[0].c as string);
     await db.admin.query("update public.invitations set expires_at = now() - interval '1 hour' where accepted_at is null and revoked_at is null");
-    await expect(db.as(u, (q) => q('select public.accept_invitation($1)', [code]))).rejects.toThrow(/invalid invitation/);
+    expect((await db.as(u, (q) => q('select public.accept_invitation($1)', [code]))).rows[0].accept_invitation).toBeNull();
 
     const code2 = await db.asCommit(owner, async (q) => (await q("select public.create_invitation($1,'viewer',72,null) as c", [hid])).rows[0].c as string);
     const inv = (await db.admin.query('select id from public.invitations where revoked_at is null and accepted_at is null and expires_at > now()')).rows[0].id;
     await db.asCommit(owner, (q) => q('select public.revoke_invitation($1)', [inv]));
-    await expect(db.as(u, (q) => q('select public.accept_invitation($1)', [code2]))).rejects.toThrow(/invalid invitation/);
+    expect((await db.as(u, (q) => q('select public.accept_invitation($1)', [code2]))).rows[0].accept_invitation).toBeNull();
   });
   it('un miembro activo no puede aceptar otra invitación al mismo hogar', async () => {
     const code = await db.asCommit(owner, async (q) => (await q("select public.create_invitation($1,'adult',72,null) as c", [hid])).rows[0].c as string);

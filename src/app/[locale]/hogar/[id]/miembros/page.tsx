@@ -8,6 +8,7 @@ import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
 import { ACTIONS, MODULES, can, type Role } from '@/lib/permissions';
 import { createClient } from '@/lib/supabase/server';
 import { householdIdSchema } from '@/lib/validation';
+import { calendarDateFormat, dateFormat, dateTimeFormat } from '@/lib/format';
 import ShareInvite from '@/components/ShareInvite';
 import HashDetails from '@/components/HashDetails';
 import HouseholdTabs from '@/components/HouseholdTabs';
@@ -42,57 +43,62 @@ export default async function HouseholdPage({
   const { error, info } = await searchParams;
   const t = await getTranslations();
   const ql = quickLabels(t);
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' });
-  const fmtDay = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Europe/Madrid' });
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return redirect({ href: '/login', locale });
   const me = auth.user.id;
 
-  const { data: household } = await supabase.from('households').select('id, name').eq('id', id).maybeSingle();
+  // Hogar y miembros en paralelo; el resto depende del rol, así que se agrupa después.
+  const [{ data: household }, { data: memberRows }] = await Promise.all([
+    supabase.from('households').select('id, name, timezone').eq('id', id).maybeSingle(),
+    supabase.from('household_members').select('user_id, role, status, expires_at, profiles(display_name)')
+      .eq('household_id', id).eq('status', 'active').order('joined_at'),
+  ]);
   if (!household) notFound(); // sin acceso o inexistente: no se distingue
+  const tz = (household.timezone as string | null) ?? 'Europe/Madrid';
+  const fmt = dateTimeFormat(locale, tz);
+  const fmtDay = dateFormat(locale, tz);
+  const fmtBirth = calendarDateFormat(locale);
 
-  const { data: memberRows } = await supabase
-    .from('household_members').select('user_id, role, status, expires_at, profiles(display_name)')
-    .eq('household_id', id).eq('status', 'active').order('joined_at');
   const members = (memberRows ?? []) as unknown as Member[];
   const mine = members.find((m) => m.user_id === me);
   const myRole = (mine?.role ?? null) as Role | null;
   const isAdmin = can(myRole, 'members', 'admin');
+  const canViewMembers = can(myRole, 'members', 'view');
 
-  const { data: inviteRows } = isAdmin
-    ? await supabase.from('invitations').select('id, role, expires_at, member_expires_at')
-        .eq('household_id', id).is('accepted_at', null).is('revoked_at', null)
-        .gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false })
-    : { data: [] };
-  const invites = (inviteRows ?? []) as Invite[];
-
-  const { data: managedRows } = can(myRole, 'members', 'view')
-    ? await supabase.from('managed_profiles').select('id, name, kind, birth_date')
-        .eq('household_id', id).is('archived_at', null).order('created_at')
-    : { data: [] };
-  const managed = (managedRows ?? []) as Managed[];
-
-  const { data: ovRows } = isAdmin
-    ? await supabase.from('member_permission_overrides').select('user_id, module, action, allowed').eq('household_id', id)
-    : { data: [] };
-  const overrides = (ovRows ?? []) as Override[];
-
-  const { data: auditRows } = isAdmin
-    ? await supabase.from('audit_events').select('id, action, created_at, actor_id')
-        .eq('household_id', id).order('created_at', { ascending: false }).limit(10)
-    : { data: [] };
-  const audit = (auditRows ?? []) as Audit[];
+  const [inviteRes, managedRes, ovRes, auditRes, linkRes] = await Promise.all([
+    isAdmin
+      ? supabase.from('invitations').select('id, role, expires_at, member_expires_at')
+          .eq('household_id', id).is('accepted_at', null).is('revoked_at', null)
+          .gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false })
+      : Promise.resolve({ data: [] }),
+    canViewMembers
+      ? supabase.from('managed_profiles').select('id, name, kind, birth_date')
+          .eq('household_id', id).is('archived_at', null).order('created_at')
+      : Promise.resolve({ data: [] }),
+    isAdmin
+      ? supabase.from('member_permission_overrides').select('user_id, module, action, allowed').eq('household_id', id)
+      : Promise.resolve({ data: [] }),
+    isAdmin
+      ? supabase.from('audit_events').select('id, action, created_at, actor_id')
+          .eq('household_id', id).order('created_at', { ascending: false }).limit(10)
+      : Promise.resolve({ data: [] }),
+    isAdmin ? supabase.rpc('my_links', { p_household: id }) : Promise.resolve({ data: [] }),
+  ]);
+  const invites = (inviteRes.data ?? []) as unknown as Invite[];
+  const managed = (managedRes.data ?? []) as unknown as Managed[];
+  const overrides = (ovRes.data ?? []) as unknown as Override[];
+  const audit = (auditRes.data ?? []) as unknown as Audit[];
+  const links = (linkRes.data ?? []) as unknown as Array<{ link_id: string; status: string; other_name: string }>;
   const nameOf = (uid: string | null) => members.find((m) => m.user_id === uid)?.profiles?.display_name ?? '—';
 
-  const { data: linkRows } = isAdmin ? await supabase.rpc('my_links', { p_household: id }) : { data: [] };
-  const links = (linkRows ?? []) as Array<{ link_id: string; status: string; other_name: string }>;
-  const linkCode = info === 'link_code_created' ? (await cookies()).get('nido_link')?.value : undefined;
+  const [cookieJar, originResolved] = await Promise.all([cookies(), siteOrigin()]);
+  const linkCode = info === 'link_code_created' ? cookieJar.get('nido_link')?.value : undefined;
 
   // Código recién creado (cookie de vida corta; se muestra una vez).
-  const code = info === 'invitation_created' ? (await cookies()).get('nido_invite')?.value : undefined;
-  const origin = (await siteOrigin()) ?? 'http://localhost:3000';
+  const code = info === 'invitation_created' ? cookieJar.get('nido_invite')?.value : undefined;
+  const origin = originResolved ?? 'http://localhost:3000';
 
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
@@ -283,7 +289,7 @@ export default async function HouseholdPage({
               {managed.map((p) => (
                 <li key={p.id}>
                   <strong>{p.name}</strong> <span className="badge">{t(`hogar.profiles.${p.kind}`)}</span>
-                  {p.birth_date && <small> · {fmtDay.format(new Date(`${p.birth_date}T12:00:00Z`))}</small>}
+                  {p.birth_date && <small> · {fmtBirth.format(new Date(`${p.birth_date}T12:00:00Z`))}</small>}
                   {can(myRole, 'members', 'edit') && (
                     <form action={archiveManagedProfile} className="inline">
                       <input type="hidden" name="household" value={id} /><input type="hidden" name="id" value={p.id} />

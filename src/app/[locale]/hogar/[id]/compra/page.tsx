@@ -27,19 +27,27 @@ export default async function ShoppingPage({
   const canCreate = can(myRole, 'shopping', 'create', overrides);
   const canEdit = can(myRole, 'shopping', 'edit', overrides);
   const canCheck = can(myRole, 'shopping', 'confirm', overrides);
-  const { data: lr } = await supabase.from('shopping_lists').select('id, name, status').eq('household_id', id).order('created_at');
+  // Listas, artículos, listas compartidas y listas enlazadas no dependen entre sí.
+  const [{ data: lr }, { data: ir }, { data: shr }, linkedPart] = await Promise.all([
+    supabase.from('shopping_lists').select('id, name, status').eq('household_id', id).order('created_at'),
+    supabase.from('shopping_items').select('id, list_id, name, quantity, checked, checked_by')
+      .eq('household_id', id).order('created_at'),
+    canEdit ? supabase.from('shopping_lists').select('id').eq('household_id', id).eq('shared', true) : Promise.resolve({ data: [] }),
+    (async () => {
+      const { data: llr } = await supabase.from('shopping_lists').select('id, name, household_id')
+        .neq('household_id', id).eq('shared', true).eq('status', 'active');
+      const lists = (llr ?? []) as Array<{ id: string; name: string; household_id: string }>;
+      const { data: lir } = lists.length
+        ? await supabase.from('shopping_items').select('id, list_id, name, quantity, checked').in('list_id', lists.map((x) => x.id)).order('created_at')
+        : { data: [] };
+      return { lists, items: lir ?? [] };
+    })(),
+  ]);
   const lists = (lr ?? []) as List[];
-  const { data: ir } = await supabase.from('shopping_items').select('id, list_id, name, quantity, checked, checked_by')
-    .eq('household_id', id).order('created_at');
   const items = (ir ?? []) as Item[];
-  const { data: shr } = canEdit ? await supabase.from('shopping_lists').select('id').eq('household_id', id).eq('shared', true) : { data: [] };
   const sharedIds = new Set(((shr ?? []) as Array<{ id: string }>).map((x) => x.id));
-  const { data: llr } = await supabase.from('shopping_lists').select('id, name, household_id').neq('household_id', id).eq('shared', true).eq('status', 'active');
-  const linkedLists = (llr ?? []) as Array<{ id: string; name: string; household_id: string }>;
-  const { data: lir } = linkedLists.length
-    ? await supabase.from('shopping_items').select('id, list_id, name, quantity, checked').in('list_id', linkedLists.map((x) => x.id)).order('created_at')
-    : { data: [] };
-  const linkedItems = (lir ?? []) as Array<{ id: string; list_id: string; name: string; quantity: string | null; checked: boolean }>;
+  const linkedLists = linkedPart.lists;
+  const linkedItems = linkedPart.items as Array<{ id: string; list_id: string; name: string; quantity: string | null; checked: boolean }>;
   const who = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
   const err = pick(ERROR_CODES, sp.error);
   const inf = pick(INFO_CODES, sp.info);

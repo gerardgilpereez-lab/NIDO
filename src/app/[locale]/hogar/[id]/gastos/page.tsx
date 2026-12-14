@@ -110,7 +110,10 @@ export default async function EconomyPage({ params, searchParams }: {
             </form>
             <form action={deleteBudgetItem}>
               <input type="hidden" name="household" value={id} /><input type="hidden" name="scope" value={scope} /><input type="hidden" name="id" value={i.id} />
-              <button className="plan-delete" type="submit" data-confirm={t('plan.confirmDelete', { name: i.name })}>🗑 {t('plan.delete')}</button>
+              <button className="plan-delete" type="submit" data-confirm={t('plan.confirmDelete', { name: i.name })}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+                {t('plan.delete')}
+              </button>
             </form>
           </div>
         )}

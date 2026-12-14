@@ -12,7 +12,8 @@
     "offlineBanner": "Sense connexió. Pots seguir consultant el que ja està carregat; la compra s'enviarà en tornar.",
     "confirmOk": "Confirma",
     "confirmCancel": "Cancel·la",
-    "saving": "Desant…"
+    "saving": "Desant…",
+    "loadMore": "Carrega'n més"
   },
   "nav": {
     "profile": "El teu perfil",
@@ -158,6 +159,7 @@
     "household_failed": "No s'ha pogut crear la llar.",
     "forbidden": "No tens permís per fer això.",
     "invalid_invitation": "El codi no és vàlid, ha caducat o ja s'ha usat.",
+    "too_many_attempts": "Massa intents fallits. Espera 15 minuts i torna-ho a provar.",
     "already_member": "Ja formes part d'aquesta llar.",
     "expiry_required": "Els cuidadors necessiten una data de fi d'accés futura.",
     "not_allowed": "Aquest permís no es pot concedir a aquesta persona.",
@@ -405,6 +407,7 @@
     "health_stock_low": "Queden poques pastilles de {title}",
     "digest_morning": "El teu dia: {events, plural, one {# esdeveniment} other {# esdeveniments}}, {tasks, plural, one {# tasca} other {# tasques}}, {doses, plural, one {# presa} other {# preses}}",
     "chat_message": "{title}: {detail}",
+    "test": "Avís de prova: les notificacions funcionen!",
     "health_dose_due_take": "Toca prendre {detail}",
     "health_dose_due_give": "Toca donar a {title}: {detail}",
     "chat_wrote": "{title} ha escrit al xat",
@@ -489,6 +492,7 @@
     "inviteLinked": "Avisar les llars enllaçades",
     "responses": "Respostes d'altres llars",
     "noResponses": "Encara no han respost",
+    "pendingResponse": "Sense resposta",
     "catManage": "Tipus d'esdeveniment",
     "catManageHelp": "Crea els teus propis tipus amb color i amaga els que no usis.",
     "catNew": "Nou tipus",
@@ -786,8 +790,8 @@
     "stockDays": "Queden {n} (≈ {days, plural, one {# dia} other {# dies}})",
     "stockHint": "Indica quantes pastilles tens i es restaran soles cada cop que marquis «Donada».",
     "whoSees": "Qui veu aquesta informació?",
-    "adherence": "Adherència d'avui",
-    "adherenceHelp": "{given} de {total} preses registrades com a donades.",
+    "adherence": "Adherència de la llar hui",
+    "adherenceHelp": "{given} de {total} preses de hui registrades com a donades (persones que veus).",
     "export": "Exportar l'historial (CSV)",
     "stoppedGroup": "{n, plural, one {# medicació retirada} other {# medicacions retirades}}"
   },

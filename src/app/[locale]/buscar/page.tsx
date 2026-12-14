@@ -31,7 +31,7 @@ export default async function SearchPage({
     const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
     const [{ data: hs }, { data: lists }] = await Promise.all([
       supabase.from('households').select('id, name'),
-      supabase.from('shopping_lists').select('id, household_id, name, status'),
+      supabase.from('shopping_lists').select('id, household_id, name, status').eq('status', 'active'),
     ]);
     households = new Map(((hs ?? []) as Array<{ id: string; name: string }>).map((h) => [h.id, h.name]));
 
@@ -39,8 +39,9 @@ export default async function SearchPage({
     const listHome = new Map(((lists ?? []) as Array<{ id: string; household_id: string }>).map((l) => [l.id, l.household_id]));
 
     const [events, tasks, shopping, chat] = await Promise.all([
-      supabase.from('events').select('id, household_id, title, start_at').ilike('title', like).limit(20),
-      supabase.from('tasks').select('id, household_id, title, due_at').ilike('title', like).limit(20),
+      supabase.from('events').select('id, household_id, title, start_at').eq('status', 'active').ilike('title', like).limit(20),
+      supabase.from('tasks').select('id, household_id, title, due_at')
+        .in('status', ['pending', 'accepted', 'in_progress', 'done', 'rejected']).ilike('title', like).limit(20),
       listIds.length
         ? supabase.from('shopping_items').select('id, list_id, name, quantity, checked').ilike('name', like).in('list_id', listIds).limit(20)
         : Promise.resolve({ data: [] }),

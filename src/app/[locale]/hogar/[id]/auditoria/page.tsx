@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import EmptyState from '@/components/EmptyState';
 import { loadHouseholdContext } from '@/lib/context';
+import { dateTimeFormat } from '@/lib/format';
+import { cursorList, isIsoCursor, uniqueBy } from '@/lib/pagination';
 import { can } from '@/lib/permissions';
 import { householdIdSchema } from '@/lib/validation';
 
@@ -16,24 +18,33 @@ export default async function AuditPage({
   searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; antes?: string | string[] }>;
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   if (!householdIdSchema.safeParse(id).success) notFound();
-  const { q: raw } = await searchParams;
+  const { q: raw, antes } = await searchParams;
   const q = (raw ?? '').trim().slice(0, 60);
   const t = await getTranslations();
-  const { supabase, members, myRole, overrides } = await loadHouseholdContext(locale, id);
+  const { supabase, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   if (!can(myRole, 'members', 'admin', overrides)) notFound();
 
-  let query = supabase.from('audit_events').select('id, action, created_at, actor_id')
-    .eq('household_id', id).order('created_at', { ascending: false }).limit(100);
-  if (q.length >= 2) query = query.ilike('action', `%${q}%`);
-  const { data } = await query;
-  const rows = (data ?? []) as Audit[];
+  const cursors = cursorList(antes).filter(isIsoCursor);
+  const pageQuery = (before?: string) => {
+    let query = supabase.from('audit_events').select('id, action, created_at, actor_id')
+      .eq('household_id', id).order('created_at', { ascending: false }).limit(100);
+    if (q.length >= 2) query = query.ilike('action', `%${q}%`);
+    return before ? query.lt('created_at', before) : query;
+  };
+  const pages = await Promise.all([pageQuery(), ...cursors.map((c) => pageQuery(c))]);
+  const rows = uniqueBy(pages.flatMap((p) => (p.data ?? []) as Audit[]), (r) => r.id);
+  const hasMore = pages.some((p) => (p.data?.length ?? 0) === 100);
+  const moreParams = new URLSearchParams();
+  if (q.length >= 2) moreParams.set('q', q);
+  for (const c of [...cursors, rows[rows.length - 1]?.created_at].filter(Boolean) as string[]) moreParams.append('antes', c);
+  const moreHref = `/hogar/${id}/auditoria?${moreParams.toString()}`;
   const nameOf = (uid: string | null) => members.find((m) => m.user_id === uid)?.display_name ?? '—';
-  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = dateTimeFormat(locale, tz);
   const label = (a: string) => t.has(`hogar.events.${a.replace('.', '_')}`)
     ? t(`hogar.events.${a.replace('.', '_')}`) : t('hogar.events.other');
 
@@ -55,6 +66,9 @@ export default async function AuditPage({
               </li>
             ))}
           </ul>
+        )}
+        {hasMore && (
+          <p className="inline quick"><Link className="button small ghost" href={moreHref}>{t('app.loadMore')}</Link></p>
         )}
         <p><Link href={`/hogar/${id}/miembros`}>{t('audit.back')}</Link></p>
       </section>

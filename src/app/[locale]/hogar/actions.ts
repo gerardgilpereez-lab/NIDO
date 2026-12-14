@@ -113,6 +113,8 @@ export async function joinHousehold(fd: FormData) {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('accept_invitation', { p_code: parsed.data.code });
   if (error) return go('/unirse', { error: errorCode(error.message) });
+  // Código no válido: la función lo registra como intento fallido y devuelve NULL (sin excepción).
+  if (!data) return go('/unirse', { error: 'invalid_invitation' });
   return go(`/hogar/${data}`, { info: 'joined' }); // pantalla «Hoy»
 }
 
@@ -128,8 +130,21 @@ export async function createLinkCode(fd: FormData) {
   return toHome(parsed.data.household, { info: 'link_code_created' });
 }
 
-export const acceptLinkCode = async (fd: FormData) =>
-  call(fd, linkCodeSchema, 'accept_link_code', (v) => ({ p_household: v.household, p_code: v.code }), 'link_created');
+export async function acceptLinkCode(fd: FormData) {
+  const parsed = linkCodeSchema.safeParse(obj(fd));
+  if (!parsed.success) {
+    const household = String(fd.get('household') ?? '');
+    return household ? toHome(household, { error: 'invalid' }) : go('/panel', { error: 'invalid' });
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('accept_link_code', {
+    p_household: parsed.data.household, p_code: parsed.data.code,
+  });
+  if (error) return toHome(parsed.data.household, { error: errorCode(error.message) });
+  // Código no válido: la función lo registra como intento fallido y devuelve NULL (sin excepción).
+  if (!data) return toHome(parsed.data.household, { error: 'invalid_invitation' });
+  return toHome(parsed.data.household, { info: 'link_created' });
+}
 
 export const setLinkStatus = async (fd: FormData) =>
   call(fd, linkStatusSchema, 'set_link_status', (v) => ({ p_link: v.id, p_status: v.status }), 'link_updated');

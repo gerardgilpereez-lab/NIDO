@@ -1,4 +1,5 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import EmbeddedPostgres from 'embedded-postgres';
@@ -40,11 +41,23 @@ export type Db = {
 };
 export type Q = (sql: string, params?: unknown[]) => Promise<pg.QueryResult>;
 
+/** Puerto libre que da el sistema (un puerto al azar podía chocar con otra suite o un proceso viejo). */
+function freePort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const srv = createServer();
+    srv.once('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address() as { port: number };
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
 export async function startDb(): Promise<Db> {
   const dir = mkdtempSync(path.join(tmpdir(), 'nido-pg-'));
-  const port = 54000 + Math.floor(Math.random() * 1000);
+  const port = await freePort();
   const server = new EmbeddedPostgres({
-    databaseDir: dir, user: 'postgres', password: 'pw', port, persistent: false,
+    databaseDir: dir, user: 'postgres', password: 'pw', port, persistent: true,
     // UTF8 explícito: en Windows initdb usa WIN1252 y rechaza caracteres como «−» de las migraciones.
     initdbFlags: ['--encoding=UTF8', '--locale=C'],
     onLog: () => {}, onError: () => {},
@@ -91,9 +104,11 @@ export async function startDb(): Promise<Db> {
       return r.rows[0].id as string;
     },
     async stop() {
-      await admin.end();
+      await admin.end().catch(() => {});
       await server.stop();
-      rmSync(dir, { recursive: true, force: true });
+      // En Windows el borrado puede dar EBUSY unos instantes tras parar Postgres: se reintenta y,
+      // si aún falla, se deja la carpeta temporal (no debe tumbar la suite por limpieza).
+      try { rmSync(dir, { recursive: true, force: true, maxRetries: 15, retryDelay: 400 }); } catch { /* limpieza best-effort */ }
     },
   };
 }

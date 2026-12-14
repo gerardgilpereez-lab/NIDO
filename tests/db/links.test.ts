@@ -28,11 +28,11 @@ describe('hogares enlazados', () => {
   it('solo un admin puede crear código y aceptar; no el propio hogar', async () => {
     await expect(db.asCommit(adultB, (q) => q('select public.create_link_code($1)', [hb]))).rejects.toThrow(/forbidden/);
     const code = await db.asCommit(ownerA, async (q) => (await q('select public.create_link_code($1) as c', [ha])).rows[0].c);
-    await expect(db.asCommit(ownerA, (q) => q('select public.accept_link_code($1,$2)', [ha, code]))).rejects.toThrow(/invalid code/);
+    expect((await db.asCommit(ownerA, (q) => q('select public.accept_link_code($1,$2)', [ha, code]))).rows[0].accept_link_code).toBeNull();
     await expect(db.asCommit(adultB, (q) => q('select public.accept_link_code($1,$2)', [hb, code]))).rejects.toThrow(/forbidden/);
-    await expect(db.asCommit(ownerB, (q) => q('select public.accept_link_code($1,$2)', [hb, 'AAAA-BBBB-CCCC']))).rejects.toThrow(/invalid code/);
+    expect((await db.asCommit(ownerB, (q) => q('select public.accept_link_code($1,$2)', [hb, 'AAAA-BBBB-CCCC']))).rows[0].accept_link_code).toBeNull();
     link = await db.asCommit(ownerB, async (q) => (await q('select public.accept_link_code($1,$2) as id', [hb, code])).rows[0].id);
-    await expect(db.asCommit(ownerB, (q) => q('select public.accept_link_code($1,$2)', [hb, code]))).rejects.toThrow(/invalid code/);
+    expect((await db.asCommit(ownerB, (q) => q('select public.accept_link_code($1,$2)', [hb, code]))).rows[0].accept_link_code).toBeNull();
   });
   it('enlazado, por defecto no se comparte nada', async () => {
     expect(await events(ownerB)).toHaveLength(0);

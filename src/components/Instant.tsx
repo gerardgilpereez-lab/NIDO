@@ -238,7 +238,11 @@ export function InstantCreate({ action, pendingInto, titleField = 'title', savin
   children: ReactNode;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [pending, addPending] = useOptimistic<string[], string>([], (list, title) => [...list, title]);
+  // Cada envío conserva un identificador propio: dos títulos iguales no comparten clave de React.
+  const seq = useRef(0);
+  const [pending, addPending] = useOptimistic<Array<{ k: number; title: string }>, { k: number; title: string }>(
+    [], (list, item) => [...list, item],
+  );
   const [target, setTarget] = useState<HTMLElement | null>(null);
   useEffect(() => {
     // El contenedor lo pinta el servidor: se busca tras montar (no existe en el render del servidor).
@@ -252,7 +256,7 @@ export function InstantCreate({ action, pendingInto, titleField = 'title', savin
         className={className}
         action={async (fd) => {
           const title = String(fd.get(titleField) ?? '').trim();
-          if (title) addPending(title);
+          if (title) addPending({ k: ++seq.current, title });
           formRef.current?.closest('details')?.removeAttribute('open');
           if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ block: 'end' }));
           buzz();
@@ -260,15 +264,15 @@ export function InstantCreate({ action, pendingInto, titleField = 'title', savin
         }}
       >{children}</form>
       {target && pending.length > 0 && createPortal(
-        pending.map((title, i) => (variant === 'bubble' ? (
-          <li key={`${i}-${title}`} className="bubble mine pending-bubble" aria-live="polite">
-            <p>{title}</p>
+        pending.map((p) => (variant === 'bubble' ? (
+          <li key={p.k} className="bubble mine pending-bubble" aria-live="polite">
+            <p>{p.title}</p>
             <span className="chat-foot">{savingLabel}</span>
           </li>
         ) : (
-          <li key={`${i}-${title}`} className="pending-row" aria-live="polite">
+          <li key={p.k} className="pending-row" aria-live="polite">
             <span className="pending-dot" aria-hidden="true" />
-            <span><strong>{title}</strong><small>{savingLabel}</small></span>
+            <span><strong>{p.title}</strong><small>{savingLabel}</small></span>
           </li>
         ))),
         target,

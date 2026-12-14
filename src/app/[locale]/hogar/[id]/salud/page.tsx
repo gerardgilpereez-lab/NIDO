@@ -28,22 +28,25 @@ export default async function HealthPage({
   const t = await getTranslations();
   const { supabase, me, members, myRole, overrides, tz } = await loadHouseholdContext(locale, id);
   const isAdmin = myRole === 'owner' || myRole === 'administrator';
-  const { data: mr } = await supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null);
-  const managed = (mr ?? []) as Array<{ id: string; name: string }>;
-  const { data: ir } = await supabase.from('health_items').select('id, subject_user_id, subject_managed_id, kind, title, detail, dose, times, status, stock_units')
-    .eq('household_id', id).order('created_at');
-  const items = (ir ?? []) as Item[];
-  const { data: gr } = await supabase.from('health_grants').select('id, grantee_id, subject_user_id, subject_managed_id, level').eq('household_id', id);
-  const grants = (gr ?? []) as Grant[];
-  const [{ data: cr }, { data: kr }] = await Promise.all([
+  const today = dayKeyOf(new Date(), tz);
+  // Todo lo de la página se pide a la vez; los registros de hoy se acotan en la propia consulta (PERF-03).
+  const [
+    { data: mr }, { data: ir }, { data: gr }, { data: cr }, { data: kr }, { data: lr },
+  ] = await Promise.all([
+    supabase.from('managed_profiles').select('id, name').eq('household_id', id).is('archived_at', null),
+    supabase.from('health_items').select('id, subject_user_id, subject_managed_id, kind, title, detail, dose, times, status, stock_units')
+      .eq('household_id', id).order('created_at'),
+    supabase.from('health_grants').select('id, grantee_id, subject_user_id, subject_managed_id, level').eq('household_id', id),
     supabase.from('person_cards').select('subject_user_id, subject_managed_id, contacts, doctor, insurance, emergency').eq('household_id', id),
     supabase.from('care_checkins').select('subject_user_id, subject_managed_id, checked_by, checked_at').eq('household_id', id).order('checked_at', { ascending: false }).limit(60),
+    supabase.from('medication_logs').select('item_id, dose_date, slot, status')
+      .eq('household_id', id).eq('dose_date', today).limit(2000),
   ]);
+  const managed = (mr ?? []) as Array<{ id: string; name: string }>;
+  const items = (ir ?? []) as Item[];
+  const grants = (gr ?? []) as Grant[];
   const cards = (cr ?? []) as Card[];
   const checkins = (kr ?? []) as Checkin[];
-  const itemIds = items.map((i) => i.id);
-  const today = dayKeyOf(new Date(), tz);
-  const { data: lr } = itemIds.length ? await supabase.from('medication_logs').select('item_id, dose_date, slot, status').in('item_id', itemIds).gte('dose_date', today) : { data: [] };
   const logs = (lr ?? []) as DoseLog[];
 
   const subjects = [
@@ -107,11 +110,14 @@ export default async function HealthPage({
       </section>
 
       {(() => {
-        const slots = items.filter((i) => i.kind === 'medication' && i.status === 'active')
-          .reduce((n, i) => n + i.times.length, 0);
-        const given = logs.filter((l) => l.status === 'given').length;
+        const activeMeds = items.filter((i) => i.kind === 'medication' && i.status === 'active');
+        const slots = activeMeds.reduce((n, i) => n + i.times.length, 0);
+        // Solo las franjas programadas de hoy: 0 es un 0 real, sin mínimo artificial.
+        const given = activeMeds.reduce(
+          (n, i) => n + dosesForDay(i, today, logs).filter((d) => d.state === 'given').length, 0,
+        );
         if (!slots) return null;
-        const pct = Math.max(5, Math.round((given / slots) * 20) * 5);
+        const pct = Math.min(100, Math.round((given / slots) * 20) * 5);
         return (
           <section className="card">
             <h2>{t('health.adherence')}</h2>

@@ -29,23 +29,30 @@ export default async function PanelPage({
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return redirect({ href: '/login', locale });
 
-  const { data: prefRows } = await supabase.rpc('my_push_prefs');
-  const { data: quietRows } = await supabase.rpc('my_push_quiet');
+  // Las preferencias, el perfil y las pertenencias son independientes: se piden a la vez.
+  const [{ data: prefRows }, { data: quietRows }, { data: digestRows }, { data: profile }, membershipPart] = await Promise.all([
+    supabase.rpc('my_push_prefs'),
+    supabase.rpc('my_push_quiet'),
+    supabase.rpc('my_push_digest'),
+    supabase.from('profiles').select('display_name').eq('id', auth.user.id).single(),
+    (async () => {
+      const { data: rows } = await supabase
+        .from('household_members').select('role, households(id, name)').eq('user_id', auth.user.id).eq('status', 'active');
+      const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
+      // Quién hay en cada hogar, para enseñar sus iniciales en la tarjeta (como los grupos de una app de mensajería).
+      const ids = memberships.map((m) => m.households!.id);
+      const { data: peopleRows } = ids.length
+        ? await supabase.from('household_members').select('household_id, profiles(display_name)').in('household_id', ids).eq('status', 'active')
+        : { data: [] };
+      return { memberships, peopleRows };
+    })(),
+  ]);
   const quiet = ((quietRows ?? []) as Array<{ enabled: boolean; start_hour: number; end_hour: number }>)[0] ?? { enabled: false, start_hour: 22, end_hour: 8 };
-  const { data: digestRows } = await supabase.rpc('my_push_digest');
   const digest = ((digestRows ?? []) as Array<{ enabled: boolean; hour: number }>)[0] ?? { enabled: false, hour: 8 };
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const prefs = new Map(((prefRows ?? []) as Array<{ grp: string; enabled: boolean }>).map((r) => [r.grp, r.enabled]));
-  const { data: profile } = await supabase
-    .from('profiles').select('display_name').eq('id', auth.user.id).single();
-  const { data: rows } = await supabase
-    .from('household_members').select('role, households(id, name)').eq('user_id', auth.user.id).eq('status', 'active');
-  const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
-  // Quién hay en cada hogar, para enseñar sus iniciales en la tarjeta (como los grupos de una app de mensajería).
-  const ids = memberships.map((m) => m.households!.id);
-  const { data: peopleRows } = ids.length
-    ? await supabase.from('household_members').select('household_id, profiles(display_name)').in('household_id', ids).eq('status', 'active')
-    : { data: [] };
+  const memberships = membershipPart.memberships;
+  const peopleRows = membershipPart.peopleRows;
   const people = new Map<string, string[]>();
   for (const r of (peopleRows ?? []) as unknown as Array<{ household_id: string; profiles: { display_name: string } | null }>) {
     const list = people.get(r.household_id) ?? [];

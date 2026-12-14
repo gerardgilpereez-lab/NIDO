@@ -5,9 +5,11 @@ import { InstantCreate } from '@/components/Instant';
 import HouseholdTabs from '@/components/HouseholdTabs';
 import EmptyState from '@/components/EmptyState';
 import ChatScroll from '@/components/ChatScroll';
+import { Link } from '@/i18n/navigation';
 import { dayKeyOf } from '@/lib/dates';
 import { loadHouseholdContext } from '@/lib/context';
 import { ERROR_CODES, pick } from '@/lib/messages';
+import { cursorList, isIsoCursor, uniqueBy } from '@/lib/pagination';
 import { can } from '@/lib/permissions';
 import { deleteMessage, sendMessage } from '../../planner-actions';
 
@@ -16,7 +18,7 @@ type Msg = { id: string; sender_id: string | null; body: string; created_at: str
 
 export default async function ChatPage({
   params, searchParams,
-}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string }> }) {
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; antes?: string | string[] }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -25,10 +27,19 @@ export default async function ChatPage({
   const canView = can(myRole, 'chat', 'view', overrides);
   const canSend = can(myRole, 'chat', 'create', overrides);
   const canModerate = can(myRole, 'chat', 'edit', overrides);
-  const { data } = canView
-    ? await supabase.from('chat_messages').select('id, sender_id, body, created_at, deleted_at').eq('household_id', id).order('created_at', { ascending: false }).limit(100)
-    : { data: [] };
-  const msgs = ((data ?? []) as Msg[]).reverse();
+  // Cursor: cada `?antes=<created_at>` añade la página anterior (100 mensajes) a la ya visible.
+  const cursors = cursorList(sp.antes).filter(isIsoCursor);
+  const pageQuery = (before?: string) => {
+    const q = supabase.from('chat_messages').select('id, sender_id, body, created_at, deleted_at')
+      .eq('household_id', id).order('created_at', { ascending: false }).limit(100);
+    return before ? q.lt('created_at', before) : q;
+  };
+  const pages = canView ? await Promise.all([pageQuery(), ...cursors.map((c) => pageQuery(c))]) : [];
+  const msgs = uniqueBy(pages.flatMap((p) => (p.data ?? []) as Msg[]), (m) => m.id).reverse();
+  const hasMore = pages.some((p) => (p.data?.length ?? 0) === 100);
+  const moreParams = new URLSearchParams();
+  for (const c of [...cursors, msgs[0]?.created_at].filter(Boolean) as string[]) moreParams.append('antes', c);
+  const moreHref = `/hogar/${id}/chat?${moreParams.toString()}`;
   if (canView) await supabase.rpc('mark_chat_read', { p_household: id });
   const name = (u: string | null) => members.find((m) => m.user_id === u)?.display_name ?? '—';
   const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone: tz });
@@ -76,6 +87,9 @@ export default async function ChatPage({
               ];
             })}
           </ul>
+        )}
+        {hasMore && (
+          <p className="inline quick"><Link className="button small ghost" href={moreHref}>{t('app.loadMore')}</Link></p>
         )}
         <ul className="chat chat-pending" id="pending-chat" />
         {canSend ? (

@@ -109,6 +109,32 @@ export default async function TodayPage({
     const label = Math.abs(days) <= 14 ? rel.format(days, 'day') : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso));
     return `${label} · ${time.format(new Date(iso))}`;
   };
+  // Un tipo de aviso nuevo sin traducción cae en el texto genérico, nunca en la clave cruda (BUG-10).
+  const notifLabel = (n: Notif): string => {
+    if (n.type === 'health.dose_due' && n.payload?.detail) {
+      return n.payload.title
+        ? t('notif.health_dose_due_give', { title: n.payload.title, detail: n.payload.detail })
+        : t('notif.health_dose_due_take', { detail: n.payload.detail });
+    }
+    if (n.type === 'health.dose_due' && n.payload?.title) return t('notif.health_dose_due_for', { title: n.payload.title });
+    if (n.type === 'health.stock_low' && n.payload?.title) return t('notif.health_stock_low', { title: n.payload.title });
+    if (n.type === 'chat.message') return t('notif.chat_message', { title: n.payload?.title || '…', detail: n.payload?.detail || '' });
+    if (n.type === 'digest.morning') return t('notif.digest_morning', { events: n.payload?.events ?? 0, tasks: n.payload?.tasks ?? 0, doses: n.payload?.doses ?? 0 });
+    const key = `notif.${n.type.replace('.', '_')}`;
+    return t.has(key) ? t(key, { title: (n.ref_id && titles.get(n.ref_id)) || '…' }) : t('notif.generic_default');
+  };
+  // Cada aviso lleva al módulo del elemento afectado (UX-01); sin referencia, queda como texto.
+  const notifHref = (n: Notif): string | null => {
+    if (!n.ref_id) return null;
+    const base = `/hogar/${id}`;
+    if (n.type.startsWith('event.')) return `${base}/calendario`;
+    if (/^(task|routine|responsibility)\./.test(n.type)) return `${base}/tareas`;
+    if (n.type.startsWith('health.')) return `${base}/salud`;
+    if (n.type.startsWith('chat.')) return `${base}/chat`;
+    if (/^(expense|settlement|income|budget)\./.test(n.type)) return `${base}/gastos`;
+    if (n.type.startsWith('document.')) return `${base}/documentos`;
+    return null;
+  };
 
   // Entreno de hoy: solo para quien ya ha elegido un plan en este dispositivo.
   const jar = await cookies();
@@ -133,7 +159,7 @@ export default async function TodayPage({
             {canShop && <Link href={`/hogar/${id}/compra`} className="pill">+ {t('today.qShop')}</Link>}
           </p>
         )}
-        <div className="week-strip" aria-label={t('today.week')}>
+        <div className="week-strip" role="group" aria-label={t('today.week')}>
           {Array.from({ length: 7 }, (_, i) => {
             const key = addDays(today, i);
             const d = new Date(startOfDayInTimezone(key, tz));
@@ -195,22 +221,16 @@ export default async function TodayPage({
         {notifs.length === 0 ? <p>{t('today.noNotices')}</p> : (
           <>
             <ul className="list">
-              {notifs.map((n) => (
-                <li key={n.id}>
-                  {n.type === 'health.dose_due' && n.payload?.detail
-                    ? (n.payload.title ? t('notif.health_dose_due_give', { title: n.payload.title, detail: n.payload.detail }) : t('notif.health_dose_due_take', { detail: n.payload.detail }))
-                    : n.type === 'health.dose_due' && n.payload?.title
-                    ? t('notif.health_dose_due_for', { title: n.payload.title })
-                    : n.type === 'health.stock_low' && n.payload?.title
-                    ? t('notif.health_stock_low', { title: n.payload.title })
-                    : n.type === 'chat.message'
-                    ? t('notif.chat_message', { title: n.payload?.title || '…', detail: n.payload?.detail || '' })
-                    : n.type === 'digest.morning'
-                    ? t('notif.digest_morning', { events: n.payload?.events ?? 0, tasks: n.payload?.tasks ?? 0, doses: n.payload?.doses ?? 0 })
-                    : t(`notif.${n.type.replace('.', '_')}`, { title: (n.ref_id && titles.get(n.ref_id)) || '…' })}
-                  <small> · {dateTime.format(new Date(n.created_at))}</small>
-                </li>
-              ))}
+              {notifs.map((n) => {
+                const href = notifHref(n);
+                const label = notifLabel(n);
+                return (
+                  <li key={n.id}>
+                    {href ? <Link href={href}>{label}</Link> : label}
+                    <small> · {dateTime.format(new Date(n.created_at))}</small>
+                  </li>
+                );
+              })}
             </ul>
             <form action={markNotificationsRead}>
               <input type="hidden" name="household" value={id} /><input type="hidden" name="section" value="hoy" />

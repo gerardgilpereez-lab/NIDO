@@ -12,7 +12,8 @@
     "offlineBanner": "You're offline. You can keep reading what's already loaded; shopping will be sent when you're back.",
     "confirmOk": "Confirm",
     "confirmCancel": "Cancel",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "loadMore": "Load more"
   },
   "nav": {
     "profile": "Your profile",
@@ -158,6 +159,7 @@
     "household_failed": "The household could not be created.",
     "forbidden": "You don't have permission to do this.",
     "invalid_invitation": "The code is not valid, has expired or was already used.",
+    "too_many_attempts": "Too many failed attempts. Wait 15 minutes and try again.",
     "already_member": "You are already part of this household.",
     "expiry_required": "Caregivers need a future access end date.",
     "not_allowed": "That permission cannot be granted to this person.",
@@ -405,6 +407,7 @@
     "health_stock_low": "Running low on {title}",
     "digest_morning": "Your day: {events, plural, one {# event} other {# events}}, {tasks, plural, one {# task} other {# tasks}}, {doses, plural, one {# dose} other {# doses}}",
     "chat_message": "{title}: {detail}",
+    "test": "Test notification: notifications are working!",
     "health_dose_due_take": "Time to take {detail}",
     "health_dose_due_give": "Time to give {title}: {detail}",
     "chat_wrote": "{title} wrote in the chat",
@@ -489,6 +492,7 @@
     "inviteLinked": "Notify linked households",
     "responses": "Responses from other households",
     "noResponses": "No replies yet",
+    "pendingResponse": "No response yet",
     "catManage": "Event types",
     "catManageHelp": "Create your own types with a color and hide the ones you do not use.",
     "catNew": "New type",
@@ -786,8 +790,8 @@
     "stockDays": "{n} left (≈ {days, plural, one {# day} other {# days}})",
     "stockHint": "Enter how many pills you have and they count down by themselves each time you mark «Given».",
     "whoSees": "Who can see this?",
-    "adherence": "Today's adherence",
-    "adherenceHelp": "{given} of {total} doses recorded as given.",
+    "adherence": "Household adherence today",
+    "adherenceHelp": "{given} of {total} doses today recorded as given (people you can see).",
     "export": "Export history (CSV)",
     "stoppedGroup": "{n, plural, one {# stopped medication} other {# stopped medications}}"
   },

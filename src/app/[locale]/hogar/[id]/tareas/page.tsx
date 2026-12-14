@@ -10,6 +10,7 @@ import { Link } from '@/i18n/navigation';
 import { ASSIGNABLE_ROLES, loadHouseholdContext } from '@/lib/context';
 import { dayKeyOf, nowMs, utcToLocalInput } from '@/lib/dates';
 import { ERROR_CODES, INFO_CODES, pick } from '@/lib/messages';
+import { cursorList, uniqueBy } from '@/lib/pagination';
 import { can } from '@/lib/permissions';
 import RoutinesSection from '@/components/RoutinesSection';
 import { cancelTask, createTask, reassignTask, respondTask, setTaskStatus, updateTask } from '../../planner-actions';
@@ -19,7 +20,7 @@ type Task = { id: string; title: string; notes: string | null; status: string; p
 
 export default async function TasksPage({
   params, searchParams,
-}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; ver?: string }> }) {
+}: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ error?: string; info?: string; ver?: string; antes?: string | string[] }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
@@ -31,11 +32,40 @@ export default async function TasksPage({
   const canEdit = can(myRole, 'tasks', 'edit', overrides);
   const canConfirm = can(myRole, 'tasks', 'confirm', overrides);
   const showAll = sp.ver === 'todas';
-  const { data } = await supabase.from('tasks')
-    .select('id, title, notes, status, priority, due_at, assignee_id, recurrence').eq('household_id', id).eq('routine', false)
-    .in('status', showAll ? ['pending', 'accepted', 'in_progress', 'done', 'rejected', 'cancelled'] : ['pending', 'accepted', 'in_progress', 'rejected'])
-    .order('due_at', { nullsFirst: false }).limit(200);
-  const tasks = (data ?? []) as Task[];
+  // Cursor `due_at|id`: las tareas van por fecha límite (las sin fecha al final) y el id desempata.
+  const parseCursor = (v: string): { due: string | null; id: string } | null => {
+    const i = v.lastIndexOf('|');
+    if (i < 0) return null;
+    const due = v.slice(0, i) || null;
+    const tid = v.slice(i + 1);
+    if (!/^[0-9a-f-]{36}$/i.test(tid) || (due && Number.isNaN(Date.parse(due)))) return null;
+    return { due: due ? new Date(due).toISOString() : null, id: tid };
+  };
+  const cursors = cursorList(sp.antes).map(parseCursor).filter((c): c is { due: string | null; id: string } => c !== null);
+  const statuses = showAll
+    ? ['pending', 'accepted', 'in_progress', 'done', 'rejected', 'cancelled']
+    : ['pending', 'accepted', 'in_progress', 'rejected'];
+  const pageQuery = (cursor?: { due: string | null; id: string }) => {
+    let query = supabase.from('tasks')
+      .select('id, title, notes, status, priority, due_at, assignee_id, recurrence').eq('household_id', id).eq('routine', false)
+      .in('status', statuses);
+    if (cursor?.due) {
+      query = query.or(`due_at.gt.${cursor.due},and(due_at.eq.${cursor.due},id.gt.${cursor.id}),due_at.is.null`);
+    } else if (cursor) {
+      query = query.is('due_at', null).gt('id', cursor.id);
+    }
+    return query.order('due_at', { nullsFirst: false }).order('id').limit(200);
+  };
+  const pages = await Promise.all([pageQuery(), ...cursors.map((c) => pageQuery(c))]);
+  const tasks = uniqueBy(pages.flatMap((p) => (p.data ?? []) as Task[]), (k) => k.id);
+  const hasMore = pages.some((p) => (p.data?.length ?? 0) === 200);
+  const lastTask = tasks[tasks.length - 1];
+  const moreParams = new URLSearchParams();
+  if (showAll) moreParams.set('ver', 'todas');
+  for (const c of [...cursors.map((x) => `${x.due ?? ''}|${x.id}`), lastTask ? `${lastTask.due_at ? new Date(lastTask.due_at).toISOString() : ''}|${lastTask.id}` : ''].filter(Boolean)) {
+    moreParams.append('antes', c);
+  }
+  const moreHref = `/hogar/${id}/tareas?${moreParams.toString()}`;
   // «Crear la primera tarea» solo si de verdad no hay ninguna (ni hechas ni rutinas).
   const { count: everCount } = tasks.length === 0
     ? await supabase.from('tasks').select('id', { count: 'exact', head: true }).eq('household_id', id)
@@ -143,6 +173,9 @@ export default async function TasksPage({
               );
             })}
           </ul>
+        )}
+        {hasMore && (
+          <p className="inline quick"><Link className="button small ghost" href={moreHref}>{t('app.loadMore')}</Link></p>
         )}
       </section>
 
