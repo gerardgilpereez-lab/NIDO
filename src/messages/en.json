@@ -75,7 +75,12 @@
       "viewer": "Viewer",
       "caregiver_guest": "Guest caregiver"
     },
-    "addHousehold": "Add a household"
+    "addHousehold": "Add a household",
+    "summary": {
+      "tasks": "{n, plural, one {# pending task} other {# pending tasks}}",
+      "events": "{n, plural, one {# event today} other {# events today}}",
+      "shopping": "{n, plural, one {# item to buy} other {# items to buy}}"
+    }
   },
   "messages": {
     "event_cancelled": "Event cancelled.",
@@ -216,6 +221,10 @@
       "leave": "Leave this household",
       "transfer": "Make owner",
       "transferHelp": "You will hand over ownership and become an administrator. Are you sure?"
+    },
+    "export": {
+      "download": "Download household copy",
+      "help": "Includes calendar, tasks, shopping and expenses. It does not include health, documents or private chat."
     },
     "permissions": {
       "extra": "Extra permissions",

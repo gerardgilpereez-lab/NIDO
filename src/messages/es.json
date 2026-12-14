@@ -75,7 +75,12 @@
       "viewer": "Solo lectura",
       "caregiver_guest": "Cuidador invitado"
     },
-    "addHousehold": "Añadir un hogar"
+    "addHousehold": "Añadir un hogar",
+    "summary": {
+      "tasks": "{n, plural, one {# tarea pendiente} other {# tareas pendientes}}",
+      "events": "{n, plural, one {# evento hoy} other {# eventos hoy}}",
+      "shopping": "{n, plural, one {# artículo por comprar} other {# artículos por comprar}}"
+    }
   },
   "messages": {
     "event_cancelled": "Evento cancelado.",
@@ -216,6 +221,10 @@
       "leave": "Salir de este hogar",
       "transfer": "Hacer propietario",
       "transferHelp": "Vas a ceder la propiedad del hogar y pasarás a administrador. ¿Seguro?"
+    },
+    "export": {
+      "download": "Descargar copia del hogar",
+      "help": "Incluye calendario, tareas, compras y gastos. No incluye salud, documentos ni chat privado."
     },
     "permissions": {
       "extra": "Permisos extra",

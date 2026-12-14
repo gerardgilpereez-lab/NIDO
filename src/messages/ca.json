@@ -75,7 +75,12 @@
       "viewer": "Només lectura",
       "caregiver_guest": "Cuidador convidat"
     },
-    "addHousehold": "Afegeix una llar"
+    "addHousehold": "Afegeix una llar",
+    "summary": {
+      "tasks": "{n, plural, one {# tasca pendent} other {# tasques pendents}}",
+      "events": "{n, plural, one {# esdeveniment avui} other {# esdeveniments avui}}",
+      "shopping": "{n, plural, one {# article per comprar} other {# articles per comprar}}"
+    }
   },
   "messages": {
     "event_cancelled": "Esdeveniment cancel·lat.",
@@ -216,6 +221,10 @@
       "leave": "Sortir d'aquesta llar",
       "transfer": "Fer propietari",
       "transferHelp": "Cediràs la propietat de la llar i passaràs a administrador. Segur?"
+    },
+    "export": {
+      "download": "Descarrega una còpia de la llar",
+      "help": "Inclou calendari, tasques, compres i despeses. No inclou salut, documents ni xat privat."
     },
     "permissions": {
       "extra": "Permisos extra",

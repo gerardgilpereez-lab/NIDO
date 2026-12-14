@@ -201,6 +201,10 @@ export default async function HouseholdPage({
             <button data-confirm={t('confirm.sure')} className="link" type="submit">{t('hogar.member.leave')}</button>
           </form>
         )}
+        <p>
+          <a className="button small" href={`/api/hogar/${id}/export`} download>{t('hogar.export.download')}</a>
+          <br /><small>{t('hogar.export.help')}</small>
+        </p>
       </section>
 
       {isAdmin && (

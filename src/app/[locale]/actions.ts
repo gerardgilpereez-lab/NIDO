@@ -163,6 +163,12 @@ export async function savePushPrefs(formData: FormData) {
 export async function deleteAccount(formData: FormData) {
   if (String(formData.get('confirm') ?? '').trim().toUpperCase() !== 'ELIMINAR') return go('/panel', { error: 'confirm_delete' });
   const supabase = await createClient();
+  // Archivos de documentos: se borran con la API de Storage (por SQL no se puede en Supabase) antes de
+  // eliminar la cuenta. La función falla con transfer_ownership antes de borrar nada si aún hay que traspasar.
+  const { data: paths, error: pathsError } = await supabase.rpc('my_account_document_paths');
+  if (pathsError) return go('/panel', { error: /transfer_ownership/.test(pathsError.message) ? 'transfer_ownership' : 'generic' });
+  const files = ((paths ?? []) as string[]).filter((p) => typeof p === 'string');
+  if (files.length) await supabase.storage.from('documents').remove(files);
   const { error } = await supabase.rpc('delete_my_account');
   if (error) return go('/panel', { error: /transfer_ownership/.test(error.message) ? 'transfer_ownership' : 'generic' });
   await supabase.auth.signOut();

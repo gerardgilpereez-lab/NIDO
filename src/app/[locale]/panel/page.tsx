@@ -10,8 +10,11 @@ import Logo from '@/components/Logo';
 import { createHousehold, savePushPrefs, deleteAccount, signOut } from '../actions';
 import ClearOfflineQueue from '@/components/ClearOfflineQueue';
 import { joinHousehold } from '../hogar/actions';
+import { addDays, dayKeyOf, nowMs, startOfDayInTimezone } from '@/lib/dates';
+import { expandOccurrences } from '@/lib/recurrence';
 
-type Row = { role: HouseholdRole; households: { id: string; name: string } | null };
+type Row = { role: HouseholdRole; households: { id: string; name: string; timezone: string } | null };
+type Summary = { tasks: number; events: number; shopping: number };
 
 export default async function PanelPage({
   params,
@@ -37,14 +40,31 @@ export default async function PanelPage({
     supabase.from('profiles').select('display_name').eq('id', auth.user.id).single(),
     (async () => {
       const { data: rows } = await supabase
-        .from('household_members').select('role, households(id, name)').eq('user_id', auth.user.id).eq('status', 'active');
+        .from('household_members').select('role, households(id, name, timezone)').eq('user_id', auth.user.id).eq('status', 'active');
       const memberships = ((rows ?? []) as unknown as Row[]).filter((r) => r.households);
       // Quién hay en cada hogar, para enseñar sus iniciales en la tarjeta (como los grupos de una app de mensajería).
       const ids = memberships.map((m) => m.households!.id);
-      const { data: peopleRows } = ids.length
-        ? await supabase.from('household_members').select('household_id, profiles(display_name)').in('household_id', ids).eq('status', 'active')
-        : { data: [] };
-      return { memberships, peopleRows };
+      const [peopleRes, taskRes, eventRes, shoppingRes] = await Promise.all([
+        ids.length
+          ? supabase.from('household_members').select('household_id, profiles(display_name)').in('household_id', ids).eq('status', 'active')
+          : Promise.resolve({ data: [] }),
+        ids.length
+          ? supabase.from('tasks').select('household_id')
+              .in('household_id', ids).in('status', ['pending', 'accepted', 'in_progress']).limit(2000)
+          : Promise.resolve({ data: [] }),
+        ids.length
+          // Recurrentes (se expanden a hoy) y los de una ventana de ±2 días (cubre cualquier zona horaria).
+          ? supabase.from('events').select('household_id, start_at, end_at, all_day, recurrence')
+              .in('household_id', ids).eq('status', 'active')
+              .or(`recurrence.not.is.null,and(start_at.lt.${new Date(nowMs() + 2 * 864e5).toISOString()},end_at.gte.${new Date(nowMs() - 2 * 864e5).toISOString()})`)
+              .limit(1000)
+          : Promise.resolve({ data: [] }),
+        ids.length
+          ? supabase.from('shopping_items').select('household_id')
+              .in('household_id', ids).eq('checked', false).limit(5000)
+          : Promise.resolve({ data: [] }),
+      ]);
+      return { memberships, peopleRows: peopleRes.data, taskRows: taskRes.data, eventRows: eventRes.data, shoppingRows: shoppingRes.data };
     })(),
   ]);
   const quiet = ((quietRows ?? []) as Array<{ enabled: boolean; start_hour: number; end_hour: number }>)[0] ?? { enabled: false, start_hour: 22, end_hour: 8 };
@@ -60,6 +80,29 @@ export default async function PanelPage({
     people.set(r.household_id, list);
   }
   const initialsOf = (n: string) => n.trim().split(/\s+/).map((w) => w[0] ?? '').slice(0, 2).join('').toUpperCase() || '·';
+
+  // Resúmenes por hogar: tres consultas acotadas para todos los hogares, no una por tarjeta.
+  const summaries = new Map<string, Summary>();
+  const summaryOf = (hid: string) => {
+    const s = summaries.get(hid) ?? { tasks: 0, events: 0, shopping: 0 };
+    summaries.set(hid, s);
+    return s;
+  };
+  for (const r of (membershipPart.taskRows ?? []) as Array<{ household_id: string }>) summaryOf(r.household_id).tasks++;
+  for (const r of (membershipPart.shoppingRows ?? []) as Array<{ household_id: string }>) summaryOf(r.household_id).shopping++;
+  const tzOf = new Map(memberships.map((m) => [m.households!.id, m.households!.timezone || 'Europe/Madrid']));
+  for (const r of (membershipPart.eventRows ?? []) as Array<{
+    household_id: string; start_at: string; end_at: string; all_day: boolean; recurrence: Parameters<typeof expandOccurrences>[0]['recurrence'];
+  }>) {
+    const tz = tzOf.get(r.household_id) ?? 'Europe/Madrid';
+    const today = dayKeyOf(new Date(), tz);
+    const from = new Date(startOfDayInTimezone(today, tz));
+    const to = new Date(startOfDayInTimezone(addDays(today, 1), tz));
+    const n = expandOccurrences(
+      { start_at: r.start_at, end_at: r.end_at, recurrence: r.recurrence }, from, to, tz,
+    ).length;
+    if (n > 0) summaryOf(r.household_id).events += n;
+  }
 
   const err = pick(ERROR_CODES, error);
   const inf = pick(INFO_CODES, info);
@@ -109,6 +152,8 @@ export default async function PanelPage({
                     <span className="home-info">
                       <strong>{m.households!.name}</strong>
                       <small>{HOUSEHOLD_ROLES.includes(m.role) ? t(`panel.role.${m.role}`) : m.role}{ppl.length > 0 && ` · ${t('panel.people', { n: ppl.length })}`}</small>
+                      <br />
+                      <small>{t('panel.summary.tasks', { n: summaries.get(hid)?.tasks ?? 0 })} · {t('panel.summary.events', { n: summaries.get(hid)?.events ?? 0 })} · {t('panel.summary.shopping', { n: summaries.get(hid)?.shopping ?? 0 })}</small>
                     </span>
                     {ppl.length > 0 && (
                       <span className="home-avs" aria-hidden="true">
