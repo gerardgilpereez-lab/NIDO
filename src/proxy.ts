@@ -16,15 +16,17 @@ const seen = new Map<string, { value: string; at: number }>();
 type Db = ReturnType<typeof createServerClient>;
 
 /** uuid -> slug (by 'id') o slug -> uuid (by 'slug'). Null si no existe o no es visible para esa persona. */
-async function lookupHousehold(db: Db, by: 'id' | 'slug', key: string): Promise<string | null> {
-  const k = `${by}:${key}`;
-  const hit = seen.get(k);
+async function lookupHousehold(db: Db, uid: string | null, by: 'id' | 'slug', key: string): Promise<string | null> {
+  // La caché es por persona: lo que una puede ver nunca se sirve a otra (RLS decide la visibilidad).
+  // Sin identidad verificada no se usa caché.
+  const k = `${uid}:${by}:${key}`;
+  const hit = uid ? seen.get(k) : undefined;
   if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
   const { data } = await db.from('households').select('id, slug').eq(by, key).limit(1).maybeSingle();
   const value = data ? (by === 'id' ? (data.slug as string | null) : (data.id as string)) : null;
-  if (value && data) {
-    seen.set(`id:${data.id}`, { value: data.slug as string, at: Date.now() });
-    seen.set(`slug:${data.slug}`, { value: data.id as string, at: Date.now() });
+  if (uid && value && data) {
+    seen.set(`${uid}:id:${data.id}`, { value: data.slug as string, at: Date.now() });
+    seen.set(`${uid}:slug:${data.slug}`, { value: data.id as string, at: Date.now() });
     if (seen.size > 500) seen.clear();
   }
   return value;
@@ -79,7 +81,8 @@ export async function proxy(request: NextRequest) {
   });
   // getClaims refresca la sesión si ha caducado (igual que getUser) pero verifica el token aquí
   // mismo con la clave pública ES256 (en caché), sin una llamada a Supabase Auth en cada página.
-  await supabase.auth.getClaims();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const uid = typeof claimsData?.claims?.sub === 'string' ? claimsData.claims.sub : null;
   if (!route) return response;
 
   // Devuelve otra respuesta conservando las cookies de sesión recién refrescadas y la CSP.
@@ -90,7 +93,7 @@ export async function proxy(request: NextRequest) {
   };
   const [, locale, seg, rest = ''] = route;
   if (slugRoute) {
-    const id = await lookupHousehold(supabase, 'slug', seg).catch(() => null);
+    const id = await lookupHousehold(supabase, uid, 'slug', seg).catch(() => null);
     if (!id) return carry(toPanel());
     const target = request.nextUrl.clone();
     target.pathname = `/${locale}/hogar/${id}${rest}`;
@@ -100,7 +103,7 @@ export async function proxy(request: NextRequest) {
   // viaje de ida y vuelta más en cada toque. La barra de direcciones la pone bonita PrettyUrl.
   const inApp = request.headers.has('rsc') || request.headers.has('next-router-prefetch');
   if ((request.method === 'GET' || request.method === 'HEAD') && !inApp) {
-    const slug = await lookupHousehold(supabase, 'id', seg).catch(() => null);
+    const slug = await lookupHousehold(supabase, uid, 'id', seg).catch(() => null);
     if (slug) {
       const target = request.nextUrl.clone();
       target.pathname = `/${locale}/hogar/${slug}${rest}`;

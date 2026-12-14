@@ -45,6 +45,8 @@ export async function startDb(): Promise<Db> {
   const port = 54000 + Math.floor(Math.random() * 1000);
   const server = new EmbeddedPostgres({
     databaseDir: dir, user: 'postgres', password: 'pw', port, persistent: false,
+    // UTF8 explícito: en Windows initdb usa WIN1252 y rechaza caracteres como «−» de las migraciones.
+    initdbFlags: ['--encoding=UTF8', '--locale=C'],
     onLog: () => {}, onError: () => {},
   });
   await server.initialise();

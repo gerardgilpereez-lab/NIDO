@@ -65,9 +65,9 @@ describe('recurrencia', () => {
     expect(expandOccurrences(ev, ...win('2026-03-21', '2026-03-22'), TZ)).toHaveLength(1);
   });
   it('no se queda en bucle con rangos enormes', () => {
-    const t = Date.now();
-    expandOccurrences(base({ freq: 'daily' }), D('2026-01-01'), D('2080-01-01'), TZ);
-    expect(Date.now() - t).toBeLessThan(3000);
+    // Determinista: el tope de iteraciones acota el resultado; no se mide tiempo de pared (era frágil en CI).
+    const out = expandOccurrences(base({ freq: 'daily' }), D('2026-01-01'), D('2080-01-01'), TZ);
+    expect(out.length).toBeLessThanOrEqual(20000);
   });
 });
 

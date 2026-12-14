@@ -12,7 +12,9 @@
     "gen:permissions": "node scripts/gen-role-permissions.mjs",
     "test:db": "vitest run tests/db",
     "test:unit": "vitest run --exclude tests/db",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

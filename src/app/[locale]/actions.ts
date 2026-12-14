@@ -21,7 +21,7 @@ function codeOf(formData: FormData): string | undefined {
 async function keepForm(formData: FormData, fields: string[]) {
   const data: Record<string, string> = {};
   for (const f of fields) { const v = formData.get(f); if (typeof v === 'string') data[f] = v.slice(0, 254); }
-  (await cookies()).set('nido_form', JSON.stringify(data), { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 });
+  (await cookies()).set('nido_form', JSON.stringify(data), { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 });
 }
 
 function signUpError(code?: string): string {

@@ -13,3 +13,21 @@ publicar-log.txt
 push-secrets.txt
 *.keystore
 android/build/
+
+# --- Secretos y claves: NUNCA a git (ver scripts/check-secrets.mjs) ---
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.aab
+signing-key-info.txt
+push-secrets.txt
+CLAVES-*/
+CLAVES-*.zip
+service-account*.json
+google-services.json
+*.patch

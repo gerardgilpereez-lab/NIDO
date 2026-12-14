@@ -1,14 +1,12 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { keepInQueue, parseQueue, type Queued } from '@/lib/offline-queue';
 
 type Labels = { offline: string; pending: string; syncing: string };
-type Queued = { id: string; checked: boolean };
 const KEY = 'nido-shop-queue';
 
-function read(): Queued[] {
-  try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Queued[]; } catch { return []; }
-}
+function read(): Queued[] { return parseQueue(localStorage.getItem(KEY)); }
 function write(q: Queued[]) {
   try { localStorage.setItem(KEY, JSON.stringify(q)); } catch { /* sin almacenamiento */ }
 }
@@ -32,7 +30,7 @@ export default function OfflineShopping({ labels }: { labels: Labels }) {
       for (const item of q) {
         try {
           const r = await fetch('/api/shopping/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(item) });
-          if (!r.ok && r.status !== 403 && r.status !== 400) left.push(item);
+          if (keepInQueue(r.status, r.ok)) left.push(item); // 401 (sesión caducada) y 5xx se conservan para reintentar
         } catch { left.push(item); }
       }
       write(left); setPending(left.length); setSyncing(false);

@@ -26,6 +26,8 @@ jobs:
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-key-0000000000
     steps:
       - uses: actions/checkout@v5
+      - name: Sin secretos en el repositorio
+        run: node scripts/check-secrets.mjs --all
       - uses: actions/setup-node@v5
         with:
           node-version: 22

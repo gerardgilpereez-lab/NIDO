@@ -44,7 +44,7 @@ export default async function SearchPage({
       listIds.length
         ? supabase.from('shopping_items').select('id, list_id, name, quantity, checked').ilike('name', like).in('list_id', listIds).limit(20)
         : Promise.resolve({ data: [] }),
-      supabase.from('chat_messages').select('id, household_id, body, created_at').ilike('body', like).limit(20),
+      supabase.from('chat_messages').select('id, household_id, body, created_at').is('deleted_at', null).ilike('body', like).limit(20),
     ]);
 
     const nameOf = (id: string) => households.get(id) ?? '—';
