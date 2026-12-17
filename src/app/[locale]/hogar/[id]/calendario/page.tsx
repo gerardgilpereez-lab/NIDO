@@ -241,7 +241,8 @@ export default async function CalendarPage({
     <InstantCreate action={createEvent} pendingInto="pending-events" savingLabel={t('app.saving')}>
       {hidden()}
       <label>{t('cal.fTitle')}<input name="title" required maxLength={120} /></label>
-      <QuickDate name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
+      {/* key=date: QuickDate guarda la fecha en su estado y solo lee defaultValue al montarse; sin key, al pulsar otro día conservaba el anterior. */}
+      <QuickDate key={date} name="start" mode="datetime" label={t('cal.fStart')} labels={ql} required defaultValue={`${date}T09:00`} />
       <label className="check"><input type="checkbox" name="allDay" />{t('cal.allDay')}</label>
       <label>{t('cal.category')}<select name="category" defaultValue={shownDefaults.includes('family') ? 'family' : 'other'}>{catOptions()}</select></label>
       <details><summary>{t('cal.participants')}</summary>
