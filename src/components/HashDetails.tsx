@@ -20,6 +20,9 @@ export default function HashDetails({ id, openOn, openKey, className, children }
       if (!a || !ref.current || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const url = new URL(a.href, window.location.href);
       if (url.hash !== `#${hash}` || url.origin !== window.location.origin || tail(url.pathname) !== tail(window.location.pathname)) return;
+      // Si el enlace cambia la consulta (p. ej. otro día del calendario: ?fecha=…), es una navegación de verdad:
+      // se deja pasar para que la página cargue ese día y el formulario salga con su fecha.
+      if (url.search !== window.location.search) return;
       e.preventDefault();
       e.stopPropagation();
       a.closest('details')?.removeAttribute('open'); // cierra el menú del botón + si venía de ahí
