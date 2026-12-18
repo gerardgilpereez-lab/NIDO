@@ -9,7 +9,7 @@ export type FeedEvent = {
 
 /** Escapa texto según RFC 5545. */
 export const icsEscape = (s: string) =>
-  s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, (m) => `\\${m}`);
+  s.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/[,;]/g, (m) => `\\${m}`);
 
 /** Parte una línea en trozos de 75 octetos (los siguientes empiezan por un espacio). */
 export function foldLine(line: string): string {

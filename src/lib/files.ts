@@ -16,7 +16,7 @@ export function sniffMime(b: Uint8Array): AllowedMime | null {
 }
 
 export function checkUpload(b: Uint8Array, declaredMime: string, size: number): AllowedMime | null {
-  if (size <= 0 || size > MAX_FILE_BYTES || b.length === 0) return null;
+  if (size <= 0 || size > MAX_FILE_BYTES || b.length === 0 || b.length > MAX_FILE_BYTES) return null;
   const real = sniffMime(b);
   if (!real) return null;
   if (real === DOCX_MIME && declaredMime !== DOCX_MIME) return null;
